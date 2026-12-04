@@ -109,6 +109,18 @@ fn draft_cannot_supersede() {
 }
 
 #[test]
+fn superseder_can_itself_be_superseded() {
+    // 1 is superseded by 2, which is later superseded by 3. RFD 2 keeps its
+    // record that it superseded 1; nothing earlier is rewritten.
+    let p = check_supersession(&[
+        rfd(1, State::Superseded, vec![], Some(2)),
+        rfd(2, State::Superseded, vec![1], Some(3)),
+        rfd(3, State::Accepted, vec![2], None),
+    ]);
+    assert!(p.is_empty(), "{p:?}");
+}
+
+#[test]
 fn rfd_cannot_supersede_itself() {
     let p = check_supersession(&[rfd(2, State::Accepted, vec![2], None)]);
     assert!(mentions(&p, "itself"));

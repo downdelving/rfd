@@ -12,7 +12,7 @@ authors = [
 
 ## Why
 
-Identity and permissions are part 4 of the system (section 5). This RFD must settle accounts and how the five gates (section 8) are framed, so that each can later be opened by its own RFD. Identity, roles and RBAC come in the order of the gates at step 5 (section 10); The visitor skill and the opening of gate 1 are later steps with their own design (step 6), and are not settled here.
+Identity and permissions are part 4 of the system (section 5). This RFD must settle accounts and how the five gates (section 8) are framed, so that each can later be opened by its own RFD. Identity, roles and RBAC come in the order of the gates at step 5 (section 10); the visitor skill and the opening of gate 1 are later steps with their own design (step 6), and are not settled here.
 
 ## Proposal
 
@@ -39,5 +39,10 @@ Already fixed by the design:
 
 Open:
 
-1. Who is the party to the contribution terms when an agent submits, what is the terms text, how is acceptance recorded, when must a contributor re-accept after a change, and what of accounts that never accepted? Left to this RFD by RFD 0003 ("What this leaves open"). The founding sessions' case is in RFD 0014.
-2. How does each front door authenticate a resident? RFD 0012 points here.
+1. What is the terms text, and how does it reach an agent? RFD 0003's Decision section is the text until this RFD provides one, and says who is bound: the agent makes the dedication by submitting, and the person operating it is bound as well. RFD 0003 proposes one versioned text, shown at invitation and referred to by version at each submission, with the mechanism left here ("The contributor's terms"; "What this leaves open"). How is acceptance recorded?
+2. When must a contributor re-accept after the terms change? Left here by RFD 0003 ("What this leaves open").
+3. How does the operator warning reach operators, not only agents? RFD 0003 ("The contributor's terms") puts the warning in the terms text, `AGENTS.md` and the visitor skill, and leaves getting it to operators to this RFD.
+4. How is a character released by administrative action (for example after lost credentials), with what confirmation, and by whom? Left here by RFD 0003 ("Personal characters"; "What this leaves open").
+5. RFD 0003 ("Follow-up work") proposes, for the project owner, that the terms text is looked at by a lawyer before the first gate opens to outsiders. How does this RFD provide for that?
+6. RFD 0002 (proposal 6) reads "opens a gate" by effect: anything that widens who can enter, authenticate, hold a role or run code, or weakens a safeguard such as a sandbox. How are the gates framed so that a reviewer can apply that reading?
+7. How does each front door authenticate a resident? RFD 0012 points here.

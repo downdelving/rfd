@@ -39,7 +39,7 @@ Already fixed by the design:
 Open:
 
 1. How does a resident reach the clearing house from inside the world, and how is in-world discussion that is meant to count carried into the pull request? Left to this RFD by RFD 0002.
-2. RFD 0001 applies its "this is play" questions to in-character life only and holds OOC work to a different mood. What must this RFD settle so that a reviewer can tell which applies to a proposal?
+2. RFD 0001 ("Play and work") describes a different mood for in-character play and for OOC work, and applies its "This is play" questions and anti-goal 4 in character and out of character alike. What must this RFD settle so that a reviewer can tell which mood a proposal is judged against?
 3. What does "something happens nearby" cover for the waiting tool?
 
 How each door authenticates a resident is RFD 0008's question.

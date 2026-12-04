@@ -42,3 +42,4 @@ Open:
 1. How does the build learn which back doors the server exposes, given that the registry lives in `rfd` and the server in `server`? The design gives the requirement and no mechanism.
 2. What exactly counts as "inside the cluster", and how is it enforced?
 3. How is every use logged (section 9)?
+4. Nothing fails when a registered limit lapses outside the registry. The GitHub interaction limit behind `interaction-limit-renewal` expires on 2027-06-04, while the entry's review-by date is 2027-03-04 and its removal is manual. Should an entry be able to carry an expiry the check can evaluate, and should the check run on a schedule, not only when a pull request opens?
