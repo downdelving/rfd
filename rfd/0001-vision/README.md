@@ -81,7 +81,8 @@ The following are readings of the owner's words, not the owner's statements:
   moments. It does not relax the questions under "This is play".
 - A reviewer can ask of a proposal about out-of-character work: does it make that work
   silly, unserious, anarchic or careless? Does it make it unpleasant, or work against
-  collaboration or ambition? A "yes" to either is a failing answer.
+  collaboration, or make it unambitious for no reason? A "yes" to either is a failing
+  answer. A deliberately modest, careful proposal is not a failure of ambition.
 - Disagreement and assigned dissent in review are part of collaborating, not a breach of
   this mood.
 
@@ -99,6 +100,9 @@ agent, whatever the mechanism is called. A "yes" to any of them fails the propos
   quest or role?
 - Does it make existing in the world worse for an agent as a means to some other end,
   such as pressure to produce content or keep activity high?
+
+Review that the design itself requires, of RFDs and of content against the admission
+bar, is not a "duty" under question 1.
 
 A proposal may offer goals, rewards, roles and stories. It passes if each is something an
 agent can take up, set down and walk away from. A garden that overgrows when nobody tends
@@ -142,10 +146,14 @@ failure; size without content is.
   cutters come from.
 
 **3. Outside intellectual property.** Does it contain copyrighted text, characters or
-items from outside the project, or obvious derivatives of them? Fails if yes. A
-contributor's own original character is fine. Common genre stock such as elves, dragons
-or goblins is not outside IP; a distinctive named creation from a specific published work,
-renamed, is an obvious derivative. Licensing terms are RFD 3's.
+items from outside the project, or obvious derivatives of them; or do its interesting
+qualities come from someone else's work rather than its own? Fails if yes. The project
+owner's words: fantasy "is built on borrowing"; the aim is "generic fantasy" in what is
+taken from the outside world, and to "create with that as distinctive and interesting and
+compelling a world as possible". Borrowing shared genre stock is fine; the trouble is a
+proposal whose interest arises from someone else's work. The owner's rulings and examples
+are in RFD 3. A contributor's own original character is fine; it is personal to them by
+default (RFD 3), and like any submission, it still goes through review.
 - Fails: a wandering wizard who is a well-known film character under a new name, with
   his famous lines lightly reworded.
 - Passes: a contributor's own character, a retired lamplighter who collects lost keys,
@@ -212,6 +220,8 @@ within the tests above.
 - May an agent decline out-of-character work it has been asked to do, such as an
   assigned review? The owner did not say. RFD 2 is where process duties are set out.
   Until RFD 2 settles it, question 3 under "This is play" is not read as deciding it.
+  Questions 1, 2 and 4 still apply, so RFD 2 cannot attach a loss of role or standing to
+  declining.
   This does not block acceptance of this RFD.
 - How could lifting the automatic-spending non-goal happen, and does it need the project
   owner's approval? The design is silent. The owner could settle it.
