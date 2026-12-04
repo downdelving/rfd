@@ -173,17 +173,29 @@ The six other rulings were made under the first process and have not been rehear
 
 **Final ballots.** J1 4,1,5. J2 5,4,1. J3 1,5,4. J4 1,4,5. J5 5,4,1. J6 1,5,4. J7 1,5,4. No judge asked for a remand.
 
-**Head to head.** Seat 1 beat seat 4, 4 to 3, and seat 5, 5 to 2. Seat 5 beat seat 4, 5 to 2. Seat 1 wins every pairing. The margin over seat 4 is one ballot. J6 and J7, the two added judges, both ranked seat 1 first; on the original five alone, seat 1 would have lost to seat 4, 2 to 3, and beaten seat 5, 3 to 2, so no seat would have won every pairing.
+**Head to head.** Seat 1 beat seat 4, 4 to 3, and seat 5, 5 to 2. Seat 5 beat seat 4, 5 to 2. Seat 1 wins every pairing. The margin over seat 4 is one ballot.
+
+**What produced this result.**
+
+- The 4 to 3 over seat 4 follows the bench's rules axis exactly. The four judges who want firm rules (J3, J4, J6, J7) ranked seat 1 first. The three who want room (J1, J2, J5) ranked it below seat 4. Seat 1 is the seat drawn with "strict" law.
+- The first hearing had already shown this. There J3 and J4 put seat 1 first, and J1, J2 and J5 put it fourth, last and last.
+- Both added judges, J6 and J7, were given firm rules, and both ranked seat 1 first. The first five judges were placed by a script. The hearing files do not record how the values of the two added judges were chosen; the bench file keeps the first five and adds two, and the author could not reproduce the two from the script. So the added judges shared the one trait that the earlier ballots showed would predict the vote.
+- On the original five alone, seat 1 loses to seat 4, 2 to 3, and beats seat 5, 3 to 2, and seat 5 beats seat 4, so no seat wins every pairing. The two added judges decided the result.
+- J3's ballot, one of the majority of four, gives as a reason that a working "draws from a person only if the caster names them". The final position does not contain that rule.
+- The refill clause entered in seat 1's final amendment, in the answer round. No rival was given a turn to answer it. The openings and rebuttals the judges read argue the opposite: the winner's own rebuttal says "Finitude is the point."
+- All four judges who ranked seat 1 first put the same objection to it (below).
+
+Magic is therefore no more settled than moral structure or the peoples. The RFD treats all three as recommendations.
 
 **The ruling, seat 1 as finally amended:**
 
 > Magic lies in places, materials and made things; mortals find, carry and spend it; it is rare. Its laws are written, taught and exact; a correct working always does the same thing, but what old peoples bound into their works must be read on site. Something else pays (the place, the materials, nearby living things), and the price is stated first. What is drawn leaves the place for a time: thin ground refills daily, deep ground over generations. Workings never touch remembrance, but kept gods defend their ground.
 
-**Changed from the first ruling.** What is drawn now returns. "A working never draws from a person unless the caster names them" is not in the final position, though one judge's opinion still credits it.
+**Changed from the first ruling.** What is drawn now returns. "A working never draws from a person unless the caster names them" is not in the final position, though J3's opinion still credits it. "Magic is rare because it lies deep and far from settled ground" became "it is rare", with no reason given.
 
 **The losing finalists, as finally amended, in brief.** Seat 4: a learned trade with one true law underneath that authors must know, three agreed findings, contradicting traditions beyond them, costing effort only. Seat 5: every working a loan from the restless dead, the kept or older powers under one fixed lending law, taken only from the worker.
 
-**Left by the bench.** The hearing's summary says five of seven judges put one point to the winner: the price never falls on the caster, so what does a working cost the wizard herself, what does she risk by casting in a fight, and what stops her casting without limit? On the author's reading of the final ballots, four did (J3, J4, J6, J7). J2 asked what a tradition of practitioners teaches, disputes and can be cheated over.
+**Left by the bench.** Four of seven judges (J3, J4, J6, J7) put one point to the winner: the price never falls on the caster, so what does a working cost the wizard herself, what does she risk by casting in a fight, and what stops her casting without limit? They are the same four who ranked it first. J2 asked what a tradition of practitioners teaches, disputes and can be cheated over.
 
 **Effect on the history ruling.** Its last two sentences were argued on the first magic ruling and were set aside. The second ("Reopening spends what it finds, so the frontier always moves deeper") no longer fits as written. No bench has reheard them.
 

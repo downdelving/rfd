@@ -27,11 +27,11 @@ reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "202
 
 This RFD proposes the world's founding canon. If it is accepted and committed, three things become canon:
 
-1. **Seven rulings**, as worded under "Ruling" in sections 1 to 7: the gods, death, magic, moral structure, the peoples, the shape of history, and tone.
-2. **Fourteen deliberate absolutes**, listed in section 9, "The fixed ground". These are the only statements here that close anything.
-3. **The author's proposals**, labelled as such. They are defaults and readings, and they close nothing. As with the labelled proposals in RFDs 0001 to 0004, approval adopts them provisionally unless the project owner strikes one.
+1. **Four rulings and three recommendations**, as worded under "Ruling" in sections 1 to 7. The rulings are the gods, death, the shape of history and tone. The recommendations are magic, moral structure and the peoples: each was counted, but none is settled (see below).
+2. **Fourteen deliberate absolutes**, listed in section 9, "The fixed ground". These are the only statements here that close anything. One of them, F15, is the author's proposal and not from a hearing.
+3. **The author's other proposals**, labelled as such. They are defaults and readings, and they close nothing. As with the labelled proposals in RFDs 0001 to 0004, approval adopts them provisionally unless the project owner strikes one.
 
-The rulings are recommendations from hearings among Claude models. They have no authority of their own. Moral structure and the peoples are weaker than the rest: their winners did not win every head-to-head pairing. Magic was reheard for that reason and now does. The record is in [`hearings.md`](hearings.md), which is part of this RFD.
+All seven come from hearings among Claude models and have no authority of their own. Moral structure and the peoples did not win every head-to-head pairing. Magic was reheard for that reason and does, but by one ballot, on a bench enlarged by two judges who both ranked the winner first; on the original five no position wins every pairing. The project owner has said the magic and moral schemas are not the ones he would have chosen (owner record, eighth set). Open question 6 asks him what he would choose. The record is in [`hearings.md`](hearings.md), which is part of this RFD.
 
 It needs a generalist review, a dissenter review and the project owner's approval (`registry/ratification.toml`, kind `founding`). No approval is recorded.
 
@@ -47,7 +47,7 @@ Seven properties were each put to a hearing. A script placed five seats far apar
 
 - **All advocates and judges were Claude models**, and the axes and the judges' descriptions were written by the orchestrating session, also a Claude model. A position nobody put on an axis was never argued.
 - **Two processes were used.** Six rulings were made under the first: a bench of five and an instant run-off. Every one was 3 to 2 at the final count. The first magic ruling was withdrawn because its winner lost three of four head-to-head pairings. Magic was reheard under a second process: a bench of seven, a shortlist of three, an answer round, and a head-to-head count with no ruling unless one position wins every pairing. A property left undecided goes to the project owner. He agreed to these changes; his words are in the owner record.
-- **Robustness.** The gods, death, history and tone each beat every rival head to head under the first process. Magic, reheard, won both its pairings (4 to 3 and 5 to 2). **Moral structure and the peoples did not win every pairing.** They stand as recommendations with that weakness stated. Under the second process's rule, neither would have been a ruling.
+- **Robustness.** The gods, death, history and tone each beat every rival head to head under the first process. Magic, reheard, won both its pairings (4 to 3 and 5 to 2), with the caveats given in section 3. **Moral structure and the peoples did not win every pairing.** Under the second process's rule, neither would have been a ruling. All three stand as recommendations.
 - **The first bench's structure.** The same three judges (J2, J3 and J5, the three who speak for a long-time resident) formed the 3 to 2 majority in four hearings: the gods, moral structure, the peoples and history. The two who speak for a newcomer's first hour lost all four; they ranked the moral-structure winner last, the history winner fourth and the peoples winner third. One judge's first choice won six of the seven first hearings. So the 3 to 2 results are not independent findings. Four of them are one split in how the bench was drawn, and a bench drawn the other way could plausibly have returned a small named pantheon, a detectable stain and a familiar handful of peoples living mixed. Of the sixteen pairings behind the four robust rulings, eight were 3 to 2, so one changed ballot would remove the property in each. The first hour matters: RFD 0001's first intent is the owner logging in to wander.
 - **What the brief told the hearings about the project owner.** The brief presented a number of statements as the project owner's quoted words, and advocates and judges argued from them as his. They covered: generic fantasy made distinctive; a hill dwarf, small and ill-equipped, exploring an abandoned mountain-dwarf kingdom; old resentments between hill and mountain dwarves; that it should feel "real and very personal"; what a good addition shows; what founding canon is for; that these properties express a philosophy; mysteries; an R-rated area and the worry about feeling compelled down a path; the gods; and tone clashing between writers. When this RFD was first written none of these was in the repository. The project owner has since said they may be published, and pull request #22 adds each one to `docs/2026-12-04-owner-record.md` exactly as the brief quoted it (seventh set). The brief also summarised him without quoting: that the ceiling is R, and the rule on mysteries. Those summaries are not his words. This RFD restates them as proposals and asks him to confirm them (open questions 4 and 5).
 - The hearing files are outside this repository. Whether to commit them is open question 13.
@@ -113,18 +113,25 @@ This section follows the rehearing. The first ruling's "what is drawn is gone" i
 
 The winning argument calls the laws the Reckoning; this RFD keeps the name.
 
-Robustness: won both pairings on a bench of seven, 4 to 3 against a learned trade costing only effort and 5 to 2 against magic as a loan. One changed ballot would undo the first.
+Robustness: **a recommendation, not a settled ruling.** It won both pairings on a bench of seven: 4 to 3 against a learned trade costing only effort, and 5 to 2 against magic as a loan. The project owner should read that count with these facts beside it:
+
+- The 4 to 3 follows the bench's split on rules exactly. The four judges who want firm rules (J3, J4, J6, J7) ranked this position first; the three who want room (J1, J2, J5) ranked it below the learned trade. This is the "strict law" seat. The first hearing's ballots had already shown the same split: J3 and J4 put it first, and J1, J2 and J5 put it fourth, last and last.
+- Both added judges were given "firm rules", and both ranked it first. The first five judges were placed by a script. The hearing files do not record how the two added judges' values were chosen, and the author could not reproduce them from the script.
+- On the original five judges alone, no position wins every pairing: this one loses to the learned trade, 2 to 3.
+- One ballot in the majority of four (J3) gives as a reason a rule the final position no longer contains: that a working draws from a person only if the caster names them.
+- The refill clause, which removed the main objection to the first ruling, entered in the winner's final amendment. No rival was given a turn to answer it, and the openings and rebuttals the judges read argue the opposite, that finitude is the point.
+- All four judges who chose it put the same objection to it: the caster's own cost, below.
 
 **Author's proposals.**
 
-- *What a working costs the wizard herself, and what limits casting (left by the bench).* Four of the seven judges put this to the winner on the author's reading of the ballots; the hearing's own summary says five. The honest answer is that by this law a working takes nothing from her own person. That is the ruling's real cost, and the judges saw it. The limits are supply and consequence. She has what she carries, which was hauled out at risk and is finite, and what the room holds, which on thin ground is a few small workings before it is empty until tomorrow. In a fight she can run a room dry, and she is choosing what near her pays. Others can see what she drew and from whose ground. This is not a full answer. What a wizard stakes of herself is open question 7, for the rules RFD, which may not answer it with fatigue or a price in the self without reopening the hearing: those were the losing seats.
-- *Rare, yet cast daily.* Thin ground holds little, so what is common is small: a light, a ward, a mending. Large workings need deep ground or hauled stock, and are what people tell stories about.
-- *The latecomer.* Thin ground has refilled by morning, so a newcomer's first hour has magic near the door however many came before. Deep ground that earlier players drained stays drained for longer than any of them will play, so those choices leave a mark and there is reason to go further. Nothing is used up for good.
+- *What a working costs the wizard herself, and what limits casting (left by the bench).* Four of the seven judges (J3, J4, J6, J7) put this to the winner. The honest answer is that by this law a working takes nothing from her own person. That is the ruling's real cost, and the judges saw it. The limits are supply and consequence. She has what she carries, which was hauled out at risk and is finite, and what the room holds, which on thin ground is a few small workings before it is empty until tomorrow. In a fight she can run a room dry, and she is choosing what near her pays. Others can see what she drew and from whose ground. This is not a full answer. The ruling sets no price on the caster's own person; whether there is one is undecided and is put to the project owner as open question 7. The two losing finalists answered it with fatigue and with a price in the self.
+- *Rare, yet cast daily.* The first ruling gave a reason for rarity (magic lies deep and far from settled ground); the final position says only "it is rare". With thin ground refilling daily, that reason is weaker, and two writers could now write a lamp-lit town and a town where a lit lamp is remarked on. As a default: thin ground holds enough for a few small workings a day, the Reckoning takes years to learn and few are taught it, and a working done in a settled place draws on ground and living things that belong to someone. So a village has no lamp for every door. Large workings need deep ground or hauled stock. What keeps magic rare is not settled by the ruling, and is open question 7a.
+- *The latecomer.* Thin ground has refilled by morning, so a newcomer's first hour has magic near the door however many came before. Deep ground that earlier players drained stays drained for longer than any of them will play, so those choices leave a mark and there is reason to go further. As a rule, drawn ground returns; a place that never recovers is not closed, and a writer who wants one gives it its own reason.
 - *Rooms resetting.* Whether and how fast ground refills in live state is for RFDs 0006 and 0007. Canon asks only that thin ground returns quickly and deep ground slowly.
 - *Reading a ruin.* Spent ground and its slow return date a place. That is a clue with a defensible meaning.
 - *The kept and their ground.* A working draws on ground, not on remembrance, so it cannot touch a kept one. Drawing on a shrine's ground is a slight the kept one may answer through its sworn. The stated price says whose ground pays.
 - *What a tradition teaches, disputes and can be cheated over (left by the bench).* The laws are a grammar, not a dictionary. Peoples did not share their workings, so traditions differ in which workings they hold, how they read old works, and who may draw where. A buyer can be cheated with spent stock sold as charged, or a false reading of a door.
-- *Drawing from a person.* The first ruling said a working never draws from a person unless the caster names them. The final position does not say it. As a default, on unposted ground a stated price does not include a person. Anything further is open question 8.
+- *Drawing from a person.* The first ruling said a working never draws from a person unless the caster names them. The final position does not say it. As a default, on unposted ground a stated price does not include a person, and until a rule exists a played character is never part of a price without their player's consent, posted ground or not. Anything further is open question 8.
 
 ### 4. Moral structure
 
@@ -181,7 +188,7 @@ Robustness: **the winner did not win every pairing.** It beat seats 2, 3 and 4 a
 - Each ruin fell for its own reason, in its own time, and a delver should expect older ground beneath it.
 - The age is going upward: roads mended, halls resettled, frontiers pushed out.
 
-Robustness: beat every rival head to head, with three first choices of five.
+Robustness: beat every rival head to head, with three first choices of five; three of its four pairings were 3 to 2. The winning argument leaned on the first magic ruling's permanent depletion for more than the two sentences below: it was its answer to what recovery costs.
 
 **Two sentences of the ruling were set aside.** The winning position ended: "Recovery is measured in settlement, never in magic. Reopening spends what it finds, so the frontier always moves deeper." Both were argued on the first magic ruling. The second no longer fits, since drawn ground now refills. No bench has reheard them, and they are not proposed as canon.
 
@@ -273,7 +280,7 @@ RFD 0004 asks that an absolute be stated as a commitment, with why the world nee
 
 **F11. Predator peoples are never playable, and may be fought on sight.**
 *Why fixed:* the world needs something that may be fought without a quarrel behind it, and a played predator would undo that.
-*Closes:* a predator-people character for a player. The exceptional individual and the bargain that holds are not closed; none is known.
+*Closes:* a predator-people character for a player. The exceptional individual and the bargain that holds are not closed; none is known. F10 still applies: such an individual would be one who acts against its shaping, not one remade into another people.
 
 **F12. No pattern, single fall or golden age stands behind the past.**
 *Why fixed:* a world-wide event becomes the cheapest answer to every ruin.
@@ -293,7 +300,7 @@ RFD 0004 asks that an absolute be stated as a commitment, with why the world nee
 
 **F16. Workings never touch remembrance.**
 *Why fixed:* it keeps magic and the kept apart. Without it a wizard could starve, feed or bind a god, and section 1 would rest on section 3.
-*Closes:* a working that drains, feeds, binds, makes or unmakes a kept one, or that makes or destroys remembrance.
+*Closes:* a working that draws on, or acts directly on, a kept one or the remembrance that holds it. Workings on the memory of the living, and on things that carry a name (a stone, a lintel), are not closed here.
 
 ### 10. Where the wording departs from the bench's
 
@@ -331,7 +338,7 @@ The design fixes a D&D-like general model. A reader who knows that model will no
 - **Creator gods, and a pantheon known everywhere.** Gods are local dead mortals (F1), and none reaches everywhere (F2). How far a cleric's power travels is undecided.
 - **Inborn magic**: the sorcerer and the magical bloodline (F5). Tieflings are on the accepted list in RFD 0003; here they could be a people, but not one born with magic.
 - **Wild magic**, and a working whose price is learned afterwards (F6).
-- **A cost the caster pays from herself.** The place pays (section 3).
+- **A cost the caster pays from herself** is undecided, not absent. The ruling has the place pay and sets no price on her; whether there is one is open question 7.
 - **Detecting good, evil or lies, and a judged afterlife** (F9).
 - **A people evil by nature.** There are predator peoples instead, never playable (F11).
 - **A familiar handful of peoples living mixed everywhere**, and half-elves and the like as ordinary (section 5).
@@ -377,9 +384,10 @@ For the project owner. The first four most need his attention:
 
 4. **The content ceiling of R** and the list of what lies outside it (F15).
 5. **The rule on mysteries** (section 7), and the brief's other unquoted summaries of him listed in the owner record.
-6. **Moral structure and the peoples**: whether they stand as counted, are reheard under the second process, or are decided by him. With the peoples go F10 and F11, and the tension between "apart" and where players meet.
-7. **What a working costs the wizard herself** (section 3). The ruling leaves her own person untouched, and most of the bench that chose it asked about that.
-8. Whether a working may ever draw from a person, and how attacks between players are governed.
+6. **Magic, moral structure and the peoples.** These are recommendations, not settled rulings, and F5, F6, F9, F10, F11 and F16 are fixed on them. He has said the magic and moral schemas are not the ones he would have chosen. So the plain question, before anything is fixed: **what would he choose for each of the three?** Failing an answer, whether each stands as counted, is reheard, or is decided by him. With the peoples goes the tension between "apart" and where players meet.
+7. **What a working costs the wizard herself** (section 3). Undecided. The ruling leaves her own person untouched, and all four judges who chose it asked about that. Nothing in this RFD bars a later answer.
+   7a. **What keeps magic rare**, now that thin ground refills daily (section 3).
+8. Whether a working may ever draw from a person, and how attacks between players are governed. Until a rule exists, a played character is never part of a price without their player's consent.
 9. What the Thirl are: whether a predator people has speech, customs and dead, and so whether they are persons.
 10. The reading that a local kept one needs no RFD ("What this leaves open").
 
