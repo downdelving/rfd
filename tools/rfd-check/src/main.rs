@@ -52,9 +52,13 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
+    let mut warnings = Vec::new();
     let old = match &args.base {
         Some(base) => match read_base_states(&args.root, base) {
-            Ok(states) => Some(states),
+            Ok((states, base_warnings)) => {
+                warnings = base_warnings;
+                Some(states)
+            }
             Err(e) => {
                 eprintln!("rfd-check: {e}");
                 return ExitCode::from(2);
@@ -62,7 +66,8 @@ fn main() -> ExitCode {
         },
         None => None,
     };
-    let (problems, warnings) = run_checks(&args.root, old.as_ref(), &args.today);
+    let (problems, run_warnings) = run_checks(&args.root, old.as_ref(), &args.today);
+    warnings.extend(run_warnings);
     for p in &warnings {
         eprintln!("warning: {}: {}", p.path.display(), p.message);
     }

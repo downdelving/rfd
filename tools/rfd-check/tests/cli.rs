@@ -192,3 +192,74 @@ fn the_real_repository_passes() {
     let out = run_in(&root, &["--today", "2026-12-04"]);
     assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
 }
+
+fn commit_all(tmp: &Tmp) {
+    git(tmp.path(), &["add", "."]);
+    git(tmp.path(), &["commit", "--quiet", "-m", "base"]);
+}
+
+#[test]
+fn base_works_when_root_is_a_subdirectory() {
+    let tmp = Tmp::new("subdir");
+    git_repo(&tmp);
+    write(tmp.path(), "sub/registry/ratification.toml", RULES);
+    write(tmp.path(), "sub/registry/back-doors.toml", "");
+    write(tmp.path(), "sub/rfd/0001-x/README.md", &readme("committed"));
+    commit_all(&tmp);
+    write(
+        tmp.path(),
+        "sub/rfd/0001-x/README.md",
+        &readme("discussion"),
+    );
+
+    let root = tmp.path().join("sub");
+    let out = run_in(&root, &["--base", "HEAD", "--today", "2026-12-04"]);
+    assert_eq!(out.status.code(), Some(1), "stderr: {}", text(&out.stderr));
+    let stdout = text(&out.stdout);
+    assert!(
+        stdout.starts_with("rfd/0001-x/README.md: "),
+        "stdout was {stdout:?}"
+    );
+}
+
+#[test]
+fn unparseable_base_rfd_is_a_warning() {
+    let tmp = tree("broken-base", "");
+    git_repo(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", "broken\n");
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("idea"));
+
+    let out = run_in(tmp.path(), &["--base", "HEAD", "--today", "2026-12-04"]);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+    let stderr = text(&out.stderr);
+    assert!(
+        stderr.starts_with("warning: rfd/0001-x/README.md: cannot read this RFD's state at HEAD: "),
+        "stderr was {stderr:?}"
+    );
+}
+
+#[test]
+fn base_without_rfd_directory_is_fine() {
+    let tmp = tree("no-rfd-base", "");
+    git_repo(&tmp);
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("idea"));
+
+    let out = run_in(tmp.path(), &["--base", "HEAD", "--today", "2026-12-04"]);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+    assert_eq!(text(&out.stderr), "");
+}
+
+#[test]
+fn missing_registry_file_is_a_problem() {
+    let tmp = tree("no-registry", "");
+    fs::remove_file(tmp.path().join("registry/ratification.toml")).unwrap();
+    let out = run_in(tmp.path(), &["--today", "2026-12-04"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(
+        text(&out.stdout).starts_with("registry/ratification.toml: "),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+}
