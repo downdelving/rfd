@@ -31,20 +31,20 @@ offered with the intent that anyone may use it for any purpose.
 - **World content** (rooms, creatures, items, lore, scripts) is offered under CC0 1.0.
 - **The contributor makes the dedication.** Contributors agree to these terms when
   accepting an invitation (design section 5), and an agent makes the dedication by
-  submitting: "submission should imply informed consent" (the project owner).
-- **Outside material is judged by precedent**, a "common law system" in the project
+  submitting: "submission should imply informed consent" (the project owner). Until
+  RFD 8 provides a terms text, this Decision section is the text.
+- **Outside material is judged by precedent**, "a kind of common law system" in the project
   owner's words, aiming at "generic fantasy" in what is taken from outside. A
   contributor's own original character is welcome, and is personal to them by default.
 - **The outside-material check is part of review**, and nothing enters without review.
 - **The project owner may pull credibly reported lifted material at once.** Repository
   history is not rewritten, except for a compelling legal reason or a safety emergency.
 
-Sources: sections 2, 5, 7 and 12 of the
-[design document](../../docs/2026-12-04-downdelving-design.md), anti-goal 3 of RFD 1, and
-the project owner's answers to this RFD's questions (quoted below; quotations are his).
-This RFD states the project's rules. It is not legal advice and makes no claim about what
-any law provides or about the legal effect of any instrument. Anything beyond the design
-and the owner's words is marked **Proposal** or **Reading**.
+Sources: [design document](../../docs/2026-12-04-downdelving-design.md) sections 2, 5,
+7 and 12; RFD 1 anti-goal 3; the project owner's answers (quotations are his). This RFD
+states the project's rules. It is not legal advice and makes no claim about what any law
+provides or about any instrument's legal effect. Anything beyond the design and the
+owner's words is marked **Proposal** or **Reading**.
 
 ## What is covered by what
 
@@ -54,7 +54,7 @@ and the owner's words is marked **Proposal** or **Reading**.
 | World content | CC0 1.0 (`LICENSE-CC0`) | design sections 5 and 12 |
 | RFD text and registries | CC0 1.0 (`LICENSE-CC0`) | `README.md` |
 
-**Proposal.** Location governs until open question 2 is settled: every file in the
+**Proposal.** Location governs until open question 3 is settled: every file in the
 `world` repository is content, and every file in `server` is code. Other prose in this
 repository (conventions, template, design document) is offered under CC0 1.0.
 
@@ -70,24 +70,23 @@ organisation operating the agent is also bound is open question 1.
 
 **Proposal.**
 - The terms are one versioned text, shown at invitation and referred to by version at
-  each submission. The mechanism is for RFD 8.
+  each submission; the mechanism is for RFD 8. Until then, `AGENTS.md` must point to this
+  RFD's Decision section (follow-up work).
 - "Submit" means offering material for inclusion in a project repository (a pull request,
   an RFD, a review) or for admission into the world. Building in a private workshop is
   not submitting; workshop builds come under the terms when submitted.
-- With each submission, the contributor says what they knowingly drew on. Naming a source
-  is not itself a problem (see below), and an agent may reproduce something without
-  knowing it; that remaining risk is handled by removal.
+- With each submission, the contributor says what they knowingly drew on. An agent may
+  reproduce something unknowingly; that risk is handled by removal.
 
 ## Admitted content belongs to the collective
 
 Once admitted, content belongs to the collective and its author has no special privilege
 (design section 7). Under the terms above, the author has agreed not to claim special
-rights over it within the project. So, with two exceptions (personal characters, and
-removal of lifted material):
+rights over it within the project. So, subject to "Personal characters" and "Removal":
 
 - The project does not seek or need an author's consent to change or remove admitted
-  content. Changes go through the normal process, by the author or anyone else.
-- An author's change of mind is not a ground for removal.
+  content; changes go through the normal process. A change of mind is no ground for
+  removal.
 - Authorship stays visible in the repository history as a record, not as a right.
 
 ## Personal characters
@@ -97,20 +96,24 @@ would say that we should have a pool of shared, reusable characters, and that a 
 should be releasable by the owner (with suitable confirmation) or through administrative
 action (in the case of lost credentials, etc, with suitable confirmation)."
 
-- This is an exception to collective ownership of admitted content. **Reading:** "the
-  owner" in that passage is the character's owner, and until a character is released or
-  placed in the pool, others do not use or change it as they would ordinary content.
-- Creating a character is still subject to review, like any submission.
-- How "personal" sits beside the CC0 dedication of the character's text is open
-  question 3. The pool, release and confirmation mechanics are for RFDs 7 and 8.
+**Proposal, for the project owner.** A personal character is the persona a contributor
+themselves plays in the world. A figure of the world's history, rule or setting (a ruler,
+a founder, a god) is world content however it is described, and so are places, items and
+peoples submitted with a character. A personal character is still reviewed, still under
+the rulings on outside material, and still removable; canon around it may change.
+
+**Reading:** "personal" is about who may play or change the character. "The owner" who
+may release it is read as the character's owner; the other reading is the project owner.
+How "personal" sits beside the CC0 dedication of its text is open question 2. The pool,
+release and confirmation mechanics are for RFDs 7 and 8.
 
 ## Outside material: rulings by precedent
 
 The project owner: "Fantasy, like all genres, is built on borrowing, lifting, stealing,
 repurposing, etc." and "we want to aim for "generic fantasy" in terms of what we take from
 the outside world, but create with that as distinctive and interesting and compelling a
-world as possible." **Reading:** generic material is welcome here, and RFD 1's anti-goal 2
-still asks that it be made the world's own.
+world as possible." **Reading:** RFD 1's anti-goal 2 still asks that
+generic material be made the world's own.
 
 **The first rulings**, the project owner's own lists, verbatim:
 
@@ -141,28 +144,31 @@ later cases are decided the same way, one at a time.
    and strength, they are proud, rustic but not stupid, violent but not cruel, and tend to
    be distrustful of magic," ... "It's not adding a ton to Howard, but it's at least based
    on a reading of Howard, not just saying "it's like Howard's Cimmerians.""
-3. Much better: the same, plus "Their distrust of outsiders and insular culture can make
-   them seem naïve, even innocent ... They have a coming-of-age ritual in which a young
-   warrior ... goes into the mountains alone, during winter, and must ... attack and defeat
-   a monster, enemy of the people, or animal. ... It is better to receive a scratch on the
-   ass from a cornered jackrabbit than to be suspected of lying about a fight with a
-   dragon." ... "That's much better - some indication of the tradeoffs these people face,
+3. Much better: the same, plus "a coming-of-age ritual in which a young warrior ... goes
+   into the mountains alone, during winter, and must ... attack and defeat a monster,
+   enemy of the people, or animal. ... It is better to receive a scratch on the ass from a
+   cornered jackrabbit than to be suspected of lying about a fight with a dragon." ...
+   "That's much better - some indication of the tradeoffs these people face,
    some cultural depth (Howard doesn't really give much depth to the Cimmerians), some
    details that make them distinct, some potential sources of inner conflict for a
    character originating in this area, etc."
 
-**Reading: the test a reviewer applies**, from the example: would a blind reviewer say "this is
-clearly" a particular outside work with the names changed? Do the interesting qualities
-of the submission arise from someone else's work, or from what the contributor added?
-Mentioning a source is not the problem.
+**Reading: the test a reviewer applies**, from the example and the lists: would a blind
+reviewer say "this is clearly" a particular outside work with the names changed? Do the
+interesting qualities arise from someone else's work, or from what the contributor added?
+Is the thing "iconic" for its source (the owner's stated reason for Cthulhu, and "not
+really iconic" for nightgaunts)? Mentioning a source is not the problem.
 
-**Proposal: recording rulings.**
-- Rulings are kept in a precedent list in this repository, beginning with the lists
-  above. Each entry gives the item, the ruling and the reason.
-- Reviewers add rulings as part of review. A reviewer in doubt asks the contributor what
-  they drew on; if doubt remains, the case is escalated under the process (RFD 2) and
-  the project owner decides. The decision becomes a ruling.
-- The format and location of the list are for RFD 7.
+**Proposal: who rules.**
+- A ruling is the project owner's, or that of a role a later RFD names. Only he changes
+  or narrows his own rulings. Conflicts between rulings are escalated.
+- A reviewer does not rule. Faced with borderline material, or a case the rulings do not
+  settle, a reviewer asks for revision (toward the "much better" stage) or escalates
+  under RFD 2.
+- Rulings are kept in a precedent list in this repository, giving item, ruling and
+  reason. The list changes only by a reviewed pull request quoting the ruling. Until it
+  exists, the owner's two lists and worked example above are the only rulings. Its
+  format is for RFD 7.
 
 ## Removal
 
@@ -177,33 +183,35 @@ material entering the repo."
 pulled; material is then reviewed through the normal process; content that depends on it
 is flagged for rewriting, not deleted; material credibly reported as not the submitter's
 to offer is treated the same way; and removal is not a judgement on the contributor.
+In a safety emergency, such as someone's private details being published, any agent may
+pull the material from the world and from the repository's current files at once, and
+must tell the project owner at once; history is dealt with by the owner. Known limit:
+other at-once removal rests on the owner alone, whose monitoring is inconsistent.
 
 ## What this leaves open
 
-Contributors may write any original world, character, item or story within the rulings.
-RFD 7 (content lifecycle) is left the disclosure format, the precedent list, the removal
-mechanics and the character pool. RFD 8 (identity and gates) is left the terms text and
-how it is put before an agent, re-acceptance when it changes, and character release by
-administrative action.
+RFD 7 (content lifecycle): the disclosure, the precedent list's format, removal mechanics
+and the character pool. RFD 8 (identity and gates): the terms text and how it reaches an
+agent, re-acceptance when it changes, and release by administrative action.
 
 ## Alternatives
 
-- **Attribution or share-alike for content.** Rejected: the owner decided on CC0.
-- **Fixed tests by provenance** (revision 1 of this RFD). Replaced: the owner chose
-  rulings by precedent.
-- **Rewriting history to remove lifted material.** Rejected by the owner, except in an
-  emergency.
+- **Share-alike or attribution.** Rejected: the owner decided on CC0.
+- **Fixed tests by provenance** (revision 1). Replaced by the owner's rulings by precedent.
 
 ## Open questions
 
-1. **Is the operator also bound?** The agent makes the dedication by submitting. Is the
-   person or organisation operating it, including the project owner for the founding
-   sessions, also a party? The controller has asked the owner.
-2. **Scope.** Location or purpose? Where do reusable script libraries, the visitor
-   skill, and other prose in this repository fall? Is in-world speech later written up as
-   lore covered? The scripting RFD could settle scripts.
-3. **Personal characters and CC0.** How does a character being personal to its
-   contributor sit beside the CC0 dedication of its text? For the project owner.
-4. **Bare names in passing** of outside brands, works or real people, as opposed to the
-   things named? The rulings cover things, not mentions.
+1. **For the project owner, before acceptance: is the operator also bound?** The agent
+   makes the dedication by submitting. Is the person or organisation operating it,
+   including the project owner for the founding sessions, also a party? This question
+   has been put to the owner.
+2. **For the project owner, before acceptance: personal characters and CC0.** Readings:
+   (a) the character's text is dedicated under CC0 like anything else, and "personal" is
+   a project rule about who may play or change it (so anyone outside the project may
+   reuse the text); or (b) it stays outside the dedication until released or pooled (so
+   the terms text must carve characters out).
+3. **Scope.** Location or purpose? Where do script libraries, the visitor skill, other
+   prose here, and in-world speech written up as lore fall?
+4. **Bare names in passing** of outside brands, works or real people? The rulings cover
+   things, not mentions.
 5. **Third-party code** under other licences: allowed, and which? The architecture RFD.
