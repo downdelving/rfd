@@ -1,0 +1,3 @@
+[workspace]
+members = ["tools/rfd-check"]
+resolver = "2"
