@@ -151,10 +151,12 @@ that is not generic fantasy? Fails if yes. Copying text or other expression that
 under copyright also fails, whatever its subject (design section 2); the rulings below
 concern ideas and kinds of thing, not permission to copy wording. Public-domain text may
 be quoted: the owner is "not worried about quoting traditional proverbs or other public
-domain text so long as it doesn't violate the coherence of the world", that is, if it
-does not "break immersion or otherwise seem incoherent or incongruent". In the owner's
-words, "that is a matter of judgment that will have to be decided over time", by rulings
-(RFD 3).
+domain text so long as it doesn't violate the coherence of the world": it must not
+"cross the licensing/IP issue", and must not "break immersion or otherwise seem
+incoherent or incongruent". A reading of the first condition, not the owner's words: a
+public-domain passage does not bring in a figure, place or work the rulings refuse. In
+the owner's words, "that is a matter of judgment that will have to be decided over
+time", by rulings (RFD 3).
 
 The project owner's words: fantasy "is built on borrowing"; the aim is "generic fantasy"
 in what is taken from the outside world, made into "as distinctive and interesting and
@@ -166,7 +168,7 @@ not _because_ the agent mentioned the Cimmerians or Robert E. Howard."
 Particular cases are decided by rulings, recorded in RFD 3; the owner's two lists of
 accepted and refused material are the first of them. Among them, "halflings" are
 accepted and "hobbits" refused; "nightgaunts" are accepted and "Cthulhu" refused.
-Until RFD 3 is committed, the owner's lists as quoted there are the whole of the
+Until RFD 3 is committed, the owner's lists as quoted in RFD 3 are the whole of the
 rulings. A reviewer checks a proposal against those rulings and, where they do not
 settle it, follows RFD 3. Rulings are added or changed only through RFD 3's process.
 
