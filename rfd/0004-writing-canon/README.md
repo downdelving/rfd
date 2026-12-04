@@ -123,9 +123,9 @@ together with earlier additions, includes any of:
 
 Splitting a large idea into small local pieces does not avoid the test: reviewers judge
 what a series of additions establishes together, and any reviewer may ask for an RFD when
-small additions add up to something substantial. Anything else may be written directly in
-the content it belongs to, subject to the admission bar (RFD 7). Whether such content is
-held to this rule is an open question.
+small additions add up to something substantial. This test decides only whether an RFD is
+needed: everything that enters the world, a new character included, is still reviewed
+before admission (RFD 7). Whether such content is held to this rule is an open question.
 
 ## When a proposal meets existing canon
 
@@ -133,7 +133,8 @@ A new proposal adds; it does not overwrite. Only the new claim may be reconciled
 localised or attributed. Recasting an established statement as someone's belief, or
 narrowing its scope, changes it. Changing canon set by a committed RFD takes a superseding
 RFD. Changing admitted content takes the same review process as any other change to it
-(design section 7; RFD 7).
+(design section 7; RFD 7). A contributor's character is an exception: it is personal to
+that contributor by default (RFD 3).
 
 **(proposal)** Recommended order for the new claim: reconcile (an account in which both
 are true), then localise (narrow it to where, when or for whom it holds), then attribute
@@ -158,6 +159,15 @@ Example to decline: a harbour town whose watch keeps order with a radio network 
 launches, written carefully as local ("in this harbour") and with nothing to say how such
 things exist in this world. Its phrasing passes the rule, but it clashes with the general
 model without an in-world account, so it fails RFD 1.
+
+## What makes an addition good
+
+In a worked example of a proposed people (given in full in RFD 3, which covers outside
+material), the project owner called a proposal "much better" for having "some indication
+of the tradeoffs these people face, some cultural depth ..., some details that make them
+distinct, some potential sources of inner conflict for a character originating in this
+area". **(reading)** This RFD offers these as the owner's stated qualities of a good
+addition, for writers to aim at and reviewers to look for, not as a pass-or-fail test.
 
 ## What this leaves open
 
