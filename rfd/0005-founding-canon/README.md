@@ -7,6 +7,12 @@ authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-04-founding-canon-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-04"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-founding-canon-generalist" }
 +++
 
 # Founding canon: cosmology, pantheon, magic, peoples
