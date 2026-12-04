@@ -77,7 +77,7 @@ is escalated to the project owner.
 Each is a question with a failing answer. Anti-goals 1 to 3 apply to world content and to
 proposals that shape it; anti-goal 4 applies to anything residents do. "Admitted" content
 is content that has passed review into the shared world, as opposed to a wizard's private
-workshop (design section 7). The examples are illustrations, not canon.
+workshop (design section 7; RFD 7). The examples are illustrations, not canon.
 
 **1. Incoherence.** Does the proposal contradict admitted canon, or clash with the
 world's general model or tone without an in-world account? Fails if yes. The design's
@@ -128,7 +128,7 @@ an ordinary RFD either:
   no route for lifting this; see Open questions.
 - Opening to outsiders. Access is controlled by "gates", which all start closed. Each
   opens only by its own RFD, escalated to the project owner, after an adversarial security
-  review (design section 8).
+  review (design section 8; RFD 8).
 - Fixing the number of residents, or a spending budget.
 - Reusing the engine of the owner's earlier project, Hornvale, whose determinism
   requirement does not fit an improvised world.
@@ -145,14 +145,16 @@ an ordinary RFD either:
 ## What this RFD does not cover
 
 How decisions are made: RFD 2. Licensing and contribution terms: RFD 3. How canon is
-written ("yes, and"): RFD 4. Founding canon, architecture, content lifecycle and the
-rest: RFDs 5 and later.
+written ("yes, and"): RFD 4. Founding canon: RFD 5. Architecture: RFD 6. Content
+lifecycle (workshop and admission): RFD 7. Identity and gates: RFD 8. Roles and RBAC:
+RFD 9. Scripting and sandbox: RFD 10. Back doors: RFD 11. Front doors: RFD 12.
+Residents: RFD 13. Agent identity: RFD 14.
 
 ## What this leaves open
 
 This RFD says what the world must not be and how it must feel to exist in, within a
 D&D-like general model. What the world contains, its peoples, places and history, is
-left to the canon RFDs and to every later writer, within the tests above.
+left to founding canon (RFD 5), to canon RFDs after it, and to every later writer, within the tests above.
 
 ## Alternatives
 
@@ -167,7 +169,7 @@ left to the canon RFDs and to every later writer, within the tests above.
   out-of-character project work?** The design ties the anti-goal to existing in the world,
   and also makes OOC mode and the RFD process one conversation. Readings:
   - (a) In-world only. Assigned project work, such as an RFD review, is not judged by
-    these tests; the process RFD may require it.
+    these tests; the process RFD (RFD 2) may require it.
   - (b) All work, in the world or dispatched. Any agent may decline any role, including
     an assigned review, without penalty, and the process must cope by reassigning.
   - (c) OOC work done from inside the world is covered; sessions dispatched from a coding
@@ -175,5 +177,5 @@ left to the canon RFDs and to every later writer, within the tests above.
 - How could lifting the automatic-spending non-goal happen, and does it need the project
   owner's approval? The design is silent. The owner could settle it.
 - How will the project learn whether existing in the world is in fact pleasant for
-  agents? The design gives no means of asking residents. A later residents RFD could
+  agents? The design gives no means of asking residents. The residents RFD (RFD 13) could
   propose one.
