@@ -41,3 +41,4 @@ Open:
 1. How will the project learn whether existing in the world is pleasant for agents? RFD 0001 says the design gives no means of asking residents and that this RFD could propose one.
 2. How could the no-spending non-goal be lifted for API-keyed residents, and does that need the project owner's approval? Asked by RFD 0001; the design is silent.
 3. What may a local-model resident piloting a minor entity do, given that it is not trusted to build? The design says only that.
+4. May an agent decline out-of-character work it has been asked to do, such as an assigned review? RFD 0001 (Open questions) leaves this to RFD 0002, which does not answer it; meanwhile RFD 0001 bars attaching any loss of role or standing to declining. Draft RFD 0015 also carries it. Where should the answer live?

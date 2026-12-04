@@ -39,4 +39,4 @@ Open:
 
 1. Does it split, and along which lines? The design says only "may split".
 2. Where are the deliberate absolutes gathered, so later writers can find the fixed ground? RFD 0004 says RFD 0005 could settle this. Each absolute must also meet the criteria RFD 0004 proposes for one (an explicit commitment, why the world needs it fixed, what later writers can no longer add).
-3. Which distinctive creatures, spells and names of the D&D-like general model count as shared stock rather than outside IP? Asked by RFD 0003 (question 6), which does not say which RFD should answer it; worked examples could settle it case by case.
+3. How does founding canon draw on the D&D-like general model within RFD 0003's rulings? RFD 0003 ("Outside material: rulings by precedent") records the project owner's first rulings, which accept "pretty much anything in D&D/D20" and refuse named outside works, and decides later cases one at a time; a reviewer does not rule, and a case the rulings do not settle is escalated. Which material, if any, does founding canon need ruled on before it is written?

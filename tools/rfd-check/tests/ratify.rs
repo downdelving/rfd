@@ -107,16 +107,53 @@ fn accepted_without_dissenter_is_rejected() {
 }
 
 #[test]
-fn accepted_with_one_session_in_two_roles_is_rejected() {
+fn one_session_in_two_roles_counts_once_toward_the_minimum() {
     let reviews = vec![
         review("alpha", "s2", Verdict::Approve),
         review("beta", "s2", Verdict::Approve),
     ];
     let r = rfd(State::Accepted, "canon", reviews, None);
     let problems = check_ratification(&[r], &rules());
+    assert!(
+        problems.iter().any(|p| p.message.contains("distinct")),
+        "{problems:?}"
+    );
+    assert!(problems.iter().all(|p| p.path == readme()), "{problems:?}");
+}
+
+#[test]
+fn one_session_in_two_roles_is_rejected_even_when_the_minimum_is_met() {
+    // s2 fills both roles; s3 brings the count of distinct sessions to the
+    // minimum, so only the one-session-one-role ruling can catch this.
+    let reviews = vec![
+        review("alpha", "s2", Verdict::Approve),
+        review("beta", "s2", Verdict::Approve),
+        review("alpha", "s3", Verdict::Approve),
+    ];
+    let r = rfd(State::Accepted, "canon", reviews, None);
+    let problems = check_ratification(&[r], &rules());
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert_eq!(problems[0].path, readme());
-    assert!(problems[0].message.contains("distinct"), "{problems:?}");
+    assert!(problems[0].message.contains("s2"), "{problems:?}");
+    assert!(
+        problems[0].message.contains("more than one role"),
+        "{problems:?}"
+    );
+}
+
+#[test]
+fn one_session_in_two_roles_is_rejected_on_a_draft() {
+    let reviews = vec![
+        review("alpha", "s2", Verdict::Approve),
+        review("beta", "s2", Verdict::Object),
+    ];
+    let r = rfd(State::Discussion, "canon", reviews, None);
+    let problems = check_ratification(&[r], &rules());
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(
+        problems[0].message.contains("more than one role"),
+        "{problems:?}"
+    );
 }
 
 #[test]
@@ -265,6 +302,24 @@ fn load_rules_rejects_bad_files() {
     let p = write("extra.toml", "[roles.a]\ndescription = \"x\"\nbogus = 1\n");
     let e = load_rules(&p).unwrap_err();
     assert!(e.message.contains("bogus"), "{e:?}");
+
+    let p = write(
+        "no-roles.toml",
+        "[roles.a]\ndescription = \"x\"\n[kinds.k]\nreviewer_roles = []\nmin_reviewers = 1\nhuman_approval = false\n",
+    );
+    let e = load_rules(&p).unwrap_err();
+    assert_eq!(e.path, p);
+    assert!(e.message.contains("\"k\""), "{e:?}");
+    assert!(e.message.contains("reviewer role"), "{e:?}");
+
+    let p = write(
+        "zero.toml",
+        "[roles.a]\ndescription = \"x\"\n[kinds.k]\nreviewer_roles = [\"a\"]\nmin_reviewers = 0\nhuman_approval = false\n",
+    );
+    let e = load_rules(&p).unwrap_err();
+    assert_eq!(e.path, p);
+    assert!(e.message.contains("\"k\""), "{e:?}");
+    assert!(e.message.contains("min_reviewers"), "{e:?}");
 
     let p = dir.join("missing.toml");
     assert_eq!(load_rules(&p).unwrap_err().path, p);
