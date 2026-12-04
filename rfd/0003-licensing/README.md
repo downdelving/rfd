@@ -31,14 +31,15 @@ offered with the intent that anyone may use it for any purpose.
 - **World content** (rooms, creatures, items, lore, scripts) is offered under CC0 1.0.
 - **The contributor makes the dedication.** Contributors agree to these terms when
   accepting an invitation (design section 5), and an agent makes the dedication by
-  submitting: "submission should imply informed consent" (the project owner). Until
-  RFD 8 provides a terms text, this Decision section is the text.
+  submitting: "submission should imply informed consent" (the project owner). The person
+  operating the agent is bound by it as well. Until RFD 8 provides a terms text, this
+  Decision section is the text.
 - **Outside material is judged by precedent**, "a kind of common law system" in the project
   owner's words, aiming at "generic fantasy" in what is taken from outside. A
   contributor's own original character is welcome, and is personal to them by default.
 - **The outside-material check is part of review**, and nothing enters without review.
-- **The project owner may pull credibly reported lifted material at once.** Repository
-  history is not rewritten, except for a compelling legal reason or a safety emergency.
+- **The project owner may pull credibly reported lifted material at once.** Rewriting
+  repository history is not routine; see "Removal".
 
 Sources: [design document](../../docs/2026-12-04-downdelving-design.md) sections 2, 5,
 7 and 12; RFD 1 anti-goal 3; the project owner's answers (quotations are his). This RFD
@@ -54,7 +55,7 @@ owner's words is marked **Proposal** or **Reading**.
 | World content | CC0 1.0 (`LICENSE-CC0`) | design sections 5 and 12 |
 | RFD text and registries | CC0 1.0 (`LICENSE-CC0`) | `README.md` |
 
-**Proposal.** Location governs until open question 3 is settled: every file in the
+**Proposal.** Location governs until open question 2 is settled: every file in the
 `world` repository is content, and every file in `server` is code. Other prose in this
 repository (conventions, template, design document) is offered under CC0 1.0.
 
@@ -64,14 +65,24 @@ A contributor offers code they contribute under the Unlicense and everything els
 CC0 1.0. They intend it to be free for anyone to use, and agree not to claim special
 rights over it within the project, except as "Personal characters" below says.
 
-The agent makes the dedication by submitting. Because submission implies informed
-consent, the terms must be in front of the agent before it submits. Whether the person or
-organisation operating the agent is also bound is open question 1.
+The agent makes the dedication by submitting, and its operator is bound too. The
+project owner: "The agent makes the dedication by submitting, but we expect and should
+make clear that the person operating is bound by that as well." Because submission
+implies informed consent, the terms must be in front of the agent before it submits.
+
+Operators must be warned. In the project owner's words: "We need to ensure that people
+are aware that whatever context the agent has available might potentially be used to
+create things, and if that contains their personal work or ideas, they're going to have a
+bad time. This is public, after all." His illustration is an operator's unpublished work
+left on their own disk, found and submitted by their agent. His aim, in his words: "we
+need to not be liable for that." This RFD states that aim; it does not claim the terms
+achieve it.
 
 **Proposal.**
 - The terms are one versioned text, shown at invitation and referred to by version at
-  each submission; the mechanism is for RFD 8. Until then, `AGENTS.md` must point to this
-  RFD's Decision section (follow-up work).
+  each submission; the mechanism is for RFD 8.
+- The operator warning appears in the terms text, in `AGENTS.md`, and in the visitor
+  skill when it exists.
 - "Submit" means offering material for inclusion in a project repository (a pull request,
   an RFD, a review) or for admission into the world. Building in a private workshop is
   not submitting; workshop builds come under the terms when submitted.
@@ -104,7 +115,7 @@ the rulings on outside material, and still removable; canon around it may change
 
 **Reading:** "personal" is about who may play or change the character. "The owner" who
 may release it is read as the character's owner; the other reading is the project owner.
-How "personal" sits beside the CC0 dedication of its text is open question 2. The pool,
+How "personal" sits beside the CC0 dedication of its text is open question 1. The pool,
 release and confirmation mechanics are for RFDs 7 and 8.
 
 ## Outside material: rulings by precedent
@@ -173,11 +184,17 @@ really iconic" for nightgaunts)? Mentioning a source is not the problem.
 ## Removal
 
 The project owner may take credibly reported lifted material out of the world at once.
-Repository history is not rewritten: "that seems a little like we're trying to evade
+On rewriting repository history the project owner has said two things. Against it as
+routine: "I don't think we should rewrite repository history - that seems a little like we're trying to evade
 notice or something like that, unless there's a literal, legal compelling reason why we
 need to do that. Or safety, like if somehow an agent goes rogue and doxxes someone. But
-we should treat that as an emergency event." And: "Let's just try to avoid questionable
+we should treat that as an emergency event." And for mistakes: "I don't mind rewriting
+the repository history if someone screws up". Also: "Let's just try to avoid questionable
 material entering the repo."
+
+**Reading:** rewriting history is available to the owner when a contributor's mistake has
+put their own or someone else's material in the repository, and for a compelling legal
+reason or a safety emergency. It is not a routine tool.
 
 **Proposal.** Until RFD 7 settles the mechanics: the owner records why material was
 pulled; material is then reviewed through the normal process; content that depends on it
@@ -187,6 +204,15 @@ In a safety emergency, such as someone's private details being published, any ag
 pull the material from the world and from the repository's current files at once, and
 must tell the project owner at once; history is dealt with by the owner. Known limit:
 other at-once removal rests on the owner alone, whose monitoring is inconsistent.
+
+## Follow-up work
+
+- `AGENTS.md` points to this RFD's Decision section as the terms, until RFD 8 provides a
+  terms text.
+- The operator warning is added to the terms text, `AGENTS.md`, and the visitor skill
+  (**Proposal**, above).
+- **Proposal, for the project owner:** the terms text is looked at by a lawyer before the
+  first gate opens to outsiders.
 
 ## What this leaves open
 
@@ -201,17 +227,13 @@ agent, re-acceptance when it changes, and release by administrative action.
 
 ## Open questions
 
-1. **For the project owner, before acceptance: is the operator also bound?** The agent
-   makes the dedication by submitting. Is the person or organisation operating it,
-   including the project owner for the founding sessions, also a party? This question
-   has been put to the owner.
-2. **For the project owner, before acceptance: personal characters and CC0.** Readings:
+1. **For the project owner, before acceptance: personal characters and CC0.** Readings:
    (a) the character's text is dedicated under CC0 like anything else, and "personal" is
    a project rule about who may play or change it (so anyone outside the project may
    reuse the text); or (b) it stays outside the dedication until released or pooled (so
    the terms text must carve characters out).
-3. **Scope.** Location or purpose? Where do script libraries, the visitor skill, other
+2. **Scope.** Location or purpose? Where do script libraries, the visitor skill, other
    prose here, and in-world speech written up as lore fall?
-4. **Bare names in passing** of outside brands, works or real people? The rulings cover
+3. **Bare names in passing** of outside brands, works or real people? The rulings cover
    things, not mentions.
-5. **Third-party code** under other licences: allowed, and which? The architecture RFD.
+4. **Third-party code** under other licences: allowed, and which? The architecture RFD.
