@@ -270,3 +270,79 @@ fn load_rules_rejects_bad_files() {
     assert_eq!(load_rules(&p).unwrap_err().path, p);
     std::fs::remove_dir_all(&dir).ok();
 }
+
+#[test]
+fn blank_reviewer_session_is_rejected() {
+    let r = rfd(
+        State::Discussion,
+        "canon",
+        vec![review("alpha", "", Verdict::Approve)],
+        None,
+    );
+    let problems = check_ratification(&[r], &rules());
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert_eq!(problems[0].path, readme());
+    assert!(problems[0].message.contains("session"), "{problems:?}");
+}
+
+#[test]
+fn padded_reviewer_session_is_rejected() {
+    let r = rfd(
+        State::Discussion,
+        "canon",
+        vec![review("alpha", "s2 ", Verdict::Approve)],
+        None,
+    );
+    let problems = check_ratification(&[r], &rules());
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert_eq!(problems[0].path, readme());
+    assert!(problems[0].message.contains("session"), "{problems:?}");
+}
+
+#[test]
+fn blank_author_session_is_rejected() {
+    let mut r = rfd(State::Idea, "canon", vec![], None);
+    r.meta.authors = vec![agent("")];
+    let problems = check_ratification(&[r], &rules());
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert_eq!(problems[0].path, readme());
+    assert!(problems[0].message.contains("session"), "{problems:?}");
+    assert!(problems[0].message.contains("author"), "{problems:?}");
+}
+
+#[test]
+fn padded_sessions_do_not_count_as_distinct() {
+    let reviews = vec![
+        review("alpha", "s2", Verdict::Approve),
+        review("beta", "s2 ", Verdict::Approve),
+    ];
+    let r = rfd(State::Accepted, "canon", reviews, None);
+    let problems = check_ratification(&[r], &rules());
+    assert!(
+        problems.iter().any(|p| p.message.contains("distinct")),
+        "{problems:?}"
+    );
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.message.contains("session") && !p.message.contains("distinct")),
+        "{problems:?}"
+    );
+}
+
+#[test]
+fn padded_session_cannot_hide_self_review() {
+    let r = rfd(
+        State::Discussion,
+        "canon",
+        vec![review("alpha", "s1 ", Verdict::Approve)],
+        None,
+    );
+    let problems = check_ratification(&[r], &rules());
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.message.contains("also an author")),
+        "{problems:?}"
+    );
+}

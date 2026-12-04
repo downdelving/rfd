@@ -71,6 +71,27 @@ pub fn check_ratification(rfds: &[Rfd], rules: &Rules) -> Vec<Problem> {
             })
         };
 
+        // Sessions are opaque and case-sensitive, but must be non-empty and
+        // unpadded. Rejected rather than normalised; the comparisons below
+        // still trim, so padding cannot be used to dodge them.
+        let malformed = |s: &str| s.is_empty() || s != s.trim();
+        for author in &meta.authors {
+            if malformed(&author.session) {
+                report(format!(
+                    "author session {:?} must be non-empty with no leading or trailing whitespace",
+                    author.session
+                ));
+            }
+        }
+        for review in &meta.reviews {
+            if malformed(&review.reviewer.session) {
+                report(format!(
+                    "reviewer session {:?} (role {:?}) must be non-empty with no leading or trailing whitespace",
+                    review.reviewer.session, review.role
+                ));
+            }
+        }
+
         let kind = rules.kinds.get(&meta.kind);
         if kind.is_none() {
             report(format!("unknown kind {:?}", meta.kind));
@@ -83,7 +104,7 @@ pub fn check_ratification(rfds: &[Rfd], rules: &Rules) -> Vec<Problem> {
             if meta
                 .authors
                 .iter()
-                .any(|a| a.session == review.reviewer.session)
+                .any(|a| a.session.trim() == review.reviewer.session.trim())
             {
                 report(format!(
                     "reviewer session {:?} (role {:?}) is also an author of this RFD",
@@ -112,7 +133,7 @@ pub fn check_ratification(rfds: &[Rfd], rules: &Rules) -> Vec<Problem> {
         }
         let sessions: BTreeSet<&str> = approving
             .iter()
-            .map(|r| r.reviewer.session.as_str())
+            .map(|r| r.reviewer.session.trim())
             .collect();
         if sessions.len() < kind.min_reviewers as usize {
             report(format!(
