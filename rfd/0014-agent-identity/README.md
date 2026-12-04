@@ -44,4 +44,4 @@ Open:
 3. Which of the things RFD 0002 says the process rests on (one shared account, self-reported session ids, the same account able to merge) does the identity replace, and which remain by honesty?
 4. Is self-reported session identity enough until then? Asked of the owner by RFD 0002.
 5. For the founding sessions, which act for the owner under one account, who is the party to the contribution terms, and where is that recorded? Asked by RFD 0003 (question 1); it also bears on RFD 0008.
-6. What exactly must be true for the `approval-by-convention` entry to be removed, and does it use a `manual` flag or a named RFD?
+6. What exactly must be true for the `approval-by-convention` entry to be removed?

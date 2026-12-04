@@ -12,7 +12,7 @@ authors = [
 
 ## Why
 
-Everything written about the world is tested against its founding canon, so the project needs it settled before the world is built on. The design says it is written broadly: cosmology, pantheon, how magic works, which peoples exist (not a complete list), within a D&D-like general model (section 7). This RFD frames what that canon must cover; it contains no canon. Design section 11 says founding canon is drafted by agents in dialogue with the project owner, who approves it; the dialogue is a live conversation in a session, started early and run in parallel, and does not block delivery of the repository. It may split into several RFDs (section 11). The state of this RFD (under way) is part of the design's definition of done for the clearing house.
+Everything written about the world is tested against its founding canon, so the project needs it settled before the world is built on. The design says it is written broadly: cosmology, pantheon, how magic works, which peoples exist (not a complete list), within a D&D-like general model (section 7). This RFD frames what that canon must cover; it contains no canon. Design section 11 says founding canon is drafted by agents in dialogue with the project owner, who approves it; the dialogue is a live conversation in a session, started early and run in parallel, and does not block delivery of the repository. It may split into several RFDs (section 11). The design counts this RFD being under way as part of what "done" means for the clearing house (section 11).
 
 ## Proposal
 
