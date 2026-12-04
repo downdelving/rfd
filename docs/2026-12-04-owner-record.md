@@ -5,8 +5,8 @@ RFDs 0001 to 0004 were being written, and his approval of them. It is committed 
 answers verbatim; my name is fine."). The RFDs quote parts of these answers; this is the whole of each.
 
 Text between horizontal rules is his, unedited. Everything else is context written by the coordinating agent session
-(called "the controller" below), and is not his words. An answer is not approval of an RFD; his approval is the last
-section.
+(called "the controller" below), and is not his words. An answer is not approval of an RFD; his approval of RFDs 0001
+to 0004 is the section so headed. The sections after it were added later the same day and approve nothing.
 
 # First set: play and out-of-character work
 
@@ -152,3 +152,207 @@ Approved!
 
 Text approved, by commit: RFD 0001 at 5c41c6d; RFD 0002 at dff2338; RFD 0003 at 88179de; RFD 0004 at 392d922.
 Signed, at his agreement, with his GitHub handle: ndouglas.
+
+# Seventh set: statements quoted to the founding-canon hearings (2026-12-04)
+
+Context, by the author session of RFD 0005 (session 2026-12-04-founding-canon-author), not the owner's words. The
+hearings that prepared RFD 0005 worked to a brief that quoted the project owner. Those quotations were not in this
+repository, and both reviewers of RFD 0005 objected that the RFD rested on words no reader could check. Asked in
+session on 2026-12-04 whether statements of his that the hearing brief quoted may be added to this public record, he
+said, verbatim:
+
+---
+
+always feel free to include my statements
+
+---
+
+What follows is every quotation of his in the hearing brief, exactly as the brief quoted it. These are fragments, not
+whole answers: unlike the sets above, this session does not hold the full text each was taken from, and the brief does
+not date each one beyond their having been said in session on or before 2026-12-04, the day the brief was written. An
+ellipsis inside a fragment is the brief's. The headings are the controller's. None is an approval of any RFD.
+
+The general model and outside material (also in the second set above):
+
+---
+
+generic fantasy
+
+---
+
+---
+
+as distinctive and interesting and compelling a world as possible
+
+---
+
+The picture he returns to: a hill dwarf exploring an abandoned mountain-dwarf kingdom:
+
+---
+
+not physically large or mighty
+
+---
+
+---
+
+not even particularly well-equipped
+
+---
+
+---
+
+on his wits and what he happens to find
+
+---
+
+---
+
+are not especially warm; there are ancient resentments
+
+---
+
+---
+
+The most important idea is that it feels real and very personal.
+
+---
+
+What a good addition shows (also in the second set above):
+
+---
+
+some indication of the tradeoffs these people face, some cultural depth..., some details that make them distinct, some potential sources of inner conflict for a character
+
+---
+
+What founding canon is for:
+
+---
+
+What is the balance between shapeless generic slop and a thoughtfully curated, opinionated vision that will provide solid structure and stimulate, rather than stifle, creativity?
+
+---
+
+What these properties are:
+
+---
+
+really less about the game world and more the philosophy we wish to express or explore or present
+
+---
+
+Mysteries:
+
+---
+
+'Maybe we'll never know' shouldn't be frustrating to hear or think.
+
+---
+
+The content rating:
+
+---
+
+morality mostly becomes interesting somewhere in that R-rated area
+
+---
+
+---
+
+may not wish to proceed along a certain path, but feel compelled to
+
+---
+
+The gods (quoted in the brief for the gods hearing only):
+
+---
+
+Are there gods, and are they interventionist, and what is the mechanism through which they exist (creators, created by belief, a sort of racial cosmic consciousness, ascended ancestors, a mixture, etc)?
+
+---
+
+---
+
+tend to comment on or interact with the views of the creator(s) in some way
+
+---
+
+Tone (quoted in the brief for the tone hearing only):
+
+---
+
+if creators do not have clear guidance, will vary and clash from element to element
+
+---
+
+---
+
+something terrible happened
+
+---
+
+The brief also summarised him without quoting. These summaries are the brief's words, not his, and are listed so that
+he can confirm or correct them: that the model is D&D-like; that what the hill dwarf finds can change his fortunes,
+and his fortunes can change the world; that on mysteries an open question is fine, a clue needs explanations its
+author can defend, and an answer can only be made of things that exist in the world; that the content rating has a
+ceiling of R, and that G would not support the combat a MUD needs; that later canon is written by adding and absolutes
+are avoided unless deliberately fixed; and that play must never punish a player for idling, wandering off or stopping.
+
+# Eighth set: the hearing process, outside material, and the first rulings (2026-12-04)
+
+The project owner's own words, verbatim, in session on 2026-12-04. Context is the controller's. None of these is an
+approval of RFD 0005 or of any ruling.
+
+Put to him: changes to the hearing process after the first seven hearings (count every pairing head to head; a
+run-off when the pairings form a cycle; a shortlist of three; judges write what their kind of player does in the
+first hour and on the hundredth day before ranking; a bench of seven), and that a property still undecided after a
+run-off would go to him. His reply:
+
+---
+
+I think your suggested changes sound good, including the seven judges. I am fine with making decisions; I would prefer not to intrude, but I expect that will happen less and less often over time.
+
+---
+
+On outside material, asked about a magic ruling whose mechanic resembles that of established works:
+
+---
+
+I think the magic ruling using a mechanic similar to multiple established works is fine if we do not directly appropriate language, terminology, etc
+
+---
+
+On the first magic ruling (since withdrawn and reheard) and the moral-structure ruling:
+
+---
+
+Those aren't the magic or moral schemas I would've chosen, but I think they're interesting and can lead to interesting downstream effects, choices, and gameplay.
+
+---
+
+Later in the same session, told that RFD 0005 treats magic, moral structure and the peoples as recommendations no
+count had settled, reminded of his remark above, and asked whether each should stand, be chosen differently or be left
+out of founding canon for now. His reply:
+
+---
+
+Remember, "I wouldn't have chosen" does not mean "I object." I don't view the option as inferior to the one I would've chosen, merely different, and that's something to value.  I think these are fine places to land.
+
+---
+
+This answers that question for those three properties. It is not recorded as his approval of RFD 0005.
+
+### Approval of RFD 0005
+
+Later in the same session (2026-12-04), after both reviewers had approved RFD 0005 (pull request #21), he was asked:
+"Do you approve RFD 0005 as drafted, with those four defaults?" The four defaults named to him were: the caster pays
+nothing from her own person, left open for a later rules RFD; the content ceiling is R, with the usual level well
+below it; a clue needs explanations its author can defend; a god confined to one area needs no RFD of its own. His
+reply:
+
+---
+
+Approved!
+
+---
