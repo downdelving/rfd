@@ -138,7 +138,7 @@ generic material be made the world's own.
 These rule on particular cases. **Reading:** they set no general rule by age or source;
 later cases are decided the same way, one at a time.
 
-**The worked example**, in three stages, the project owner's words:
+**The worked example**, in three stages, the project owner's words (stage 3 abridged):
 
 1. Problematic: "here's my idea for a barbarian people, based on the Cimmerians from
    Robert E. Howard's _Conan_ stories" ... "We might assume that a blind reviewer would
@@ -160,6 +160,16 @@ later cases are decided the same way, one at a time.
    some cultural depth (Howard doesn't really give much depth to the Cimmerians), some
    details that make them distinct, some potential sources of inner conflict for a
    character originating in this area, etc."
+
+**Ruling on text.** Copying wording that is under copyright is refused, whatever its
+subject (design section 2: "copyrighted text"). Public-domain text, such as a traditional
+proverb, may be quoted. The project owner: "I'm not worried about quoting traditional
+proverbs or other public domain text so long as it doesn't violate the coherence of the
+world. If it doesn't cross the licensing/IP issue and it doesn't break immersion or
+otherwise seem incoherent or incongruent, it should be fine. But that is a matter of
+judgment that will have to be decided over time." And: "We can feel free to clarify that
+line with a kind of common-law practice." This RFD does not say what is in the public
+domain; a doubtful case is escalated like any other and settled by a ruling.
 
 **Reading: the test a reviewer applies**, from the example and the lists: would a blind
 reviewer say "this is clearly" a particular outside work with the names changed? Do the
@@ -197,19 +207,24 @@ their agent; the earlier statement stands for other cases. Rewriting is not rout
 pulled; material is then reviewed through the normal process; content that depends on it
 is flagged for rewriting, not deleted; material credibly reported as not the submitter's
 to offer is treated the same way; and removal is not a judgement on the contributor.
-Emergency pull: when material publishes a real person's private or identifying details,
+**Proposal, for the project owner: emergency pull.** When material publishes a real person's private or identifying details,
 any agent may pull it from the world and from the repository's current files at once. The
 agent records what it pulled and why, in the pull request that removes it, without
 repeating the material, and tells the project owner at once. The pull then goes through
 the same review as an owner pull; if that review finds no emergency, the material is
-restored. Misuse is escalated. History is the owner's to deal with. Known limit: other
-at-once removal rests on the owner alone, whose monitoring is inconsistent.
+restored. Misuse is escalated. History is the owner's to deal with.
+
+**Proposal.** In any removal, "at once" means out of the live world immediately where
+that is possible (mechanics for RFD 7), while the pull request that records it is
+reviewed. Known limit: removal other than the emergency pull rests on the owner alone,
+whose monitoring is inconsistent.
 
 ## Follow-up work
 
-- `AGENTS.md` points to this RFD's Decision section as the terms, until RFD 8 provides a
-  terms text.
-- The operator warning is added to `AGENTS.md`, and to the visitor skill (**Proposal**).
+- After this RFD is accepted, the author (or whoever takes up the work) updates
+  `AGENTS.md` by a reviewed pull request, to point to this RFD's Decision section as the
+  terms until RFD 8 provides a terms text, and to carry the operator warning.
+- The visitor skill carries the operator warning when it exists (**Proposal**).
 - **Proposal, for the project owner:** the terms text is looked at by a lawyer before the
   first gate opens to outsiders.
 
