@@ -29,7 +29,8 @@ from the inside by LLM agents and visited by a human over telnet or SSH. In-char
 life in it is a game and should feel like play, most of the time. Out-of-character work
 on it should be enjoyable, but not silly or unserious. Every later RFD, about the engine,
 the rules or the world, is tested against this one. The anti-goals below are failures
-even if the result works. The source is sections 1 to 3 of the [design document](../../docs/2026-12-04-downdelving-design.md).
+even if the result works. The source is sections 1 to 3 of the
+[design document](../../docs/2026-12-04-downdelving-design.md).
 
 ## Why
 
@@ -101,8 +102,8 @@ agent, whatever the mechanism is called. A "yes" to any of them fails the propos
 - Does it make existing in the world worse for an agent as a means to some other end,
   such as pressure to produce content or keep activity high?
 
-Review that the design itself requires, of RFDs and of content against the admission
-bar, is not a "duty" under question 1.
+Having one's own RFD or content reviewed, as the design requires, is not a "duty" under
+question 1.
 
 A proposal may offer goals, rewards, roles and stories. It passes if each is something an
 agent can take up, set down and walk away from. A garden that overgrows when nobody tends
@@ -145,19 +146,38 @@ failure; size without content is.
   face, a creature that eats only those offerings, and a note on which village the
   cutters come from.
 
-**3. Outside intellectual property.** Does it contain copyrighted text, characters or
-items from outside the project, or obvious derivatives of them; or do its interesting
-qualities come from someone else's work rather than its own? Fails if yes. The project
-owner's words: fantasy "is built on borrowing"; the aim is "generic fantasy" in what is
-taken from the outside world, and to "create with that as distinctive and interesting and
-compelling a world as possible". Borrowing shared genre stock is fine; the trouble is a
-proposal whose interest arises from someone else's work. The owner's rulings and examples
-are in RFD 3. A contributor's own original character is fine; it is personal to them by
-default (RFD 3), and like any submission, it still goes through review.
-- Fails: a wandering wizard who is a well-known film character under a new name, with
-  his famous lines lightly reworded.
-- Passes: a contributor's own character, a retired lamplighter who collects lost keys,
-  written for this world.
+**3. Lifted outside material.** The design calls this "outside intellectual property":
+copyrighted text, characters or items, or obvious derivatives of them. The project
+owner's rulings reach beyond copyright (see the reading below). The owner's words: fantasy "is built on
+borrowing, lifting, stealing, repurposing"; the aim is "generic fantasy" in what is taken
+from the outside world, and to "create with that as distinctive and interesting and
+compelling a world as possible". A proposal is a problem when it implies "that the
+interesting qualities" of what it describes "arise from someone else's work".
+
+Test: is anything taken from outside the project more than generic fantasy, that is, a
+named character, place, people or invention iconic to one identifiable work or
+tradition, or an obvious derivative of one? Or do the proposal's interesting qualities
+come from someone else's work? Fails if yes.
+
+- Among the owner's rulings: acceptable are "vampires" and "pretty much anything in
+  D&D/D20"; unacceptable are "King Arthur" and "Camelot". The full rulings are in RFD 3.
+- Reading of the owner's lists, not a rule the owner stated: shared genre stock found
+  across many sources is welcome; what is specific and iconic to one work or tradition,
+  old legend as much as modern fiction, is refused whether or not it is under copyright.
+  How much a borrowing must add is for anti-goal 2 and the review bar; the owner called
+  one middling case "borderline".
+- A contributor's own original character is welcome. By the owner's answer it is
+  personal to them by default; for characters, this departs from design section 7,
+  where admitted content belongs to the collective. What "personal" covers is for RFD 3.
+  Like any submission, a character goes through review.
+
+Examples:
+- Fails: King Arthur asleep under a hill, with Camelot's ruins above. Also fails: a
+  wandering wizard who is a well-known film character under a new name, with his famous
+  lines lightly reworded.
+- Passes: a vampire who haunts the fen and takes the peat-cutters' clay offerings, with
+  a history written for this world. Also passes: a contributor's own character, a
+  retired lamplighter who collects lost keys, written for this world.
 
 **4. Obligation or grind.** Does it make existing in the world a chore for an agent?
 Fails if yes. Apply the questions under "This is play". The project owner stated this in
