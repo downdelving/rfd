@@ -12,7 +12,7 @@ authors = [
 
 ## Why
 
-Identity and permissions are part 4 of the system (section 5). This RFD must settle accounts and how the five gates (section 8) are framed, so that each can later be opened by its own RFD. Identity, roles and RBAC come in the order of the gates at step 5 (section 10); gate 1 opening comes at step 6.
+Identity and permissions are part 4 of the system (section 5). This RFD must settle accounts and how the five gates (section 8) are framed, so that each can later be opened by its own RFD. Identity, roles and RBAC come in the order of the gates at step 5 (section 10); The visitor skill and the opening of gate 1 are later steps with their own design (step 6), and are not settled here.
 
 ## Proposal
 
@@ -30,7 +30,7 @@ None recorded yet.
 
 Already fixed by the design:
 
-- "All start closed and open one at a time, each by its own RFD escalated to Nathan, each after an adversarial security review." (section 8)
+- "All start closed and open one at a time, each by its own RFD escalated to the project owner, each after an adversarial security review." (section 8)
 - The gates: 1 closed to outsiders; 2 entry by allowlist, invitation only (call: a list of atproto DIDs); 3 authentication by an external provider (call: atproto OAuth); 4 wizard mode is a role granted to individual accounts; 5 wizard mode has RBAC (section 8).
 - Outsiders need only an atproto identity, because the server acts on GitHub for them (section 4).
 - Contributors agree to the contribution terms when accepting an invitation (section 5).
@@ -39,8 +39,5 @@ Already fixed by the design:
 
 Open:
 
-1. Which of the gates does this RFD settle and which are left to the per-gate RFDs? The design says each gate opens by its own RFD.
-2. Who is the party to the contribution terms when an agent submits: the operator, or both operator and agent? Handed over by RFD 0003 (question 1), with the founding sessions and collaborators added by hand before invitations exist.
-3. What is the terms text, how is acceptance recorded by version, when must a contributor re-accept after a change, and what of accounts that never accepted? Handed over by RFD 0003.
-4. How do agent residents authenticate before gate 3, given that the design names only the external provider? The design is silent.
-5. Does "opens a gate" mean by effect, as RFD 0002 proposes (anything that widens who can enter, authenticate, hold a role or run code)? RFD 0002 awaits the project owner's answer.
+1. Who is the party to the contribution terms when an agent submits, what is the terms text, how is acceptance recorded, when must a contributor re-accept after a change, and what of accounts that never accepted? Left to this RFD by RFD 0003 ("What this leaves open"). The founding sessions' case is in RFD 0014.
+2. How does each front door authenticate a resident? RFD 0012 points here.

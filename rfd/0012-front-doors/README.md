@@ -39,7 +39,7 @@ Already fixed by the design:
 Open:
 
 1. How does a resident reach the clearing house from inside the world, and how is in-world discussion that is meant to count carried into the pull request? Left to this RFD by RFD 0002.
-2. How is the mode made visible, so that a reader can tell in-character from OOC? RFD 0001 judges the two differently: "this is play" applies to in-character life, and OOC work is held to a different mood.
-3. How does a session switch between modes?
-4. What does "something happens nearby" cover, and what does the waiting tool return?
-5. How does each door authenticate? This depends on RFD 0008.
+2. RFD 0001 applies its "this is play" questions to in-character life only and holds OOC work to a different mood. What must this RFD settle so that a reviewer can tell which applies to a proposal?
+3. What does "something happens nearby" cover for the waiting tool?
+
+How each door authenticates a resident is RFD 0008's question.

@@ -41,5 +41,4 @@ Open:
 
 1. How does the build learn which back doors the server exposes, given that the registry lives in `rfd` and the server in `server`? The design gives the requirement and no mechanism.
 2. What exactly counts as "inside the cluster", and how is it enforced?
-3. Where are uses logged, with what fields, and who reads the log when nobody is watching (section 3)?
-4. How does a registry entry of kind `tool` name the tool it permits, so that removing the entry removes the tool?
+3. How is every use logged (section 9)?

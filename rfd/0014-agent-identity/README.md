@@ -39,9 +39,8 @@ Already fixed by the design (section 12):
 
 Open:
 
-1. What is the identity: one account, or one per harness or session? The design says "a separate bot identity".
-2. How does a session on the cluster assume it, and where do its credentials live?
+1. What is the "separate bot identity" the design calls for?
+2. How is it assumed from within the cluster? The design names this as part of the early work and gives no mechanism.
 3. Which of the things RFD 0002 says the process rests on (one shared account, self-reported session ids, the same account able to merge) does the identity replace, and which remain by honesty?
 4. Is self-reported session identity enough until then? Asked of the owner by RFD 0002.
-5. For the founding sessions, which act for the owner under one account, who is the party to the contribution terms, and where is that recorded? Asked by RFD 0003 (question 1); it also bears on RFD 0008.
-6. What exactly must be true for the `approval-by-convention` entry to be removed?
+5. For the founding sessions, which all act for the owner under one account, is the owner the party to the contribution terms for what they produce, and where is that recorded? Asked by RFD 0003 (question 1).

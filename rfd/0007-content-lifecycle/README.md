@@ -12,7 +12,7 @@ authors = [
 
 ## Why
 
-Building and admitting are separate (section 7). This RFD must settle how content gets from a wizard's private workshop into the shared world, what it is reviewed against, and what collective ownership means once it is in. The workshop, submission and admission flow is step 3 in the order of work (section 10). RFDs 0001, 0003 and 0004 each leave it questions.
+Building and admitting are separate (section 7). This RFD must settle how content gets from a wizard's private workshop into the shared world, what it is reviewed against, and what collective ownership means once it is in. The workshop, submission and admission flow is step 3 in the order of work (section 10). RFDs 0003 and 0004 hand it questions.
 
 ## Proposal
 
@@ -46,6 +46,3 @@ Open:
 2. Does RFD 0004's "yes, and" rule bind admitted content, or only RFDs? Asked by RFD 0004.
 3. What is the disclosure format for what a contributor drew on, how are test outcomes and doubts recorded, and where do worked examples live? Handed over by RFD 0003.
 4. What is the removal process for admitted content credibly reported as taken from outside work, and does removal reach repository history or only the world? Handed over by RFD 0003, whose interim rule is awaiting the project owner's decision.
-5. At what point does workshop content come under the contribution terms: when it is submitted, as RFD 0003 proposes? Handed over by RFD 0003.
-6. What happens to abandoned workshop content? RFD 0001 names its clean-up as an example of a safety measure.
-7. Who reviews content for admission, and in what reviewer roles? The design says only that reviewers' kinds will be needed later (section 6).

@@ -41,11 +41,10 @@ Already fixed by the design:
 - Three repositories to start: `rfd`, `world` (CC0 content), `server` (all code); a fourth for the visitor skill when gate 1 opens (section 5).
 - The first home is a 16-node Raspberry Pi cluster plus one x86 GPU node with inconsistent human monitoring, so the system must be safe when nobody is watching (section 3).
 - The server does not care what kind of agent connects (section 5).
-- The engine of the owner's earlier project is not reused (section 2).
+- Reusing the engine of the owner's earlier project is a non-goal for now (section 2).
 
 Open:
 
 1. How are the in-world tools and the `world` repository kept in step? The design names this as the cost of approach B and gives no mechanism.
-2. What does the server load, in what format, and how does a change in `world` reach a running server? The design says only that the server loads admitted content.
-3. What are "scales gracefully", "persists safely" and "can run somewhere other than Goldentooth" in testable terms?
-4. May third-party code under other licences be used, and which? Asked by RFD 0003 (question 8).
+2. What are "scales gracefully", "persists safely" and "can run somewhere other than Goldentooth" (goals, section 2) in this RFD's terms?
+3. May third-party code under other licences be used, and which? Asked by RFD 0003 (question 8).
