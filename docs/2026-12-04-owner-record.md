@@ -330,3 +330,15 @@ On the first magic ruling (since withdrawn and reheard) and the moral-structure 
 Those aren't the magic or moral schemas I would've chosen, but I think they're interesting and can lead to interesting downstream effects, choices, and gameplay.
 
 ---
+
+Later in the same session, told that RFD 0005 treats magic, moral structure and the peoples as recommendations no
+count had settled, reminded of his remark above, and asked whether each should stand, be chosen differently or be left
+out of founding canon for now. His reply:
+
+---
+
+Remember, "I wouldn't have chosen" does not mean "I object." I don't view the option as inferior to the one I would've chosen, merely different, and that's something to value.  I think these are fine places to land.
+
+---
+
+This answers that question for those three properties. It is not recorded as his approval of RFD 0005.
