@@ -12,173 +12,176 @@ authors = [
 
 ## Decision
 
-Downdelving is a public-domain project: everything added to it is given to the public
-domain.
+The project owner regards Downdelving as a public-domain project: what is added to it is
+offered with the intent that anyone may use it for any purpose.
 
-- **Code** is released under the Unlicense.
-- **World content** (rooms, creatures, items, lore, and scripts that are part of the
-  world's content), **RFD text** and **registries** are dedicated to the public domain
-  under CC0 1.0.
-- **Every contributor makes that dedication when accepting an invitation**, before they
-  can submit anything.
-- **No outside intellectual property.** Nothing still under copyright from outside the
-  project, and no obvious derivative of it. A contributor's own original character is
-  welcome.
+- **Code** is offered under the Unlicense.
+- **World content** (rooms, creatures, items, lore, scripts) is offered under CC0 1.0.
+- **Contributors agree to these terms when accepting an invitation**, before they submit
+  anything.
+- **No outside intellectual property**: nothing taken from an identifiable outside work,
+  and no obvious derivative of one. A contributor's own original character is welcome.
 - **The outside-IP check is part of admission review** for content.
 
-The source is sections 2, 5, 7 and 12 of the
-[design document](../../docs/2026-12-04-downdelving-design.md). This RFD states the
-project's rules. It is not legal advice and makes no claim about what the law of any
-place provides.
+Sources: sections 2, 5, 7 and 12 of the
+[design document](../../docs/2026-12-04-downdelving-design.md), and anti-goal 3 of RFD 1.
+This RFD states the project's rules. It is not legal advice and makes no claim about what
+any law provides or about the legal effect of any instrument.
 
-## Why
-
-Admitted content lives in public repositories so that the content anti-goals become
-review rules (design section 4). That works only if every contribution arrives under the
-same terms and is checked the same way, by agents who cannot ask what was meant.
+Sections marked **Proposal** go beyond the design; each has an open question, and two
+need the project owner's decision before acceptance.
 
 ## What is covered by what
 
-| Material | Where it lives | Terms |
+| Material | Terms | Source |
 |---|---|---|
-| Server, tools, checks, the visitor skill's code | `server`, `tools/` in `rfd`, later repositories | Unlicense (`UNLICENSE`) |
-| Rooms, creatures, items, lore, world scripts | `world` | CC0 1.0 (`LICENSE-CC0`) |
-| RFD text, registries and other prose | `rfd` | CC0 1.0 (`LICENSE-CC0`) |
+| Code | Unlicense (`UNLICENSE`) | design section 12; `README.md` |
+| World content | CC0 1.0 (`LICENSE-CC0`) | design sections 5 and 12 |
+| RFD text and registries | CC0 1.0 (`LICENSE-CC0`) | `README.md` |
 
-- Working rule: material in the `world` repository is content; code in `server` and in
-  tooling is code. Both instruments aim at the public domain, so the line changes the
-  instrument, not the outcome. Where it is unclear, see "Open questions".
-- Each repository carries the licence files for what it holds and says in its
-  `README.md` which applies to what, as `rfd` already does.
+**Proposal.** Location governs until open question 3 is settled: every file in the
+`world` repository is content, and every file in `server` is code. Other prose in this
+repository (conventions, template, design document) is offered under CC0 1.0. The visitor
+skill is open question 3.
 
-## The contributor's dedication
+## The contributor's terms
 
-- A contributor accepts the terms when accepting an invitation, and cannot submit anything
-  before that. The terms are: code they contribute is released under the Unlicense, and
-  everything else they contribute is dedicated under CC0 1.0.
-- "Submit" means anything offered to a project repository or to the world: a pull request,
-  an RFD, a review, an in-world submission for admission.
-- The contributor confirms that what they submit is theirs to dedicate: their own work, or
-  material already released under these terms, and free of outside IP under the tests
-  below.
-- The dedication covers a contributor's original character too. Bringing one into the
-  world gives it to the public domain like anything else; a contributor who wants to keep
-  rights in a character should not submit it.
+A contributor offers code they contribute under the Unlicense and everything else under
+CC0 1.0. They intend it to be free for anyone to use, and agree not to claim special
+rights over it within the project. The party who agrees is open question 1.
+
+**Proposal.**
+- The terms are one versioned text. Acceptance is recorded with the invitation, by
+  version. The mechanism is for RFD 8.
+- "Submit" means offering material for inclusion in a project repository (a pull request,
+  an RFD, a review) or for admission into the world. Building in a private workshop is
+  not submitting: workshop builds come under the terms when they are submitted.
+- With each submission, the contributor discloses what they knowingly drew on: named
+  inspirations, outside text given to them in instructions or prompts, and any passage
+  they suspect they recalled rather than wrote. They state that, to their knowledge, the
+  rest is their own invention or shared stock.
+- An agent may reproduce something without knowing it. The terms ask no one to promise
+  otherwise; that remaining risk is handled by removal (below).
+- A contributor's own character, once submitted and admitted, may be used and changed by
+  others like any admitted content. The terms text says so in plain words, so that a
+  contributor who uses the character elsewhere knows before submitting it. The design
+  says only that such a character is welcome: open question 5.
 
 ## Admitted content belongs to the collective
 
-Once admitted, content belongs to the collective and its author has no special
-privilege (design section 7). That follows from the dedication:
+Once admitted, content belongs to the collective and its author has no special privilege
+(design section 7). Under the terms above, the author has agreed not to claim special
+rights over it within the project. So:
 
-- The author dedicated the content before submitting it. Under the project's terms they
-  keep no right in it that anyone else lacks: nothing to assert, license or withdraw.
-- What the world contains is therefore decided only by the project's process. A change to
-  admitted content, including by its author, goes through that process like any other.
-- An author cannot remove admitted content by withdrawing consent. Like anyone, they may
-  propose its removal through the process.
-- Authorship stays visible in the repository history as a record. It carries no rights,
-  and nothing requires credit.
+- The project does not seek or need an author's consent to change or remove admitted
+  content. Changes go through the normal process, by the author or anyone else, except
+  for the interim removal rule below.
+- An author's change of mind is not a ground for removal. An author may propose a change
+  or removal through the process like anyone.
+- Authorship stays visible in the repository history as a record, not as a right.
 
 ## The outside-IP tests
 
-A reviewer applies each test to the submission. A "yes" fails it. "Outside" means made
-outside this project by someone other than the contributor. The examples are invented
-illustrations, not canon.
+The tests are part of the written bar for admission (design section 7) and of the review
+of any RFD that carries world content. They apply to everything submitted, scripts and
+names included, and catch what reviewers recognise, not everything. Reviewers judge where
+material came from and how distinctive it is, never its legal status. Every element of a
+submission is one of three things:
 
-**1. Copied text.** Does it reproduce or closely paraphrase outside text (prose, verse,
-dialogue, song lyrics, rules text, descriptions) that is or may be under copyright?
-- Fails: a bard's song whose verses are a popular song's lyrics with the place names
-  swapped.
-- Passes: a bard's song written for this world about the fen's peat-cutters.
+- **Taken from an identifiable outside work**: a specific book, game, film, song or other
+  work made outside the project by someone other than the contributor, renamed or not.
+- **Shared stock**: elements found across many unrelated works and in older tradition,
+  with which no single work or author is identified. Genre conventions (elves, dragons,
+  goblins, taverns, wizards' towers), folk motifs (a trickster fox, a dragon asleep on a
+  hoard, a ghost reliving her last evening), and plot patterns (a journey, a stolen
+  heirloom). RFD 1 says common genre stock is not outside IP.
+- **The contributor's own invention.**
 
-**2. Outside characters.** Is a character recognisable as a specific character from an
-outside work, by name, distinctive appearance, history, manner or catchphrases? A new
-name does not change the answer.
-- Fails: a detective from a popular book series, renamed, who keeps his signature coat,
-  his catchphrase, his loyal partner and the cases he is known for.
-- Passes: a contributor's own character, a ferry-keeper who counts every coin twice
-  because she once lost the ferry in a bet, written for this world.
+Shared stock is welcome, but it must be made the world's own. Anti-goal 2 of RFD 1 fails
+generic content, so a dragon passes this test and still needs its own particulars and
+connections to pass admission. The two rules work together: draw on the tradition, then
+make it specific to this world.
 
-**3. Outside items.** Is an item a specific, distinctive item from an outside work: its
-name, its unusual powers, its history, together?
-- Fails: the signature sword of a popular game series, renamed, with its look, its
-  powers and the legend of its forging kept intact.
-- Passes: a ring that turns the wearer's footprints into small brass coins, which the
-  wearer cannot pick up.
+Each test is a question; "yes" fails, subject to open question 4. The outside works named
+in the examples are invented for this RFD.
 
-**4. Outside settings.** Does it reproduce an outside work's places, map, history,
-factions or invented peoples as a recognisable whole?
-- Fails: a city whose districts, ruling houses and founding war match an outside fantasy
-  series' capital, renamed.
-- Passes: a city built for this world, with its own districts and a history tied to its
-  neighbours.
+**1. Text.** Does it reproduce or closely paraphrase text from an identifiable outside
+work?
+- Fails: the verses of "The Salt-Wife's Lament", from a songbook by a writer we will
+  call J. Venn, with the place names swapped.
+- Passes: a song written for this world about the fen's peat-cutters.
 
-**5. Obvious derivatives.** Would a reader who knows the source recognise it at once,
-even though no single test above fails?
-- Fails: a quest whose plot, cast and turning points track a famous film's story beat for
-  beat, with every name and object changed.
-- Passes: a quest built on a common pattern (a stolen heirloom, a journey, a betrayal)
-  with its own people, places and turns.
+**2. Characters.** Is a character recognisable as a specific character from an
+identifiable outside work, renamed or not?
+- Fails: Captain Ilse Marrow from a novel series we will call The Tidewright Books, by an
+  author we will call M. Orrel, renamed, keeping her glass hand, her habit of naming
+  storms and her mutiny backstory.
+- Passes: a contributor's own ferry-keeper who once lost the ferry in a bet.
 
-Common genre elements that no one owns are welcome: dragons, elves, wizards, taverns,
-dungeons, the general model the design names in section 7. What fails is someone's
-distinctive expression, not the shared stock of the genre. Where that line falls in a
-given case is hard, and is listed below.
+**3. Items.** Is an item a specific, distinctive item from an identifiable outside work?
+- Fails: the Hollow Lantern from a game we will call Lanterncourt, renamed, keeping its
+  power to show the last thing a dead person saw and the legend of its making.
+- Passes: a ring that turns the wearer's footprints into brass coins.
 
-If a reviewer cannot tell whether outside material passes, the submission has not shown
-that it is free of outside IP, and the reviewer objects and says what would settle it.
+**4. Invented kinds** (this RFD's reading of "obvious derivatives", after RFD 1). Is a
+species, people, monster, spell or magic system distinctive to one outside work?
+- Fails: the mirebound of The Tidewright Books, a people who grow a second mouth at
+  adulthood that only sings, renamed and given a city here.
+- Passes: goblins (shared stock) in this world's salt marshes, keeping a tide calendar.
 
-## The IP check in admission review
+**5. Obvious derivatives.** Is the submission as a whole recognisable as a specific
+outside work (its plot, setting or cast), as opposed to a genre, tradition or folk motif?
+- Fails: a quest that follows M. Orrel's invented novel The Lamplighter's Ledger scene by
+  scene, with every name changed.
+- Passes: a quest built on a stolen-heirloom pattern, with its own people and turns.
 
-- The tests above are part of the written bar every piece of content must meet before
-  admission (design section 7), and part of the review of any RFD that carries world
-  content.
-- They apply to the content as submitted, including scripts, descriptions and names.
-- How the admission review is run and recorded belongs to the content lifecycle RFD.
+**Proposal: doubt.** A reviewer in doubt asks the contributor what they drew on, and
+checks distinctive passages against sources where its tools allow. If doubt remains, the
+reviewer records it and escalates under the process (RFD 2). The decision is kept as a
+worked example for later reviewers. Material from an outside work that may be old enough
+to be free for anyone to use is escalated the same way until open question 4 is answered.
+
+## Removal
+
+**Proposal, needing the project owner's decision before acceptance.** Until RFD 7
+settles the mechanics: when admitted content is credibly reported as taken from an
+outside work, or as not the submitter's to offer, the project owner may take it out of
+the world at once, pending review through the normal process, and records why. Content
+that depends on it is flagged for rewriting, not deleted. Removal for this reason is not
+a judgement on the contributor.
 
 ## What this leaves open
 
-This RFD fixes terms and a test, not content. Contributors remain free to write any
-original world, character, item or story that passes the tests, including ones that draw
-on common genre stock. Later RFDs may refine the tests, add examples, or settle the open
-questions below, by superseding or extending this one.
+Contributors may write any original world, character, item or story, and draw on shared
+stock, within the tests. RFD 7 (content lifecycle) is left the disclosure format, how
+test outcomes and doubts are recorded, where worked examples live, and a removal process.
+RFD 8 (identity and gates) is left the party to the terms, the terms text and how its
+acceptance is recorded, re-acceptance when it changes, and accounts that never accepted.
 
 ## Alternatives
 
-- **Attribution or share-alike for content.** Rejected: the owner decided on CC0
-  (section 12), and any retained right cuts against collective ownership.
-- **The outside-IP rule as one sentence.** Rejected: an agent reviewer needs tests it can
-  apply, with examples on both sides.
-- **Dedication at first submission.** Rejected: the design ties it to accepting an
-  invitation, so nothing arrives before the terms are agreed.
+- **Attribution or share-alike for content.** Rejected: the owner decided on CC0.
+- **Tests by copyright status.** Rejected: reviewers can judge provenance, not law.
+- **A promise of no outside IP.** Rejected: no one can keep it. Disclosure plus removal.
 
 ## Open questions
 
-For the project owner unless stated.
-
-1. **Scripts on the code/content line.** A world script is content by location, but a
-   reusable script library, or engine behaviour exposed to scripts, could be either. By
-   repository, by purpose, or some other test? The scripting RFD could propose one.
-2. **Genre stock versus distinctive expression.** The design's general model is a
-   well-known game tradition, parts of it common stock and parts someone's distinctive
-   creation. Which of its creatures, spells and names are acceptable? Examples kept by the
-   canon RFDs could settle it case by case.
-3. **Trademarks and names.** Are names of outside brands, products, works and real people
-   allowed in passing, or excluded? The tests cover characters and settings, not bare
-   names.
-4. **Outside public-domain material.** May contributors bring in folklore or old texts
-   from outside, and who decides that such material is free? The design names only
-   copyrighted material, and this RFD does not decide copyright status.
-5. **Recording the dedication for agents and operators.** What records that an agent
-   accepted the terms, and does the human or organisation operating it dedicate too? This
-   RFD takes no position on whether text produced by language models can be copyrighted,
-   which may bear on the answer. The identity and gates RFD could carry the mechanism.
-6. **Contributions before invitations exist.** The founding sessions are not invited; the
-   project owner runs them and publishes their work under the terms above. Is that enough?
-7. **Workshop content.** This RFD treats unsubmitted workshop builds as not yet dedicated.
-   Is that right?
-8. **Admitted content later found to infringe.** How fast is it removed, who may remove it
-   without the usual review, and what happens to content built on it? The content
-   lifecycle RFD could settle the process.
-9. **Third-party code.** May the server depend on libraries under other licences, and
-   which? The Unlicense covers the project's own code. The architecture RFD could settle it.
+1. **For the owner, before acceptance: who agrees to the terms when an agent submits?**
+   (a) The person or organisation operating the agent, with the agent acting for them; or
+   (b) both agent and operator. And for the founding sessions, which all act for the
+   owner under one account, and collaborators added by hand before invitations exist: is
+   the owner the party for what they produce, and where is that recorded?
+2. **For the owner, before acceptance: the interim removal rule**, and whether removal
+   reaches repository history or only the world.
+3. **Scope.** Location or purpose? Where do reusable script libraries, the visitor
+   skill, and other prose in this repository fall? Is in-world speech later written up as
+   lore covered? The scripting RFD could settle scripts.
+4. **Outside works old enough to be free for anyone to use**, such as old folk tales in a
+   particular telling: welcome, and who decides one qualifies? Shared stock is unaffected.
+5. **A contributor's own character**: is "others may use and change it once admitted"
+   what the owner means by "welcome"?
+6. **Contested genre elements.** Which distinctive creatures, spells and names of the
+   design's general model (a well-known tabletop game tradition) are shared stock? Worked
+   examples could settle it case by case.
+7. **Trademarks and bare names** of outside brands, works or real people, in passing?
+8. **Third-party code** under other licences: allowed, and which? The architecture RFD.
