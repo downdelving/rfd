@@ -4,6 +4,8 @@ use std::path::PathBuf;
 
 pub mod meta;
 pub use meta::*;
+pub mod scan;
+pub use scan::*;
 
 /// A single problem found while checking an RFD or registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
