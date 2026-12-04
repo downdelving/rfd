@@ -30,11 +30,10 @@ provisional and changes by RFD. The project owner can veto at any time, approves
 founding RFDs, and is asked about a short list of matters. The owner's answers recorded
 here were given by him in a working session on 2026-12-04 and are quoted on this pull
 request; they are answers, not approval of the RFD. Anything beyond them is labelled as a
-proposal or a reading. This RFD is the authoritative
-statement of the process. Where `AGENTS.md` differs, this RFD governs and `AGENTS.md` is
-corrected. Sources: sections 6, 11 and 12 of the
-[design document](../../docs/2026-12-04-downdelving-design.md). Mechanics (numbering,
-worktrees, front matter, the check command) are in `AGENTS.md`.
+proposal or a reading. This RFD is the authoritative statement of the process. Where
+`AGENTS.md` differs, this RFD governs and `AGENTS.md` is corrected. Sources: sections 6,
+11 and 12 of the [design document](../../docs/2026-12-04-downdelving-design.md).
+Mechanics (numbering, worktrees, front matter, the check command) are in `AGENTS.md`.
 
 ## Why
 
@@ -53,7 +52,8 @@ proposal becomes a decision, who may block it, and when to ask the owner.
   The registry also describes each role; a reviewer judges in the role it was given.
 - An `object` entry in the front matter blocks acceptance.
 - The rule is provisional. It changes by an RFD of kind `process` that edits the
-  registry. Which kinds need the owner's approval is likewise the registry's to say.
+  registry. Which kinds need the owner's approval is likewise the registry's to say,
+  with one exception: the RFD that ends the founding period (below).
 - **Owner's rulings.** No reviewer session fills more than one role (read as: on the
   same RFD). No kind of submission enters without review (read as also: no registry
   kind may require zero reviews); even creating a character is subject to review, which
@@ -143,7 +143,8 @@ is in discussion it names A in its text, not in `supersedes` (the check allows
   when; the pull request then does not merge; an agent's own statement is never a veto
   or an approval. Under one account an owner's comment cannot be told from an agent's,
   so `approval-by-convention` covers vetoes too: an agent records only what the owner
-  himself said, and agents' comments always carry their session header.
+  himself said. An agent's comment must carry its session header; a comment without one
+  is not therefore the owner's.
 
 ### Discussion from inside the world
 
@@ -206,6 +207,8 @@ None of this exists yet. Each depends on the owner's answer to the matching prop
   same RFD, and a registry kind with no reviewer roles or a minimum of zero (owner's
   rulings, as read above).
 - A place for escalations and the list of accepted RFDs (proposal 5).
+- `rfd-check`: require recorded owner approval on the RFD that ends the founding period,
+  whatever the registry says for its kind.
 - Correct `AGENTS.md` to match this RFD once accepted, including the review-comment
   labels.
 
