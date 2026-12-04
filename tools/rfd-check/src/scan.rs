@@ -89,7 +89,11 @@ pub fn load_all(root: &Path) -> (Vec<Rfd>, Vec<Problem>) {
             }
         };
         match parse_rfd(&readme_rel, &text) {
-            Ok((meta, body)) => rfds.push(Rfd { dir: rel_dir, meta, body }),
+            Ok((meta, body)) => rfds.push(Rfd {
+                dir: rel_dir,
+                meta,
+                body,
+            }),
             Err(p) => problems.push(p),
         }
     }
@@ -137,7 +141,10 @@ pub fn check_numbering(rfds: &[Rfd]) -> Vec<Problem> {
         let names: Vec<String> = group.iter().map(|r| r.dir.display().to_string()).collect();
         problems.push(Problem {
             path: group[0].dir.join("README.md"),
-            message: format!("number {number} is used by more than one RFD: {}", names.join(", ")),
+            message: format!(
+                "number {number} is used by more than one RFD: {}",
+                names.join(", ")
+            ),
         });
     }
     problems

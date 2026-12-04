@@ -7,7 +7,8 @@ struct Tmp(PathBuf);
 
 impl Tmp {
     fn new(name: &str) -> Tmp {
-        let dir = std::env::temp_dir().join(format!("rfd-check-scan-{}-{name}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rfd-check-scan-{}-{name}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         Tmp(dir)
@@ -50,7 +51,10 @@ fn loads_in_directory_order() {
     let (rfds, problems) = load_all(t.path());
     assert!(problems.is_empty(), "{problems:?}");
     let dirs: Vec<_> = rfds.iter().map(|r| r.dir.clone()).collect();
-    assert_eq!(dirs, vec![PathBuf::from("rfd/0001-a"), PathBuf::from("rfd/0002-b")]);
+    assert_eq!(
+        dirs,
+        vec![PathBuf::from("rfd/0001-a"), PathBuf::from("rfd/0002-b")]
+    );
     let numbers: Vec<_> = rfds.iter().map(|r| r.meta.number).collect();
     assert_eq!(numbers, vec![1, 2]);
     assert_eq!(rfds[0].body, "Body\n");
@@ -83,8 +87,16 @@ fn duplicate_numbers_name_both_paths() {
     add_rfd(t.path(), "0003-b", &readme(3));
     let problems = load_numbering(t.path());
     assert_eq!(problems.len(), 1, "{problems:?}");
-    assert!(problems[0].message.contains("0003-a"), "{}", problems[0].message);
-    assert!(problems[0].message.contains("0003-b"), "{}", problems[0].message);
+    assert!(
+        problems[0].message.contains("0003-a"),
+        "{}",
+        problems[0].message
+    );
+    assert!(
+        problems[0].message.contains("0003-b"),
+        "{}",
+        problems[0].message
+    );
     assert!(problems[0].path.starts_with("rfd"));
 }
 
@@ -105,7 +117,11 @@ fn number_zero_is_not_allowed() {
     let problems = load_numbering(t.path());
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert_eq!(problems[0].path, PathBuf::from("rfd/0000-x/README.md"));
-    assert!(problems[0].message.contains("0000"), "{}", problems[0].message);
+    assert!(
+        problems[0].message.contains("0000"),
+        "{}",
+        problems[0].message
+    );
 }
 
 #[test]
@@ -117,7 +133,11 @@ fn stray_file_under_rfd_is_a_problem() {
     assert_eq!(rfds.len(), 1);
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert_eq!(problems[0].path, PathBuf::from("rfd/notes.md"));
-    assert!(problems[0].message.contains("only directories"),"{}", problems[0].message);
+    assert!(
+        problems[0].message.contains("only directories"),
+        "{}",
+        problems[0].message
+    );
 }
 
 #[test]
@@ -129,7 +149,11 @@ fn bad_slug_is_a_problem() {
     assert_eq!(rfds.len(), 1, "bad directory must not be loaded");
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert_eq!(problems[0].path, PathBuf::from("rfd/0005-Über Plan"));
-    assert!(problems[0].message.contains("NNNN-slug"), "{}", problems[0].message);
+    assert!(
+        problems[0].message.contains("NNNN-slug"),
+        "{}",
+        problems[0].message
+    );
 }
 
 #[test]
@@ -140,7 +164,11 @@ fn directory_without_readme_is_a_problem() {
     assert!(rfds.is_empty());
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert_eq!(problems[0].path, PathBuf::from("rfd/0006-empty"));
-    assert!(problems[0].message.contains("README.md"), "{}", problems[0].message);
+    assert!(
+        problems[0].message.contains("README.md"),
+        "{}",
+        problems[0].message
+    );
 }
 
 #[test]
@@ -153,5 +181,9 @@ fn unparseable_rfd_is_reported_and_others_still_load() {
     assert_eq!(rfds[0].dir, PathBuf::from("rfd/0002-b"));
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert_eq!(problems[0].path, PathBuf::from("rfd/0001-a/README.md"));
-    assert!(problems[0].message.contains("+++"), "{}", problems[0].message);
+    assert!(
+        problems[0].message.contains("+++"),
+        "{}",
+        problems[0].message
+    );
 }

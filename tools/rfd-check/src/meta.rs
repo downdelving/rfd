@@ -98,7 +98,9 @@ pub fn parse_rfd(path: &Path, text: &str) -> Result<(Meta, String), Problem> {
     let meta: Meta = toml::from_str(&rest[..front_end])
         .map_err(|e| problem(format!("invalid front matter: {e}")))?;
     if meta.authors.is_empty() {
-        return Err(problem("front matter must list at least one author".to_string()));
+        return Err(problem(
+            "front matter must list at least one author".to_string(),
+        ));
     }
     Ok((meta, rest[body_start..].to_string()))
 }
