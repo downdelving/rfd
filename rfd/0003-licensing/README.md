@@ -58,7 +58,7 @@ owner's words is marked **Proposal** or **Reading**.
 | World content | CC0 1.0 (`LICENSE-CC0`) | design sections 5 and 12 |
 | RFD text and registries | CC0 1.0 (`LICENSE-CC0`) | `README.md` |
 
-**Proposal.** Location governs until open question 2 is settled: every file in the
+**Proposal.** Location governs until open question 1 is settled: every file in the
 `world` repository is content, and every file in `server` is code. Other prose in this
 repository (conventions, template, design document) is offered under CC0 1.0.
 
@@ -110,10 +110,15 @@ a founder, a god) is world content however it is described, and so are places, i
 peoples submitted with a character. A personal character is still reviewed, still under
 the rulings on outside material, and still removable; canon around it may change.
 
-**Reading:** "personal" is about who may play or change the character. "The owner" who
-may release it is read as the character's owner; the other reading is the project owner.
-How "personal" sits beside the CC0 dedication of its text is open question 1. The pool,
-release and confirmation mechanics are for RFDs 7 and 8.
+A personal character's text is dedicated under CC0 like everything else submitted. The
+project owner: "Yes, a personal character's text is public domain, as you recommend." The
+recommendation put to him, which he accepted: "The character's text is public domain like
+everything else, and the world's own rules reserve who may play or change it." So
+"personal" is a rule of this world about who may play or change the character here, not
+a reservation of rights in its text.
+
+**Reading:** "the owner" who may release a character is its owner; the other reading is
+the project owner. The pool, release and confirmation mechanics are for RFDs 7 and 8.
 
 ## Outside material: rulings by precedent
 
@@ -241,13 +246,8 @@ Share-alike or attribution (rejected: the owner decided on CC0); fixed provenanc
 
 ## Open questions
 
-1. **For the project owner, before acceptance: personal characters and CC0.** Readings:
-   (a) the character's text is dedicated under CC0 like anything else, and "personal" is
-   a project rule about who may play or change it (so anyone outside the project may
-   reuse the text); or (b) it stays outside the dedication until released or pooled (so
-   the terms text must carve characters out).
-2. **Scope.** Location or purpose? Where do script libraries, the visitor skill, other
+1. **Scope.** Location or purpose? Where do script libraries, the visitor skill, other
    prose here, and in-world speech written up as lore fall?
-3. **Bare names in passing** of outside brands, works or real people? The rulings cover
+2. **Bare names in passing** of outside brands, works or real people? The rulings cover
    things, not mentions.
-4. **Third-party code** under other licences: allowed, and which? The architecture RFD.
+3. **Third-party code** under other licences: allowed, and which? The architecture RFD.
