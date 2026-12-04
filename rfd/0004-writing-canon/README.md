@@ -1,7 +1,7 @@
 +++
 number = 4
 title = "How canon is written"
-state = "accepted"
+state = "committed"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-rfd-0004-author" },
