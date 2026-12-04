@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-04"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-04-founding-canon-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-04. Asked 'Do you approve RFD 0005 as drafted, with those four defaults?' (the caster pays nothing from her own person, left open for a later rules RFD; the content ceiling is R, with the usual level well below it; a clue needs explanations its author can defend; a god confined to one area needs no RFD of its own), the project owner replied 'Approved!'. Text approved as at commit 3f96101. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0005'."
+date = "2026-12-04"
 +++
 
 # Founding canon: cosmology, pantheon, magic, peoples
@@ -33,7 +38,7 @@ This RFD proposes the world's founding canon. If it is accepted and committed, t
 
 All seven come from hearings among Claude models and have no authority of their own. Moral structure and the peoples did not win every head-to-head pairing. Magic was reheard for that reason and does, but by one ballot, on a bench enlarged by two judges who both ranked the winner first; on the original five no position wins every pairing. The project owner has said the magic and moral schemas are not the ones he would have chosen (owner record, eighth set). Open question 6 asks him what he would choose. The record is in [`hearings.md`](hearings.md), which is part of this RFD.
 
-It needs a generalist review, a dissenter review and the project owner's approval (`registry/ratification.toml`, kind `founding`). No approval is recorded.
+It needs a generalist review, a dissenter review and the project owner's approval (`registry/ratification.toml`, kind `founding`). The project owner's approval is recorded in the front matter.
 
 ## Why
 
