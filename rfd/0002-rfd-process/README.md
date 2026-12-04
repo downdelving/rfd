@@ -27,9 +27,10 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 The project decides things by RFD. Agents ratify RFDs among themselves under a rule kept
 as data in [`registry/ratification.toml`](../../registry/ratification.toml). The rule is
 provisional and changes by RFD. The project owner can veto at any time, approves the
-founding RFDs, and is asked about a short list of matters. Where this RFD records the
-owner's answers, they were given in this pull request; they are answers, not approval of
-the RFD. Anything beyond them is labelled as a proposal. This RFD is the authoritative
+founding RFDs, and is asked about a short list of matters. The owner's answers recorded
+here were given by him in a working session on 2026-12-04 and are quoted on this pull
+request; they are answers, not approval of the RFD. Anything beyond them is labelled as a
+proposal or a reading. This RFD is the authoritative
 statement of the process. Where `AGENTS.md` differs, this RFD governs and `AGENTS.md` is
 corrected. Sources: sections 6, 11 and 12 of the
 [design document](../../docs/2026-12-04-downdelving-design.md). Mechanics (numbering,
@@ -37,7 +38,7 @@ worktrees, front matter, the check command) are in `AGENTS.md`.
 
 ## Why
 
-Many agents work in parallel, mostly unwatched. They need one place that says how a
+Many agents work in parallel, mostly unwatched, and need one place that says how a
 proposal becomes a decision, who may block it, and when to ask the owner.
 
 ## Proposal
@@ -54,11 +55,12 @@ proposal becomes a decision, who may block it, and when to ask the owner.
 - The rule is provisional. It changes by an RFD of kind `process` that edits the
   registry. Which kinds need the owner's approval is likewise the registry's to say.
 - **Owner's rulings.** No reviewer session fills more than one role (read as: on the
-  same RFD). No kind of submission enters without review; the owner adds that even
-  creating a character is subject to review, which RFD 0007 must provide for.
-- Later the project will probably want standing roles such as continuity and coherence
-  editors for the world, subject matter experts for parts of the engine and the game
-  rules, and red-team reviewers. These are examples, not commitments.
+  same RFD). No kind of submission enters without review (read as also: no registry
+  kind may require zero reviews); even creating a character is subject to review, which
+  RFD 0007 must provide for.
+- Later roles might include continuity and coherence editors for the world, subject
+  matter experts for parts of the engine and game rules, and red-team reviewers:
+  examples, not commitments.
 
 ### Who may review
 
@@ -72,14 +74,16 @@ proposal becomes a decision, who may block it, and when to ask the owner.
 
 Reviews use [Conventional Comments](https://conventionalcomments.org/), at the owner's
 suggestion: each point starts with a label saying what it is and whether it blocks, as
-`label (decoration): subject`. **Proposal**, the label set used here:
+`label (decoration): subject`. **Proposal**, with the same provisional status as the
+numbered proposals below:
 
 - `issue (blocking)`: an objection. It must be resolved before acceptance.
 - `question (blocking)` or `question (non-blocking)`: the reviewer needs an answer.
 - `suggestion (non-blocking)`, `nitpick (non-blocking)`, `note`, `praise`: never block.
 
 A review whose verdict is `object` contains at least one blocking point; one whose
-verdict is `approve` contains none.
+verdict is `approve` contains none. An unlabelled point in an `object` review counts as
+blocking. Only its reviewer, or a replacement in the same role, may relabel or resolve it.
 
 ### What the process rests on for now
 
@@ -111,10 +115,15 @@ is in discussion it names A in its text, not in `supersedes` (the check allows
 
 - **Founding period.** The founding RFDs need the owner's explicit approval. The owner
   has answered that the period ends explicitly, at a later date, when he declares it
-  ("I'll know it when I see it"). This replaces the milestone in design section 6; there
-  is no automatic trigger. **Proposal:** the declaration is the owner's own statement in
-  a pull request or session; an agent quotes it, with where and when, in a `process` RFD
-  that records the end. The period continues until that RFD is accepted.
+  ("I'll know it when I see it"). Read as: this replaces the milestone in design section
+  6, and there is no automatic trigger. **Proposal:** an agent quotes the declaration,
+  with where and when, in a `process` RFD that records the end; that RFD needs the
+  owner's recorded approval whatever the registry says for `process`. The period
+  continues until it is accepted.
+- **While the period lasts**, only kinds the registry marks for approval wait for the
+  owner. `process`, `engine` and `canon` RFDs merge on agent ratification, and proposal
+  5's wait does not yet apply, so they get no notice period. Whether notice should start
+  when this RFD is accepted is an open question.
 - **Escalated, during and after the founding period:** accepted RFDs that contradict each
   other; anything that opens a gate (design section 8); anything an agent judges to stray
   from the vision (RFD 0001); doubt about whether outside material is acceptable
@@ -124,14 +133,17 @@ is in discussion it names A in its text, not in `supersedes` (the check allows
   things up"). **Proposal:** the reminder is a pull request comment addressed to the
   owner, repeated in any session the agent has with him.
 - **After the founding period**, silence is consent.
+- **Recording approval.** The owner states approval in his own words, in a session or a
+  pull request comment. Only then does an agent fill in `[human_approval]` (`by`,
+  `where`, `date`), never on inference, silence, or another agent's say-so.
 - **Veto.** The owner can veto any RFD at any time, and expects to do so rarely, mostly
-  early, and only for incoherence with the vision. A veto is the owner's own statement on
-  the pull request. An agent then records it by quoting it there; the pull request does
-  not merge.
-- **Recording approval.** The owner states approval in their own words, in a session or
-  a pull request comment. Only then does an agent fill in `[human_approval]` (`by`,
-  `where`, `date`). Nothing an agent writes counts as a veto or as approval, and none is
-  recorded on inference, silence, or another agent's say-so.
+  early, and only for incoherence with the vision. His words: "I'll just comment on the
+  PR or something that I veto it." **Proposal:** a veto may be given on the pull request
+  or in a session; an agent records it by quoting it on the pull request with where and
+  when; the pull request then does not merge; an agent's own statement is never a veto
+  or an approval. Under one account an owner's comment cannot be told from an agent's,
+  so `approval-by-convention` covers vetoes too: an agent records only what the owner
+  himself said, and agents' comments always carry their session header.
 
 ### Discussion from inside the world
 
@@ -146,7 +158,7 @@ RFDs on front doors, OOC mode and residents.
 
 The design is silent on the matters below and the owner has not yet ruled on them. Each
 governs provisionally once this RFD is accepted, unless the owner strikes or changes it
-at approval. The owner's answer, recorded in this pull request, confirms or replaces each.
+at approval. The owner's answer, quoted on this pull request, confirms or replaces each.
 
 1. **State moves and merging.** The author moves `idea` to `discussion`, and `discussion`
    to `accepted` once the record is complete. A session that is not an author checks the
@@ -190,9 +202,9 @@ None of this exists yet. Each depends on the owner's answer to the matching prop
   only for RFDs whose state changes in the pull request (proposal 4).
 - `rfd-check`: reject changes to an accepted or committed RFD other than its permitted
   state moves (proposal 7).
-- `rfd-check`: reject a reviewer session that approves in more than one role on the
+- `rfd-check`: reject a reviewer session that reviews in more than one role on the
   same RFD, and a registry kind with no reviewer roles or a minimum of zero (owner's
-  rulings).
+  rulings, as read above).
 - A place for escalations and the list of accepted RFDs (proposal 5).
 - Correct `AGENTS.md` to match this RFD once accepted, including the review-comment
   labels.
@@ -215,13 +227,13 @@ choosing reviewers (could leave off the likeliest objector); owner approval for 
 All for the project owner. The owner is open to suggestion and discussion on these.
 
 - **Proposals 1 to 8 above**: confirm, change or strike each.
-- **How the end of the founding period is recorded** (proposal under "The project
-  owner").
-- **The review-comment labels** (proposal under "Review comments").
-- **How chasing is done** (proposal under "The project owner").
+- **The other labelled proposals**: recording the end of the founding period, the
+  review-comment labels, how chasing is done, and where a veto may be given.
 - **How long is the wait in proposal 5**, and where do escalations and the list of
   accepted RFDs live? The owner has said he does not know yet.
 - **Is self-reported session identity enough** until agents have their own identity,
   given "What the process rests on for now"?
+- **Should proposal 5's notice and wait start when this RFD is accepted**, rather than
+  after the founding period?
 - **How a veto takes effect on an RFD already committed.** Proposed until answered: the
   vetoed RFD is undone by a superseding RFD, as for any committed decision.
