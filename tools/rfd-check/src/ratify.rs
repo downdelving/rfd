@@ -37,7 +37,9 @@ pub struct Rules {
 }
 
 /// Reads and validates the rules file. Fails on unreadable or unparseable
-/// input, unknown keys, and kinds that name a role not defined under `roles`.
+/// input, unknown keys, kinds that name a role not defined under `roles`, and
+/// kinds that would let an RFD in without review: no reviewer roles, or a
+/// minimum of zero reviewers (the owner's ruling, RFD 0002 "Ratification").
 /// Problems are reported against `path`.
 pub fn load_rules(path: &Path) -> Result<Rules, Problem> {
     let problem = |message: String| Problem {
@@ -48,6 +50,16 @@ pub fn load_rules(path: &Path) -> Result<Rules, Problem> {
     let rules: Rules =
         toml::from_str(&text).map_err(|e| problem(format!("invalid ratification rules: {e}")))?;
     for (kind, rule) in &rules.kinds {
+        if rule.reviewer_roles.is_empty() {
+            return Err(problem(format!(
+                "kind {kind:?} names no reviewer roles; every kind must require review"
+            )));
+        }
+        if rule.min_reviewers == 0 {
+            return Err(problem(format!(
+                "kind {kind:?} has min_reviewers = 0; every kind must require review"
+            )));
+        }
         for role in &rule.reviewer_roles {
             if !rules.roles.contains_key(role) {
                 return Err(problem(format!(
@@ -109,6 +121,25 @@ pub fn check_ratification(rfds: &[Rfd], rules: &Rules) -> Vec<Problem> {
                 report(format!(
                     "reviewer session {:?} (role {:?}) is also an author of this RFD",
                     review.reviewer.session, review.role
+                ));
+            }
+        }
+
+        // The owner's ruling: no reviewer session fills more than one role on
+        // the same RFD (RFD 0002 "Ratification"). Checked in every state, like
+        // self-review, whatever the verdicts.
+        let mut roles_by_session: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+        for review in &meta.reviews {
+            roles_by_session
+                .entry(review.reviewer.session.trim())
+                .or_default()
+                .insert(review.role.as_str());
+        }
+        for (session, roles) in &roles_by_session {
+            if roles.len() > 1 {
+                report(format!(
+                    "reviewer session {session:?} reviews in more than one role ({}); a session fills one role only",
+                    roles.iter().copied().collect::<Vec<_>>().join(", ")
                 ));
             }
         }

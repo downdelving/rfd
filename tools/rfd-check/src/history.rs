@@ -34,13 +34,18 @@ pub fn check_supersession(rfds: &[Rfd]) -> Vec<Problem> {
             })
         };
 
+        // A superseder that is later superseded itself keeps its `supersedes`
+        // list: the record of what it replaced is history, not rewritten.
         if !rfd.meta.supersedes.is_empty()
-            && !matches!(rfd.meta.state, State::Accepted | State::Committed)
+            && !matches!(
+                rfd.meta.state,
+                State::Accepted | State::Committed | State::Superseded
+            )
         {
             report(
                 rfd,
                 format!(
-                "an RFD may supersede another only once it is accepted or committed (state is {})",
+                "an RFD may supersede another only once it is accepted or committed, and keep the list once it is superseded itself (state is {})",
                 name(rfd.meta.state)
             ),
             );
