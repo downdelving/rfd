@@ -12,6 +12,12 @@ role = "generalist"
 verdict = "approve"
 date = "2026-12-04"
 reviewer = { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-rfd-0002-generalist" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "approve"
+date = "2026-12-04"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-rfd-0002-dissenter" }
 +++
 
 # The RFD process and governance
