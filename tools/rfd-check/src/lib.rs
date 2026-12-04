@@ -12,6 +12,10 @@ pub mod history;
 pub use history::*;
 pub mod doors;
 pub use doors::*;
+pub mod base;
+pub use base::*;
+pub mod run;
+pub use run::*;
 
 /// A single problem found while checking an RFD or registry.
 #[derive(Debug, Clone, PartialEq, Eq)]

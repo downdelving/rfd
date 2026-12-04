@@ -1,0 +1,27 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rfd-check:
+    name: rfd-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test the tool
+        run: cargo test --workspace --locked
+      - name: Check the repository
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            cargo run -p rfd-check --locked -- --today "$(date -u +%F)" --base "origin/${{ github.base_ref }}"
+          else
+            cargo run -p rfd-check --locked -- --today "$(date -u +%F)"
+          fi
