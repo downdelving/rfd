@@ -8,6 +8,8 @@ pub mod scan;
 pub use scan::*;
 pub mod ratify;
 pub use ratify::*;
+pub mod history;
+pub use history::*;
 
 /// A single problem found while checking an RFD or registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
