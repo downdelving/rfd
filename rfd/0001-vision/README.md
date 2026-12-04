@@ -147,19 +147,22 @@ failure; size without content is.
   cutters come from.
 
 **3. Lifted outside material.** Does the proposal lift material from the outside world
-that is not generic fantasy? Fails if yes.
+that is not generic fantasy? Fails if yes. Copying text or other expression from an
+outside work also fails, whatever its subject: the design names copyrighted text among
+the things kept out (section 2), and the rulings below concern ideas and kinds of thing,
+not permission to copy wording.
 
 The project owner's words: fantasy "is built on borrowing"; the aim is "generic fantasy"
 in what is taken from the outside world, made into "as distinctive and interesting and
-compelling a world as possible". The owner's reason, from a worked example: the trouble
-is when "the interesting qualities" of what is proposed "arise from someone else's
-work". Mentioning a source is not itself the problem.
+compelling a world as possible". The owner gave this as the reason, in a worked example,
+not as a separate test: the trouble is when "the interesting qualities" of what is
+proposed "arise from someone else's work". Mentioning a source is not itself the problem.
 
 Particular cases are decided by rulings, recorded in RFD 3; the owner's two lists of
 accepted and refused material are the first of them. Among them, "halflings" are
 accepted and "hobbits" refused; "nightgaunts" are accepted and "Cthulhu" refused.
 A reviewer checks a proposal against those rulings and, where they do not settle it,
-follows RFD 3.
+follows RFD 3. Rulings are added or changed only through RFD 3's process.
 
 A contributor's own original character is welcome. By the owner's answer it is personal
 to them by default; for characters, this departs from design section 7, where admitted
