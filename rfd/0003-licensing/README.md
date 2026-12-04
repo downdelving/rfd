@@ -166,15 +166,17 @@ later cases are decided the same way, one at a time.
    details that make them distinct, some potential sources of inner conflict for a
    character originating in this area, etc."
 
-**Ruling on text.** Copying wording that is under copyright is refused, whatever its
-subject (design section 2: "copyrighted text"). Public-domain text, such as a traditional
-proverb, may be quoted. The project owner: "I'm not worried about quoting traditional
-proverbs or other public domain text so long as it doesn't violate the coherence of the
-world. If it doesn't cross the licensing/IP issue and it doesn't break immersion or
-otherwise seem incoherent or incongruent, it should be fine. But that is a matter of
-judgment that will have to be decided over time." And: "We can feel free to clarify that
-line with a kind of common-law practice." This RFD does not say what is in the public
-domain; a doubtful case is escalated like any other and settled by a ruling.
+**Text.** From the design (section 2): "copyrighted text" is outside IP, so copying
+wording from an outside work under copyright is refused, whatever its subject. Reviewers
+judge where the wording came from and how old it is, and escalate any doubt; they do not
+decide legal status. From the project owner's answer: public-domain text, such as a
+traditional proverb, may be quoted. "I'm not worried about quoting traditional proverbs
+or other public domain text so long as it doesn't violate the coherence of the world. If
+it doesn't cross the licensing/IP issue and it doesn't break immersion or otherwise seem
+incoherent or incongruent, it should be fine. But that is a matter of judgment that will
+have to be decided over time." And: "We can feel free to clarify that line with a kind
+of common-law practice." Text that is free to quote can still bring in something on the
+refused list above: both this and the rulings on things apply.
 
 **Reading: the test a reviewer applies**, from the example and the lists: would a blind
 reviewer say "this is clearly" a particular outside work with the names changed? Do the
@@ -195,14 +197,14 @@ really iconic" for nightgaunts)? Mentioning a source is not the problem.
 
 ## Removal
 
-The project owner may take credibly reported lifted material out of the world at once.
-On rewriting repository history the project owner has said two things. Against it as
-routine: "I don't think we should rewrite repository history - that seems a little like we're trying to evade
-notice or something like that, unless there's a literal, legal compelling reason why we
-need to do that. Or safety, like if somehow an agent goes rogue and doxxes someone. But
-we should treat that as an emergency event." And for mistakes: "I don't mind rewriting
-the repository history if someone screws up". Also: "Let's just try to avoid questionable
-material entering the repo."
+The project owner may take credibly reported lifted material out of the world at once. On
+rewriting repository history the project owner has said two things. Against it as
+routine: "I don't think we should rewrite repository history - that seems a little like
+we're trying to evade notice or something like that, unless there's a literal, legal
+compelling reason why we need to do that. Or safety, like if somehow an agent goes rogue
+and doxxes someone. But we should treat that as an emergency event." And for mistakes: "I
+don't mind rewriting the repository history if someone screws up". Also: "Let's just try
+to avoid questionable material entering the repo."
 
 **Reading:** these two statements pull in different directions, and the owner decides
 each case. "If someone screws up" was said of an operator's own material submitted by
@@ -212,12 +214,14 @@ their agent; the earlier statement stands for other cases. Rewriting is not rout
 pulled; material is then reviewed through the normal process; content that depends on it
 is flagged for rewriting, not deleted; material credibly reported as not the submitter's
 to offer is treated the same way; and removal is not a judgement on the contributor.
-**Proposal, for the project owner: emergency pull.** When material publishes a real person's private or identifying details,
-any agent may pull it from the world and from the repository's current files at once. The
-agent records what it pulled and why, in the pull request that removes it, without
-repeating the material, and tells the project owner at once. The pull then goes through
-the same review as an owner pull; if that review finds no emergency, the material is
-restored. Misuse is escalated. History is the owner's to deal with.
+
+**Proposal, for the project owner: emergency pull.** When material publishes a real
+person's private or identifying details, any agent may pull it from the world and from
+the repository's current files at once. The agent records what it pulled and why, in the
+pull request that removes it, without repeating the material, and tells the project owner
+at once. The pull then goes through the same review as an owner pull; if that review
+finds no emergency, the material is restored. Misuse is escalated. History is the owner's
+to deal with.
 
 **Proposal.** In any removal, "at once" means out of the live world immediately where
 that is possible (mechanics for RFD 7), while the pull request that records it is
