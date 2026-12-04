@@ -147,22 +147,28 @@ failure; size without content is.
   cutters come from.
 
 **3. Lifted outside material.** Does the proposal lift material from the outside world
-that is not generic fantasy? Fails if yes. Copying text or other expression from an
-outside work also fails, whatever its subject: the design names copyrighted text among
-the things kept out (section 2), and the rulings below concern ideas and kinds of thing,
-not permission to copy wording.
+that is not generic fantasy? Fails if yes. Copying text or other expression that is
+under copyright also fails, whatever its subject (design section 2); the rulings below
+concern ideas and kinds of thing, not permission to copy wording. Public-domain text may
+be quoted: the owner is "not worried about quoting traditional proverbs or other public
+domain text so long as it doesn't violate the coherence of the world", that is, if it
+does not "break immersion or otherwise seem incoherent or incongruent". In the owner's
+words, "that is a matter of judgment that will have to be decided over time", by rulings
+(RFD 3).
 
 The project owner's words: fantasy "is built on borrowing"; the aim is "generic fantasy"
 in what is taken from the outside world, made into "as distinctive and interesting and
 compelling a world as possible". The owner gave this as the reason, in a worked example,
 not as a separate test: the trouble is when "the interesting qualities" of what is
-proposed "arise from someone else's work". Mentioning a source is not itself the problem.
+proposed "arise from someone else's work". As the owner put it of that example: "It's
+not _because_ the agent mentioned the Cimmerians or Robert E. Howard."
 
 Particular cases are decided by rulings, recorded in RFD 3; the owner's two lists of
 accepted and refused material are the first of them. Among them, "halflings" are
 accepted and "hobbits" refused; "nightgaunts" are accepted and "Cthulhu" refused.
-A reviewer checks a proposal against those rulings and, where they do not settle it,
-follows RFD 3. Rulings are added or changed only through RFD 3's process.
+Until RFD 3 is committed, the owner's lists as quoted there are the whole of the
+rulings. A reviewer checks a proposal against those rulings and, where they do not
+settle it, follows RFD 3. Rulings are added or changed only through RFD 3's process.
 
 A contributor's own original character is welcome. By the owner's answer it is personal
 to them by default; for characters, this departs from design section 7, where admitted
