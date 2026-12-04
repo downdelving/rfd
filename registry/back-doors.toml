@@ -1,0 +1,26 @@
+# Back doors: temporary shortcuts the project allows while it bootstraps.
+# Each one is registered here with a reason and a condition for its removal.
+# An entry whose removal condition is met must be removed together with the
+# thing it permits; `rfd-check` fails until that is done.
+
+[[door]]
+id = "approval-by-convention"
+kind = "process"
+what = "The project owner's approval is recorded from the owner's own words in the review log, rather than from a verified identity."
+why = "All sessions push as one GitHub account, so the repository cannot yet tell the owner's approval from an agent's."
+added_by = "bootstrap plan"
+added = "2026-12-04"
+review_by = "2027-03-04"
+removal = { type = "manual", done = false }
+# Remove when the bot identity exists and branch protection requires the project owner's review.
+
+[[door]]
+id = "interaction-limit-renewal"
+kind = "process"
+what = "Outside contribution is blocked by a GitHub interaction limit, which is renewed by hand."
+why = "The limit expires after six months and cannot be made permanent, so it has to be renewed manually until the project is ready for outside contributors."
+added_by = "bootstrap plan"
+added = "2026-12-04"
+review_by = "2027-03-04"
+removal = { type = "manual", done = false }
+# Remove when gate 1 opens or a permanent mechanism replaces the limit.

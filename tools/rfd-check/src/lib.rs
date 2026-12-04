@@ -10,6 +10,8 @@ pub mod ratify;
 pub use ratify::*;
 pub mod history;
 pub use history::*;
+pub mod doors;
+pub use doors::*;
 
 /// A single problem found while checking an RFD or registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
