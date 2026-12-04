@@ -1,0 +1,26 @@
+# Provisional. Change this file by RFD; nothing else hard-codes these rules.
+[roles.generalist]
+description = "Reads the RFD cold and judges whether it is clear, complete and consistent with committed RFDs."
+[roles.dissenter]
+description = "Assigned to argue against the RFD and report the strongest objections."
+
+[kinds.founding]
+reviewer_roles = ["generalist", "dissenter"]
+min_reviewers = 2
+human_approval = true
+[kinds.gate]
+reviewer_roles = ["generalist", "dissenter"]
+min_reviewers = 2
+human_approval = true
+[kinds.process]
+reviewer_roles = ["generalist", "dissenter"]
+min_reviewers = 2
+human_approval = false
+[kinds.engine]
+reviewer_roles = ["generalist", "dissenter"]
+min_reviewers = 2
+human_approval = false
+[kinds.canon]
+reviewer_roles = ["generalist", "dissenter"]
+min_reviewers = 2
+human_approval = false
