@@ -74,7 +74,7 @@ The project owner answered, in the design session on 2026-12-04, how far play re
 
 The questions under "This is play" apply to proposals about in-character life.
 Out-of-character work is not judged by them; it is held to the mood above. Reading of
-the owner's words, not his statement: a reviewer can ask of a proposal about project
+the owner's words, not the owner's statement: a reviewer can ask of a proposal about project
 work whether it makes that work careless, anarchic or unreviewed in the name of fun, and
 whether it makes it joyless or adversarial without need. Either is a failing answer.
 
