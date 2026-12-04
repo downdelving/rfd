@@ -13,7 +13,7 @@ date = "2026-12-04"
 reviewer = { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-rfd-0004-generalist" }
 [[reviews]]
 role = "dissenter"
-verdict = "approve"
+verdict = "object"
 date = "2026-12-04"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-rfd-0004-dissenter" }
 +++
