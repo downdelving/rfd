@@ -342,3 +342,17 @@ Remember, "I wouldn't have chosen" does not mean "I object." I don't view the op
 ---
 
 This answers that question for those three properties. It is not recorded as his approval of RFD 0005.
+
+### Approval of RFD 0005
+
+Later in the same session (2026-12-04), after both reviewers had approved RFD 0005 (pull request #21), he was asked:
+"Do you approve RFD 0005 as drafted, with those four defaults?" The four defaults named to him were: the caster pays
+nothing from her own person, left open for a later rules RFD; the content ceiling is R, with the usual level well
+below it; a clue needs explanations its author can defend; a god confined to one area needs no RFD of its own. His
+reply:
+
+---
+
+Approved!
+
+---
