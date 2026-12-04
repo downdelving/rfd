@@ -10,15 +10,17 @@ authors = [
 # superseded_by = 2   # set on the old RFD when a newer one replaces it
 #
 # [[reviews]]         # one entry per review, written by the reviewer's own session
-# role = "generalist"
+# role = "a-role-defined-in-registry/ratification.toml"
 # verdict = "approve" # or "object"
 # date = "2026-12-04"
 # reviewer = { harness = "your-tool", model = "your-model", session = "a-different-session-id" }
 #
+# Only fill this in after the project owner has stated approval in their own words;
+# `where` says where they said it.
 # [human_approval]
-# by = "the project owner"
-# where = "link to the pull request comment, or the session and date"
-# date = "2026-12-04"
+# by = "PLACEHOLDER: who approved"
+# where = "PLACEHOLDER: link to the comment, or the session and its date"
+# date = "YYYY-MM-DD"
 +++
 
 # Short title of the proposal

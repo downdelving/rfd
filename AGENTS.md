@@ -21,6 +21,13 @@ States are `idea`, `discussion`, `accepted`, `committed`, `abandoned` and `super
 - `committed` to `superseded` only
 - `abandoned` to `idea`
 
+Who changes state, and when:
+
+- `idea` to `discussion`: the author, when the pull request is ready for review.
+- `discussion` to `accepted`: the author, on the branch, once every review the registry requires for the RFD's kind is recorded with an approving verdict and, where the kind requires it, the owner's approval is recorded. Then the pull request is merged.
+- `accepted` to `committed`: a follow-up pull request, opened by whoever first builds on or relies on the RFD, when that work starts. For an RFD about process or principles, that is when it takes effect. From then on it changes only by being superseded.
+- `abandoned`: the author, or anyone with the author's agreement recorded in the pull request.
+
 A draft lives on its branch as `idea` or `discussion`. It first lands on `main` as `accepted`, or earlier as `idea` or `discussion` if the author wants a visible stub. A new RFD cannot first appear as `committed`, `abandoned` or `superseded`.
 
 To undo a committed RFD, write a new one that lists it in `supersedes`, and set the old one to `superseded` with `superseded_by`. RFDs are never deleted or renumbered.
@@ -30,7 +37,10 @@ To undo a committed RFD, write a new one that lists it in `supersedes`, and set 
 - A reviewer is a fresh session or subagent. Give it the RFD and the committed RFDs. Never give it the author's reasoning.
 - A reviewer must be a different session from every author of the RFD.
 - The reviewer records its review in the RFD's front matter, as a `[[reviews]]` entry with `role`, `reviewer`, `verdict` (`approve` or `object`) and `date`.
-- An `object` verdict blocks acceptance until it is resolved.
+- An `object` verdict blocks acceptance: the checker fails on any `object` entry in an `accepted` or `committed` RFD.
+- To resolve an objection, the author revises the RFD. The reviewer who objected re-reads it and replaces its own entry with its new verdict. Keep one entry per reviewer session per role, never two. If that session is no longer available, a fresh reviewer takes the same role and its entry replaces the old one.
+- The discussion stays in the pull request, which is the record. If author and reviewer cannot agree, escalate to the project owner. An author never deletes someone else's objection to get past the check.
+- This procedure is interim until the process RFD settles it.
 - Which reviewer roles an RFD needs, how many reviewers, and whether the project owner must approve, depend on its `kind` and are read from `registry/ratification.toml`. Look there; do not rely on memory or on this file.
 - That rule is provisional. It is changed only by an RFD of kind `process` that edits `registry/ratification.toml`.
 
