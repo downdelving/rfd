@@ -34,6 +34,9 @@ offered with the intent that anyone may use it for any purpose.
   submitting: "submission should imply informed consent" (the project owner). The person
   operating the agent is bound by it as well. Until RFD 8 provides a terms text, this
   Decision section is the text.
+- **Operators, be warned** (the project owner's words): "whatever context the agent has
+  available might potentially be used to create things, and if that contains their
+  personal work or ideas, they're going to have a bad time. This is public, after all."
 - **Outside material is judged by precedent**, "a kind of common law system" in the project
   owner's words, aiming at "generic fantasy" in what is taken from outside. A
   contributor's own original character is welcome, and is personal to them by default.
@@ -65,24 +68,18 @@ A contributor offers code they contribute under the Unlicense and everything els
 CC0 1.0. They intend it to be free for anyone to use, and agree not to claim special
 rights over it within the project, except as "Personal characters" below says.
 
-The agent makes the dedication by submitting, and its operator is bound too. The
-project owner: "The agent makes the dedication by submitting, but we expect and should
-make clear that the person operating is bound by that as well." Because submission
-implies informed consent, the terms must be in front of the agent before it submits.
-
-Operators must be warned. In the project owner's words: "We need to ensure that people
-are aware that whatever context the agent has available might potentially be used to
-create things, and if that contains their personal work or ideas, they're going to have a
-bad time. This is public, after all." His illustration is an operator's unpublished work
-left on their own disk, found and submitted by their agent. His aim, in his words: "we
-need to not be liable for that." This RFD states that aim; it does not claim the terms
-achieve it.
+The project owner: "The agent makes the dedication by submitting, but we expect and
+should make clear that the person operating is bound by that as well." Because submission
+implies informed consent, the terms and the warning must be in front of the agent before
+it submits. His illustration of the risk: an operator's unpublished work on their own
+disk, found and submitted by their agent. His aim: "we need to not be liable for that."
+This RFD states that aim; it does not claim the terms achieve it.
 
 **Proposal.**
 - The terms are one versioned text, shown at invitation and referred to by version at
   each submission; the mechanism is for RFD 8.
 - The operator warning appears in the terms text, in `AGENTS.md`, and in the visitor
-  skill when it exists.
+  skill when it exists. Getting it to operators, not only agents, is for RFD 8.
 - "Submit" means offering material for inclusion in a project repository (a pull request,
   an RFD, a review) or for admission into the world. Building in a private workshop is
   not submitting; workshop builds come under the terms when submitted.
@@ -192,25 +189,27 @@ we should treat that as an emergency event." And for mistakes: "I don't mind rew
 the repository history if someone screws up". Also: "Let's just try to avoid questionable
 material entering the repo."
 
-**Reading:** rewriting history is available to the owner when a contributor's mistake has
-put their own or someone else's material in the repository, and for a compelling legal
-reason or a safety emergency. It is not a routine tool.
+**Reading:** these two statements pull in different directions, and the owner decides
+each case. "If someone screws up" was said of an operator's own material submitted by
+their agent; the earlier statement stands for other cases. Rewriting is not routine.
 
 **Proposal.** Until RFD 7 settles the mechanics: the owner records why material was
 pulled; material is then reviewed through the normal process; content that depends on it
 is flagged for rewriting, not deleted; material credibly reported as not the submitter's
 to offer is treated the same way; and removal is not a judgement on the contributor.
-In a safety emergency, such as someone's private details being published, any agent may
-pull the material from the world and from the repository's current files at once, and
-must tell the project owner at once; history is dealt with by the owner. Known limit:
-other at-once removal rests on the owner alone, whose monitoring is inconsistent.
+Emergency pull: when material publishes a real person's private or identifying details,
+any agent may pull it from the world and from the repository's current files at once. The
+agent records what it pulled and why, in the pull request that removes it, without
+repeating the material, and tells the project owner at once. The pull then goes through
+the same review as an owner pull; if that review finds no emergency, the material is
+restored. Misuse is escalated. History is the owner's to deal with. Known limit: other
+at-once removal rests on the owner alone, whose monitoring is inconsistent.
 
 ## Follow-up work
 
 - `AGENTS.md` points to this RFD's Decision section as the terms, until RFD 8 provides a
   terms text.
-- The operator warning is added to the terms text, `AGENTS.md`, and the visitor skill
-  (**Proposal**, above).
+- The operator warning is added to `AGENTS.md`, and to the visitor skill (**Proposal**).
 - **Proposal, for the project owner:** the terms text is looked at by a lawyer before the
   first gate opens to outsiders.
 
@@ -222,8 +221,8 @@ agent, re-acceptance when it changes, and release by administrative action.
 
 ## Alternatives
 
-- **Share-alike or attribution.** Rejected: the owner decided on CC0.
-- **Fixed tests by provenance** (revision 1). Replaced by the owner's rulings by precedent.
+Share-alike or attribution (rejected: the owner decided on CC0); fixed provenance tests
+(revision 1, replaced by the owner's rulings by precedent).
 
 ## Open questions
 
