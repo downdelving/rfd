@@ -100,8 +100,8 @@ Attribution does not make an addition belong (see below).
 ## When an absolute is right
 
 The founding canon will contain absolutes on purpose, such as how magic works at all. An
-absolute may be about anything, if it is a deliberate commitment. **(proposal)** It is deliberate when the
-RFD that makes it:
+absolute may be about anything, if it is a deliberate commitment. **(proposal)** It is
+deliberate when the RFD that makes it:
 
 - states it explicitly as a commitment, not in passing;
 - says why the world needs it fixed: what would become incoherent if it were left open;
@@ -113,8 +113,9 @@ design says that list is not complete, and nothing here closes it.
 
 ## What needs an RFD
 
-Anything substantial enters the world through an RFD. **(proposal)** An addition is substantial if what it establishes, alone or
-together with earlier additions, includes any of:
+Anything substantial enters the world through an RFD. **(proposal)** An addition is
+substantial if what it establishes, alone or together with earlier additions, includes
+any of:
 
 - a people, deity, kind of magic, technology, calendar or era, or world-wide event not
   already in canon;
@@ -125,7 +126,8 @@ Splitting a large idea into small local pieces does not avoid the test: reviewer
 what a series of additions establishes together, and any reviewer may ask for an RFD when
 small additions add up to something substantial. This test decides only whether an RFD is
 needed: everything that enters the world, a new character included, is still reviewed
-before admission (RFD 7). Whether such content is held to this rule is an open question.
+before admission (RFD 7). Whether content admitted without an RFD is held to this RFD's
+rule is an open question.
 
 ## When a proposal meets existing canon
 
@@ -133,8 +135,14 @@ A new proposal adds; it does not overwrite. Only the new claim may be reconciled
 localised or attributed. Recasting an established statement as someone's belief, or
 narrowing its scope, changes it. Changing canon set by a committed RFD takes a superseding
 RFD. Changing admitted content takes the same review process as any other change to it
-(design section 7; RFD 7). A contributor's character is an exception: it is personal to
-that contributor by default (RFD 3).
+(design section 7; RFD 7).
+
+The project owner has said that a contributor's character should be "personal to them by
+default"; RFD 3 carries that. **(reading)** That concerns who may use or change the
+character, not whether it is reviewed. A character is reviewed like anything else, and
+what its description or history asserts about the world is canon held to this RFD's
+rules, including the rule against overwriting. What counts as a "character" is for RFD 3
+and RFD 7 to define.
 
 **(proposal)** Recommended order for the new claim: reconcile (an account in which both
 are true), then localise (narrow it to where, when or for whom it holds), then attribute
@@ -162,12 +170,14 @@ model without an in-world account, so it fails RFD 1.
 
 ## What makes an addition good
 
-In a worked example of a proposed people (given in full in RFD 3, which covers outside
-material), the project owner called a proposal "much better" for having "some indication
-of the tradeoffs these people face, some cultural depth ..., some details that make them
-distinct, some potential sources of inner conflict for a character originating in this
-area". **(reading)** This RFD offers these as the owner's stated qualities of a good
-addition, for writers to aim at and reviewers to look for, not as a pass-or-fail test.
+The project owner gave a worked example of a proposed people to show how far a proposal
+must move from an outside source (RFD 3 carries it in full). He called the final version
+"much better" for having "some indication of the tradeoffs these people face, some
+cultural depth ..., some details that make them distinct, some potential sources of inner
+conflict for a character originating in this area, etc." **(reading)** This RFD takes
+these, given about outside material, as general guidance: an open list of qualities for
+writers to aim at, not a pass-or-fail test. A modest addition, such as a cracked mill
+wheel, need not show them; the bar for admission is RFD 1's and RFD 7's.
 
 ## What this leaves open
 
