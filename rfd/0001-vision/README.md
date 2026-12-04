@@ -1,7 +1,7 @@
 +++
 number = 1
 title = "Vision and anti-goals"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-rfd-0001-author" },
@@ -18,6 +18,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-04"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-rfd-0001-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-04. Asked 'do you approve RFDs 0001, 0002, 0003 and 0004?', the project owner replied 'Approved!'. Text approved as at commit 5c41c6d."
+date = "2026-12-04"
 +++
 
 # Vision and anti-goals
