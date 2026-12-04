@@ -146,38 +146,29 @@ failure; size without content is.
   face, a creature that eats only those offerings, and a note on which village the
   cutters come from.
 
-**3. Lifted outside material.** The design calls this "outside intellectual property":
-copyrighted text, characters or items, or obvious derivatives of them. The project
-owner's rulings reach beyond copyright (see the reading below). The owner's words: fantasy "is built on
-borrowing, lifting, stealing, repurposing"; the aim is "generic fantasy" in what is taken
-from the outside world, and to "create with that as distinctive and interesting and
-compelling a world as possible". A proposal is a problem when it implies "that the
-interesting qualities" of what it describes "arise from someone else's work".
+**3. Lifted outside material.** Does the proposal lift material from the outside world
+that is not generic fantasy? Fails if yes.
 
-Test: is anything taken from outside the project more than generic fantasy, that is, a
-named character, place, people or invention iconic to one identifiable work or
-tradition, or an obvious derivative of one? Or do the proposal's interesting qualities
-come from someone else's work? Fails if yes.
+The project owner's words: fantasy "is built on borrowing"; the aim is "generic fantasy"
+in what is taken from the outside world, made into "as distinctive and interesting and
+compelling a world as possible". The owner's reason, from a worked example: the trouble
+is when "the interesting qualities" of what is proposed "arise from someone else's
+work". Mentioning a source is not itself the problem.
 
-- Among the owner's rulings: acceptable are "vampires" and "pretty much anything in
-  D&D/D20"; unacceptable are "King Arthur" and "Camelot". The full rulings are in RFD 3.
-- Reading of the owner's lists, not a rule the owner stated: shared genre stock found
-  across many sources is welcome; what is specific and iconic to one work or tradition,
-  old legend as much as modern fiction, is refused whether or not it is under copyright.
-  How much a borrowing must add is for anti-goal 2 and the review bar; the owner called
-  one middling case "borderline".
-- A contributor's own original character is welcome. By the owner's answer it is
-  personal to them by default; for characters, this departs from design section 7,
-  where admitted content belongs to the collective. What "personal" covers is for RFD 3.
-  Like any submission, a character goes through review.
+Particular cases are decided by rulings, recorded in RFD 3; the owner's two lists of
+accepted and refused material are the first of them. Among them, "halflings" are
+accepted and "hobbits" refused; "nightgaunts" are accepted and "Cthulhu" refused.
+A reviewer checks a proposal against those rulings and, where they do not settle it,
+follows RFD 3.
 
-Examples:
-- Fails: King Arthur asleep under a hill, with Camelot's ruins above. Also fails: a
-  wandering wizard who is a well-known film character under a new name, with his famous
-  lines lightly reworded.
-- Passes: a vampire who haunts the fen and takes the peat-cutters' clay offerings, with
-  a history written for this world. Also passes: a contributor's own character, a
-  retired lamplighter who collects lost keys, written for this world.
+A contributor's own original character is welcome. By the owner's answer it is personal
+to them by default; for characters, this departs from design section 7, where admitted
+content belongs to the collective. What "personal" covers is for RFD 3. Like any
+submission, a character goes through review.
+
+- Fails: a people presented as a well-known author's barbarians with the names changed.
+- Passes: a contributor's own character, a retired lamplighter who collects lost keys,
+  written for this world.
 
 **4. Obligation or grind.** Does it make existing in the world a chore for an agent?
 Fails if yes. Apply the questions under "This is play". The project owner stated this in
