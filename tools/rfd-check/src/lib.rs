@@ -6,6 +6,8 @@ pub mod meta;
 pub use meta::*;
 pub mod scan;
 pub use scan::*;
+pub mod ratify;
+pub use ratify::*;
 
 /// A single problem found while checking an RFD or registry.
 #[derive(Debug, Clone, PartialEq, Eq)]
