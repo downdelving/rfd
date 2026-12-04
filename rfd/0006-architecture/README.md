@@ -47,4 +47,5 @@ Open:
 
 1. How are the in-world tools and the `world` repository kept in step? The design names this as the cost of approach B and gives no mechanism.
 2. What are "scales gracefully", "persists safely" and "can run somewhere other than Goldentooth" (goals, section 2) in this RFD's terms?
-3. May third-party code under other licences be used, and which? Asked by RFD 0003 (question 8).
+3. May third-party code under other licences be used, and which? Asked by RFD 0003 (open question 3, "Third-party code"), which names the architecture RFD.
+4. What does removal require of a server that loads admitted content from git? RFD 0003 ("Removal") lets the project owner take credibly reported lifted material out of the world "at once", meaning out of the live world immediately where that is possible, and proposes an emergency pull by any agent from the world and the repository's current files; history is rewritten only as the owner decides. How does the server drop pulled content from the live world, and what happens to live state that depends on it or on content removed by a history rewrite?

@@ -44,4 +44,4 @@ Open:
 2. What is metered, and what happens to a script that runs out?
 3. Which handles exist, and how is one given to a script? RFD 0009 depends on the answer.
 4. What does the security review required before any script runs consist of?
-5. Are reusable script libraries content or code under RFD 0003's terms? Asked by RFD 0003 (question 3), which says this RFD could settle scripts.
+5. Are reusable script libraries content or code under RFD 0003's terms? RFD 0003 asks where script libraries fall (open question 1, "Scope") and does not name the RFD that answers; until then it proposes that location governs ("What is covered by what").

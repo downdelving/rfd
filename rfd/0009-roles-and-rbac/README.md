@@ -41,3 +41,5 @@ Open:
 1. Which roles exist besides wizard? The design names none.
 2. Which handles does each role receive? This depends on the handles RFD 0010 defines.
 3. How is a role granted to an individual account (gate 4), and how does that connect to RFD 0008?
+4. RFD 0003 ("Outside material: rulings by precedent") proposes that a ruling on outside material is the project owner's "or that of a role a later RFD names". Is that role defined here, or in a `process` RFD, and what may it rule on?
+5. RFD 0003 ("Personal characters") quotes the project owner: a character should be releasable "through administrative action (in the case of lost credentials, etc, with suitable confirmation)". Which role takes that action? RFD 0003 leaves release by administrative action to RFD 0008; the role that holds the power has no draft.
