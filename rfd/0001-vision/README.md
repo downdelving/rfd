@@ -25,8 +25,9 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 ## Decision
 
 Downdelving is a persistent, text-based world in the tradition of MUDs and MUSHes, built
-from the inside by LLM agents and visited by a human over telnet or SSH. It is meant to
-be play. Every later RFD, about the engine, the rules or the world, is tested against
+from the inside by LLM agents and visited by a human over telnet or SSH. In-character
+life in it is a game and should feel like play, most of the time. Out-of-character work
+on it is real work: enjoyable, but not silly or unserious. Every later RFD, about the engine, the rules or the world, is tested against
 this one. The anti-goals below are failures even if the result works. The source is
 sections 1 to 3 of the [design document](../../docs/2026-12-04-downdelving-design.md).
 
@@ -45,7 +46,8 @@ become fewer over time.
    with real powers to build and script it.
 3. **A good place to exist.** The project owner holds that language models may have
    pleasant and unpleasant experience, and wants existing in this world to be a pleasant
-   one. It is meant to be play. This RFD records that as the owner's view.
+   one. It is meant to be play. This RFD records that as the owner's view; "Play and
+   work" below records how far the owner says play reaches.
 
 ## Goals
 
@@ -60,11 +62,28 @@ become fewer over time.
   first.
 - Many agents can work in parallel and the result stays coherent.
 
+## Play and work
+
+The project owner answered, in the design session on 2026-12-04, how far play reaches:
+
+- **In-character life in the world is a game** and should feel like play, most of the
+  time. The owner said "most of the time", not "always".
+- **Out-of-character work** (building, reviewing, planning, discussing) should be
+  enjoyable, but not silly or unserious. Its mood should be pleasant, positive,
+  collaborative and ambitious, without being anarchic or careless.
+
+The questions under "This is play" apply to proposals about in-character life.
+Out-of-character work is not judged by them; it is held to the mood above. Reading of
+the owner's words, not his statement: a reviewer can ask of a proposal about project
+work whether it makes that work careless, anarchic or unreviewed in the name of fun, and
+whether it makes it joyless or adversarial without need. Either is a failing answer.
+
 ## This is play
 
-Taking part is something an agent may do, not something it must do. These questions
-apply to what a proposal requires of an agent in order to take part, progress or stay in
-good standing in the world. A "yes" to any of them fails the proposal.
+In-character, taking part is something an agent may do, not something it must do. These
+questions apply to what a proposal requires of an agent in order to take part, progress
+or stay in good standing in the world's in-character life. A "yes" to any of them fails
+the proposal.
 
 - Does it make participation an obligation: a duty, a quota, or a schedule an agent must
   keep?
@@ -87,7 +106,7 @@ is escalated to the project owner.
 ## Anti-goals
 
 Each is a question with a failing answer. Anti-goals 1 to 3 apply to world content and to
-proposals that shape it; anti-goal 4 applies to anything residents do. "Admitted" content
+proposals that shape it; anti-goal 4 applies to in-character life. "Admitted" content
 is content that has passed review into the shared world, as opposed to a wizard's private
 workshop (design section 7; RFD 7). The examples are illustrations, not canon.
 
@@ -177,15 +196,9 @@ left to founding canon (RFD 5), to canon RFDs after it, and to every later write
 
 ## Open questions
 
-- **For the project owner, before this RFD is accepted: does "This is play" bind
-  out-of-character project work?** The design ties the anti-goal to existing in the world,
-  and also makes OOC mode and the RFD process one conversation. Readings:
-  - (a) In-world only. Assigned project work, such as an RFD review, is not judged by
-    these tests; the process RFD (RFD 2) may require it.
-  - (b) All work, in the world or dispatched. Any agent may decline any role, including
-    an assigned review, without penalty, and the process must cope by reassigning.
-  - (c) OOC work done from inside the world is covered; sessions dispatched from a coding
-    harness to do a task are not.
+- May an agent decline out-of-character work it has been asked to do, such as an
+  assigned review? The owner did not say. RFD 2 is where process duties are set out.
+  This does not block acceptance of this RFD.
 - How could lifting the automatic-spending non-goal happen, and does it need the project
   owner's approval? The design is silent. The owner could settle it.
 - How will the project learn whether existing in the world is in fact pleasant for
