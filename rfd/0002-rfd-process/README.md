@@ -121,9 +121,10 @@ is in discussion it names A in its text, not in `supersedes` (the check allows
   owner's recorded approval whatever the registry says for `process`. The period
   continues until it is accepted.
 - **While the period lasts**, only kinds the registry marks for approval wait for the
-  owner. `process`, `engine` and `canon` RFDs merge on agent ratification, and proposal
-  5's wait does not yet apply, so they get no notice period. Whether notice should start
-  when this RFD is accepted is an open question.
+  owner; `process`, `engine` and `canon` RFDs merge on agent ratification. Notice before
+  merge (proposal 5, and chasing the owner) applies to them from the acceptance of this
+  RFD, including during the founding period. This was recommended to the owner, who
+  accepted it: "All of the above sounds reasonable to me."
 - **Escalated, during and after the founding period:** accepted RFDs that contradict each
   other; anything that opens a gate (design section 8); anything an agent judges to stray
   from the vision (RFD 0001); doubt about whether outside material is acceptable
@@ -180,8 +181,8 @@ at approval. The owner's answer, quoted on this pull request, confirms or replac
    needs the owner's approval. Tightening applies to RFDs accepted afterwards.
 5. **Notice.** Escalations are marked on the pull request where the owner looks in one
    place, and that pull request does not merge until the owner answers. Accepted RFDs
-   are listed in one place. After the founding period, a wait separates "ready" from
-   merge, so that silence follows notice; its length is open.
+   are listed in one place. From the acceptance of this RFD, a wait separates "ready"
+   from merge, so that silence follows notice; its length is open.
 6. **Kind and gates.** The declared kind is the author's claim; every reviewer checks
    it, and a wrong kind is grounds to object. "Opens a gate" means by effect: anything
    that widens who can enter, authenticate, hold a role or run code, or weakens a
@@ -233,10 +234,9 @@ All for the project owner. The owner is open to suggestion and discussion on the
 - **The other labelled proposals**: recording the end of the founding period, the
   review-comment labels, how chasing is done, and where a veto may be given.
 - **How long is the wait in proposal 5**, and where do escalations and the list of
-  accepted RFDs live? The owner has said he does not know yet.
+  accepted RFDs live? The owner does not know yet: "Harass me about it if I'm holding
+  things up."
 - **Is self-reported session identity enough** until agents have their own identity,
   given "What the process rests on for now"?
-- **Should proposal 5's notice and wait start when this RFD is accepted**, rather than
-  after the founding period?
 - **How a veto takes effect on an RFD already committed.** Proposed until answered: the
   vetoed RFD is undone by a superseding RFD, as for any committed decision.
