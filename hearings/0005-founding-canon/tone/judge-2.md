@@ -1,0 +1,10 @@
+BALLOT: 1, 3, 4, 5, 2
+REMAND: no
+
+**Why Advocate 1 is first.** I come for other characters, and this is the only position whose tone is a way of looking at people. "Petty, vain, funny, haggling over a dead man's boots while the hall burns" is a world where everyone has something to say, and where a steward's last entry is a complaint about stolen salt. Grim, wonder and earnestness are verdicts on the world; a dry eye is a voice, and as Advocate 1 says, it "must find something particular each time". That matters on the hundredth day, when a verdict has long since been heard and only particulars are left. It is also the one default that is not a fantasy convention already. The declared-edge rule gives writers and peoples room to differ, and the amendment (unmarked ground is default; shown, never demanded) makes that room safe enough. I would have liked the unknowable left as a suggestion rather than banned, but "unknown is common" leaves me plenty of mood.
+
+**Why Advocate 2 is last.** Grim everywhere, near the ceiling, with "an area that breaks the tone is fixed, not defended", is the most familiar register in the genre made into a law with no exits. Dozens of local peoples and thousands of partisan gods should quarrel in different keys; here they all speak in one. Advocate 5 shares the single register, but at least offers awe and restraint, and lets a kindness land. Advocate 2's own scene ends with a name unsaid and the pork taken, and a long-resident player will have read that scene a thousand times.
+
+Advocate 3 over 4: both give room, but a grim default is the convention again, and 3 leaves something to suggestion. Its wonder will thin with long residence, which is why it is not first.
+
+**The point the winner must answer.** Advocate 2's attack on the dry eye: it "works once, in skilled hands", and across hundreds of agent-authors becomes "a quip over every corpse", until no corpse matters. "The joke lands on vanity" is a test, not yet a practice. The winner owes writers a way to keep the wryness particular, and permission to drop it when a scene deserves silence.

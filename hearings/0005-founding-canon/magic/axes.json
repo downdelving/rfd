@@ -1,0 +1,42 @@
+{
+  "topic": "Magic: where it comes from, how common it is, whether it follows laws, and what it costs",
+  "axes": [
+    {
+      "name": "source",
+      "question": "Where does magic come from?",
+      "values": {
+        "gift": "It is inborn. Some people have it and most do not, and no amount of study gives it to someone born without it.",
+        "craft": "It is a learned craft. Anyone with the patience, teaching and materials can work it, as anyone can learn smithing.",
+        "lent": "No mortal has magic of their own. All of it is lent by something else (the dead, the kept, older powers), on that lender's terms.",
+        "world": "It lies in the world: in places, materials and made things. Mortals do not produce magic; they find it, carry it and use it up."
+      }
+    },
+    {
+      "name": "prevalence",
+      "question": "How common is magic in ordinary life?",
+      "values": {
+        "everyday": "Everyday. Villages have a charm-wife, cities light their streets with it, and nobody is surprised to see it.",
+        "rare": "Rare and remarked upon. Most people see real magic a few times in their lives and tell the story afterwards.",
+        "hidden": "Hidden. Most people never knowingly see it; those who work it do so quietly, and many doubt it exists."
+      }
+    },
+    {
+      "name": "law",
+      "question": "Does magic follow laws?",
+      "values": {
+        "strict": "Strictly. Its laws are known, written down and taught, and a working done correctly does the same thing every time.",
+        "obscure": "It has laws, but they are poorly understood. Practitioners disagree, traditions contradict each other, and surprises are real.",
+        "wild": "No reliable laws. The same working can come out differently each time, and skill is closer to seamanship than to arithmetic."
+      }
+    },
+    {
+      "name": "cost",
+      "question": "What does magic cost?",
+      "values": {
+        "effort": "Effort and time, like any skilled work. It tires the worker and no more.",
+        "self": "The worker pays in themselves: health, years, memory or something else they cannot easily get back.",
+        "others": "Something or someone else pays: the working takes from the place, the materials, or other living things."
+      }
+    }
+  ]
+}

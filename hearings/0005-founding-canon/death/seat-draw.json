@@ -1,0 +1,32 @@
+[
+  {
+    "after": "return",
+    "undoing": "service",
+    "restless": "rare",
+    "defeat": "law"
+  },
+  {
+    "after": "ending",
+    "undoing": "never",
+    "restless": "rare",
+    "defeat": "final"
+  },
+  {
+    "after": "lingering",
+    "undoing": "narrow",
+    "restless": "common",
+    "defeat": "law"
+  },
+  {
+    "after": "place",
+    "undoing": "never",
+    "restless": "common",
+    "defeat": "struck-down"
+  },
+  {
+    "after": "unknown",
+    "undoing": "narrow",
+    "restless": "none",
+    "defeat": "final"
+  }
+]

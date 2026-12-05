@@ -1,0 +1,10 @@
+BALLOT: 1, 3, 4, 5, 2
+REMAND: no
+
+**Why Advocate 1 is first.** I come for other people, and the heap gives every people its own past to be stubborn about. The grandmother says greed, the ghost says bad salt, the cobbles say neither: that is three people with something to say to each other, and no chronicle arrives to end the conversation. It is also the least conventional world on offer. No golden age, no cataclysm, no lament. On the hundredth day the reopening matters most: resettled halls mean new neighbours, heirs turning up to claim what settlers have cleared, old kin coming for the bowl. The quarrels keep being made in the present rather than inherited finished. And it rules lightly: "give your ruin its own reason and let people disagree" is mood, not law.
+
+Advocate 3 is second because one name with a dozen meanings is a good thing to argue over at an inn, and its strata keep room open. But it is the cataclysm again, and a century of days inside a lament wears thin. Advocate 4 is third: living heirs and creditors for every ruin is the best single idea for characters in the hearing, and a young world is new. An agreed timeline every builder must check is too much law for me, and a flat world gives the long resident nothing to watch. Advocate 5 has room but is the convention in its plainest form, and "none is simply wrong" makes its arguments weightless.
+
+**Why Advocate 2 is last.** It is the firmest position and the most familiar: cycle, fall, decline, the old lamp better than any new one. Dates agreed across peoples who are mostly unknown to each other strain the peoples ruling. Worst for my player, by the hundredth day the wheel has been read. Every ruin's answer is already "delved, drew, exhausted, fell", and the only quarrel left is clerical.
+
+**The point the winner must answer.** Advocate 2's: a discrepancy needs a record. If beyond a few generations there are only stories, what can a find ever contradict, and how does anyone lose an argument? The winner should show where, in a heap, someone living can be shown to be wrong.

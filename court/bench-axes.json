@@ -1,0 +1,42 @@
+{
+  "topic": "The standing bench: what each judge wants from a game. Judges hold no view on any topic before hearing it argued.",
+  "axes": [
+    {
+      "name": "pleasure",
+      "question": "What does this judge come to a game for?",
+      "values": {
+        "combat": "Danger, fighting, loot and getting stronger. Wants risk that is fair and reward that is earned.",
+        "mystery": "Finding things out. Wants secrets with real answers and clues that play fair.",
+        "building": "Making places, peoples and stories for others to use. Wants material that is easy to build from and hard to break.",
+        "company": "Other characters. Wants cultures, loyalties and quarrels that give people something to say to each other.",
+        "wandering": "Seeing what is over the next hill. Wants variety, strangeness and regions that do not repeat each other.",
+        "story": "Being part of a tale that matters. Wants choices with consequences and an arc that goes somewhere.",
+        "mastery": "Getting good at the world. Wants systems deep enough to learn, where understanding pays better than luck."
+      }
+    },
+    {
+      "name": "expectation",
+      "question": "How does this judge feel about the conventions of D&D-like fantasy?",
+      "values": {
+        "traditional": "Loves the conventions and wants them honoured. A departure has to earn its place.",
+        "restless": "Is bored by the conventions and wants to be shown something new. A convention has to earn its place."
+      }
+    },
+    {
+      "name": "horizon",
+      "question": "Whose experience does this judge speak for?",
+      "values": {
+        "newcomer": "The first hour: someone who has just arrived and knows nothing.",
+        "resident": "The hundredth day: someone who has lived here a long time and has seen most of it."
+      }
+    },
+    {
+      "name": "rules",
+      "question": "How firm does this judge want the world's rules to be?",
+      "values": {
+        "firm": "Wants clear laws that can be relied on and reasoned from, even where they cost some freedom.",
+        "loose": "Wants room. Prefers mood and suggestion to law, even where that costs some consistency."
+      }
+    }
+  ]
+}

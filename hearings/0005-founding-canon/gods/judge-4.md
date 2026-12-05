@@ -1,0 +1,10 @@
+BALLOT: 1, 3, 2, 4, 5
+REMAND: no
+
+**Why Advocate 1 is first.** My player wants a cleric who is a cleric, a pantheon a newcomer can learn in the first hour, and a law they can reason from. Advocate 1 gives all three. Six gods every child can name is the convention honoured, and the collective-mind origin earns its departure from it. The amended rule is the firmest law on offer that still keeps the gods as persons: a god acts only through living members, in proportion to how many are gathered, and alone you carry one member's worth. A player can plan around that. Healing is cheap in the hall, dear on the road and nearly gone in the deep, so the descent is a fair, legible escalation of danger. A party of your own people is mechanically stronger than a lone delver. Dying unwitnessed costs something real. Risk is priced and reward is earned.
+
+Advocate 3 is second because its law is even firmer (rite, carrier, cost) and rationing power like lamp oil is good dungeon play. But one will-less reservoir throws out the pantheon without paying enough for it. Advocate 2 keeps partisan gods and working clerics, but thousands of uncounted gods give a newcomer nothing to learn and no law of scale to reason from.
+
+**Why Advocate 5 is last.** It removes divine magic, makes healing mere medicine, makes death final, and offers countless gods who never act. A newcomer gets no pantheon and no power, and the one promised danger is, by the amendment, only ever unexplained aftermath: nothing to fight, nothing to earn. Advocate 4 is the same game with five learnable names and resurrection left intact as mechanics, so it sits just above.
+
+**The point the winner must answer.** Advocate 4's: "Open miracles turn every writer's flourish into binding fact." A tongue that blackens for perjury in one writer's market binds every later trial, oath and lie. A world of frequent, open miracles written by many hands needs a stated, closed list of what the gods can and cannot do, or the firm law that puts this position first dissolves into contradiction. The proportionality rule is a start, not the whole of it.

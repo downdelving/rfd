@@ -1,0 +1,43 @@
+{
+  "topic": "Moral structure: whether good and evil are facts of the cosmos or judgments people make, and what follows",
+  "axes": [
+    {
+      "name": "ground",
+      "question": "What are good and evil?",
+      "values": {
+        "cosmic": "Facts of the cosmos. Good and evil are real, they are older than any people's opinion, and a person or an act is on one side or the other whatever anyone thinks.",
+        "law": "The world enforces something, but it is not goodness. Oaths, debts or balance are real and binding, and the world is indifferent to kindness and cruelty as such.",
+        "judgment": "Judgments that people make. The world keeps no score; right and wrong are argued, inherited and fought over, and no fact outside people settles them."
+      }
+    },
+    {
+      "name": "detection",
+      "question": "Can a person's moral standing be detected?",
+      "values": {
+        "detectable": "Yes. By some art, sign or power it can be reliably known where a person or an act stands.",
+        "hidden": "No. Nothing reads a heart or weighs an act; standing is known only by evidence, testimony and argument."
+      }
+    },
+    {
+      "name": "judged",
+      "question": "Are the dead judged?",
+      "values": {
+        "judged": "Yes. How a person lived changes what becomes of them on the road to the Lowward or within it.",
+        "unjudged": "No. The road and the country are the same for everyone, whatever they did in life."
+      }
+    },
+    {
+      "name": "villainy",
+      "question": "Is anything simply evil?",
+      "values": {
+        "monsters": "Yes. There are creatures and powers (not peoples) that are evil by nature, and they can be fought without guilt.",
+        "reasons": "No. Every enemy with a mind has reasons, and none is beyond understanding, even where it must still be fought.",
+        "taint": "Evil is something that happens to people and places: a corruption that can be caught, carried, resisted and sometimes cured."
+      }
+    }
+  ],
+  "forbid": [
+    {"ground": "judgment", "detection": "detectable"},
+    {"ground": "judgment", "judged": "judged"}
+  ]
+}

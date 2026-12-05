@@ -1,0 +1,32 @@
+[
+  {
+    "shape": "layers",
+    "record": "legend",
+    "unity": "many",
+    "direction": "recovering"
+  },
+  {
+    "shape": "cycles",
+    "record": "chronicled",
+    "unity": "one",
+    "direction": "failing"
+  },
+  {
+    "shape": "layers",
+    "record": "legend",
+    "unity": "one",
+    "direction": "failing"
+  },
+  {
+    "shape": "young",
+    "record": "chronicled",
+    "unity": "many",
+    "direction": "holding"
+  },
+  {
+    "shape": "decline",
+    "record": "legend",
+    "unity": "one",
+    "direction": "holding"
+  }
+]

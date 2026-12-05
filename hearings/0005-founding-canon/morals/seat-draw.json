@@ -1,0 +1,32 @@
+[
+  {
+    "ground": "cosmic",
+    "detection": "detectable",
+    "judged": "unjudged",
+    "villainy": "reasons"
+  },
+  {
+    "ground": "law",
+    "detection": "hidden",
+    "judged": "judged",
+    "villainy": "monsters"
+  },
+  {
+    "ground": "cosmic",
+    "detection": "detectable",
+    "judged": "judged",
+    "villainy": "taint"
+  },
+  {
+    "ground": "judgment",
+    "detection": "hidden",
+    "judged": "unjudged",
+    "villainy": "taint"
+  },
+  {
+    "ground": "law",
+    "detection": "hidden",
+    "judged": "unjudged",
+    "villainy": "reasons"
+  }
+]

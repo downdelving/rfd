@@ -1,0 +1,10 @@
+BALLOT: 4, 3, 2, 1, 5
+REMAND: no
+
+**Why Advocate 4 first.** I come to find things out, I love the familiar furniture, and I speak for the newcomer in the first hour. Advocate 4 is the only position a newcomer understands at once: magic is a trade, wizards learned it from someone, casting tires you. That is the convention honoured, and it costs the first hour nothing to learn. And it still leaves a great deal to find out. Laws "held only in pieces" mean every rite found in a ruin is a small secret, and every school's account is a partial answer. The ring scene is a fair clue: the notches match the tally-marks on the lintel, and the player sees it as plainly as the dwarf does. It also leaves room. Nothing is a lookup table, and mood and rumour can do the work that law does in Advocate 1. The cost is light, but it never makes a found thing feel cruel to pick up.
+
+Advocate 3 is close second. Drained halls are the best clue engine heard here. But hidden magic that "most people doubt exists" while player wizards cast all day is a departure that confuses a newcomer and has not earned its place.
+
+**Why Advocate 5 last.** Every wizard is a client of a voiced lender, which is the furthest departure from the familiar wizard, and the heaviest thing to explain in a first hour. A lender who speaks in a ruin is also a witness, and a witness is a short way to an answer the player did not find for himself. The bench asked that the restless dead not end mysteries. "A lender bargains; it does not testify" is a promise. The structure does not secure it.
+
+**The point the winner must answer.** Advocate 1, ranked fourth, says that "contradictory rules, each with a record of working" will, with a hundred authors, license every contradiction in advance. A clue has to have explanations its author can defend. If Advocate 4 wins, later canon must say what is actually true beneath the schools' disagreements. That truth may never be told in play, but it must be fixed, so that "the Ashfold school calls it answering" is a partial view of something real and not a shrug.

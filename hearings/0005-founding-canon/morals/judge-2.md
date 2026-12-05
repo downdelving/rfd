@@ -1,0 +1,10 @@
+BALLOT: 4, 5, 2, 3, 1
+REMAND: no
+
+**Why 4 is first.** I come for other people, and on the hundredth day what is left of a world is its arguments. Advocate 4 is the only position under which the hill-and-mountain quarrel is still a quarrel after a year of play: two sincere peoples, partisan gods who prove love and not right, and reputation that can be "built, forged, ruined and doubted". That is something to say to each other, indefinitely. The amended corruption, caught by exposure and showing physical signs but never guilt, gives the world its dread as mood and symptom, and leaves the blame to be argued. It is the least law and the most room. Its weakness is that a hoard-sickness is familiar furniture; it earns its place only because nobody can read it as a verdict.
+
+Advocate 5 is close behind: oaths spoken aloud make cultures of careful swearers, which I like, but it is firmer law than I want, and "nothing with a mind is simply evil" is an absolute. Advocate 2 generates cultures from an unjust road, then spends that on the Reft, a guilt-free monster by another name. Advocate 3 is detect-evil with a made-or-caught dial.
+
+**Why 1 is last.** Trueweight is the alignment system I am bored of, made scarce. Its own scene ends the oldest resentment in the setting with two readings. Scarcity does not help the long-term resident: by the hundredth day the courts have hung the bob over everything worth arguing about, and every later writer must agree with the cosmic verdict on every act. It closes the most room and silences the most conversation.
+
+**What the winner must answer.** Advocates 2 and 5 both say it: the death ruling bars the road "for want of settled debts", so somebody keeps the books, and it is the world. A position claiming "no ledger" must say what makes a debt real enough to hold the dead, who can settle it, and why that is not a quiet fact about right and wrong. Advocate 1's companion point also stands: if nothing is ever a fact, can a clue about an old grievance have an explanation its author can defend?

@@ -1,0 +1,44 @@
+{
+  "topic": "The shape of history: its overall shape, how well it is known, whether one event stands behind everything, and where things are heading",
+  "axes": [
+    {
+      "name": "shape",
+      "question": "What is the overall shape of the past?",
+      "values": {
+        "decline": "A greater age lies behind. The present lives among the works of people who could do what nobody now can.",
+        "young": "The world is young. Most things are being done for the first time, memory reaches back nearly to the beginning, and ruins are few and recent.",
+        "cycles": "Ages rise and fall, again and again. This age is one turn of a wheel that has turned many times, and the pattern is known.",
+        "layers": "No pattern. Many pasts lie piled on one another, some better than now and some worse, and no age was golden."
+      }
+    },
+    {
+      "name": "record",
+      "question": "How well is the past known?",
+      "values": {
+        "chronicled": "Well. There are long written chronicles, agreed dates and scholars of history; the deep past is studied, not guessed.",
+        "legend": "Poorly. Beyond a few generations there are only stories, and the stories of different peoples disagree."
+      }
+    },
+    {
+      "name": "unity",
+      "question": "Does one great event stand behind the present?",
+      "values": {
+        "one": "Yes. One event, known everywhere by one name, divides the past from the present, and most ruins trace back to it.",
+        "many": "No. Each fallen place fell for its own reasons in its own time, and no single event explains the ruins."
+      }
+    },
+    {
+      "name": "direction",
+      "question": "Which way are things heading now?",
+      "values": {
+        "recovering": "Upward. This is an age of recovery and reopening: roads mended, halls resettled, frontiers pushed out.",
+        "holding": "Nowhere in particular. The world is neither mending nor failing; places rise and fall and the whole stays much the same.",
+        "failing": "Downward. Things are running down, a little more is lost each generation, and people know it."
+      }
+    }
+  ],
+  "forbid": [
+    {"shape": "young", "record": "legend"},
+    {"shape": "young", "direction": "failing"}
+  ]
+}

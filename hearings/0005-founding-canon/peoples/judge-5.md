@@ -1,0 +1,10 @@
+BALLOT: 1, 3, 2, 5, 4
+REMAND: no
+
+First choice: Advocate 1. I come to a game to see what lies over the next hill, and on the hundredth day I want that hill to still hold something I have not met. Position 1 builds that into the foundations: dozens of peoples, one for each marsh, salt flat or drowned forest, "no one alive has met them all", and each living on its own ground. Regions cannot repeat one another when each people is a product of its place. A long-lived player is always one valley from a stranger. It also keeps the furniture I love: hill and mountain dwarves, hearth-gods, a hungry thing scraping at the stair door that you may simply fight. The reasons for the resentments are left as mood ("what the hills made", "what the deep made"), not as statute, and that leaves writers room. Fighting a predator people on sight is an old, honoured convention, and this position earns it with a cause in the world.
+
+Second is Advocate 3, which shares the many strange peoples (the salt-marsh folk who bury by sinking) but mixes them in ordinary shared towns, so the strangeness is diluted. It also withholds the classic monster people.
+
+Last is Advocate 4. Humans fill most of the world and the other peoples are few and keep to their halls. For someone who has seen most of it, that is the sparsest and most repeating map on offer: mostly human rooms, with a dwarf hall and an elf wood for variety. It also admits the rarity strains against a tavern full of player dwarves. Advocate 5 sits just above it, with a familiar handful of peoples and inborn minds that harden into rules.
+
+The point from a low-ranked position the winner should answer: Advocate 4's observation that the bench has already warned of shapelessness, with thousands of local gods needing anchors. Dozens of local peoples compound that. The winner should say which few peoples a newcomer, and a hundredth-day veteran, can both name and lean on, so that strangeness has a familiar horizon against which to be strange. The winner should also answer Advocate 2's point that shaping by ground sits badly with a character who spends a whole career away from home.
