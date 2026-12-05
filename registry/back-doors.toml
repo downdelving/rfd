@@ -18,9 +18,20 @@ removal = { type = "manual", done = false }
 id = "interaction-limit-renewal"
 kind = "process"
 what = "Outside contribution is blocked by a GitHub interaction limit, which is renewed by hand."
-why = "The limit expires after six months and cannot be made permanent, so it has to be renewed manually until the project is ready for outside contributors. The current limit expires on 2027-06-04."
+why = "The limit expires after six months and cannot be made permanent, so it has to be renewed manually until the project is ready for outside contributors. The limit on `rfd` expires on 2027-06-04; the limits on `server` and `world`, set when those repositories were created on 2026-12-05, expire on 2027-06-05."
 added_by = "bootstrap plan"
 added = "2026-12-04"
 review_by = "2027-03-04"
 removal = { type = "manual", done = false }
 # Remove when gate 1 opens or a permanent mechanism replaces the limit.
+
+[[door]]
+id = "milestone-socket-door"
+kind = "tool"
+what = "The first milestone's door in `downdelving/server`: MCP with two tools, `look` and `go`, with no authentication, over a Unix-domain socket that only its owner can read or write, in a directory only its owner can enter (RFD 0006, P30). Any process running as the user who owns the socket, and the superuser, can reach it. Every use is appended to a use log."
+why = "RFD 0008 has decided no authentication yet, and the milestone needs one way for an agent to reach the world. Two conditions of design section 9 are not yet met: no build fails on an unregistered door (a reviewer runs `doors` and compares by hand), and the door is the only listener. The project owner allowed it on these terms on 2026-12-05 (docs/2026-12-04-owner-record.md, \"Two answers on RFD 0006\")."
+added_by = "RFD 0006, P30"
+added = "2026-12-05"
+review_by = "2027-03-05"
+removal = { type = "manual", done = false }
+# Remove, with the door itself, when an authenticated front door exists (RFDs 0008 and 0012).
