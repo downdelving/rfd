@@ -1,7 +1,7 @@
 +++
 number = 16
 title = "The court: hearings on questions of taste"
-state = "discussion"
+state = "accepted"
 kind = "process"
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-court-process-author" },
