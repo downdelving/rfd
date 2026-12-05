@@ -7,6 +7,12 @@ authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-05-identity-gates-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-05"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-05-identity-gates-generalist" }
 +++
 
 # Identity and the gates
