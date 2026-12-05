@@ -1,0 +1,47 @@
+{
+  "topic": "The gods of the world: whether they exist, by what mechanism, and whether they intervene",
+  "axes": [
+    {
+      "name": "origin",
+      "question": "By what mechanism do the gods exist?",
+      "values": {
+        "creators": "The gods came before the world and made it. They do not depend on mortals for their existence.",
+        "belief": "The gods are created by mortal belief and worship. Without believers a god fades.",
+        "people-mind": "Each god is a kind of cosmic consciousness of a people: the shared mind of a race or nation, greater than its members and made of them.",
+        "ancestors": "The gods are ascended mortals: ancestors and heroes who became more than mortal.",
+        "unproven": "Nothing in the world settles whether the gods exist. Religion is real and powerful; the gods themselves cannot be shown, and the world works the same whether they are there or not."
+      }
+    },
+    {
+      "name": "action",
+      "question": "Do the gods intervene in the world?",
+      "values": {
+        "open": "They act openly and often. Miracles, omens and divine wrath are part of ordinary life.",
+        "bounded": "They act, but rarely and under limits: by rule, at a cost, or only through chosen mortals.",
+        "silent": "They never act directly. Whatever is done in a god's name is done by mortals."
+      }
+    },
+    {
+      "name": "number",
+      "question": "How many gods are there, and how widely is each one known?",
+      "values": {
+        "one": "One god or one divine power, however differently the peoples name or understand it.",
+        "pantheon": "A single small pantheon of great gods, known across the whole world.",
+        "countless": "Countless gods, most of them local: a god of this river, this clan, this trade."
+      }
+    },
+    {
+      "name": "regard",
+      "question": "How do the gods regard mortals?",
+      "values": {
+        "caring": "They care about mortals and take sides in mortal affairs, for good or ill.",
+        "indifferent": "They are indifferent. Mortals may honour them, but the gods owe and promise nothing.",
+        "alien": "Their purposes are their own and cannot be understood in mortal terms; their attention is as dangerous as it is useful."
+      }
+    }
+  ],
+  "forbid": [
+    {"origin": "unproven", "action": "open"},
+    {"origin": "unproven", "action": "bounded"}
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "tone": "wry",
+    "variance": "regional",
+    "horror": "absent",
+    "level": "plain"
+  },
+  {
+    "tone": "grim",
+    "variance": "uniform",
+    "horror": "edges",
+    "level": "plain"
+  },
+  {
+    "tone": "wonder",
+    "variance": "regional",
+    "horror": "edges",
+    "level": "restrained"
+  },
+  {
+    "tone": "grim",
+    "variance": "regional",
+    "horror": "absent",
+    "level": "restrained"
+  },
+  {
+    "tone": "earnest",
+    "variance": "uniform",
+    "horror": "central",
+    "level": "restrained"
+  }
+]

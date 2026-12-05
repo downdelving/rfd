@@ -1,0 +1,32 @@
+[
+  {
+    "origin": "people-mind",
+    "action": "open",
+    "number": "pantheon",
+    "regard": "caring"
+  },
+  {
+    "origin": "ancestors",
+    "action": "bounded",
+    "number": "countless",
+    "regard": "caring"
+  },
+  {
+    "origin": "belief",
+    "action": "bounded",
+    "number": "one",
+    "regard": "indifferent"
+  },
+  {
+    "origin": "unproven",
+    "action": "silent",
+    "number": "pantheon",
+    "regard": "indifferent"
+  },
+  {
+    "origin": "creators",
+    "action": "silent",
+    "number": "countless",
+    "regard": "alien"
+  }
+]

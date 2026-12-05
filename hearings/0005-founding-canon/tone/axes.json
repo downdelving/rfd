@@ -1,0 +1,40 @@
+{
+  "topic": "Tone and cosmic horror: the world's usual tone, how far it may vary, how much cosmic horror there is, and where the world usually sits beneath the R ceiling",
+  "axes": [
+    {
+      "name": "tone",
+      "question": "What is the world's usual tone?",
+      "values": {
+        "grim": "Grim. Life is hard and unforgiving, victories cost more than they should, and the world does not reward the deserving.",
+        "earnest": "Earnest adventure. The world is dangerous but courage, loyalty and cleverness count for something, and things can be made better.",
+        "wry": "Wry. Real stakes seen with a dry eye: people are absurd, petty and funny even in terrible places, and the telling knows it.",
+        "wonder": "Wonder. The world is strange, generous and surprising; darkness exists, but the first response it asks for is curiosity."
+      }
+    },
+    {
+      "name": "variance",
+      "question": "How far may tone vary between areas and storylines?",
+      "values": {
+        "uniform": "Very little. The whole world keeps one tone, and an area that breaks it is a mistake to be fixed.",
+        "regional": "Widely. Each area sets its own tone and says so plainly at its edges; the world's usual tone is only a default."
+      }
+    },
+    {
+      "name": "horror",
+      "question": "How much cosmic horror is there, and how much does it shape the whole?",
+      "values": {
+        "central": "It is the truth underneath. Things beyond mortal understanding underlie the world, knowing more is dangerous, and the comfortable surface rests on that.",
+        "edges": "It exists at the edges. In the deepest and farthest places there are things beyond understanding, but they are not the truth of the whole and most lives never touch them.",
+        "absent": "There is none. Nothing in the world is beyond mortal understanding; every horror is of mortal scale and has a cause that can be learned."
+      }
+    },
+    {
+      "name": "level",
+      "question": "Where does the world usually sit beneath the R ceiling?",
+      "values": {
+        "restrained": "Well below it. Violence and cruelty are usually implied or briefly told; anything at the ceiling is a rare, signposted exception that can be walked around.",
+        "plain": "Close to it. Violence, cruelty and their consequences are shown plainly as a matter of course; that plainness is part of what makes the world feel real."
+      }
+    }
+  ]
+}

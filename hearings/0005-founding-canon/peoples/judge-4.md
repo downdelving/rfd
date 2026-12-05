@@ -1,0 +1,10 @@
+BALLOT: 2, 5, 1, 4, 3
+REMAND: no
+
+**Why 2 is first.** I speak for the player in their first hour who came to fight, find things and get stronger. Advocate 2 gives that player three things nobody else gives together. First, a familiar handful of peoples "known to all": the newcomer already knows what a dwarf is and can pick one in a minute. Second, mixed towns, so the first tavern holds every people without the fiction having to excuse it. Third, a law I can reason from: predator peoples are never playable, carry no mark of evil, and may be fought on sight. A gnawer in a tunnel is a fair fight with no briefing, and retreat costs nothing. The conventions are honoured, and the one departure (shaping by ground, dead and gods) earns its place by tying the peoples to the rulings already made.
+
+**The rest.** Advocate 5 keeps the familiar handful and the mixed town, but its enemy is a sick neighbour, and every routine skirmish asks whether I should have sought a cure. That is a murkier rule than "it hunts you". Advocate 1 has the cleanest enemy, but dozens of local peoples nobody has met is a hard first hour, and peoples who "come undone" away from home sits badly with a game about going out. Advocate 4 is readable and conventional, but its rarity is contradicted by the first room, and it has no standing enemy.
+
+**Why 3 is last.** "Steel needs a reason a character can state" makes every fight a dispute, and dozens of strange local peoples with identical minds gives a newcomer nothing to hold. Its enemies are borrowed from other rulings, and the corruption ruling has not yet said whether ordinary fighting exposes me. It is the worst game for my kind of player on both counts: least to fight, most to learn before starting.
+
+**The point the winner must answer.** Advocate 3's: a world with predators has "two kinds of people, those with histories and those with appetites, and the second kind is where a writer stops digging." If ground made the predators and ground can unmake them, canon must say plainly how a newcomer tells a predator from a people, and what a player's deed could ever change about one.

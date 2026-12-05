@@ -1,0 +1,32 @@
+[
+  {
+    "source": "world",
+    "prevalence": "rare",
+    "law": "strict",
+    "cost": "others"
+  },
+  {
+    "source": "gift",
+    "prevalence": "everyday",
+    "law": "wild",
+    "cost": "effort"
+  },
+  {
+    "source": "craft",
+    "prevalence": "hidden",
+    "law": "wild",
+    "cost": "others"
+  },
+  {
+    "source": "craft",
+    "prevalence": "rare",
+    "law": "obscure",
+    "cost": "effort"
+  },
+  {
+    "source": "lent",
+    "prevalence": "hidden",
+    "law": "obscure",
+    "cost": "self"
+  }
+]

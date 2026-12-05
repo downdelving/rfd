@@ -1,0 +1,32 @@
+[
+  {
+    "pleasure": "mystery",
+    "expectation": "traditional",
+    "horizon": "newcomer",
+    "rules": "loose"
+  },
+  {
+    "pleasure": "company",
+    "expectation": "restless",
+    "horizon": "resident",
+    "rules": "loose"
+  },
+  {
+    "pleasure": "building",
+    "expectation": "restless",
+    "horizon": "resident",
+    "rules": "firm"
+  },
+  {
+    "pleasure": "combat",
+    "expectation": "traditional",
+    "horizon": "newcomer",
+    "rules": "firm"
+  },
+  {
+    "pleasure": "wandering",
+    "expectation": "traditional",
+    "horizon": "resident",
+    "rules": "loose"
+  }
+]

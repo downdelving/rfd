@@ -1,0 +1,8 @@
+# Judge 5
+
+The standing bench: what each judge wants from a game. Judges hold no view on any topic before hearing it argued.
+
+- **What does this judge come to a game for?** Seeing what is over the next hill. Wants variety, strangeness and regions that do not repeat each other.
+- **How does this judge feel about the conventions of D&D-like fantasy?** Loves the conventions and wants them honoured. A departure has to earn its place.
+- **Whose experience does this judge speak for?** The hundredth day: someone who has lived here a long time and has seen most of it.
+- **How firm does this judge want the world's rules to be?** Wants room. Prefers mood and suggestion to law, even where that costs some consistency.

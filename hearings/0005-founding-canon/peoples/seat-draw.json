@@ -1,0 +1,32 @@
+[
+  {
+    "difference": "shaped",
+    "enmity": "born",
+    "number": "many",
+    "mixing": "apart"
+  },
+  {
+    "difference": "shaped",
+    "enmity": "born",
+    "number": "few",
+    "mixing": "mixed"
+  },
+  {
+    "difference": "cultural",
+    "enmity": "history",
+    "number": "many",
+    "mixing": "mixed"
+  },
+  {
+    "difference": "cultural",
+    "enmity": "history",
+    "number": "human",
+    "mixing": "apart"
+  },
+  {
+    "difference": "innate",
+    "enmity": "stricken",
+    "number": "few",
+    "mixing": "mixed"
+  }
+]

@@ -1,0 +1,10 @@
+BALLOT: 1, 4, 3, 2, 5
+REMAND: no
+
+**Why Advocate 1 is first.** My player comes to fight, to risk something and to get stronger, and wants to know the rules before the first swing. Advocate 1 gives one law a newcomer can learn in a sentence: fall while remembered and you wake at a hearth by dawn, your gear lies where you fell, and each fall thins what holds you. That is the corpse run every MUD player already knows, made true in the fiction and true for the blacksmith too. The blow really kills, so danger is not faked; the loss is concrete (my lamp and pick are three days away in the dark); and final death is reachable by a path I can count and reason about. Raising at a price honours the convention. Nobody has to referee whether a death was "earned" or a warning was "fair".
+
+Advocate 4 is a close second: common restless dead are exactly the foes I want, and the announced threshold is a clear law. But ordinary defeat depends on captors and rescuers who may not exist in an empty kingdom, and death that is only ever opt-in takes some of the edge off the fight.
+
+**Why Advocate 5 is last.** It asks most and gives my player least. Death is permanent at "signalled thresholds", which rests on a builder's judgment rather than a law; the one door back cannot be paid by the fallen, so the friendless newcomer has none; and it bans every ghost and walking corpse from a ruined dwarf kingdom. That departure from the conventions is not earned by "read the barred doors", which every other position also allows. Advocate 2 shares the permadeath problem but at least keeps hauntings.
+
+**The point the winner must answer** comes from Advocate 3: the solitary delver. A law that needs a hearth and people who hold your name says nothing clear about the character who arrived an hour ago and whom nobody yet remembers. Who holds the newcomer on the first fall, how many falls does a stranger get, and how can a player see the count? If that is not stated as plainly as the rest of the law, the first hour is the one hour the law does not cover.

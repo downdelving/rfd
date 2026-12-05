@@ -1,0 +1,10 @@
+BALLOT: 5, 3, 1, 4, 2
+REMAND: no
+
+**Why 5 is first.** I come to fight, take risks and get stronger, and I want the risk fair and the reward earned. Advocate 5 is the only position that makes this the tone itself: "courage, loyalty and cleverness make things better." A door held or a trap seen through changes what happens next. That is the adventure the conventions promise, and it is honoured, not apologised for. It is also the clearest law on offer. One register everywhere means the newcomer learns the world's terms in the first hour and can rely on them in the hundredth, with no posts to read and no reliance on every later writer remembering one. Content well below R with announced, avoidable exceptions means the first hour is not a charnel hall. The deep carries "escalating, announced warnings", which is exactly what fair risk looks like. Its cosmic dark is a departure, but it earns its place: it gives the deepest delve something worse than a bigger monster.
+
+Advocate 3 is second: fail-safe posting is a real law, and a generous world rewards opening doors. But its tone varies widely, and its telling of combat is thin.
+
+**Why 2 is last.** "The world does not reward the deserving", "quest rewards come out uneven", "allies may fail you", and no exit anywhere. That is risk without earned reward, stated as law, near the ceiling, for someone who arrived ten minutes ago. Advocate 4 shares the "unrewarding" default but at least sits low and lets a town be bright. Advocate 1 sits above both because a dungeon that is "a case that can be closed" pays effort back, though its near-R default ambushes the newcomer.
+
+**The point the winner must answer.** Advocate 1's: the frontier ruling sends players deepest, and there "the reward for going furthest is an answer nobody may write." If restraint is always the wise move at the bottom, the boldest delve pays worst. The winner must say what a player who does pry the bricks loose actually earns, stated in advance like any other price, so that the unknowable is a danger with stakes and not a locked door with a sermon on it.

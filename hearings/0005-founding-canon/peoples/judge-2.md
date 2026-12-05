@@ -1,0 +1,10 @@
+BALLOT: 3, 5, 1, 4, 2
+REMAND: no
+
+**Why 3 is first.** I come for other characters, and Advocate 3 is the only position where every people I meet is carrying an argument I can join. Its scene is the proof: a stallholder with two peoples' grievances in one grandmother, two versions of the debt-tablets, both partly right, and no stat block needed. Feuds that can be inherited, argued with or ended are things people say to each other. On the hundredth day that matters most: dozens of local, strange peoples (a language with no word for "mine", burial by sinking) mean there is still someone I have not met, and a quarrel I settled last season can have changed the town. It is also the loosest position. It fixes almost nothing but "enmity has a beginning", and leaves the rest to mood and accretion.
+
+Advocate 5 is second because its enemy speaks trade-speech and its towns are mixed; the goblin under the lintel is a conversation. But a "familiar handful" with inborn tempers is the convention I am tired of, asked to earn its place by one good affliction. Advocate 1 shows me something new and then keeps the peoples apart and makes its enemy a pike. Advocate 4 has the right account of difference in a mostly human world I have already seen.
+
+**Why 2 is last.** It is the stock setting with a better footnote: the familiar handful, known to all, plus predators who "cannot be bargained out of hunting". Nothing in it is new by the tenth day, and its enemies are the one kind of creature with nothing to say. Its own best scene, rites that might name the creatures back, is forbidden by its own position, as Advocate 5 showed.
+
+**The point the winner must answer.** Advocate 4's: "nobody finds that remarkable." If a dwarf fostered by elves raises no eyebrow anywhere, and dozens of peoples mix freely, belonging costs nothing and loyalty has nothing to strain against. The winner should show that crossing between peoples is ordinary without being unremarked: that somebody at the hall door still minds, and says so.
