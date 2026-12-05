@@ -27,9 +27,9 @@ reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "202
 
 If accepted, this RFD fixes six things, listed under "The fixed ground" (A1 to A6), and adopts the rest as defaults that a later RFD may replace.
 
-Fixed: one loop in one process owns the world; content and live state are separate; admitted content changes only when `world`'s `main` moves; nothing resets on a global timer; the world process holds no repository credential; and recovery never undoes a permanent record such as a death or a quarantine.
+Fixed: one loop in one process owns the world; content and live state are separate; admitted content changes only when `world`'s `main` moves; nothing resets on a global timer; the world process holds no repository credential; and recovery replays a ledger of permanent records, such as deaths and quarantines, and stays shut where it cannot show the ledger whole.
 
-Defaults, argued under "Proposal" and tagged P1 to P33: the file format, the store, the record types, how RFD 0005 is carried, backups, the scaling order, and a first milestone in which one agent walks between two places through a door only its owner can reach.
+Defaults, argued under "Proposal" and tagged P1 to P33: the file format, the store, the record types, how RFD 0005 is carried, backups, the scaling order, and a first milestone in which one agent walks between two places through a door that only processes of the user who owns its socket can reach.
 
 Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design") and RFDs 0001 to 0005. It needs a generalist review, a dissenter review and the project owner's approval (`registry/ratification.toml`, kind `founding`). No approval is recorded.
 
@@ -45,20 +45,27 @@ The world server core is step 2 in the order of work (design section 10) and wai
 
 Only these six are fixed in the founding sense. Changing one takes a superseding founding RFD.
 
-- **A1. One owner of world state.** One loop in one process applies every change to the world, one command at a time, each entirely or not at all.
+- **A1. One owner of world state.** One loop in one process applies every change to the world, one command at a time.
 - **A2. Content and live state are separate.** Live state names admitted content by identifier and never holds its text. Drafts are the one named exception, and `redact` covers them.
 - **A3. One way in.** Admitted content changes only when `world`'s `main` moves. The world sends changes back only as pull requests.
 - **A4. No global reset.**
 - **A5. No repository credential in the world process.**
-- **A6. Recovery never undoes a permanent record.** Deaths, mortal crossings, account bindings, submissions, quarantines and redactions survive a crash, a restore and a move to another machine. Where the server cannot show that they have, it stays shut.
+- **A6. Recovery never knowingly undoes a permanent record.** Deaths, mortal crossings and their closings, account bindings, submissions, quarantines and their lifting, and redactions are kept in a ledger that is replayed at every start. Where the server cannot show the ledger is whole, it stays shut. The one stated exception is P25's: a quarantine or redaction recorded only locally while the ledger's second copy could not be written is lost if the disk is then lost.
 
-Why these: A1 to A4 are what everything else is built against. A5 and A6 are safeguards, which should not be weakened by an RFD the owner does not see.
+Why these: A1 to A4 are what everything else is built against, and A5 and A6 are safeguards.
 
 ### Everything else is a default
 
-**P1 to P33 are Proposals: defaults** that govern provisionally once this RFD is accepted. An accepted RFD of kind `engine` may replace one by naming the proposal it replaces. That is not supersession, and the two RFDs do not then contradict each other. RFD 0005 does the same with its author's proposals, which a canon RFD may refine. Most are untested: the milestone exercises P1, P5, P7, P8, P11 and P30 only, and the rest should be cheap to change when building them shows they are wrong.
+**P1 to P33 are Proposals: defaults** that govern provisionally once this RFD is accepted. An accepted RFD of kind `engine` may replace one by naming the proposal it replaces. That is not supersession, nor a contradiction between them. RFD 0005 treats its author's proposals the same way. Most are untested: the milestone exercises P1, P5, P7, P8, P11 and P30 only.
 
-Two limits. A replacement that touches A1 to A6 is not a replacement. And anything that by its effect opens a gate or weakens a safeguard is escalated whatever its kind (RFD 0002, proposal 6).
+Four limits.
+
+- A replacement that touches A1 to A6 is not a replacement.
+- Anything that by its effect opens a gate or weakens a safeguard is escalated whatever its kind (RFD 0002, proposal 6).
+- A default that records the project owner's answer to a question, O2, O4 and O5 here and any later one, changes only with him.
+- A replacement shows that each fixed rule of RFD 0005 it touches (section 5) still holds. Weakening one is escalated.
+
+A replacing RFD names the proposal in its Decision. This text is frozen once accepted, so a registry of what has been replaced is asked of a `process` RFD.
 
 An `engine` RFD does not need the owner's approval, so this rule lets later sessions change these defaults without him. He can still veto. That reduces his oversight of text he is asked to approve here, so it is escalated and put to him (O7).
 
@@ -68,13 +75,13 @@ An `engine` RFD does not need the owner's approval, so this rule lets later sess
 
 **Settled:** own server, admitted content in git, live state in a database (design section 4, approach B). Rust; three repositories `rfd`, `world`, `server` (section 5, accepted calls). "The server does not care what kind of agent connects" (section 5).
 
-**P1. The loop.** The server is a single binary. One task, the world loop, owns all world state and takes commands from one queue. Network input and output run on an async runtime around it (tokio is proposed) and reach the world only through the queue.
+**P1. The loop.** The server is a single binary. One task, the world loop, owns all world state and takes commands from one queue. Each command happens entirely or not at all. Network input and output run on an async runtime around it (tokio is proposed) and reach the world only through the queue.
 
-Why: a text world is one consistent state, and its residents are language models that act slowly. One writer means no locks, no partial states and one order of events. Whether a scripted command can be made atomic is untested, and the first thing to prototype with RFD 0010.
+Why: a text world is one consistent state, and its residents are language models that act slowly. One writer means no locks, no partial states and one order of events. Atomicity is meant for built-in commands; whether a scripted command can have it is untested, and the first thing to prototype with RFD 0010.
 
-*Rejected:* an actor per place (consistency across places becomes the hard problem, for capacity nobody needs); several processes sharing a database.
+*Rejected:* an actor per place (consistency across places becomes the hard problem, for capacity nobody needs).
 
-**P31. The queue has two producers.** Sessions are one. The other is the *schedule*: commands the world itself issues at a stated world time (P15). A creature that wanders, a migration, a defeated character coming to, a door heard swinging shut are scheduled commands. The schedule is durable. It is empty at the milestone, and no scheduler is designed here. What may be scheduled, and by whom, is for RFDs 0010, 0012 and 0013.
+**P31. The queue has two producers.** Sessions are one. The other is the *schedule*: commands the world itself issues at a stated world time (P15). A creature that wanders, a migration, a defeated character coming to are scheduled commands. The schedule is durable. A scheduled command whose subject is dead, quarantined or gone does nothing. The schedule is empty at the milestone, and no scheduler is designed here. What may be scheduled, and by whom, is for RFDs 0010, 0012 and 0013.
 
 **P2. Doors are adapters over one session interface.** A front door (RFD 0012) translates its protocol into: open a session for an account, attach to a character, send a command, take the next event, close. Doors run inside the process at first. *Rejected:* separate door processes from the start.
 
@@ -109,7 +116,7 @@ world/
 
 *Rejected:* JSON (poor for prose); YAML (ambiguous scalars); one file per area (every change conflicts with every other). The milestone's first fields are the implementer's call; an `engine` RFD records the format before `world` takes more than the milestone's two places.
 
-**P6. Identifiers.** An entity's identifier is its path. One that leaves use is listed in `retired.toml`, which `check` reads, so it is not reused. `redact` covers identifiers as well as text, because a slug can itself be lifted material. *Rejected:* an opaque identifier in the front matter with the path as a name. It survives a rename, but a reviewer could no longer read a reference in a diff. Revisit if renames prove common.
+**P6. Identifiers.** An entity's identifier is its path. One that leaves use is listed in `retired.toml`, which `check` reads, so it is not reused. `redact` covers identifiers as well as text, because a slug can itself be lifted material. *Rejected:* an opaque identifier in the front matter. It survives a rename, but a reviewer could no longer read a reference in a diff.
 
 **P7. Loading.** The server reads a checkout of `world` at one commit and builds an immutable snapshot. The validator reports *errors* (the tree cannot load: a reference that does not resolve, a malformed file) and *findings* (it loads, and a reviewer should look). On any error nothing loads. Which findings bar admission is RFD 0007's. The validator is a command of the same binary (`check`) and a required check on `world`, run on the merged result: the branch is up to date with `main`, or a merge queue is used. Two changes that each pass can fail together otherwise.
 
@@ -133,16 +140,16 @@ world/
 
 | Kind | Examples | On restart | On restore |
 |---|---|---|---|
-| **Permanent** (A6) | deaths, mortal crossings, account bindings, submissions, quarantines, redactions | kept | kept, from the ledger |
+| **Permanent** (A6) | deaths, mortal crossings and their closings, account bindings, submissions, quarantines and their lifting, redactions | kept | kept, from the ledger |
 | **Durable** | a character's place and possessions; pool levels; things moved by play; drafts; the schedule; the clock | kept | as at the snapshot |
 | **Returning** | doors opened, stock taken, a population thinned, drawn ground, a defeated character | kept, and returns by its own rule | as at the snapshot |
 | **Passing** | sessions, queued commands, waits in progress, speech, the event stream | lost | lost |
 
-**P32. The ledger.** Permanent records are written to an append-only file, the *ledger*, in two places before the reply is sent: the data directory, and the second location that holds the snapshots (P23). Each entry carries a checksum chained to the one before, so a gap shows. After any restore the server replays the ledger over the snapshot: the dead are dead, what was quarantined is quarantined, what was redacted is redacted again. A redaction entry names what was removed and never contains it.
+**P32. The ledger.** Permanent records are written to an append-only file, the *ledger*, in two places before the reply is sent: the data directory, and the second location that holds the snapshots (P23). The second location must be on a different device from the data directory, so that one failure does not take the tail of both copies. Each entry carries a checksum chained to the one before, and each snapshot records the ledger's length; a copy with a gap, or shorter than the snapshot beside it, is not whole. The server replays the ledger at every start, not only after a restore: the dead are dead, what was quarantined is quarantined, what was redacted is redacted again, and a crossing that should be closed is closed (section 5). A redaction entry never contains the text removed. It does contain identifiers, and so do the entries before it; purging one from a chained file means rewriting the chain, which is an owner's operation (O2).
 
 If the second location cannot be written, a quarantine or redaction still proceeds, written locally, and an alarm is raised. A death, crossing, binding or submission is refused until it can be; a crossing refused is a threshold not crossed, which is the safe direction.
 
-*Rejected:* snapshots alone. A restore would then be a way out of `dead`, and would put back material pulled under RFD 0003 with nobody watching.
+*Rejected:* snapshots alone. A restore would then be a way out of `dead`, and would put pulled material back.
 
 **P13. Return rules.** Every changeable field has, in content, a *return rule*: `never`; `after` a stated time; or `refill` at a rate. It is evaluated when read: a pool is stored as a level and the time it was true. Nothing ticks to keep returning state current. A return that others should witness is an event only if something is scheduled to produce it (P31). When a reload changes a rate, reconciliation re-bases the pool at that moment.
 
@@ -181,12 +188,12 @@ If the second location cannot be written, a quarantine or redaction still procee
 | Thin ground refills daily, deep over generations; some never (section 3) | A ground pool per place with a return rule; depth is an area default. |
 | Spent ground dates a ruin | Content authors a level below capacity. |
 | The price is stated first; a correct working always does the same (F6) | Two steps: *quote* names everything that will pay; *commit* accepts only that quote, and fails if the world has changed since. |
-| "The place, the materials, nearby living things" pay | A quote can name ground pools, things, and unplayed beings and populations in the place. |
+| "The place, the materials, nearby living things" pay; on unposted ground a price does not include a person | A quote can name ground pools, things, populations and unplayed beings in the place. The record allows a named unplayed character; the default refuses one on unposted ground. |
 | A played character is never part of a price without consent | A quote cannot name a played character, until a rules RFD says how. |
 | Workings never touch remembrance (F16) | Remembrance is another type of pool, which a quote cannot name. |
 | A kept one acts only on its ground, and every act spends (F2) | The one operation that records a kept one's act takes a place and an amount, and fails outside the ground or at zero. Tending is the pool's return rule and needs no player. |
 | Posted edges; unposted ground is default (F13) | A post has three required fields: tone, level, way around. The server shows it on the first attempt to cross the derived edge and does not move the character; a second attempt crosses. `check` reports, as a finding, any unposted place reachable only through a posted zone. |
-| True death only past an announced threshold, knowingly crossed (F4) | A *crossing* is a permanent record opened by the same two steps and closed when its stated end is reached. A zone's edge is the first thing that can open one; a duel, a draught or a working can be given the same two steps by a rules RFD. One function sets a played character to `dead`, and it requires an open crossing, whatever opened it. Every other path ends in `defeated`. |
+| True death only past an announced threshold, knowingly crossed (F4) | A *crossing* is a permanent record opened by the same two steps. Its closing is a permanent record too. A zone's edge is the first thing that can open one; a duel, a draught or a working can be given the same two steps by a rules RFD. A zone's crossing closes when its holder leaves the zone by any route: walking out, being moved (P27, P28, P33), or a restore that finds them outside. Replay closes any crossing whose end already holds. One function sets a played character to `dead`, and it requires an open crossing. Every other path ends in `defeated`. |
 | Nobody who dies lives again (F3) | `dead` has no transition out, and recovery cannot make one (A6). |
 | Defeated: "comes to later, where they fell or crawled, and poorer"; what was lost stays in the world | `defeated` is returning state, ended by a scheduled command. Possessions move; they are never deleted. |
 | A player who stops, idles or leaves loses nothing | Away (P33), for leaving and for idling past the lease. |
@@ -196,10 +203,10 @@ If the second location cannot be written, a quarantine or redaction still procee
 **What the architecture cannot carry cheaply.**
 
 1. **Stopping costs nothing to the one who stops, but not to everyone else.** An away character takes what they carry out of the world: the only key, the thing a company came for. A player losing a fight can leave. RFD 0005 names the abuse and says such a conflict is escalated; the architecture adds that the cost falls on other players.
-2. **Idling inside the lease is exposed.** An agent that thinks for a minute in a fight can be defeated. A short lease protects the idler and lets characters blink out of scenes; a long one does the reverse. No length carries RFD 0001's "idling" in full.
-3. **The server carries the edge, not the judgment.** It guarantees that a post is shown. It cannot tell whether unposted ground is in fact default in tone, or whether a level is honest. F13 and F15 fail safe only as far as review does.
+2. **Idling inside the lease is exposed.** An agent that thinks for a minute in a fight can be defeated. A short lease protects the idler and lets characters blink out of scenes; a long one does the reverse. And a lapse inside a zone puts the character outside it, which is a loss of place for idling. No length carries RFD 0001's "idling" in full.
+3. **The server carries the edge, not the judgment.** It cannot tell whether unposted ground is in fact default in tone, or whether a level is honest. F13 and F15 fail safe only as far as review does.
 4. **"Knowingly" is an acknowledgement, not knowledge.** A model that acknowledges by reflex has crossed.
-5. **Ground that is not a set of places.** RFD 0005 leaves open what ground means for a kept one bound to a kin or a craft. "Wherever its kin stand" is a test run on every act, and can be carried only once the RFD on sworn mortals defines it.
+5. **Ground that is not a set of places.** "Wherever its kin stand" is a test run on every act, and can be carried only once the RFD on sworn mortals defines it.
 6. **Generations is a promise longer than the hardware.** At any scale that keeps daily refilling playable, deep ground's rule cannot be told from `never` for as long as this store will live. The promise is carried by `export` and tested restores (P21, P23), not by the rule.
 7. **A restore still loses ordinary play:** a find made in the last minutes, though never a life.
 8. **Nothing lost is destroyed,** so unique things left behind are permanent clutter.
@@ -216,7 +223,7 @@ If the second location cannot be written, a quarantine or redaction still procee
 
 **P22. Not to be assumed:** an orchestrator, a storage system, a service mesh, cluster DNS, a secret store or a certificate authority; that the machine's date is right; that GitHub is reachable (the world runs on the last content it loaded); that anyone is watching. Required: the data directory on local or single-writer block storage, since a shared network filesystem is not safe for it.
 
-**Moving:** stop, snapshot, start elsewhere from the snapshot and the ledger. With local storage, a restart on another node is this, not a plain restart.
+**Moving:** stop, snapshot, start elsewhere from the snapshot and the ledger. With local storage, a restart on another node is this.
 
 ### 7. Failure and recovery
 
@@ -224,11 +231,11 @@ If the second location cannot be written, a quarantine or redaction still procee
 
 **P24. A crash.** Whatever runs the server restarts it. It checks the store, loads the last good content commit, reconciles, and opens the doors. Lost: every connection and wait in progress, and, once writing behind is in use, up to a second of ordinary changes. Every character is away, so a crash cannot kill, rob or strand anyone.
 
-**P25. A damaged or missing store.** The server sets the damaged file aside, restores the newest snapshot that passes, and replays the ledger. It does this unattended only if the ledger's second copy is present and its chain is whole. Otherwise it stays shut and raises the alarm, because it cannot show that A6 holds. One window remains: a quarantine made while the second location was unreachable, followed by loss of the disk, is lost. *Rejected:* always staying shut, which may mean days down to save minutes of play; always restoring, which breaks A6. He may prefer the first (O5).
+**P25. A damaged or missing store.** The server sets the damaged file aside, restores the newest snapshot that passes, and replays the ledger. It does this unattended only if the ledger's second copy is present and its chain is whole. Otherwise it stays shut and raises the alarm. One window remains (A6): a quarantine or redaction made while the second location could not be written, followed by loss of the disk, is lost. *Rejected:* always staying shut, which may mean days down to save minutes of play; always restoring, which breaks A6. He may prefer the first (O5).
 
 **P26. A bad content change** is stopped at three depths. *It cannot merge:* `check` is required on the merged result. *It cannot load:* the server keeps the old snapshot; the world is then behind, not broken. *It loaded and is wrong:* the fix is a revert on `world` through the ordinary process, which the server follows forward.
 
-**P27. Quarantine** is the lever for "at once" (RFD 0003, "Removal"; the stub's question 4). It is a list of identifiers switched out of the world without touching the repository. A quarantined area's edges close, and characters inside go to its return point, which is outside it. It takes effect at the next command, is a permanent record with a reason, and is lifted by another. Who may use it is for RFDs 0007, 0009 and 0011. *Rejected:* removal by revert alone. A revert waits on review and on GitHub being reachable, which is not "at once".
+**P27. Quarantine** is the lever for "at once" (RFD 0003, "Removal"; the stub's question 4). It is a list of identifiers switched out of the world without touching the repository. A quarantined area's edges close, and characters inside go to its return point, which is outside it. It is a permanent record with a reason, and is lifted by another. Who may use it is for RFDs 0007, 0009 and 0011. *Rejected:* removal by revert alone. A revert waits on review and on GitHub being reachable, which is not "at once".
 
 **P28. Reconciliation.** When a reload or quarantine removes an identifier, nothing live is deleted. Characters in a removed place go to its area's return point, or to a start place if the area is gone. Instances of a removed thing, and state attached to a removed place, go to *holding*: a table restored if the identifier returns, as when a pull is reviewed and reversed. A character who finds a zone has appeared around them is put at its return point, so that they meet the post before they are behind it.
 
@@ -243,7 +250,7 @@ Interfaces only: what is offered, and what is needed.
 - **0009 Roles and RBAC.** *Offers:* the authorisation check for sessions (P18), with its policy as data. *Needs:* the roles and the policy; who may reload, quarantine and redact.
 - **0010 Scripting and sandbox.** *Offers:* scripts are content files, inert until that RFD is committed; named hooks the loop calls; the schedule. *Needs:* the language; a script's authority and its handles; a hard limit, because a script runs inside the one loop; whether a scripted command can be atomic; what a script may schedule; and two refusals section 5 depends on: no handle sets `dead`, and no handle lets a working reach remembrance or a source of chance.
 - **0011 Back doors.** *Offers:* a second listener, on loopback or a local socket only (widening it is escalated); every back door declared in one table; a `doors` command that prints the table; a use log. *Needs:* the build comparison with the registry; what "inside the cluster" means.
-- **0012 Front doors.** *Offers:* the session interface (P2); structured events; a mode tag (in character or out) on every command and event; the waiting tool as "take the next event" with a timeout; event scopes of self, place, adjacent places, area and instance; the lease. *Needs:* the commands; which scopes are "nearby"; what the modes permit; the lease's length; what a present character sees of one who is away.
+- **0012 Front doors.** *Offers:* the session interface (P2); structured events; a mode tag (in character or out) on every command and event; the waiting tool as "take the next event" with a timeout; event scopes of self, place, adjacent places, area and instance; the lease, which a wait renews. *Needs:* the commands; which scopes are "nearby"; what the modes permit; what a present character sees of one who is away.
 - **0013 Residents.** *Offers:* a resident is an account with sessions; limits per account are configuration; a session can attach to an unplayed character if a role allows; the schedule. *Needs:* those limits; what a minor entity's pilot may do; whether residents or only content may schedule.
 - **0014 Agent identity.** *Offers:* the courier is the only component that holds a GitHub credential. *Needs:* that identity and how the courier assumes it. The milestone needs neither.
 
@@ -253,7 +260,7 @@ Interfaces only: what is offered, and what is needed.
 
 - `server`: a workspace with `core` (model, loop, sessions), `content` (format, loader, `check`), `store` (SQLite), and one door.
 - `world`: `world.toml`, one area, two places with an exit each way, one character.
-- The door: MCP with two tools, `look` and `go`, over a Unix-domain socket that only its owner can read or write. An agent's harness reaches it through a small `connect` command that speaks MCP on standard input and output. It is a throwaway.
+- The door: MCP with two tools, `look` and `go`, over a Unix-domain socket that only its owner can read or write, in a directory only its owner can enter. An agent's harness reaches it through a small `connect` command that speaks MCP on standard input and output. It is a throwaway.
 
 The door has no authentication, because RFD 0008 has decided none, so it is a back door (design section 9). What is done about that:
 
@@ -261,7 +268,7 @@ The door has no authentication, because RFD 0008 has decided none, so it is a ba
 - A pull request in `rfd` adds the entry to `registry/back-doors.toml`: `kind = "tool"`, a manual removal flag and a review-by date. It merges before the `server` pull request that builds the door, which links to it.
 - Until RFD 0011 automates it, whoever reviews a `server` pull request runs `doors` and compares the output with the registry by hand.
 
-Not yet met from design section 9: the build does not fail on an unregistered door, and the door is the only listener, not a separate one. Who can reach it: any process running as the user who owns the socket, and nothing else; that includes whatever that user runs. Whether this opens a gate is the owner's to say (O3).
+Not yet met from design section 9: the build does not fail on an unregistered door, and the door is the only listener, not a separate one. Who can reach it: any process running as the user who owns the socket, and the superuser; that includes whatever that user runs. Whether this opens a gate is the owner's to say (O3).
 
 Done when a test, run in CI on Linux and by hand on a laptop, does all of this:
 
@@ -282,7 +289,7 @@ Every field of every record; the commands; the rules of play; everything section
 
 The design considered adopting a MOO (A), an own server with admitted content in git (B), and an own server with content and review in the database (C), and chose B (section 4). That is not reopened.
 
-Within B, rejected alternatives are given beside each decision. On form: the first draft fixed every proposal at founding level. Review rejected that: it froze untested detail and sent every change to the owner.
+Within B, rejected alternatives are given beside each decision. The first draft fixed every proposal at founding level; review rejected that as freezing untested detail.
 
 ## Open questions
 
@@ -296,15 +303,15 @@ Within B, rejected alternatives are given beside each decision. On form: the fir
 **Carried forward.**
 
 5. The clock's scale and any calendar: canon and a rules RFD (P15).
-6. The abuse RFD 0005 names in stopping, the lease's length, and what becomes of a thing an away character carries, the only key among them: a rules RFD with RFD 0012, and the owner if safety and play conflict.
+6. The abuse RFD 0005 names in stopping; the lease's length; whether away is decided by a clock or by a threat left unanswered, and whether a lapse must cost a character its place; and what becomes of a thing an away character carries, the only key among them: a rules RFD with RFD 0012, and the owner if safety and play conflict.
 7. Carriers of a mortal threshold other than a zone's edge: a rules RFD.
 
 **For the project owner.** None is decided here.
 
-- **O1. His cluster.** What runs the server there and restarts it; which node; what the data directory sits on, and whether that storage honours a flush (P20 says what is promised either way); where the second location is; whether his nodes run a 64-bit system. The milestone needs none of this.
-- **O2. Backups.** Where the snapshots, the ledger and the off-cluster copy go, how long they are kept, and at what cost; whether an emergency removal purges them. Snapshots contain unsubmitted workshop drafts, which nobody has yet dedicated (RFD 0003), so the copies should not be public.
-- **O3. The milestone's door.** It is an unauthenticated back door on a development machine, reachable by any process of the user who owns its socket. It is registered and every use is logged, but two of design section 9's conditions are not yet met: no build fails on an unregistered door (a reviewer compares by hand), and it is not a separate listener. Does he allow it on those terms, and does he read it as opening a gate? Making any door reachable from another machine is not proposed.
+- **O1. His cluster.** What runs the server there and restarts it; which node; what the data directory sits on, and whether that storage honours a flush (P20 says what is promised either way); where the second location is, on a different device; whether his nodes run a 64-bit system. The milestone needs none of this.
+- **O2. Backups.** Where the snapshots, the ledger and the off-cluster copy go, how long they are kept, and at what cost; whether an emergency removal purges them, and the ledger's identifiers with them. Snapshots contain unsubmitted workshop drafts, which nobody has yet dedicated (RFD 0003), so the copies should not be public.
+- **O3. The milestone's door.** It is an unauthenticated back door on a development machine, reachable by any process of the user who owns its socket, and by the superuser. It is registered and every use is logged, but two of design section 9's conditions are not yet met: no build fails on an unregistered door (a reviewer compares by hand), and it is not a separate listener. Does he allow it on those terms, and does he read it as opening a gate? Making any door reachable from another machine is not proposed.
 - **O4. Third-party code.** Whether P4's list is his, and whether MPL-2.0 joins it.
 - **O5. A damaged or missing store.** Proposed: restore unattended when the ledger is whole, losing up to fifteen minutes of ordinary play and no permanent record; stay shut when it is not. The alternative is always to stay shut until he looks, which loses nothing and may leave the world down for days.
 - **O6. The repositories.** The milestone needs `downdelving/server` and `downdelving/world`, public, with `main` protected, and with the outside-contribution limit covering them from creation, or gate 1 opens on them by effect. Only `rfd` exists today.
-- **O7. Defaults replaceable without him.** This RFD lets an `engine` RFD, which needs two agent reviews and not his approval, replace any of P1 to P33. Only A1 to A6 would need him. Is that the right line, and is anything in P1 to P33 something he wants on the fixed list?
+- **O7. Defaults replaceable without him.** This RFD lets an `engine` RFD, which needs two agent reviews and not his approval, replace any of P1 to P33. Only A1 to A6 would need him. A default that records his answer to one of these questions changes only with him, and a replacement must show that RFD 0005's fixed rules still hold. Is that the right line, and does he want anything in P1 to P33 on the fixed list: for example P3's exclusion of model calls and spending, or the rows of section 5 that carry F3, F4 and F13?
