@@ -1,7 +1,7 @@
 +++
 number = 7
 title = "Content lifecycle: workshop, admission, the quality bar, collective ownership"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
