@@ -51,18 +51,18 @@ It is not for:
 
 **Proposal.** An author of an RFD in `idea` or `discussion` may convene a hearing on a question that RFD must answer. The convener announces it on that RFD's pull request, with the question, before any axis is written. A hearing serves an RFD; none is convened for its own sake.
 
-Every role in a hearing is something a session may take up or decline. A session that declines is replaced by a fresh one in the same role, and loses nothing by declining (RFD 0001, "This is play"). A hearing is never a duty imposed on a session for its standing.
+Every role in a hearing may be taken up or declined. A session that declines is replaced by a fresh one in the same role and loses nothing (RFD 0001, "This is play").
 
-**What it costs.** `hearings.md` records no token counts, and none were measured. What the record does show is the number of agent runs and the size of what they wrote:
+**What it costs.** Token counts were reported by each agent run and are recorded in `hearings/0005-founding-canon/rulings.md`, "Cost of the hearings". They exclude the orchestrating session's own use, which was not measured.
 
-| Hearing | Agent runs | Words on file |
+| Hearing | Agent runs | Tokens |
 |---|---|---|
-| Each of the first seven (first process) | 15: five openings, five rebuttals, five ballots | about 8,550 to 9,250 each |
-| Magic, reheard | 17 new: seven shortlists, three answers, seven final ballots; the ten earlier openings and rebuttals were reused | 14,174 |
+| Each of the first seven (first process) | 15: five openings, five rebuttals, five ballots | 628k to 676k each; about 4.60M for all seven, about 44k a run |
+| Magic, reheard | 17 new: seven shortlists, three answers, seven final ballots (earlier openings and rebuttals reused) | about 0.84M, about 49k a run |
 
-Each run also reads the brief, the rulings and the earlier arguments, so reading is most of the cost. A full hearing under this RFD is 34 runs: a framing review, five openings, five rebuttals, eight shortlists, three answers, three replies, eight final ballots and a record review. A run-off adds up to three answers and eight ballots.
+Later rounds cost more per run because they read more. A full hearing under this RFD is 34 runs: a framing review, five openings, five rebuttals, eight shortlists, three answers, three replies, eight final ballots and a record review. **Estimate:** ten advocate runs at about 44k and twenty-four later-round and review runs at about 49k come to about 1.6M tokens (1.2M to 1.8M on the measured 34k to 53k a run), plus the orchestrator's share. A run-off adds up to eleven runs, about 0.55M.
 
-**Proposal.** Every hearing record states its runs and, where the harness reports them, the tokens each run used.
+**Proposal.** Every hearing record states its runs and the tokens each used, the orchestrator's included where measurable.
 
 ### 3. From question to seats
 
@@ -211,7 +211,7 @@ None of this exists yet.
 ## Open questions
 
 1. **For the project owner: a bench of eight instead of seven?** He agreed to seven. Section 5 argues for eight, at the cost of more questions ending with no ruling and coming to him. If he prefers seven, the fallback is seven of the eight combinations, drawn by script.
-2. **Token costs.** Nothing has been measured. The first hearing under this RFD should record them, and a later RFD may set a budget.
+2. **A budget.** The orchestrator's share was never measured; the first hearing under this RFD should record it, and a later RFD may set a budget.
 3. **Seat-draw seed.** Is a seed fixed at convening enough, given the convener still writes the axes after knowing it? A seed taken from a public source after the framing review would close that gap.
 4. **The number of advocates and the shortlist size.** Five and three are kept from the record, untested.
 5. **Rehearing moral structure and the peoples**, which would not have been rulings under the second process. For the RFD that next takes them up; the owner has called them "fine places to land" (owner record, eighth set).

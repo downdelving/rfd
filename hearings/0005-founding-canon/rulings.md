@@ -61,3 +61,11 @@ Effect on the history ruling: its last two sentences ("Recovery is measured in s
 How much the larger bench mattered: on the five original judges alone, position 1 loses to 4 (2 to 3) and beats 5 (3 to 2), and 5 beats 4, so no position wins every pairing. The two added judges decided the result.
 
 How the bench of seven was made: the orchestrating session kept the five original judges and chose the two added judges by hand, not by `spread.py`. It added two new pleasures ("story" and "mastery") and set both judges to restless, newcomer and firm, so that each two-valued axis would split 4 to 3 (expectation 3 traditional to 4 restless; horizon 4 newcomer to 3 resident; rules 4 firm to 3 loose). It did not check the first magic hearing's ballots for which axis that question turned on. Both added judges therefore sat on the firm side of the split that decided the rehearing.
+
+## Cost of the hearings
+
+Token counts as reported to the orchestrating session by each agent run when it finished (subagent totals; the orchestrating session's own use is not included and was not measured). Recorded here on 2026-12-04 from that session's running notes.
+
+- First process, 15 runs each (5 openings, 5 rebuttals, 5 ballots): gods 628k, death 646k, magic 655k, moral structure 659k, peoples 670k, history 665k, tone 676k. Total about 4.60M over 105 runs; each run was between about 34k and 51k.
+- Magic rehearing, 17 new runs (7 shortlists, 3 answers, 7 final ballots): about 0.84M; each run between about 46k and 53k.
+- Before the hearings, four free rival pitches and two dissents (6 runs): about 0.45M.
