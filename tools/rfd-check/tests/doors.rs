@@ -173,12 +173,21 @@ fn empty_fields_and_unknown_kind_are_rejected() {
 }
 
 #[test]
-fn shipped_registry_loads_with_two_entries() {
+fn shipped_registry_loads_with_its_entries() {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../registry/back-doors.toml");
     let doors = load_back_doors(&path).unwrap();
     let ids: Vec<&str> = doors.iter().map(|d| d.id.as_str()).collect();
-    assert_eq!(ids, ["approval-by-convention", "interaction-limit-renewal"]);
-    let report = check_back_doors(&doors, &[], "2026-12-04");
+    // Every registered door is listed here, so adding or removing one is a
+    // deliberate change in two places.
+    assert_eq!(
+        ids,
+        [
+            "approval-by-convention",
+            "interaction-limit-renewal",
+            "milestone-socket-door"
+        ]
+    );
+    let report = check_back_doors(&doors, &[], "2026-12-05");
     assert!(
         report.problems.is_empty(),
         "{:?}",
