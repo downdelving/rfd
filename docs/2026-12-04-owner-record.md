@@ -409,3 +409,26 @@ a character has two reviews (O4); the release confirmation stands (O5); B12's ru
 author's default, and no role that may rule is named (O6); D16's definition of a personal character stands (O7); an
 escalation with no clause to cite comes to him (O9). He may answer any of them differently at any time, and these
 are not rulings of his to be cited as such.
+
+### Two answers on RFD 0006: the milestone's door and the repositories
+
+Later in the same session, on 2026-12-05 (UTC), after RFD 0006 was accepted, the controller told him that his reply on
+RFD 0007's questions had not been stretched to cover RFD 0006's, and put two of those to him as blocking the first
+milestone:
+
+"1. **The milestone's door.** Do you allow an unauthenticated back door on a Unix socket only your user and root can
+reach, logged, with no build check yet? 2. **Two public repositories.** May I create `downdelving/server` and
+`downdelving/world`?"
+
+His reply, whole:
+
+---
+
+Yes to both.
+
+---
+
+This is recorded as his answer to the first part of RFD 0006's O3 (he allows the milestone's door on those terms) and
+to O6 (the two repositories may be created). He was not asked, and has not said, whether he reads the door as opening
+a gate; that part of O3 stays open. O1, O2, O4, O5 and O7 of RFD 0006 are unanswered. By RFD 0006's second limit, a
+default that records an answer of his changes only with him.
