@@ -15,7 +15,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 [[reviews]]
 role = "generalist"
-verdict = "object"
+verdict = "approve"
 date = "2026-12-05"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-04-court-process-generalist" }
 +++
