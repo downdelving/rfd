@@ -1,0 +1,10 @@
+BALLOT: 2, 5, 3, 1, 4
+REMAND: no
+
+**Why Advocate 2 is first.** My player arrives knowing nothing and wants to fight, loot and grow. The wheel can be told in three sentences, and those sentences are laws to reason from: ages rise by delving and fall by exhaustion, the Foundering emptied most ruins 412 years ago, and the good things lie below. That tells a newcomer in the first hour where danger is, why the treasure is there, and why it is worth the risk. "A Foundering-era lamp is better than anything made now" is the oldest convention of the genre stated as canon: found loot beats bought loot, and it is earned by descent. Dated chronicles make a treasure map something I can trust and then catch out. And "every rise began with a descent" makes getting stronger the one thing the wheel says can turn the world. Decline is the danger; the precedent is the reward.
+
+**Why Advocate 4 is last.** I respect its firm records more than anything in positions 1, 3 or 5. But "ruins are few, recent" is a world short of dungeons, and a flat world with nothing lost has no reason for what lies in the dark to be better than what is sold in town. It gives me the law and takes away the adventure. Advocate 1 sits just above it: plenty of ruins and a real frontier, but no pattern, no golden hoard and nothing known for certain, so a newcomer has nothing to reason from.
+
+Advocate 5 is second because a greater age and marvellous works honour the conventions and feed loot, though with nothing knowable. Advocate 3 offers the same with a slope and no precedent for climbing it.
+
+**The point the winner must answer.** Advocate 4's: "Decline that only bites 'over generations' is decoration; decline that bites in play is a timer. It cannot be both." My player is by definition the latecomer. If the surface is spent, the winner must say plainly what the first hour holds for someone who cannot yet survive the depths: fair danger and earned reward near the door, not picked-over halls. The related objection, that agreed dates need more contact than "mostly local" peoples have, also needs a mechanism.

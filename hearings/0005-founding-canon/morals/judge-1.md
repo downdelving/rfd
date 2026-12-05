@@ -1,0 +1,10 @@
+BALLOT: 3, 1, 2, 5, 4
+REMAND: no
+
+**Why Advocate 3 first.** I come to find things out, and the Tarnish puts the answer to "what happened here?" into the stone itself. Something terrible happened to the mountain kingdom, and under this position it is "still there in the stone": a trace that a newcomer can feel in the first hour without knowing any lore, because the foul hall "reads as foul before you enter". That is a clue that plays fair. It has a real answer behind it, and it says *that* without saying *how* or *whose fault*. Tellsilver's split between made and caught stain is the best clue design on offer: it narrows a mystery without closing it, as the guide who reads "grey, and blotched" shows. It also honours the conventions I came for: desecrated ground, corrupted beasts, cleansing a hall room by room, a fine axe from a foul place. And it works mostly by mood (blackening, fouling, weight) rather than by a ledger of rules.
+
+Advocate 1 is a close second. It is cleaner against the death ruling, and it too gives real answers. But a bob on a cord is a laboratory instrument. The fact it reads leaves no mark on the world a newcomer walks through, so the mood is thinner.
+
+**Why Advocate 4 last.** Its own scene ends with "whom to believe", where by design there is no fact to find. A mystery whose moral half can never have an answer is the kind I least want, and it drops the most familiar convention of the genre, real good and evil, without earning the loss. Its corruption "reads nothing about guilt", so the dead kingdom's horror becomes weather.
+
+**The point the winner must answer.** It comes from Advocate 5: "Either every fight builds stain and play becomes a cycle of fighting and cleansing, or monsters are quietly exempt and it is an alignment meter." Advocate 3's own words, "killing is cheap and stains the killer", leave that open. A first-hour player who kills a fouled rat in a cellar must be able to know whether they have just been stained, and why. Until that is settled, the Tarnish risks becoming the hidden score the owner fears.

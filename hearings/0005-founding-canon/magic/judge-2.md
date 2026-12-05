@@ -1,0 +1,10 @@
+BALLOT: 5, 4, 2, 3, 1
+REMAND: no
+
+**Why 5 is first.** I come for other characters, and Advocate 5 is the only position where magic is itself another character. "A wizard is a person with creditors" gives every caster somebody to answer to, argue with, resent and betray, and gives two wizards something to say to each other the moment they meet: who lends to you, and on what terms? It is also the only position that shows me something I have not seen a hundred times. Mana, knacks and guild-schools are furniture; a hill dwarf borrowing light from the mountain-dwarf dead who despise his kin is a quarrel built into the verb. On the hundredth day I will have exhausted any system, but not a set of lenders with grudges. The disagreeing maps leave the room I want: mood and terms, not law. The amended consent rule (terms stated first, refusal never punished) answers the compulsion worry adequately.
+
+**The middle.** Advocate 4 is my second: schools, heresies, charlatans and "what she was taught wrongly" are real conversation, and half-held laws leave room. But it is the familiar wizard's guild, and "a wizard spends an afternoon" asks nothing of anyone. Advocate 2's gifted-child bargaining is good social matter, but a caste fixed at creation is a quarrel nobody can move. Advocate 3 has the right looseness, yet its workers "keep quiet and move on", which is the opposite of people talking to each other.
+
+**Why 1 is last.** The Reckoning is exact, written and identical for anyone. That is law where I want suggestion, and it makes magic a relation between a person and a ledger. Nobody is needed but the primer. By the hundredth day the kingdom is a solved sum and the remaining play is extraction accounting.
+
+**What the winner must answer.** Advocate 1's point: if every working has a lender with wants, then every casting needs an author to voice someone and "every ring arrives with a quest attached". The winner must say how a lender can be quiet, how the thousandth light spell stays a habit rather than a negotiation, and how the restless dead lend daily without becoming the reliable witnesses the death ruling told us to prevent.

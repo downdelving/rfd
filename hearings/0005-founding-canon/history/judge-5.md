@@ -1,0 +1,10 @@
+BALLOT: 1, 3, 5, 2, 4
+REMAND: no
+
+First choice, Advocate 1. I come to a game for what is over the next hill, and I speak for the player on day one hundred who has seen most of it. That player is only kept going if the next ruin is not the last ruin again. The heap gives every hall its own reason and older ground under it, with no pattern to run out. After a hundred days the cobbles under the flagstone, the unreadable kin-mark and the grandmother's story that disagrees with the ghost's are still fresh, because nothing ties them together. The mood is suggestive and the law is light, which is what I want. The ruin-delving frontier, with roads mended, halls reopened and the dark pushed back, is also the most traditional fantasy shape on offer. It honours the convention and still leaves the deeps strange.
+
+Second, Advocate 3. It has the same strata, which I value, but it adds one shared word. That word is a modest cost: by the hundredth day "the Hollowing" would be the answer to every empty hall. Its slow decline does not cost a late player anything, but it makes the whole world a lament.
+
+Last, Advocate 4. A world of six hundred years with exact annals and few, recent ruins is the one I would exhaust soonest. Dated records and checkable lore turn strangeness into bookkeeping. They also leave no room for anything vast and unexplained. Once I have read the annals, I have seen the hills. Advocate 4 admitted that its flat trajectory was defended mostly by "its harmlessness", and I find that telling. Advocate 2 is fourth for a similar reason: eleven ages with one arc tell me what the twelfth ruin will be.
+
+The point the winner ought to answer comes from Advocates 2 and 4. If "past a few generations nobody knows anything for certain", a find can only add one more story to the heap, and a clue needs something firm to be wrong about. Advocate 1 should say what a player can actually establish. Some finds should settle a small question for good, even if the large ones stay open, so that "maybe we'll never know" stays comfortable and does not become a shrug.

@@ -1,0 +1,10 @@
+BALLOT: 2, 5, 1, 3, 4
+REMAND: no
+
+**First choice, Advocate 2.** A wanderer wants the next valley to hold something the last one did not. Under the kept-ones position every river, ford, clan and guild has its own god with a biography, a grudge and a limit. The player crosses a ridge and the divine changes with the ground. A resident on the hundredth day still finds a shrine to a ferryman nobody has heard of, and that shrine is a small story. It also keeps what D&D players expect: clerics, sworn power, healing at a price, home-ground strength. The departure from standard fantasy (gods who were mortals, weak away from home) earns its place, because it makes travel itself a stake. Advocate 2's own candour says the position leaves the world's origin open. I count that as room, not a flaw. The law is short (remembrance, place, cost), and the mood is left to writers.
+
+**Second, Advocate 5.** It has the strangest atmosphere and the most room, and its countless local gods give nearly the same variety as Advocate 2. It loses to Advocate 2 because it takes away clerical magic and miracles altogether. That is a heavy departure from D&D, and its drama depends on a "looked back" event that its own rules forbid.
+
+**Last, Advocate 4.** Five fixed names are worn by every people, so a wanderer meets the same pantheon everywhere. It also fixes an absolute rule: no divine act is ever canon. That rule forbids the weird ruin, the real miracle and the strange shrine. It honours no D&D convention and offers no variety to make up for it. The advocate's own admission that "some players will plainly miss" divine spectacle is accurate.
+
+**The point the winner must answer, from Advocate 4's rebuttal.** Thousands of gods written by many LLM hands risk becoming shapeless, with no shared oaths, holy days or heresies. Advocate 2 needs a few commonly known anchors, such as a handful of great kept ones or widespread customs. These must be things travellers can recognise across regions, and they must not weaken the strangeness of the local gods.

@@ -1,0 +1,10 @@
+BALLOT: 3, 2, 1, 5, 4
+REMAND: no
+
+**Why 3 is first.** I come to fight, loot and get stronger, under laws I can reason from, and I speak for the player in their first hour. The Tarnish is the only position that turns the moral structure into a dungeon. "This hall is foul" is a sentence a newcomer understands at once, and it is true, not an opinion they must first learn the politics of. It gives fouled beasts and heavy restless dead to fight, places to cleanse room by room, a fine axe from a foul hall as a real loot decision, and tellsilver as treasure worth delving for. That is the detect-evil, cursed-item, cleanser convention honoured, with a departure that earns its place: the stain can be caught as well as made, so the reading never ends the story. The risk is fair because the foul place reads as foul before I enter and my own Tarnish is announced. The rebuttal repaired the death-ruling problem adequately: Tarnish sets how much rite and settlement the road needs, which makes laying the dead a job with a payoff.
+
+Advocate 2 is second: the firmest law (terms stated first, your own ledger always recitable) and an honest guilt-free enemy, but one creature carries all the fighting, and its cosmic stake is invisible to me in play. Advocate 1 has a clear instrument attached to nothing: the bob leans and no consequence follows, and killing is "just hard work".
+
+**Why 4 is last.** It offers no law to rely on at all. Standing is argument, every fight "needs a reason", and corruption arrives by exposure regardless of what I did, with blame left to be argued. That is risk I cannot reason about and reward nobody can confirm I earned. A newcomer is handed a quarrel before they are handed an enemy.
+
+**The point the winner must answer.** Advocate 5's: "Killing is cheap and stains the killer. MUDs run on killing." The winner must state as plain law which kills stain and which do not. If ordinary fighting builds Tarnish, play becomes a fight-and-cleanse treadmill; if monsters are quietly exempt, say so openly and say why.
