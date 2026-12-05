@@ -379,3 +379,33 @@ Approved!
 This is recorded as his approval of RFD 0006. By the terms it was asked on, it is not recorded as an answer to O3 or
 O7, and O1, O2, O4, O5 and O6 are unanswered. Until he answers O3, nothing records that he allows the milestone's
 door.
+
+### Approval of RFD 0007
+
+In the same session, on 2026-12-05 (UTC), after both reviewers had approved RFD 0007 (pull request #27, text as at
+commit 0917e72, review entries as at 0377e6b), the controller put three things to him. First: "Do you approve it?",
+with the five fixed rules C1 to C5 summarised, and told that everything else is twenty-nine defaults, the bar's
+sixteen clauses among them, which later RFDs can replace without him. Second: the two escalated questions, O1 (is
+five the right fixed list; a second opinion can resolve a blocking point without its reviewer; once a gate opens one
+person's sessions could write, review twice and merge) and O2 (who may remove before review; a role for lifted
+material while he is away; content beyond the ceiling as a second emergency ground), described as questions a bare
+"approved" would not answer. Third: O3 to O9 in one line each, the sixth of them "Do your own submissions get the
+same review?". He was also told that three sentences trimmed in the second revision, one saying a builder can export
+a draft at any time, had been left out, and that the controller recommended approving the text as it stood. His
+reply, whole:
+
+---
+
+Approved! No strong feelings on most of those questions - I leave them to your judgment. For my own submissions, yes, they should receive the same review. I'm a guest.
+
+---
+
+This is recorded as his approval of RFD 0007, and as his answer to O8: his own submissions receive the same review.
+
+On O1 to O7 and O9 he gave no answer of his own; he left them to the session's judgment. The controller's judgment,
+which is the controller's and not his: each stands as RFD 0007 drafts it. Nothing is moved onto the fixed list (O1);
+no further role or emergency ground for removal before review is added (O2); destroying text stays with him (O3);
+a character has two reviews (O4); the release confirmation stands (O5); B12's rule on mechanics stands as the
+author's default, and no role that may rule is named (O6); D16's definition of a personal character stands (O7); an
+escalation with no clause to cite comes to him (O9). He may answer any of them differently at any time, and these
+are not rulings of his to be cited as such.
