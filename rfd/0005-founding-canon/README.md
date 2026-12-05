@@ -1,7 +1,7 @@
 +++
 number = 5
 title = "Founding canon: cosmology, pantheon, magic, peoples"
-state = "accepted"
+state = "committed"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
