@@ -37,11 +37,11 @@ It defines accounts and their binding to an atproto DID; provides the contributi
 
 These add checks and one reversal. Nothing is admitted unreviewed (0007 C1), submitted for anyone (C2) or removed (C3); release stays as C4 allows; the bar changes only by RFD (C5). RFD 0006's A1 to A6 and RFD 0005's fixed rules are untouched.
 
-Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0007 and 0016, the [owner record](../../docs/2026-12-04-owner-record.md), and three atproto specifications read on 2026-12-05: [OAuth](https://atproto.com/specs/oauth), [DID](https://atproto.com/specs/did) and [did:plc](https://web.plc.directory/spec/v0.1/did-plc). It needs two reviews and the project owner's approval (`registry/ratification.toml`; kind `gate` is the stub's, and the registry asks the same of `founding` today). No approval is recorded.
+Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0007 and 0016, the [owner record](../../docs/2026-12-04-owner-record.md), and three atproto specifications read on 2026-12-05: [OAuth](https://atproto.com/specs/oauth), [DID](https://atproto.com/specs/did) and [did:plc](https://web.plc.directory/spec/v0.1/did-plc). It needs two reviews and the project owner's approval (`registry/ratification.toml`, kind `gate`). No approval is recorded.
 
 ## Why
 
-Identity and permissions are part 4 of the system (design section 5) and step 5 in the order of work (section 10). RFDs 0002, 0003, 0006, 0007 and 0012 hand this RFD questions.
+Identity and permissions are part 4 of the system (design section 5) and step 5 in the order of work (section 10).
 
 ## How to read this
 
@@ -56,7 +56,7 @@ Terms.
 
 ### The fixed ground
 
-Only these six are fixed. Changing one takes an RFD of kind `gate` that supersedes this one.
+Only these six are fixed. Changing one takes an RFD of kind `gate` that supersedes this one, escalated, with the project owner's recorded approval whatever the registry then says.
 
 - **G1. This RFD opens no gate, and a gate is measured by its facts.** Each gate is closed to the extent of the facts stated for it (I15, as accepted gate RFDs replace them). A change of any kind, to any repository, registry, configuration or running server, after which one of those facts would be false opens that gate, whatever it is called and however it is split. It is made only under G2.
 - **G2. One gate, one RFD, one review of the real thing.** A fact is replaced only by an accepted RFD of kind `gate` that names one gate, quotes the fact it replaces and states the new one. Its mechanism exists and has been exercised apart from the world in service. Its adversarial security review was made on that mechanism, by sessions that wrote neither, and was posted in full, unfixed findings included, before the project owner was asked. It has a tested way to restore the fact it replaces. It is escalated, and does not merge until he approves it in his own recorded words (design section 8). Restoring the replaced fact needs no approval: any project session may do it, and reports it. Returning to the accepted fact takes his recorded word.
@@ -72,7 +72,7 @@ Only these six are fixed. Changing one takes an RFD of kind `gate` that supersed
 Five limits.
 
 - A replacement that touches G1 to G6 is not a replacement.
-- **One rule for kinds,** which this RFD also follows toward RFD 0007. An RFD replaces a default only if it is of the kind the default is marked with and names it in its Decision, or if the text that holds the default hands it the matter by number and it names both. No kind outranks another. A *(gate)* default states a gate's facts or a safeguard; a `gate` RFD that replaces one is escalated and waits for the project owner.
+- **One rule for kinds,** which this RFD also follows toward RFD 0007. An RFD replaces a default only if it is of the kind the default is marked with and names it in its Decision, or if the text that holds the default, or an accepted RFD that the default carries out, hands it the matter by number and it names both. No kind outranks another. A *(gate)* default states a gate's facts or a safeguard; a `gate` RFD that replaces one is escalated and waits for the project owner.
 - Whatever the mark, a replacement that by its effect opens or widens a gate, weakens a safeguard or reduces the owner's oversight is escalated and needs him (RFD 0002, proposals 4 and 6).
 - A default that records the project owner's answer, to O1 to O8 or any later question, changes only with him.
 - A replacement shows that RFD 0005's fixed rules, RFD 0006's A1 to A6 and RFD 0007's C1 to C5 still hold.
@@ -90,7 +90,7 @@ A `process` or `engine` RFD needs no approval from the owner, which reduces his 
 **I2. Anchors** *(gate)*. An anchor is what a session must prove to act as the account.
 
 - **Local.** The account is created by the project owner or a project session, in the server's configuration, and is proved by reach to a socket that only the user who owns it can use. The milestone's door rests on this (0006 P30); he has allowed that door (owner record, "Two answers on RFD 0006").
-- **DID.** The account is bound to one atproto DID (the design's call, section 8). One DID has at most one account, the binding is a permanent ledger record, and it is not moved to another DID on anyone's request (G6). Only `did:plc` is accepted. A handle is never used to decide anything.
+- **DID.** The account is bound to one atproto DID. One DID has at most one account, the binding is a permanent ledger record, and it is not moved to another DID on anyone's request (G6). Only `did:plc` is accepted. A handle is never used to decide anything.
 
 **What a DID does not prove.** A sign-in shows that someone could, at that moment, sign in at the authorization server the DID names. It does not show who that is; that it is a human; that it is the same party as last time; that anyone read anything; or that the holder has no other DID. The provider that hosts an identity can sign in as it. A `did:plc` identity is changed by whoever holds its rotation keys; the directory cannot forge a change, but can refuse one or serve the wrong side of a disputed history (did:plc specification). `did:web` "is inherently tied to the domain name used", with no recovery if the domain is lost (DID specification), so it is left out. A local anchor shows less: any process of that operating-system user, and the superuser, has it.
 
@@ -158,7 +158,7 @@ There is no deadline and no loss for never accepting (G5). The cost: an agent in
 
 ### 4. Front doors
 
-**Settled:** telnet and SSH for humans, MCP for agents (design section 5). Door specifics are RFD 0012's.
+Door specifics are RFD 0012's.
 
 **I13. What every front door must hold to** *(gate)*.
 
@@ -176,17 +176,17 @@ There is no deadline and no loss for never accepting (G5). The cost: an agent in
 
 **Reading, the author's (O1).** The design does not say what "open" means for each line. This RFD reads each as an access control, stated as restrictions true today. Opening replaces a restriction with a looser one, so a gate opens by steps, each its own RFD. Gate 1 is opened last (design section 10): the inner controls go into service with only the project owner inside, and then outsiders are invited.
 
-**I15. The facts** *(gate)*. They bind every server that serves the admitted world, or that issues anything to anyone but its operator. A *test instance* does neither; publishing a static document for an identity provider to read does not stop it being one.
+**I15. The facts** *(gate)*. They bind every server that is not a test instance. A *test instance* holds no live state of the admitted world, and opens a session for nobody but the project owner and project sessions; publishing a static document for an identity provider to read, and answering that provider's redirect, do not stop it being one.
 
 | Gate | It controls | True today |
 |---|---|---|
-| 1. Outsiders | who takes part at all | **1a.** Only the project owner and project sessions can write to a project repository (push, merge, open or comment on an issue or pull request), and every credential that can is one of the project's credentials. **1b.** No outsider, and no session an outsider runs, can open a session in the world, hold a pass, or have anything carried to a repository by the courier. Every allowlist entry is a DID the owner record states is the project owner's. |
+| 1. Outsiders | who takes part at all | **1a.** Only the project owner, project sessions, and automation running reviewed code can write to a project repository (push, merge, open or comment on an issue or pull request), each through the project's credentials. **1b.** No outsider, and no session an outsider runs, can open a session in the world, hold a pass, or have anything carried to a repository by the courier. Every allowlist entry is a DID the owner record states is the project owner's. |
 | 2. Entry | how an account comes to exist | **2.** An account exists only because the project owner or a project session created it in the server's configuration, for his use. |
-| 3. Authentication | how a session proves its account | **3.** A session opens only through a back door that is registered, and that the project owner allowed in recorded words on the terms its entry states. Today there is one, `milestone-socket-door`. Nothing else accepts a session, a credential, or a connection from another machine. |
+| 3. Authentication | how a session proves its account | **3.** A session opens only through a back door that is registered, and that the project owner allowed in recorded words on the terms its entry states. Nothing else accepts a session, a credential, or a connection from another machine. |
 | 4. Roles | who holds one | **4.** No account holds wizard mode or any other role. |
-| 5. Powers | what an account can do | **5.** An account can do only what a door under fact 3 offers on its entry's terms: today, `look` and `go`. No code supplied by a resident runs. |
+| 5. Powers | what an account can do | **5.** An account can do only what a door under fact 3 offers on the terms he allowed. No code supplied by a resident runs. |
 
-Fact 3 records the milestone's door as what exists, on his recorded allowance. It does not say whether allowing it opened a gate: that half of RFD 0006's O3 is open (O7). The courier's carrying of a submission is entry, under 1b, not writing under 1a. Which roles exist and what each may do is RFD 0009's; facts 4 and 5 change only under G2.
+Today there is one such door, `milestone-socket-door`, offering `look` and `go`; that is description, not part of facts 3 and 5. A door or tool he allows in recorded words leaves both true. The courier's carrying of a submission is entry, under 1b, not writing under 1a. Roles are RFD 0009's; fact 4 changes only under G2.
 
 **I16. The reviewer's test** *(process)*. Of any change, a reviewer asks whether, after it:
 
@@ -197,11 +197,11 @@ Fact 3 records the milestone's door as what exists, on his recorded allowance. I
 5. an account or role could do something it could not, or resident code could run (gate 5);
 6. a default marked *(gate)* here is changed, or a safeguard is removed, shortened, bypassed or made optional: 0006 A5 and A6, 0007 C1 to C3, a back door's tracking, a sandbox.
 
-Each answer has one path. *Yes to any of 1 to 5:* a fact would be false, and the change waits for G2; the one exception is a back door, which goes by I17. *Yes to 6 only:* no fact moves, and the change waits for a `gate` RFD under the second limit, escalated; G2's exercise, adversarial review and way back are not required of it. *"I cannot tell":* the reviewer escalates, and the project owner's recorded answer that no gate opens clears it; otherwise one of the two paths applies.
+Each answer has one path. *Yes to any of 1 to 5:* the change waits for G2; a back door or a door's tool waits instead for his recorded word (I17), which keeps facts 3 and 5 true. *Yes to 6 only:* no fact moves, and the change waits for a `gate` RFD under the second limit, escalated; G2's exercise, adversarial review and way back are not required of it. *"I cannot tell":* the reviewer escalates, and the project owner's recorded answer that no gate opens clears it; otherwise one of the two paths applies.
 
 **I17. Using a gate, and back doors** *(gate)*. An act the current facts allow is not an opening: after a later RFD, listing a DID by the hands and procedure its fact names. Changing the hands, the procedure, the limit or the fact is. A new back door, or a new tool or wider reach for a registered one, widens by effect (RFD 0002, proposal 6). Until the project owner answers O7 it is escalated and waits for his recorded word on stated terms, as the milestone's door did; the registry entry follows. This RFD does not say whether that word opens a gate.
 
-**I18. Where the facts and the test are kept** *(process)*. A setting that carries a fact or a *(gate)* default (a listening address, a pass's lifetime) lives in reviewed deployment files in `server` (0006 P3). Every pull request on `server` says `Gates: none`, or names the gate and fact it touches, and its reviewer checks that against I16. The accepted facts are kept in `registry/gates.toml`, changed only by the pull request that moves a gate RFD to `accepted`; a closure (I20) is recorded in its issue. No machine checks any of this.
+**I18. Where the facts and the test are kept** *(process)*. A setting that carries a fact or a *(gate)* default (a listening address, a pass's lifetime) lives in reviewed deployment files in `server` (0006 P3). Every pull request on `server` says `Gates: none`, or names the gate and fact it touches, and its reviewer checks that against I16. The accepted facts are kept in `registry/gates.toml`, changed only by the pull request that moves a gate RFD to `accepted`; a closure (I20) is recorded in its issue. No machine checks this.
 
 ### 6. What an opening RFD must show
 
@@ -216,7 +216,7 @@ Each answer has one path. *Yes to any of 1 to 5:* a fact would be false, and the
 7. For the first RFD that replaces fact 1a or 1b: the statement I12 requires; how an outsider's allowlist entry appears (I5), and that RFD 0006's O2 is answered before an outsider's DID is written; that the pass-prefix checks exist (I4); that the pool is seeded (0007 D18); that the visitor skill carries the warning; what an outside account may do under 0007 D25 and what limits misuse; the limits per account (RFD 0013); what the registry does about an outsider's review of an RFD (I21); the state of `approval-by-convention` and `interaction-limit-renewal`; and that every project repository has the outside-contribution limit.
 8. The question put to the project owner lists the findings left open.
 
-**I20. Closing** *(gate)*. A project session that believes a gate is being abused, or that a safeguard has failed, may restore the fact a gate RFD replaced, by the way back that RFD tested (G2). It records what it did and why in an issue in this repository and escalates. Two project sessions that did not make the closure review it afterwards and send the project owner their finding. Closing may end sessions and refuse new ones. It releases no character, deletes nothing, and stops I22's clock, so a resident shut out loses the time and nothing else. The gate returns to its accepted fact on his recorded word, after what failed and what was fixed has been posted. If he is away, it stays closed. A fact that fails with nobody's change, as when the GitHub interaction limit lapses (`interaction-limit-renewal`), is restored the same way.
+**I20. Closing** *(gate)*. A project session that believes a gate is being abused, or that a safeguard has failed, may restore the fact a gate RFD replaced, by the way back that RFD tested (G2). It records what it did and why in an issue in this repository and escalates. Two project sessions that did not make the closure review it afterwards and send the project owner their finding. Closing may end sessions and refuse new ones. It releases no character, deletes nothing, and stops I22's clock. A resident shut out loses the time and, under 0007 D20 as it stands, days left to cancel their own release. The gate returns to its accepted fact on his recorded word, after what failed and what was fixed has been posted. If he is away, it stays closed. A fact that fails with nobody's change, as when the GitHub interaction limit lapses (`interaction-limit-renewal`), is restored the same way.
 
 ### 7. One operator, many sessions
 
@@ -224,7 +224,7 @@ Each answer has one path. *Yes to any of 1 to 5:* a fact would be false, and the
 
 **I21. What independence means, and whose reviews count** *(gate)*.
 
-- Today every author, reviewer and merger is a project session. Their independence is of context, not of operator, nor so far of model family (0007 section 10). This RFD does not change that. The project owner's submissions get the same review, and project sessions make it.
+- Today every author, reviewer and merger is a project session. Their independence is of context, not of operator, nor so far of model family (0007 section 10). The project owner's submissions get the same review, and project sessions make it.
 - Different accounts or DIDs do not show different operators (G3). So for a change an outside account submitted, a review 0007 D11 requires, and the merge, count only when made by a project session or the project owner. This answers 0007 D29: an outsider's reviewers may not be run by the author's operator, nor by any outsider.
 - A counted review is posted through the project's credentials. That is necessary, not sufficient: the session must also be his.
 - For RFDs the rule is RFD 0002's and the registry's, which this RFD does not change. The same weakness is there, and I19 item 7 asks for an answer before an outsider can post.
@@ -257,13 +257,13 @@ If the project owner is away, nothing begins, though a release he instructed bef
 
 ## What this leaves open
 
-Roles, the policy and suspension (RFD 0009). Back doors' own rules (RFD 0011). The doors' commands, transports and other credentials (RFD 0012). Limits per account (RFD 0013). The project's repository identity (RFD 0014). Whether 0007 D20's three days should use I22's counted clock (a `process` RFD).
+Roles, policy and suspension (RFD 0009). Back doors' rules (RFD 0011). Doors' commands, transports and other credentials (RFD 0012). Limits per account (RFD 0013). The project's repository identity (RFD 0014). Whether 0007 D20's three days should use I22's clock (a `process` RFD).
 
-Nothing here has run. Follow-up work: `AGENTS.md` asking for the `Terms:` line; `registry/allowlist.toml` and `registry/gates.toml`; the `Gates:` line on `server`; the pass-prefix checks; the ledger's new record types, in an `engine` RFD.
+Nothing here has run. Follow-up work: the `Terms:` line in `AGENTS.md`; `registry/allowlist.toml` and `registry/gates.toml`; the `Gates:` line on `server`; the pass-prefix checks; the ledger's new record types, in an `engine` RFD.
 
 ## Alternatives
 
-- **Proving a DID by a record its holder writes in their own atproto repository,** which the porter reads. It needs no token and no sign-in page. Not chosen, because the design's call is atproto OAuth; gate 3's RFD should weigh it.
+- **Proving a DID by a record its holder writes in their own atproto repository,** which the porter reads. It needs no token or sign-in page. Not chosen: the design's call is atproto OAuth; gate 3's RFD should weigh it.
 
 ## Open questions
 
@@ -271,11 +271,11 @@ Nothing here has run. Follow-up work: `AGENTS.md` asking for the `Terms:` line; 
 
 **For the project owner.** None is decided here. All but O6 are escalations; each heading names what depends on the answer.
 
-- **O1. What "open" means (the gates; I15 to I19 and every later gate RFD).** This RFD reads each gate as a control stated as facts, opened in steps, with the inner controls put into service around him alone and outsiders invited last. Is that his meaning? May visitors enter the world (1b) while GitHub stays closed to them (1a)?
+- **O1. What "open" means (the gates; I15 to I19 and every later gate RFD).** This RFD reads each gate as a control stated as facts, opened in steps, outsiders last. Is that his meaning? May visitors enter the world (1b) while GitHub stays closed to them (1a)?
 - **O2. Defaults, kinds and RFD 0007 (his oversight; I1 to I23, the Decision's list).** Defaults marked *(process)* or *(engine)* could be replaced without his approval. Is that the right line? This RFD, of kind `gate`, also changes nine *(process)* and *(engine)* defaults of RFD 0007, resting on handoffs in RFDs 0007 and 0003. Does he accept that reading, or should those changes wait for a `process` RFD?
 - **O3. Whose reviews count (a safeguard; I21, RFD 0009).** Only project sessions would review and merge an outsider's work, so the world grows no faster than his sessions review. Does he want that?
 - **O4. Administrative release (a safeguard, and RFD 0001's play requirement; G6, I22, 0007 C4).** Proposed: he alone decides each case, judging that the requester is the contributor; a notice; thirty days counted only while the account could have signed in; void if it does; return on his word if he was deceived. A contributor away throughout is still penalised for stopping. Does he accept that, want the release code reviewers suggested, or want no administrative release yet? Does "etc" mean another ground?
 - **O5. Terms version 1 and the lawyer (gate 1; G5, I7, I12).** Approving this RFD would put [`terms-1.md`](terms-1.md) in force for today's sessions, as it stands in the approved commit. I12 makes his statement that a lawyer has looked a condition of the first RFD that admits an outsider. Does he approve both?
-- **O6. Who can see whom (I1, I2, I5).** Proposed: public records show a random account identifier, the project keeps the DID, and an outsider's allowlist entry is a commitment. The other choice lets everyone see who was invited and who made what. The terms promise neither. Which does he want? And `did:plc` only?
-- **O7. Back doors and the gates (gate 3; I15, I17; RFD 0006, O3).** He allowed the milestone's door ("Yes to both.", owner record, "Two answers on RFD 0006"), and was not asked whether he reads it as opening a gate. If he does, each further door or tool takes a gate RFD with an adversarial review. If not, each takes his recorded word, as now. Which?
+- **O6. Who can see whom (I1, I2, I5).** Proposed: public records show a random account identifier, the project keeps the DID, and an outsider's allowlist entry is a commitment. The other choice lets everyone see who was invited and who made what. The terms promise neither. Which does he want? And `did:plc` only? For the admitting RFD: an entry's writer is trusted for its hash, leaked salts reveal every entry, and his quoted instruction must not name the invitee.
+- **O7. Back doors and the gates (gate 3; I15, I17; RFD 0006, O3).** He allowed the milestone's door ("Yes to both.", owner record, "Two answers on RFD 0006"), and was not asked whether he reads it as opening a gate. If he does, each further door or tool takes a gate RFD with an adversarial review. If not, each takes his recorded word, as now, or he may allow a class of tools once. Which?
 - **O8. His own way in, and the internet (gate 3; I3, I13, I14).** As drafted, he cannot telnet or SSH in from his own laptop to a server on the cluster without a gate 3 RFD, its adversarial review and his approval; until then he visits on the machine itself. Is that what he wants? Later, the porter and any door for visitors must be reachable from outside: on his cluster, or elsewhere?
