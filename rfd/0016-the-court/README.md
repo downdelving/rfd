@@ -12,6 +12,12 @@ role = "dissenter"
 verdict = "object"
 date = "2026-12-05"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-court-process-dissenter" }
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-05"
+reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-04-court-process-generalist" }
 +++
 
 # The court: hearings on questions of taste
