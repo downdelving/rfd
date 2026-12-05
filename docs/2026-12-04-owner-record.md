@@ -356,3 +356,26 @@ reply:
 Approved!
 
 ---
+
+### Approval of RFD 0006
+
+In the same session, on 2026-12-05 (UTC), after both reviewers had approved RFD 0006 (pull request #25, text as at
+commit 08da966, review entries as at 34d9418), the controller put two things to him. First: "Do you approve it?",
+with what approval fixes listed as: one loop in one process owns the world's state; content and live state are
+separate; admitted content changes only through the `world` repository's `main`; there is no global reset; the world
+process holds no repository credential; recovery never knowingly undoes a permanent record, such as a death or a
+removal. He was told that everything else is thirty-three defaults that an engine RFD can replace without him, except
+that a default recording an answer of his changes only with him, and that a replacement must show the canon's fixed
+rules still hold. Second: two escalated questions, O3 (the milestone's door) and O7 (whether A1 to A6 is the right
+fixed list), described to him as questions "which a bare 'approved' would not answer". He was told O1, O2, O4, O5 and
+O6 could wait until someone builds the milestone. His reply:
+
+---
+
+Approved!
+
+---
+
+This is recorded as his approval of RFD 0006. By the terms it was asked on, it is not recorded as an answer to O3 or
+O7, and O1, O2, O4, O5 and O6 are unanswered. Until he answers O3, nothing records that he allows the milestone's
+door.
