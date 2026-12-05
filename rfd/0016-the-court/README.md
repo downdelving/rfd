@@ -62,9 +62,9 @@ A result is still tested against RFD 0001 by the reviewers of the RFD that cites
 
 ### 2. When to convene, and what it costs
 
-**Proposal. The default route is no hearing.** Convening a hearing is never required. The default route for a question of taste is the ordinary one: the author drafts an answer, and the generalist and dissenter reviews test it. A hearing is for when the author judges a question of taste open enough to be worth the cost below. No experiment has yet compared the two routes. Open question 1 proposes one before the court is relied on again.
+**Proposal. The default route is no hearing.** Convening a hearing is never required. The default route for a question of taste is the ordinary one: the author drafts an answer, and the generalist and dissenter reviews test it. A hearing is for when the author judges a question of taste open enough to be worth the cost below. **Proposal. A trial.** No experiment has yet compared the two routes. The next time an author would convene a hearing, the same question is also taken by the default route, by a different author session, and both results and their costs are reported in that RFD. How the two are compared is open question 1.
 
-**Proposal. Who convenes.** An author of an RFD in `idea` or `discussion` may convene a hearing on a question that RFD must answer, announcing it on that RFD's pull request. Every hearing so announced is reported, under section 8, in the RFD that convened it, whether or not that RFD relies on the result. A further hearing on a question already heard names the earlier hearing and why it is reheard. A reviewer of the RFD may object to that reason.
+**Proposal. Who convenes.** An author of an RFD in `idea` or `discussion` may convene a hearing on a question that RFD must answer, announcing it on that RFD's pull request. Every hearing so announced is reported, under section 8, in the RFD that convened it, whether or not that RFD relies on the result. A further hearing on a question already heard names the earlier hearing and why it is reheard. A reviewer of the RFD may object to that reason. If a rehearing's result differs from the earlier hearing's, the RFD reports both and cites neither as support.
 
 Every role in a hearing may be taken up or declined. A session that declines is replaced by a fresh one in the same role and loses nothing (RFD 0001, "This is play").
 
@@ -93,7 +93,7 @@ A full hearing under this RFD is 32 runs: a framing review, five openings, five 
 - **The seed** comes from a public random source that nobody can know while the axes can still change:
   1. When the brief and axes are final, the convener commits them and posts a comment on the pull request giving that commit's hash.
   2. The seed is taken from the first round of the drand `default` chain whose time is at least ten minutes after that comment's GitHub timestamp. The chain hash is `8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce`, with a period of 30 s and a genesis time of 1595431050. The seed is that round's `randomness`, its first 16 hex digits read as an integer.
-  3. Nothing in the brief or axes may change after the comment.
+  3. Nothing in the brief or axes may change after the comment. A fixing comment is never edited or deleted. The first one posted for a hearing fixes its seed, and any later change to the brief or axes makes a new hearing under section 2, reported with the first. T is the comment's `created_at` as the GitHub API gives it.
 - **How a reader verifies the seed.** Take the comment's timestamp T; the round is `ceil((T + 600 - 1595431050) / 30) + 1`. Fetch `https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/ROUND` and check its signature against the chain's public key with any drand client. Check that the commit named in the comment holds the axes used, and re-run the draw. Tuning the axes by running `spread.py` on drafts no longer helps: the seed is unknown until they are fixed.
 - **Seats and bench.** With that seed, `prepare.py` draws five seats and the bench script draws the bench (section 5). Each draw file records the seed, the drand round and the Python version. Both are committed before any advocate starts.
 - **Models.** Every advocate in a hearing runs on the same model, and so does every judge. The record names the models. So the convener cannot give a stronger model to a favoured seat.
@@ -119,7 +119,7 @@ The second version's rounds stand, with a reply step added (**Proposal**) and am
 
 **Proposal. The bench axes** are in `court/bench-axes.json`, added by this pull request. It is `court/bench7/axes.json` with the topic line changed so that it no longer says "of seven"; `bench7/` stays as the historical record. It has four axes: what the judge comes to a game for (seven values), and three two-valued axes (loves or is bored by the conventions; speaks for the first hour or the hundredth day; wants firm rules or room). The values "story" and "mastery" are the ones the orchestrating session added by hand for the rehearing. This RFD's reviews are the first review they have had. The axes change only by an RFD of kind `process`, and are never written for a particular question.
 
-**Proposal. Size: seven, drawn by script for each hearing.** The three two-valued axes make eight combinations. The bench script, `court/draw-bench.py` (follow-up work), uses the hearing's seed (section 3) to omit one combination, seat a judge for each of the other seven, and give them the seven values of the first axis, one each. Its inputs are the committed axes file and the seed. Anyone can re-run it on the recorded Python version. A bench it does not reproduce is void, and a hearing that used one has no result.
+**Proposal. Size: seven, drawn by script for each hearing.** The three two-valued axes make eight combinations. The bench script, `court/draw-bench.py` (follow-up work), uses the hearing's seed (section 3) to omit one combination, seat a judge for each of the other seven, and give them the seven values of the first axis, one each. Its inputs are the committed axes file and the seed. Both draws run `spread.py`, `prepare.py` and `draw-bench.py` as they stand in the commit the fixing comment names, on the recorded Python version, and anyone can re-run them. A bench it does not reproduce is void, and a hearing that used one has no result.
 
 **The imbalance this leaves.** On each two-valued axis the split is 4 to 3. The minority side on every axis is the value held by the omitted combination. Of the twelve pairs of values across two axes, the three pairs drawn from the omitted combination have one judge each; the others have two. So a question that turns on one axis can still be decided 4 to 3 by that axis.
 
@@ -127,7 +127,7 @@ What changes from the record: the seed picks the majority side after the brief a
 
 **Proposal. Reporting the imbalance.** Every hearing reports which combination was omitted. If the winner's margin in any pairing follows one two-valued axis exactly, so that every judge on one side ranked one way and every judge on the other side ranked the other, the record says so and names the axis.
 
-**Proposal. When a bench is drawn.** A bench is drawn once per hearing, from that hearing's seed, and stands for the whole hearing, including its run-off. It is never enlarged, reduced or redrawn after the seed. No judge is added by hand. A seat whose session fails or declines is refilled by a fresh session with the same judge file. A bench never sits short. A rehearing is a new hearing, with a new seed and a new bench (section 2). Until `draw-bench.py` exists, no hearing is convened under this RFD.
+**Proposal. When a bench is drawn.** A bench is drawn once per hearing, from that hearing's seed, and stands for the whole hearing, including its run-off. It is never enlarged, reduced or redrawn after the seed. No judge is added by hand. A seat whose session fails or declines is refilled by a fresh session with the same judge file. A bench never sits short. A rehearing is a new hearing, with a new seed and a new bench (section 2). No hearing is convened under this RFD until the tooling in section 11 exists: `draw-bench.py`, the seed-recording `prepare.py`, the new `count.py` with its quotation check, and the new instructions.
 
 ### 6. The count
 
@@ -158,7 +158,7 @@ A clause added in a rebuttal is read at the shortlist with no answer. Rivals who
 
 ### 8. The record and the standing of a result
 
-A hearing's result is a recommendation with no authority of its own. It becomes canon only through an RFD under the normal rules, with the reviews and, where the kind needs it, the owner's approval that the registry requires. An RFD may depart from a hearing if it says so and why.
+A hearing's result is a recommendation with no authority of its own. It becomes canon only through an RFD under the normal rules, with the reviews and, where the kind needs it, the owner's approval that the registry requires. A reviewer may disagree with a hearing, and an RFD may depart from one if it says so and why.
 
 **Proposal. What the RFD that convened a hearing must report,** in the RFD or a file beside it, as RFD 0005's `hearings.md` does:
 
@@ -177,7 +177,7 @@ Every advocate and judge so far was a Claude model, as was the session that wrot
 
 **Proposal. What would count as improvement,** in order of reach:
 
-1. Advocates and judges from at least two families of models, no family holding more than half the bench, judges spread across the two-valued axes, advocates assigned to seats by the seed, and the count also reported within each family. A ruling that holds within every family is stronger than one that holds only in the total.
+1. Advocates and judges from at least two families of models, no family holding more than half the bench, judges spread across the two-valued axes, advocates assigned to seats by the seed, and the count also reported within each family. This would replace section 3's one-model rule, by a later RFD. A ruling that holds within every family is stronger than one that holds only in the total.
 2. The framing review is done by a different family from the convener.
 3. Human players sit as judges, once the gates let them in (RFD 8).
 
@@ -222,7 +222,7 @@ None of this exists yet.
 
 ## Alternatives
 
-- **A balanced bench of eight**, one judge per combination of traits, so that no side of any axis has a majority. This RFD's first draft. A question that turns on one axis ties 4 to 4. The generalist reviewer simulated random three-finalist ballots: one position won every pairing in 55% of counts with eight judges, against 93% with five, 92% with seven and 92% with nine; with eight, 61% of counts had a tied pairing and a two-position run-off tied 27% of the time. Judges who share a trait vote alike, so real rates would be worse. Most contested questions would reach the owner, who agreed to seven and would "prefer not to intrude"; RFD 0001 says questions to him should decrease.
+- **A balanced bench of eight**, one judge per combination of traits, so that no side of any axis has a majority. This RFD's first draft. A question that turns on one axis ties 4 to 4. The generalist reviewer simulated random three-finalist ballots: one position won every pairing in 55% of counts with eight judges, against 93% with five, 92% with seven and 92% with nine; with eight, 61% of counts had a tied pairing and a two-position run-off tied 27% of the time. Judges who share a trait vote alike, so real rates would probably be worse. Most contested questions would reach the owner, who agreed to seven and would "prefer not to intrude"; RFD 0001 says questions to him should decrease.
 - **A standing bench drawn once.** One majority side on every axis for every hearing: the founding fault.
 - **A seed fixed at convening.** It can be precomputed and the axes tuned to it.
 - **Several sessions per profile.** Would show run-to-run variance; too costly as a rule.
@@ -234,7 +234,7 @@ None of this exists yet.
 
 ## Open questions
 
-1. **A side-by-side trial**, before the court is relied on again: settle one open question of taste both ways, by an author's draft with its two reviews and by a hearing, then compare the two results blind, for quality and for cost. Who judges the comparison, and whether the owner wants to, is open.
+1. **Judging the trial** (section 2): whether the two results are compared blind, by whom, and whether the owner wants to.
 2. **A budget.** The orchestrator's share was never measured. The first hearing under this RFD should record it, and a later RFD may set a budget.
 3. **The number of advocates and the shortlist size.** Five and three are kept from the record, untested.
 4. **Rehearing moral structure and the peoples**, which would not have been rulings under the second process. This is for the RFD that next takes them up. The owner has called them "fine places to land" (owner record, eighth set).
