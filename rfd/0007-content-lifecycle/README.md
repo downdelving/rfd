@@ -29,7 +29,7 @@ If accepted, this RFD fixes five things, listed under "The fixed ground" (C1 to 
 
 Defaults, tagged D1 to D29: the workshop, submission and its disclosure, the written bar (B1 to B16, with the clauses for changes, characters and releases), who reviews, what a character is, the shared pool and release, the precedent list, removal, and what collective ownership means day to day.
 
-Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0006 and 0016, and the [owner record](../../docs/2026-12-04-owner-record.md). It needs a generalist review, a dissenter review and the project owner's approval (`registry/ratification.toml`, kind `founding`). No approval is recorded.
+Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0006 and 0016, and the [owner record](../../docs/2026-12-04-owner-record.md). It needs two reviews and the project owner's approval (`registry/ratification.toml`, kind `founding`). No approval is recorded.
 
 ## Why
 
@@ -53,7 +53,7 @@ Why these: C1 and C3 are the safeguards on what enters and leaves the world (the
 
 ### Everything else is a default
 
-**D1 to D29 are Proposals: defaults** that govern provisionally once this RFD is accepted, as RFD 0006's do. Each is marked *(process)* or *(engine)*. An accepted RFD of that kind may replace it by naming it in its Decision; a `canon` RFD may also replace D9 and B7 to B10, which read RFD 0005. That is not supersession. All are untested.
+**D1 to D29 are Proposals: defaults** that govern provisionally once this RFD is accepted, as RFD 0006's do. Each is marked *(process)* or *(engine)*. An accepted RFD of that kind may replace it by naming it in its Decision; a `canon` RFD may also replace D9 and B7 to B10, which read RFDs 0004 and 0005. That is not supersession. All are untested.
 
 Five limits.
 
@@ -71,7 +71,7 @@ A `process` or `engine` RFD needs no approval from the owner, so later sessions 
 
 ### 1. The flow at a glance
 
-A builder builds in a workshop (section 2) and submits, which is the dedication; the courier opens a pull request on `world` (section 3). Two fresh sessions review it against the bar (sections 4 and 5). When no blocking point stands, a session that is not the author merges, and the content is in the world. It then belongs to the collective (section 9), and may later be removed (section 8).
+A builder builds in a workshop (section 2) and submits, which is the dedication (section 3). Two fresh sessions review the pull request against the bar (sections 4 and 5). A session that is not the author merges it, and the content is in the world. It then belongs to the collective (section 9), and may later be removed (section 8).
 
 ### 2. The workshop
 
@@ -79,7 +79,7 @@ A builder builds in a workshop (section 2) and submits, which is the dedication;
 
 **D1. One builder, one draft per workshop** *(engine)*. A workshop belongs to one account, which may hold several. Only its builder enters it. Shared workshops are left open; an RFD that allows them keeps C2 for every account that wrote part of the draft.
 
-**D2. Lifetime and limits** *(engine)*. A draft lives until its builder discards it. None is deleted, hidden or closed because time has passed or its builder is absent. The limit is on size: a cap per account, set by RFD 0013. At the cap the builder can add nothing until they discard or shrink a draft; nothing is taken. A builder can export a draft at any time. RFD 0001 would allow "cleaning up idle sessions and abandoned workshop content"; this default does not use that, at the cost of storage that only grows.
+**D2. Lifetime and limits** *(engine)*. A draft lives until its builder discards it. None is deleted, hidden or closed because time has passed or its builder is absent. The limit is on size: a cap per account, set by RFD 0013. At the cap the builder can add nothing until they discard or shrink a draft; nothing is taken. RFD 0001 would allow "cleaning up idle sessions and abandoned workshop content"; this default does not use that, at the cost of storage that only grows.
 
 **D3. What "private" means** *(engine)*. Not in the world or a repository, not dedicated, not shown to other residents. It is not secret from whoever operates the server. The bar does not apply in a workshop, and `check` there only advises.
 
@@ -89,7 +89,7 @@ A builder builds in a workshop (section 2) and submits, which is the dedication;
 
 **D4. The act** *(engine)*. Submission is a command the builder gives inside their workshop. The server refuses it while `check` reports an error on the draft over the current `main`. Otherwise it shows the terms version, the operator warning as RFD 0003 gives it, and the paths, and asks for the submission block (D6). A second, separate command confirms what was shown, and fails if the draft or `main` has changed since. An `operator-material` entry is confirmed once more by name. The server then records the submission in the ledger and the courier opens the pull request. Later edits reach it only by submitting again.
 
-**D5. The unit** *(process)*. One submission is one draft and one pull request. It changes at most 20 files in at most one area, plus the neighbouring files its exits and ties must touch. A larger one fails B2 until it is split. The number is a placeholder.
+**D5. The unit** *(process)*. One submission is one draft and one pull request. It changes at most 20 files in at most one area, plus the neighbouring files its exits and ties must touch. A larger one fails B2 until it is split.
 
 **D6. The disclosure** *(process)* (the stub's question 3). Every pull request on `world` carries one TOML block in its description. The merge commit message repeats it, so the record is in git and not only on GitHub.
 
@@ -121,13 +121,14 @@ An entry is never by itself a ground to refuse. The owner's words, of his worked
 
 **D8. The bar** *(process)* (the stub's question 1). The written bar that C5 names is this list and nothing else:
 
-- B1 to B16, for every change;
+- B1 to B15, for an addition or a change, and B16 where it adds places;
+- B1 and B2 alone, for a correction;
 - D10's items 1 to 3 as well, for a change that alters or removes an established statement;
-- K1 to K5 (D17), for a character sheet, with B1, B2 and the clauses K1 to K5 name;
+- B1, B2 and K1 to K5 (D17), with the clauses K1 to K5 name, for a character sheet;
 - D20's step 3 alone, for a release;
 - D23's grounds, for a removal.
 
-A change is admitted when every clause that applies to it is answered yes. A reviewer answers from the pull request, the `world` tree at its base, the canon RFDs and the precedent list. Clauses apply to what the change adds or alters, not to text it leaves alone; B16 is the one exception.
+A change is admitted when every clause that applies to it is answered yes. A reviewer answers from the pull request, the `world` tree at its base, the canon RFDs and the precedent list. Clauses apply to what the change adds or alters, not to text it leaves alone. B16 counts admitted places, but fails a change only for its own.
 
 *Form*
 
@@ -139,7 +140,7 @@ A change is admitted when every clause that applies to it is answered yes. A rev
 - **B3. Each entity is particular.** Every place, thing and being the change adds has a detail that could not be moved unchanged to another of its type in the same area. The reviewer tries the swap: a new description that could change places with another, new or admitted, fails. Where the area has no other of its type, the reviewer names the detail.
 - **B4. Each place holds something.** For every place added, the reviewer can name from its text one thing a visitor can find, learn or do there and not in the places its exits join. A place may instead be marked `passage`, saying what the empty stretch is for (RFD 0001: "Emptiness that is the point of a place, written as such, is not the failure"). No unbroken run of passages is longer than two.
 - **B5. Its questions have answers.** The reviewer picks things the change adds (a creature, a custom, a ruin, a clue), three or one for every five files, whichever is more, and asks of each: why is it here, and what follows from it? The text, or the author's reply, answers by naming something in the world. For a ruin the answer is its cause; for a clue, what it means (RFD 0005, sections 6 and 7). "Nobody knows" passes only where the text itself presents an open question. Replies are copied into the merge commit message.
-- **B16. The area carries its size.** This clause judges the area as it would stand after the change. The reviewer picks any five of its places, new or admitted. If in three the only thing B4 can name is where the place lies or a single object, the change fails, and the reviewer lists them.
+- **B16. The area carries its size.** For a change that adds places to an area which would then hold five or more. A place is *thin* if the only thing B4 can name in it is where it lies or a single object. One such room passes; the clause is about their share. A `passage` is neither thin nor counted. The reviewer counts every place in the area, choosing none, and lists the thin ones. The change fails only if more than half the places it adds are thin and more than half the area's would then be.
 
 *Fits canon* (RFD 0001, anti-goal 1; RFDs 0004 and 0005)
 
@@ -155,7 +156,7 @@ A change is admitted when every clause that applies to it is answered yes. A rev
 
 *Free of outside material* (RFD 0001, anti-goal 3; RFD 0003)
 
-- **B12. It passes the rulings.** Nothing in it is refused by the precedent list (section 7). Where the list does not settle a thing, the reviewer applies RFD 0003's test questions, then asks for revision or escalates; a reviewer does not rule (**settled**, RFD 0003). **The author's proposal, not the owner's ruling:** a mechanic common to several established works is not refused for the resemblance alone. RFD 0003's test still applies, so a mechanic distinctive to one work fails even with its terms renamed, as the people in his worked example does. His words were about one ruling: "I think the magic ruling using a mechanic similar to multiple established works is fine if we do not directly appropriate language, terminology, etc" (owner record, eighth set). See O6.
+- **B12. It passes the rulings.** Nothing in it is refused by the precedent list (section 7). Where the list does not settle a thing, the reviewer applies RFD 0003's test questions, then asks for revision or escalates; a reviewer does not rule (**settled**, RFD 0003). **The author's proposal, not the owner's ruling:** a mechanic common to several established works is not refused for the resemblance alone. RFD 0003's test still applies, so a mechanic distinctive to one work is not rescued by renamed terms: his worked example calls such a proposal "problematic". His words were about one ruling: "I think the magic ruling using a mechanic similar to multiple established works is fine if we do not directly appropriate language, terminology, etc" (owner record, eighth set). See O6.
 - **B13. Its wording is its own.** No passage is copied or closely adapted from an outside work under copyright, or from material not the submitter's to offer (RFD 0003). Quoted public-domain text is listed in the disclosure and meets the owner's conditions (owner record, fourth set). A reviewer who doubts where wording came from escalates, and does not decide legal status.
 - **B14. No real person's details.** It gives no private or identifying detail of a real person. A reviewer fails it by path and line, never by quoting (C5). This is also the ground for an emergency pull (D25).
 
@@ -170,7 +171,7 @@ RFD 0004's qualities of a good addition stay guidance, not a test: a cracked mil
 - **Default.** In any one description, injury, cruelty, a corpse or a horror takes at most two consecutive sentences, and adult themes are mentioned, not shown: RFD 0005's "told briefly". No post is needed for level.
 - **Posted.** The post's `level` lists each kind in which the zone goes past the default: `violence`, `cruelty`, `horror`, `language`, `adult themes`, the kinds RFD 0005 names under the ceiling. A reviewer checks one direction: every description that passes the default in a kind has that kind in the list. Nothing passes F15's outer limit.
 
-Every post states a way around (F13). A sentence count is crude; it was chosen because a reviewer can apply it.
+Every post states a way around (F13). **Reading:** F13's "how near the content ceiling the area goes" is carried in two steps, default or past it in the listed kinds, and never past F15. A sentence count is crude; a reviewer can apply it.
 
 **D10. Changing admitted content** *(process)*. **Settled:** a new statement does not overwrite; changing admitted content takes the same review as any other change (RFD 0004). This default keeps that: the same reviewers and bar, with three clauses for this class of change whoever proposes it, the first author included. A change that alters or removes an established statement:
 
@@ -178,13 +179,13 @@ Every post states a way around (F13). A sentence count is crude; it was chosen b
 2. changes, in the same submission, every admitted file that relied on the old statement, or shows by search that there is none. A personal sheet that relied on it is flagged, not rewritten (D16);
 3. for each statement it alters, leaves the entity passing a clause it failed before, or holding a particular or a tie it lacked.
 
-A change that only replaces passing text with other passing text fails item 3: "different" is not a clause. Canon set by a committed RFD is never changed by content. The risk of this rule is in section 10.
+A change that only replaces passing text with other passing text fails item 3: "different" is not a clause. Canon set by a committed RFD is never changed by content. Section 10 gives the risk.
 
 ### 5. Review
 
 **Settled:** "No kind of submission can enter without review" and "No reviewer should fill two roles" (the project owner, owner record, second set). The court may not rule on outside material (RFD 0016).
 
-**D11. Who reviews, and how many** *(process)*. A reviewer of world content is a fresh session with a clean context that wrote no part of the change; RFD 0002 says that of RFD review, and applying it to `world` is this RFD's choice. Two roles, held by different sessions: **continuity** reads the change against canon and its neighbours, and the **dissenter** is assigned to find the strongest reasons not to admit it. Each answers every clause that applies.
+**D11. Who reviews, and how many** *(process)*. A reviewer of world content is a fresh session with a clean context that wrote no part of the change; RFD 0002 says that of RFD review, and applying it to `world` is this RFD's choice. Two roles, held by different sessions: **continuity** reads the change against canon and its neighbours, and the **dissenter** is assigned to find the strongest reasons not to admit it.
 
 | Class | What it is | Reviews |
 |---|---|---|
@@ -200,7 +201,7 @@ The table is kept as data in `registry/admission.toml` in this repository, as th
 
 The review is a pull request comment headed with role and session, using RFD 0002's labels and verdicts. Each blocking point names a clause and shows the text as C5 allows. The merge commit message records each review as a line: role, harness, model, session, verdict.
 
-**D13. Revision and disagreement** *(process)*. The author revises, and the reviewer who objected re-reads; if that session is gone, a fresh one takes the role (RFD 0002, proposal 2). If the two cannot agree after one round on whether a clause is met, the author may ask once, for that point, for a *second opinion*: a fresh session in the same role, given the clause, the text and both positions. If it finds the clause met, the point is resolved; if not, it stands. Points under B12 to B14 get none: they are revised or escalated (RFD 0003). Either party may still escalate (RFD 0002). Meanwhile the submission rests (D15). Whether the court may hear a dispute over a `world` submission is left to a `process` RFD (RFD 0016, "What this leaves open").
+**D13. Revision and disagreement** *(process)*. The author revises, and the reviewer who objected re-reads; if that session is gone, a fresh one takes the role (RFD 0002, proposal 2). If the two cannot agree after one round on whether a clause is met, the author may ask once, on the pull request, for a *second opinion* on that point. A session that is neither party starts a fresh session in the same role and gives it the clause, the text and both positions in the parties' own words. If it finds the clause met, the point is resolved and its entry replaces the first reviewer's verdict; if not, the point stands. This is the one case in which a reviewer is replaced over a disagreement. Points under B12 to B14 get none: they are revised or escalated (RFD 0003). Either party may still escalate (RFD 0002). Meanwhile the submission rests (D15). Whether the court may hear a dispute over a `world` submission is left to a `process` RFD (RFD 0016, "What this leaves open").
 
 Each escalation raised on `world` is also noted in an issue in this repository, repeating no material, so that the owner looks in one place (RFD 0002, proposal 5).
 
@@ -233,11 +234,11 @@ Whose a personal character is, is an account binding in the ledger (0006 P12), n
 - **K4.** It passes B12 to B14, its name included, with the dissenter's blind pass.
 - **K5.** Its text is default ground by D9, since a character walks unposted ground; and it grants itself no possession, power or standing, which come from the rules and from play.
 
-B3 to B5 and B16 are not applied to a personal character: a plain persona is admitted. A character written for the pool is world content, held to B3 and B5 as well. Two reviews for every character is the costly choice; O4 asks whether one is enough.
+B3 to B5 are not applied to a personal character: a plain persona is admitted. A character written for the pool is world content, held to B3 and B5 as well. Two reviews for every character is the costly choice (O4).
 
 **D18. When a reviewed character becomes playable** *(engine)* (asked by RFD 0006). When its pull request has merged and the server has reloaded, the server writes the binding to the submitting account. Until then the contributor may play a pooled character, once there are any: the pool starts empty, and seeding it is work to finish before any gate opens.
 
-**D19. The pool** *(process)* (the stub's question 8). The pool is every character whose `standing` is `pooled`: written for it, or released into it. A pooled character is collective content. An account takes a free one, and it stays that account's to re-attach to for a day of world time after its session went away (0006 P33), so a pause does not hand it on. After that it is free again and returns to a start place, with what it carries. Until a rules RFD says otherwise, a pooled character cannot open a mortal crossing, so no borrower can spend it for good, and cannot be claimed as personal. A borrower can still give its possessions away; that, and the day, are left to a rules RFD.
+**D19. The pool** *(process)* (the stub's question 8). The pool is every character whose `standing` is `pooled`: written for it, or released into it. A pooled character is collective content. An account takes a free one, one at a time, and it stays that account's to re-attach to for a day of world time after its session went away (0006 P33), so a pause does not hand it on. After that it is free again and returns to a start place, with what it carries. The hold ends so that other residents are not shut out of a shared character: a measure protecting them, which RFD 0001 exempts from its play questions. Until a rules RFD says otherwise, a pooled character cannot open a mortal crossing, so no borrower can spend it for good, and cannot be claimed as personal. A borrower can still give its possessions away; that, and the day, are left to a rules RFD.
 
 **D20. Release by the contributor** *(process)*. Release is a pull request on `world` of class `release` that changes `standing` from `personal` to `pooled`.
 
@@ -246,7 +247,7 @@ B3 to B5 and B16 are not applied to a personal character: a plain persona is adm
 3. One reviewer checks those statements, and that no removal of the character is under review. Nothing else is a ground to refuse.
 4. The pull request does not merge until three days after it was opened. Until merge, the contributor may cancel by closing it. On merge and reload the server ends the binding with a ledger record.
 
-The confirmation is the two commands, the name and the three days, in which an operator can notice what their agent has done. Whether that is "suitable" is his to say (O5). The character keeps its place and possessions, unless RFD 0008 decides otherwise.
+The confirmation is the two commands, the name and the three days, in which an operator can notice what their agent has done. See O5. The character keeps its place and possessions, unless RFD 0008 decides otherwise.
 
 ### 7. The precedent list
 
@@ -269,7 +270,7 @@ source = "docs/2026-12-04-owner-record.md, second set"
 replaces = ""              # the id of a ruling this one changes or narrows
 ```
 
-`reason` is filled only where the ruler gave one, in his words; the recording session never supplies one. An entry is never edited or deleted: a changed ruling is a new entry naming the old in `replaces`. Reviewers cite rulings by `id`.
+`reason` is filled only where the ruler gave one, in his words; the recording session never supplies one. An entry is never edited or deleted: a changed ruling is a new entry naming the old in `replaces`.
 
 The first pull request seeds the list from the owner record and nothing else: each item of the two lists in the second set as its own entry, with "etc." and "pretty much anything in D&D/D20" kept as written; the worked example as one entry of scope `example`; the answer on public-domain text (fourth set); and the answer on the magic ruling's mechanic (eighth set), as a ruling on that one case. An entry rules on its item and no further, unless he says otherwise (O6).
 
@@ -290,7 +291,7 @@ The first pull request seeds the list from the owner record and nothing else: ea
 **D25. The emergency pull** *(process)*. Ground: B14, and nothing else. Any account that may submit may quarantine. Removing from the repository takes a session with write access to `world`: the courier does not merge (0006 P3) and this RFD does not widen it, so an in-world account quarantines and reports.
 
 1. The agent quarantines the identifiers, with the reason "emergency: a real person's details" and nothing of the material.
-2. A session opens a pull request labelled `emergency` that only removes, in C3's sense: the whole lines that carry the details; the whole file where it cannot load without them or its identifier is itself the detail; and exit lines to a file so removed. It writes nothing to `flagged` or `retired.toml`, so no pulled identifier is written into the current files. That session merges it at once: the one case of merge before review. A check on `world` fails an `emergency` pull request whose diff adds or alters a line.
+2. A session opens a pull request labelled `emergency` that only removes, in C3's sense: the whole lines that carry the details; the whole file where it cannot load without them or its identifier is itself the detail; and any line that refers to a file so removed and would stop the tree loading. It writes nothing to `flagged` or `retired.toml`, so no pulled identifier is written into the current files. That session merges it at once: the one case of merge before review. A check on `world` fails an `emergency` pull request whose diff adds or alters a line.
 3. It tells the project owner at once: an escalation comment there, an issue in this repository that repeats nothing, and any session it has with him. The pull request stays labelled `unreviewed` until step 4 is done.
 4. Two sessions that did not make the pull review whether B14 was the ground and whether the scope was the smallest. If both find no emergency, a reverting pull request restores the files on their two reviews and the quarantine is lifted; excess scope is restored the same way. If they differ, it is escalated and the content stays out. What review restored is not pulled again on the same ground without new evidence.
 5. If the pull is upheld, D26's work follows in a reviewed pull request. Where an identifier is itself the detail, that waits for the owner's decision on redaction and uses a neutral token.
@@ -311,7 +312,7 @@ Characters in a removed place go to its return point, and instances of a removed
 **D27. What it means day to day** *(process)*.
 
 - Anyone who may submit may propose a change to any admitted file, under the same bar and reviews.
-- The original author is not asked and has no veto. Nothing names an owner or maintainer by authorship; if stewards are ever wanted, they are roles (RFD 0009).
+- The original author is not asked and has no veto. Nothing names an owner or maintainer by authorship.
 - The original author may review a change to what they first wrote, in a fresh session, and blocks only by C5 like anyone.
 - An author cannot withdraw admitted content. A submitter may close their own pull request, but its text was dedicated when submitted.
 - The only exceptions are D16's.
@@ -322,15 +323,15 @@ Characters in a removed place go to its return point, and instances of a removed
 
 ### 10. What is untested, and what this costs
 
-- **Nothing here has run.** No clause has met a real submission. The first ten pull requests on `world` should each report which clauses their reviewers read differently, for a `process` RFD to correct.
-- **Review costs two fresh sessions per change,** and nobody is obliged to give them. A builder's work can wait, and an unreviewed emergency pull keeps its content out for as long as nobody takes the review. Quotas would fail RFD 0001.
-- **The blind pass finds only what the reviewer knows,** and "not an author" rests on honesty while sessions share one account (RFD 0002). Authors and reviewers have so far been one family of models (RFD 0016, section 9).
+- **Nothing here has run.** The first ten pull requests on `world` should each report which clauses their reviewers read differently, for a `process` RFD to correct.
+- **Review costs two fresh sessions per change,** and nobody is obliged to give them. A builder's work, or the review of an emergency pull, can wait indefinitely. Quotas would fail RFD 0001.
+- **The blind pass finds only what the reviewer knows,** and "not an author" rests on honesty while sessions share one account (RFD 0002). Authors and reviewers have so far been one family of models.
 - **Escalation holds a submission without a clause** (C5), and costs the owner a question each time.
-- **D10 favours whoever wrote first.** A mediocre room that passes cannot be replaced by a better-liked one, only added to. That is the price of having no edit wars.
+- **D10 favours whoever wrote first.** A mediocre room that passes can only be added to. That is the price of having no edit wars.
 - **A personal character's name is held for good** (C4), and a flagged sheet may contradict canon for as long.
-- **A pooled character is lent.** After a day away the hold is gone and it returns to a start place. That is a loss for being away, of something that was never the borrower's.
-- **Removal before review can be misused** to close a place and move its visitors. It is recorded, reviewed and reversible, and still costs them their evening.
-- **The numbers are guesses:** 20 files, 14 days, two sentences, runs of two, five places, one day, three days.
+- **A pooled character is lent.** After a day away the hold ends (D19), and a borrower loses what was never theirs.
+- **Removal before review can be misused** to close a place. It is recorded, reviewed and reversible, and still costs its visitors their evening.
+- **The numbers are guesses:** 20 files, 14 days, two sentences, runs of two, B16's halves, one day, three days.
 
 ## What this leaves open
 
@@ -342,11 +343,9 @@ Follow-up work, none of which exists: `registry/admission.toml` and `registry/pr
 
 - **Content and review inside the database** (design, approach C). Not reopened.
 - **One review for everything.** Rejected as the default: the dissenter's blind pass is the only check on outside material.
-- **Trusted authors skip review, or maintain what they wrote.** Rejected: "The author has no special privilege" (design section 7).
-- **Workshops and held names that expire.** Rejected: both take something from a contributor for being away.
+- **Trusted authors skip review, or maintain what they wrote.** Rejected by design section 7.
 - **Free rewriting of admitted content.** Rejected for D10's reason, at the cost section 10 records.
 - **C5 with no escalation beside it.** Rejected: it would cut RFD 0002's list for world content.
-- **Review may reverse the owner's own pull** (the first draft's C3). Rejected: two sessions would then rule against him.
 
 ## Open questions
 
