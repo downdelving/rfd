@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-05"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-05-content-lifecycle-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-05 (UTC). Asked 'Do you approve it?' of RFD 0007, with the five fixed rules C1 to C5 summarised and told that D1 to D29 are defaults later RFDs can replace without him, the project owner replied 'Approved! No strong feelings on most of those questions - I leave them to your judgment. For my own submissions, yes, they should receive the same review. I'm a guest.' That answers O8; O1 to O7 and O9 he left to the session's judgment. Text approved as at commit 0377e6b. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0007'."
+date = "2026-12-05"
 +++
 
 # Content lifecycle: workshop, admission, the quality bar, collective ownership
