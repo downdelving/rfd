@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-05"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-04-architecture-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-05 (UTC). Asked 'Do you approve it?' of RFD 0006, with the six fixed rules A1 to A6 listed and told that P1 to P33 are defaults an engine RFD can replace without him, the project owner replied 'Approved!'. He was told in the same message that a bare 'approved' would not answer O3 or O7; those and O1, O2, O4, O5 and O6 remain open. Text approved as at commit 34d9418. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0006'."
+date = "2026-12-05"
 +++
 
 # Architecture: server, content and live state, scaling, portability
