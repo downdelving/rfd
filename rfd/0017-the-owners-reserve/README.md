@@ -15,7 +15,7 @@ date = "2026-12-06"
 
 [[reviews]]
 role = "generalist"
-verdict = "object"
+verdict = "approve"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-06-owners-reserve-generalist" }
 +++
