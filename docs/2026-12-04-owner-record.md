@@ -739,3 +739,57 @@ either "a Docker container" or "pods on Velaryon or something like that", and "W
 authoritative system, but perform most of the work with Claude Code sessions running on Velaryon." It is not recorded
 as a decision, nor as his answer to any open question of RFD 0014. The question of how his credentials are put out of
 reach still comes to him with the RFD.
+
+### Approval of RFD 0014, and answers
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0014 (pull request #49, text and
+review entries as at commit 9e90d80), the controller put it to him in three parts:
+
+1. "Do you approve it?", with the six fixed rules H1 to H6 summarised, and the statement that a bare "approved"
+   answers none of the questions and that each then stands at its default.
+2. Three questions the controller thought really his:
+   - O1, where the atproto accounts live: elsewhere, or a Downdelving PDS. If unanswered, no account is created; the
+     controller recommended elsewhere first.
+   - O2, where agent sessions run: a container or pods on Velaryon, and whether any agent work stays on his machine.
+     If unanswered, `approval-by-convention` stays registered.
+   - O3, whether reviewing every tooling change is worth his time. If unanswered, as drafted.
+3. That O4 (he also approves on GitHub), O5 (approval by atproto signature not adopted) and O6 (the Bluesky presence
+   answers him alone, at most 20 replies a day, no top-level posts, no Spaces) would stand as drafted, with "Tell me
+   if you see any differently".
+
+He was also told what the RFD says plainly about itself: that nothing enforces H1 until the switch, and that
+whether GitHub enforces owner review with zero approvals required is untested. His reply, whole:
+
+---
+
+Approved.
+2.
+  a. Downdelving PDS. My own account is on Bluesky, and I believe I'll keep it there.
+  b. I would prefer to use pods on Velaryon. I'm concerned that using my Claude Code API key will burn through the API credits I accrue (they go fast!) while leaving my Max Plan underutilized. So I would like to figure out a way to use my plan in the pods. If we can't, then I think we'll need to keep work local for a while.
+  c. No, that's not really worth my time IMHO. I'm already just skimming, TBH.
+3.
+- 04. From this point, I believe I would only like to approve processes that could receive my veto.
+- 05. Yeah, we can skip that for now, but approval via DM would be good eventually.
+- 06. That sounds reasonable.
+
+---
+
+**What this records.**
+- **His approval of RFD 0014**, as at commit 9e90d80.
+- **O1:** "Downdelving PDS." He adds, of his own account, "I believe I'll keep it there", on Bluesky. That a project
+  PDS hosts only the project's own accounts and services is H6's rule, not his words.
+- **O2:** he prefers pods on Velaryon, on a condition in his words: "So I would like to figure out a way to use my plan
+  in the pods. If we can't, then I think we'll need to keep work local for a while." Until that is worked out,
+  `approval-by-convention` stays registered and nothing claims enforcement.
+- **O3:** "No, that's not really worth my time IMHO. I'm already just skimming, TBH." This conflicts with the text he
+  approved, whose N5 keeps his review of everything that decides what runs, and in which taking a path out of his
+  review is escalated to him. This record does not settle the conflict. Until he settles it, N5 stands as approved
+  text. The controller proposes that the autonomy RFD settle it with his approval; that proposal is the
+  controller's, not his.
+- **O4:** his line does not answer whether he also approves on GitHub; it states a wish, hedged "I believe": "From
+  this point, I believe I would only like to approve processes that could receive my veto." O4's default stands as
+  drafted. The controller asked him what he meant.
+- **O5:** "Yeah, we can skip that for now, but approval via DM would be good eventually." Approval by atproto
+  signature is not adopted. If "via DM" means a Bluesky message, it would conflict with H4, which makes nothing read
+  on atproto his recorded word, so it would need H4 superseded by a founding RFD.
+- **O6:** "That sounds reasonable", recorded as accepting O6 as drafted.
