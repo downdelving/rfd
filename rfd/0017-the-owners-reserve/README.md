@@ -107,7 +107,7 @@ Only these six are fixed. Changing one takes a superseding RFD of kind `gate` or
 
 1. *Matched by number.* Base and head are compared RFD by RFD by number, whatever the directory is called, as `rfd-check` already reads them; renaming a directory changes nothing.
 2. *Stricter of base and head,* for kind and marking alike, as RFD 0014's N6 does for kind.
-3. *Unmarking needs him.* A pull request that, for an RFD present on the base in any state, changes `reserve` from `true` to `false`, or changes its kind so that it no longer needs approval, adds a line naming the RFD and the commit. The approvals file is owned (T5), so GitHub waits for his review.
+3. *Unmarking needs him.* A pull request that, for an RFD present on the base in any state, changes `reserve` from `true` to `false` or removes a `reserve = true` present on the base (a removal counts as unmarking), or changes its kind so that it no longer needs approval, adds a line naming the RFD and the commit. The approvals file is owned (T5), so GitHub waits for his review.
 4. *Leaving needs him.* So does any pull request that moves a marked RFD, in any state, to `abandoned` or `superseded`, or sets its `superseded_by`, or that changes the file of a marked RFD whose base state is `accepted` or `committed`, except the `state` move from `accepted` to `committed` alone. Deleting an RFD already fails the check.
 5. *Supersession.* An RFD whose `supersedes` names one needing approval must need it too. This closes a lighter kind superseding a heavier one (RFD 0015, question 1) for every RFD needing him.
 6. *Approval recorded.* An RFD needing approval moves to `accepted` only with `[human_approval]` recorded and, once N6 is in force, its line.
@@ -131,8 +131,8 @@ Until step 1 merges, the registry on `main` governs as today, and reviewers trea
 
 **T5. On `rfd`** *(gate)*. Replaces N5's list. `CODEOWNERS` names him for `*`, so a new path is owned by default, and then leaves without owner only:
 
-- `/rfd/` and `/hearings/`, as N5 already does: text that nothing executes and the check reads only as data;
-- `/template/` and `README.md`: the check requires the field T1 needs whatever the template says.
+- each RFD's `README.md` (`/rfd/*/README.md`) and `/hearings/`, as N5 already releases them: text that nothing executes, the former read by the check as data and held by T2. Every other file under `/rfd/` stays owned, such as RFD 0008's `terms-1.md`, the contribution terms in force, because the check reads only `README.md` and could not enforce T2 on them; GitHub can;
+- `/template/`: the check requires the field T1 needs whatever the template says.
 
 He stays owner of everything else:
 
@@ -140,9 +140,10 @@ He stays owner of everything else:
 - `registry/` whole: `approvals.toml` and `ratification.toml` are the approval mechanism; `identity.toml` names his DID (atproto, V1.3); back-door and role entries carry his word on doors and grants, which reach a served world (V2: doubt means inside);
 - `/docs/` whole, so that any record of his words is owned by where it lives, not by its filename;
 - `AGENTS.md` and `CLAUDE.md`, which every session and reviewer follows;
+- the root `README.md`, which states the licences (V1.5);
 - `/court/`, whose scripts (`count.py`, `prepare.py`, `spread.py`) run on his machine and decide rulings and seats (RFD 0016).
 
-**Why nothing unowned can switch off his review of the rest.** `CODEOWNERS` is read from the base branch and is owned. The check runs from the pull request's tree, but all it runs is owned, and the required check is pinned to GitHub Actions, where the App cannot set statuses (RFD 0014, N1). It reads unowned text only as data, RFD front matter, and any lowering there fails T2 without an owned line. **Residual risk:** a new RFD wrongly marked `false` and missed by both reviewers (T3). And until RFD 0014's switch (N7), any session can act as him on GitHub, so all of this holds by honesty, as today.
+**Why nothing unowned can switch off his review of the rest.** `CODEOWNERS` is read from the base branch and is owned. The check runs from the pull request's tree, but all it runs is owned, and the required check is pinned to GitHub Actions, where the App cannot set statuses (RFD 0014, N1). It reads unowned text only as data, RFD front matter, and any lowering there fails T2 without an owned line. Files beside an RFD's `README.md` are owned, since no check reads them. **Residual risk:** a new RFD wrongly marked `false` and missed by both reviewers (T3). And until RFD 0014's switch (N7), any session can act as him on GitHub, so all of this holds by honesty, as today.
 
 **T6. On `server` and `world`** *(gate)*. As N5: `CODEOWNERS`, `.github/`, the root Cargo and toolchain files and the deployment files stay his.
 
@@ -152,7 +153,7 @@ He stays owner of everything else:
 
 **Handed on, by name:**
 
-- **To the founding RFD that supersedes RFD 0002,** at the latest with his declaration: narrowing his veto outside the reserve (none, or an objection that waits for him), and dropping approval from founding RFDs outside the reserve, with the marking of T1 as the test. Until then both stand as RFD 0002 has them.
+- **To the founding RFD that supersedes RFD 0002,** at the latest with his declaration: narrowing his veto outside the reserve (none, or an objection that waits for him), and dropping approval from founding RFDs outside the reserve, with this RFD's T1, first bullet, and T2 handed to it by number for that purpose. Until then both stand as RFD 0002 has them.
 - **The collective's name:** RFD 0014's N14. Its use on atproto, a handle or an App is inside (V1.3).
 - **RFD 0013, residents:** unchanged; its question on lifting the no-spending non-goal is inside (money).
 - **Running sessions in pods** (RFD 0014, O2): on hold while the use of his plan in pods is checked with Anthropic. Until then `approval-by-convention` stays registered.
@@ -176,7 +177,7 @@ He stays owner of everything else:
 - **U1. Your code-owner review (T5).** You said of reviewing every tooling change: "No, that's not really worth my time IMHO. I'm already just skimming, TBH." T5 does not follow that yet. Which of these would you release?
   - (a) `AGENTS.md` and `CLAUDE.md`. Sessions follow them, and they carry the escalation list; an unreviewed edit could steer every session's judgement of the reserve.
   - (b) `/court/`: its scripts run on your machine and decide hearing rulings and seats, though not inside the reserve.
-  - (c) The back-door, role and gate registries. Their entries quote your words, which can be checked against the owned owner record.
+  - (c) The back-door, role and gate registries. Their entries quote your words, which can be checked against the owned owner record. `identity.toml`, `approvals.toml` and `ratification.toml` are not offered: they name your DID or are the approval mechanism.
   - (d) The tooling: `.github/`, `tools/`, the Cargo files and toolchain. **This weakens the guard:** a change to the check could stop it enforcing T1 and T2, and nothing else would notice. A second required reviewer session is no substitute while every session acts through one account.
 
   *Unanswered:* none released.
