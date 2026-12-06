@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-05"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-05-identity-gates-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-05 (UTC). Asked for 'Your approval, which also puts contribution terms version 1 in force for today's sessions', with G1 to G6 summarised and the terms text linked, the project owner replied '1. Approved!'. In the same reply he answered O7 ('My word is fine.') and the first part of O8, with a condition in his own words. Text approved as at commit dec8e2a. Recorded whole in docs/2026-12-04-owner-record.md, 'Approval of RFD 0008, and two answers'."
+date = "2026-12-05"
 +++
 
 # Identity and the gates
