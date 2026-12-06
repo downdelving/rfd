@@ -1,7 +1,7 @@
 +++
 number = 10
 title = "Scripting language and sandbox"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
