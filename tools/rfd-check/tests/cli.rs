@@ -263,3 +263,118 @@ fn missing_registry_file_is_a_problem() {
         text(&out.stdout)
     );
 }
+
+/// RFD 0011, Z6: `rfd-check doors --exposed <file> --today <date>`.
+#[test]
+fn doors_subcommand_passes_the_example_and_fails_a_mismatch() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/doors-format-1.toml");
+    let (root, example) = (root.to_str().unwrap(), example.to_str().unwrap());
+    let out = run(&[
+        "doors",
+        "--root",
+        root,
+        "--exposed",
+        example,
+        "--today",
+        "2026-12-06",
+    ]);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+    assert_eq!(text(&out.stdout), "");
+
+    let tmp = Tmp::new("doors-mismatch");
+    let bad = fs::read_to_string(example)
+        .unwrap()
+        .replace("name = \"look\"", "name = \"fly\"");
+    write(tmp.path(), "doors.toml", &bad);
+    let bad = tmp.path().join("doors.toml");
+    let out = run(&[
+        "doors",
+        "--root",
+        root,
+        "--exposed",
+        bad.to_str().unwrap(),
+        "--today",
+        "2026-12-06",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(
+        text(&out.stdout).contains("tool \"fly\" is not in the entry"),
+        "{}",
+        text(&out.stdout)
+    );
+
+    write(tmp.path(), "doors.toml", "[[door]]\nid = \"x\"\n");
+    let out = run(&[
+        "doors",
+        "--root",
+        root,
+        "--exposed",
+        bad.to_str().unwrap(),
+        "--today",
+        "2026-12-06",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(
+        text(&out.stdout).contains("no format"),
+        "{}",
+        text(&out.stdout)
+    );
+}
+
+#[test]
+fn doors_subcommand_bad_arguments_exit_two() {
+    let tmp = tree("doors-args", "");
+    write(tmp.path(), "doors.toml", "format = 1\n");
+    let file = tmp.path().join("doors.toml");
+    let file = file.to_str().unwrap();
+    let missing = tmp.path().join("absent.toml");
+    let root = tmp.path().to_str().unwrap();
+    for extra in [
+        vec!["doors", "--today", "2026-12-06"],
+        vec!["doors", "--exposed", file],
+        vec!["doors", "--exposed", file, "--today", "soon"],
+        vec![
+            "doors",
+            "--exposed",
+            file,
+            "--today",
+            "2026-12-06",
+            "--base",
+            "HEAD",
+        ],
+        vec!["--exposed", file, "--today", "2026-12-06"],
+        vec![
+            "doors",
+            "--exposed",
+            missing.to_str().unwrap(),
+            "--today",
+            "2026-12-06",
+        ],
+    ] {
+        // The subcommand comes first; --root follows it.
+        let mut args = extra.clone();
+        let at = usize::from(args.first() == Some(&"doors"));
+        args.splice(at..at, ["--root", root]);
+        let out = run(&args);
+        assert_eq!(
+            out.status.code(),
+            Some(2),
+            "args {args:?}: {}{}",
+            text(&out.stdout),
+            text(&out.stderr)
+        );
+        // Each is refused for its own reason, not for argument order.
+        assert!(!text(&out.stderr).contains("unknown argument \"doors\""));
+    }
+    let out = run(&[
+        "doors",
+        "--root",
+        root,
+        "--exposed",
+        file,
+        "--today",
+        "2026-12-06",
+    ]);
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stdout));
+}
