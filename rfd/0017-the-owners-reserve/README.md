@@ -18,6 +18,11 @@ role = "generalist"
 verdict = "approve"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-06-owners-reserve-generalist" }
+
+[human_approval]
+by = "ndouglas"
+where = "Pull request #53, comment 'Approved.' from the ndouglas account at 2026-12-06T15:19:30Z (https://github.com/downdelving/rfd/pull/53#issuecomment-7459752101), confirmed by the project owner in the working session with 'Commented.'. Text approved as at commit 6690bdf. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0017'."
+date = "2026-12-06"
 +++
 
 # The owner's reserve
