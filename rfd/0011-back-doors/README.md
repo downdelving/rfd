@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-06-back-doors-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-06 (UTC). Asked 'Do you approve it?', the fixed rules K1 to K5 and the questions O1 to O4 with their unanswered defaults having been put to him, the project owner replied 'All looks fine. Approved!' Text approved as at commit 48abbcc. Recorded whole in docs/2026-12-04-owner-record.md, 'Approval of RFD 0011'."
+date = "2026-12-06"
 +++
 
 # Back doors
