@@ -27,57 +27,61 @@ reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "202
 
 **This RFD runs no script and opens no gate.** RFD 0008's fact 5 stands on every server that is not a test instance: "No code supplied by a resident runs". Only an accepted RFD of kind `gate`, under RFD 0008's G2, replaces it. This RFD chooses the language and designs the sandbox, so that the mechanism can be built, exercised in a test instance and attacked there, and so that gate 5's RFD has something exact to cite.
 
-If accepted, it fixes five things (S1 to S5) and adopts the rest as defaults (X1 to X20) that a later RFD may replace within stated limits. The language, Luau, is one of the defaults (X1).
+If accepted, it fixes five things (S1 to S5) and adopts the rest as defaults (X1 to X20) that a later RFD may replace within stated limits. The language is one of the defaults (X1): a subset of Luau, run by an interpreter the project writes in safe Rust. The first draft chose Luau's own virtual machine; section 1 says why review changed that.
 
-**It adds to RFD 0007's bar.** Clauses B17 to B20 join D8, for a change that adds or alters a script or a hook. RFD 0007 hands this over by number: "the bar's clauses for scripts (RFD 0010)" ("What this leaves open"). C1 to C5 are untouched, and so are RFD 0006's A1 to A6 and RFD 0005's fixed rules.
+**What it changes in accepted RFDs: one thing.** Clauses B17 to B20 join RFD 0007's bar (D8), for a change that touches a script, a hook or script state. RFD 0007 hands this over by number: "the bar's clauses for scripts (RFD 0010)" ("What this leaves open"). It answers what 0006 P1, P18, P31 and section 8 leave to it, and changes none of them. X4 and X5 (the file format and `check`) are proposals to the `engine` RFD that 0006 P5 asks for, and are not in force until that RFD records them. RFD 0007's C1 to C5 and D12, RFD 0006's A1 to A6 and RFD 0005's fixed rules are untouched.
 
-**Kind.** It stays `founding`: the design lists it among the founding RFDs (section 11), and the registry asks of that kind two reviews and the project owner's approval. It is not `gate`: under RFD 0008 a `gate` RFD replaces a gate's fact or a *(gate)* default, and this one replaces neither.
+**Kind.** It stays `founding`: the design lists it among the founding RFDs (section 11). It is not `gate`: under RFD 0008 a `gate` RFD replaces a gate's fact or a *(gate)* default, and this one replaces neither.
 
-Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0008, the [owner record](../../docs/2026-12-04-owner-record.md), the `server` repository at its first milestone, and each candidate's documentation, cited in section 1. No approval is recorded.
+Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0008, the [owner record](../../docs/2026-12-04-owner-record.md), `server` at its first milestone, and each candidate's documentation (section 1). No approval is recorded.
 
 ## Why
 
-The world is to be built from inside, with "real scripting of object behaviour" (design section 2), on hardware with "inconsistent human monitoring" (section 3). The sandbox is step 4 in the order of work (section 10).
+The world is to be built from inside, with "real scripting of object behaviour" (design section 2), on hardware with "inconsistent human monitoring" (section 3).
 
 ## How to read this
 
-**Settled** marks what the design or an accepted RFD already fixes, with its source. This RFD quotes the project owner nowhere, and nothing here is his. Other RFDs' proposals are written "0006 P1", "0007 D8", "0008 I15".
+**Settled** marks what the design or an accepted RFD already fixes, with its source. This RFD quotes the project owner nowhere, and nothing here is his.
 
 **Settled, and not decided again:**
 
 - "Scripting language and sandbox are decided by RFD with a security review, before any script runs. Requirement: scripts get nothing by default, are metered, have no network, files or clock, and touch the world only through handles they were given, so that RBAC reduces to which handles a role receives" (design section 5, a call).
-- Scripts are content: versioned, reviewable, CC0 (design section 5; RFD 0003, Decision), admitted only by a reviewed pull request on `world` (0007 C1).
+- Scripts are content, CC0 (design section 5; RFD 0003, Decision), admitted only by a reviewed pull request on `world` (0007 C1).
 - One loop applies every change, one command at a time (0006 A1). "Each command happens entirely or not at all" (0006 P1).
 - No code supplied by a resident runs until fact 5 is replaced under G2, by its own `gate` RFD, with an adversarial review of the mechanism itself, the project owner's recorded approval and a tested way back (RFD 0008). A *test instance* "holds no live state of the admitted world, and opens a session for nobody but the project owner and project sessions" (0008 I15); the facts do not bind it.
 - Weakening a sandbox opens a gate by effect and is escalated (RFD 0002, proposal 6; 0008 I16, item 6).
 
-RFD 0006 calls scripts "inert until that RFD is committed" (its section 8). RFD 0008 came later and is stricter, and this RFD follows it: committing RFD 0010 runs nothing.
+**Three readings, the author's.**
 
-Terms. A **script** is a file of Luau source in `world`. A **hook** is an entry in an entity's file that binds one of its events to a function in a script. A **run** is one call of one hook.
+- Every script in `world`, whoever wrote it, a project session included, is "code supplied by a resident" for fact 5.
+- The design's "security review, before any script runs" is the adversarial review gate 5's RFD must carry (X19). This RFD chooses a language without one, and runs nothing.
+
+Terms. A **script** is a file of source in `world`. A **hook** is an entry in a place's file that binds one of its events to a function in a script. A **run** is one call of one hook. To **evaluate** a script is to execute any part of it; to **parse** one is to read its text into a syntax tree and execute nothing.
 
 ### The fixed ground
 
 Only these five are fixed. Changing one takes a superseding founding RFD (RFD 0002, proposal 8), escalated.
 
-- **S1. Nothing by default.** A script reaches only what the engine placed in its environment for that run: the language's own operators, the functions on an allowlist, and the handles of its hook. Whatever is on no list is absent: files, network, clock, process, environment, the host's memory, other scripts. The sandbox is built to hold against text nobody has read. Review is a second barrier and never a reason to loosen the first.
-- **S2. No ambient authority.** A script acts only through handles, and with no account's authority: not its author's, not that of whoever set it off. A handle is made by the server for one run, names one entity and a fixed set of operations, and ends with the run. Nothing a script can do makes a handle, keeps one, gives one away or widens one.
-- **S3. Metered or it does not run.** Every way a script can use the host or the world is counted against a limit set before the run starts: computation, memory, output, calls on the world, entries in the schedule. Nothing whose cost those counts do not bound is reachable from a script. A script cannot read, raise or outlast its limits. A build in which any of this cannot be shown runs no script.
-- **S4. A script cannot outlive its command's atomicity.** What a run does exists only as part of the pending change of the one command that ran it (0006 A1), and takes effect when that command commits, or never. A run that fails or is stopped leaves nothing: no change to the world, no output, no schedule entry, and nothing a later run can read.
-- **S5. What no handle does.** No handle sets a character `dead`, or opens, acknowledges or closes a crossing: death is reached only through the one function 0006 section 5 names. No handle lets a working reach remembrance or a source of chance. No handle acts as an account: none submits, releases, reviews, quarantines or signs in.
+- **S1. Nothing by default.** A script reaches only what the engine placed in its environment for that run: the language's own operators, the functions on an allowlist, and the handles of its hook. Whatever is on no list is absent: files, network, clock, process, environment, the host's memory, other scripts. That a script was reviewed, or who wrote it, is never a reason to loosen this.
+- **S2. No ambient authority.** A script acts only through handles, and with no account's authority: not its author's, not that of whoever set it off. A handle is made by the server for one run, names one entity and a fixed set of operations, and ends with the run. A script cannot make a handle, keep one past its run, give one to another run or widen what one allows.
+- **S3. Metered or it does not run.** Every way a script can use the host or the world is counted against a limit set before the run starts: computation, memory, output, calls on the world, entries in the schedule. No operator, function or handle whose cost those counts do not bound is reachable from a script. A script cannot read, raise or outlast its limits. A build in which any of this cannot be shown evaluates no script.
+- **S4. A script cannot outlive its command's atomicity.** What a run does exists only as part of the pending change of the one command that ran it (0006 A1), and takes effect when that command commits, or never. A run that fails or is stopped leaves no change to the world, no output, no schedule entry, and nothing any script can read. The one thing it may leave is the engine's own record that it failed: a count, a trip, a log line, none of which a script can read.
+- **S5. What no handle does.** No handle sets a character `dead`, or opens, acknowledges or closes a crossing: death is reached only through the one function 0006 section 5 names. No handle touches a remembrance pool. No hook is given both a source of time or chance and a handle that quotes or commits a price; a hook's `uses` names every handle it has, so a diff shows it. No handle acts as an account: none submits, releases, reviews, quarantines or signs in.
 
-Why these: S1 to S3 are the design's requirement; S4 is what A1 needs once a command can contain foreign code; S5 is the two refusals RFD 0006 asks for (its section 8) and the consent 0007 C2 and C4 rest on.
+Why these: S1 to S3 are the design's requirement; S4 is what A1 needs once a command can contain foreign code; S5 is the two refusals RFD 0006 asks for (its section 8), in a form a reviewer can test.
 
 ### Everything else is a default
 
-**X1 to X20 are Proposals: defaults** that govern provisionally once this RFD is accepted, as RFD 0008's do. Each is marked *(gate)*, *(process)* or *(engine)*. All are untested, and every number is a labelled guess.
+**X1 to X20 are Proposals: defaults** that govern provisionally once this RFD is accepted, as RFD 0008's do, X4 and X5 excepted (Decision). Each is marked *(gate)*, *(process)* or *(engine)*. All are untested, and every number is a labelled guess.
 
-Five limits.
+Six limits.
 
 - A replacement that touches S1 to S5 is not a replacement.
 - RFD 0008's rule for kinds applies: an RFD replaces a default only if it is of the kind the default is marked with and names it in its Decision, or if the text that holds the default hands it the matter by number. A *(gate)* default states a safeguard; a `gate` RFD that replaces one is escalated and waits for the project owner.
-- **The reviewed envelope.** Once a gate RFD has replaced fact 5, the engine, its version, the allowlist, the handles and the meters' limits that its adversarial review was made on are the envelope. A change that takes a server in service outside it (another engine or language, a new handle or allowlisted function, a higher limit, a meter removed) would make that gate's fact false, and goes through G2 again, whatever the default's mark. Lowering a limit or removing a handle stays inside.
+- Whatever the mark, a replacement that by its effect opens or widens a gate, weakens a safeguard or reduces the owner's oversight is escalated and needs him (RFD 0002, proposals 4 and 6).
+- **The reviewed envelope.** Once a gate RFD has replaced fact 5, everything its adversarial review was made on is the envelope: the engine, the subset, the allowlist, the handles, the limits, and X6 to X8, X14 and X15. A change that takes a server in service outside it would make that gate's fact false, and goes through G2 again, whatever the default's mark. Lowering a limit or removing a handle stays inside.
 - A default that records the project owner's answer, to O1 to O5 or any later question, changes only with him.
-- A replacement shows that RFD 0005's fixed rules, 0006 A1 to A6 and 0007 C1 to C5 still hold.
+- A replacement shows that RFD 0005's fixed rules, 0006 A1 to A6, 0007 C1 to C5 and 0008 G1 to G6 still hold.
 
 An `engine` or `process` RFD needs no approval from the owner, which reduces his oversight of text he is asked to approve, so this is escalated (O1).
 
@@ -85,197 +89,199 @@ An `engine` or `process` RFD needs no approval from the owner, which reduces his
 
 ### 1. The language
 
-**X1. Luau, through `mlua`** *(engine; outside the reviewed envelope, G2)*. Scripts are written in Luau, the Lua dialect Roblox maintains, and run by the Luau virtual machine linked into the server through the `mlua` crate. Versions are pinned in `server`.
+**X1. A subset of Luau, interpreted in safe Rust** *(engine; outside the reviewed envelope, G2)*. Scripts are written in a subset of Luau, the Lua dialect Roblox maintains. The engine is a parser and a tree-walking evaluator written for this project, in a crate of `server` under its `unsafe_code = "forbid"`, with no dependency beyond the standard library.
 
-The language is a default and not fixed, because nothing has run: 0006 P1 calls scripted atomicity "the first thing to prototype with RFD 0010". The cost of changing it grows with every admitted script, and after gate 5 opens the envelope makes a change a G2 matter.
+*The subset.* Everything outside it is a `check` error, decided from the syntax tree.
 
-**What was compared:** denying everything by default; metering computation and memory; ambient authority; the implementation's maturity and security record; its licence against 0006 P4; whether language models write it well; whether a reviewer can read a diff. Facts are from the cited source, read on 2026-12-05; *unverified* marks what was not checked.
+- Values: `nil`, booleans, numbers (64-bit floats, as in Luau), string literals, and tables. A string is compared and used as a key or a word. It is never built: no concatenation, interpolation, length or method.
+- Tables are made by constructors, read and written by index, measured by `#`, and grown or shrunk at the end by `table.insert(t, v)` and `table.remove(t)`.
+- Statements: `local`, assignment to a local or a table field, `if`, numeric `for`, `for` over `ipairs(t)`, `return`, and calls.
+- Functions: top-level `local function`s and the entries of the table the file returns, called by name. `check` rejects any cycle of calls. A file's top level holds nothing else.
+- The allowlist: `ipairs`, `math.floor`, `math.abs`, `math.min`, `math.max`, `table.insert`, `table.remove`.
+- Absent: globals, `while`, `repeat`, function values and closures, variadic arguments, metatables, method calls except on handles, coroutines, `pcall`, `error`, `tostring`, `pairs`, and every library not named. A local may not shadow a handle or an allowlisted name.
 
-- **Lua 5.4 (PUC-Rio), through `mlua`.** MIT ([lua.org/license](https://www.lua.org/license.html); crates.io `mlua` 0.12.3, MIT). `mlua` loads chosen libraries only (`StdLib` flags), offers `set_memory_limit` and instruction-count hooks (`set_hook`), and says of itself: "This library contains a huge amount of unsafe code" ([README](https://github.com/mlua-rs/mlua)). The interpreter's own [bug list](https://www.lua.org/bugs.html) holds 65 entries for 5.4.0 to 5.4.8 (the author's count), among them "Buffer overflow in string concatenation" and "Read overflow in 'l_strcmp'". Lua 5.4 lets a script set finalizers on tables. Not chosen: memory errors reachable from source, and more to switch off.
-- **LuaJIT.** MIT (`COPYRIGHT` in its repository). A just-in-time compiler adds a second way to turn a bug into native code. Its fitness for hostile code is *unverified*. Not chosen.
-- **Luau, through `mlua`.** MIT (`LICENSE.txt`; crates.io `luau0-src` 0.24.1, MIT). Its C++ source arrives inside that crate, so none is copied into `server` (P4). Its [security policy](https://github.com/luau-lang/luau/blob/master/SECURITY.md): "Any source code can not result in memory safety errors or crashes during its compilation or execution. Violations of memory safety are considered vulnerabilities", with a bounty; and "Luau does not provide termination guarantees", and stack overflows are out of scope. Its [sandbox guide](https://luau.org/sandbox) says `io`, `package`, most of `os` and `debug`, bytecode loading and `__gc` are removed, built-in tables can be made read-only, and an interrupt handler is called "at any function call or at any loop iteration", which "still leaves the possibility of a very long running script open if the script manages to find a way to call a single C function that takes a lot of time". Of itself: "since the entire stack is implemented in C++, the sandboxing isn't formally proven". The repository lists no published security advisory; how many escapes the bounty has paid for is *unverified*.
-- **piccolo**, a Lua interpreter in Rust. MIT (crates.io). Its stated goals are the ones wanted here: to "*confidently* sandbox untrusted Lua scripts", bounded memory, and control returned "in some bounded amount of time". Its README also says "this crate is still very experimental", and its last release, 0.3.3, is dated 2024-06-16. Not chosen now.
-- **A WebAssembly runtime with a guest language.** Wasmtime is "Apache-2.0 WITH LLVM-exception" (crates.io), which is not on P4's list as `cargo-deny` reads it: "Licenses coupled with exceptions are considered distinct" ([its documentation](https://github.com/EmbarkStudios/cargo-deny/blob/main/docs/src/checks/licenses/cfg.md)). It has fuel metering and a published security process; RustSec's database holds 91 advisory files for it, not classified here. Wasmi is MIT or Apache-2.0, an interpreter with "Built-in support for fuel metering", "audited twice" ([README](https://github.com/wasmi-labs/wasmi)), with three published advisories, two of them memory errors. WebAssembly gives the strongest boundary and exact meters. Not chosen as the language: a reviewer would read source while a compiled module ran, so either binaries enter `world` or the server carries a compiler. It remains a possible second boundary (X3).
-- **Rhai.** MIT or Apache-2.0, in Rust with "Relatively little `unsafe` code", an engine that can start with no functions (`Engine::new_raw`), and limits on operations, call depth and the size of strings, arrays and maps ([book, "Safety"](https://rhai.rs/book/safety/)). It has no memory limit of its own: its book says to measure the process from a progress callback. **It cannot be linked today:** `rhai` 1.27.0 requires `smartstring`, which is "MPL-2.0+" (crates.io), and P4 admits MPL-2.0 "only if the owner adds it" (0006 O4, unanswered). Language models have seen far less Rhai than Lua (the author's judgement, unmeasured).
-- **Starlark** (`starlark` 0.14.3, Apache-2.0). Its source says, of its limits on ticks and heap, that "starlark-rust should in general not be considered secure against truly malicious code" and that each limit is "best-effort" ([`evaluator.rs`](https://github.com/facebook/starlark-rust/blob/main/starlark/src/eval/runtime/evaluator.rs)). Not chosen.
-- **A purpose-built small language**, interpreted in safe Rust. It would have no dependency, exact meters and nothing to switch off. Not chosen: no model has seen it, every construct would be an RFD, and nobody else would ever have attacked its interpreter. A subset of Lua written in-house shares that last fault.
-- **A MOO.** Not reopened (**settled**, design section 4). mooR is AGPL-3.0 ([its README](https://github.com/timbran-project/moor)), outside P4. LambdaMOO's licence is *unverified*.
+It is meant as a true subset: a script in it means the same under Luau's own virtual machine. A test runs a corpus of scripts in both, with recorded answers from handles, and compares what each asks of them. Luau is a test tool there, never linked into the server.
 
-**Why Luau.** First, of the candidates a model already writes fluently and a reviewer already reads, it is the only one whose maintainers promise memory safety against hostile source and treat a breach as a vulnerability. Second, what a Lua sandbox must remember to switch off (finalizers, bytecode, shared library tables) is already gone or lockable.
+The language is a default and not fixed, because nothing has run.
 
-**The strongest reason against.** The virtual machine is C++ and the binding is unsafe Rust, both inside the world process. A memory error reachable from a script is then code running as the server's user on the first home, beside the store and the ledger. The process holds no repository credential (0006 A5) and no identity-provider secret (0008 G4), but does hold DIDs, pass hashes and unsubmitted drafts. `server` forbids `unsafe` in its own code, and already links one C library, SQLite. X3 answers this in part.
+**What was compared:** denial by default; metering; ambient authority; maturity and security record; licence against 0006 P4; whether models write it well; whether a reviewer can read a diff. Facts are from the cited source, read 2026-12-05; *unverified* marks what was not checked. That models write any candidate well is the author's judgement, measured for none; X19 item 10 measures it for the subset.
 
-**What would change this.**
+- **Lua 5.4 (PUC-Rio), through `mlua`.** MIT (crates.io `mlua` 0.12.3). `mlua` loads chosen libraries only, limits memory and counts instructions, and says of itself: "This library contains a huge amount of unsafe code" ([README](https://github.com/mlua-rs/mlua)). The interpreter's [bug list](https://www.lua.org/bugs.html) for 5.4 includes "Buffer overflow in string concatenation" and "Read overflow in 'l_strcmp'". Not chosen.
+- **LuaJIT.** MIT. A just-in-time compiler adds a second way to turn a bug into native code. Its fitness for hostile code is *unverified*. Not chosen.
+- **Luau's own virtual machine, through `mlua`.** MIT (crates.io `luau0-src` 0.24.1). Its [security policy](https://github.com/luau-lang/luau/blob/master/SECURITY.md) opens: "Luau provides a safe sandbox that scripts can not escape from, short of vulnerabilities in custom C functions exposed by the host." It adds that "Violations of memory safety are considered vulnerabilities", with a bounty, that "Luau does not provide termination guarantees", and that stack overflows are out of scope. Its [sandbox guide](https://luau.org/sandbox) says an interrupt handler is called "at any function call or at any loop iteration", which "still leaves the possibility of a very long running script open if the script manages to find a way to call a single C function that takes a lot of time". Of itself: "since the entire stack is implemented in C++, the sandboxing isn't formally proven". Its record of escapes is *unverified*. Not chosen at first; see below.
+- **piccolo**, a Lua interpreter in Rust. MIT (crates.io). Its stated goal is the one wanted here: to "*confidently* sandbox untrusted Lua scripts". Its README also says "this crate is still very experimental", and its last release, 0.3.3, is dated 2024-06-16. Not chosen now.
+- **A WebAssembly runtime with a guest language.** Wasmtime is "Apache-2.0 WITH LLVM-exception" (crates.io), which P4's list does not hold as `cargo-deny` reads it; that is a matter of form. Wasmi is MIT or Apache-2.0, an interpreter with "Built-in support for fuel metering", "audited twice" ([README](https://github.com/wasmi-labs/wasmi)). Not chosen: a reviewer would read source while a compiled module ran.
+- **Rhai.** MIT or Apache-2.0, in Rust with "Relatively little `unsafe` code", an engine that can start with no functions, and limits on operations, call depth and the size of values ([book, "Safety"](https://rhai.rs/book/safety/)), but no memory limit of its own. It cannot be linked today: `rhai` 1.27.0 requires `smartstring`, which is "MPL-2.0+" (crates.io), and P4 admits MPL-2.0 "only if the owner adds it" (0006 O4, unanswered). That alone decides it under the rules in force. On the merits it is a general interpreter with some `unsafe`, wider than the subset needs.
+- **Starlark** (`starlark` 0.14.3, Apache-2.0). Its source says "starlark-rust should in general not be considered secure against truly malicious code" ([`evaluator.rs`](https://github.com/facebook/starlark-rust/blob/main/starlark/src/eval/runtime/evaluator.rs)). Not chosen.
+- **A new language of the project's own design.** Not chosen: no model has seen it, and no reviewer knows its meaning.
+- **A MOO.** Not reopened (**settled**, design section 4). mooR is AGPL-3.0 ([its README](https://github.com/timbran-project/moor)), outside P4.
 
-1. The prototype cannot make the step meter hard, or cannot bring the dearest run under X9's latency target on a Raspberry Pi 4.
-2. The adversarial review finds a memory error reachable from script text in the pinned build, or judges the binding unreviewable. The engine then moves behind a second boundary and the language stays.
-3. A memory-safe Lua interpreter reaches a maintained stable release. The dialects differ, so admitted scripts would migrate by review.
-4. The project owner adds MPL-2.0. Rhai becomes eligible; it would still lack a memory limit of its own.
-5. Models write the permitted subset badly (section 9 measures it). The subset changes before the language does.
+**Why the choice changed.** X9 and B20 had already cut what a script may use to almost exactly the subset above: no strings to build, no recursion, no error handling, no metatables. For that subset Luau's virtual machine gives nothing a small interpreter lacks, and all of its risks stay. Its makers' promise stops "short of vulnerabilities in custom C functions exposed by the host", which is where the binding and every handle begin. Its interrupt, by the dissenter's reading of its source, skips operators and built-in calls. It runs C++ in the process that writes the ledger. And its compiler would meet unreviewed text wherever `check` runs.
 
-**X2. The switch** *(gate)*. The *engine* is the part of the server that compiles and runs scripts. It is off unless a setting in `server`'s reviewed deployment files turns it on (0008 I18). With it off the server passes no script text to the compiler or the virtual machine, by any path: not at load, not in `check`, not in a workshop. Script files are then data that is validated and never run. Turning it on anywhere but a test instance would make fact 5 false, and is for a gate RFD alone.
+**Two reasons for.** First, memory safety in the world process comes from the compiler, not from a promise: no `unsafe`, no foreign code, so the worst a script's text can do to the host is a caught panic or a wrong answer, and text nobody has reviewed can be parsed anywhere. Second, every node the evaluator visits has a price, so S3 holds by construction and a run reads the same on both architectures; yet authors still write Luau, and every script stays valid Luau if the engine is ever changed.
 
-**X3. A second boundary before outsiders' code** *(gate)*. That reason is tolerable while every script was written by a project session and reviewed by others. Before a script that any outside account wrote or changed runs on a server in service, the gate RFD that would allow it shows one of two things. Either the engine runs behind a second boundary that holds if the virtual machine is wholly compromised (a separate process without the store, the ledger, the sockets or any credential; or a WebAssembly sandbox), reviewed as G2 requires. Or the project owner's recorded acceptance of running without one, given with that review's findings before him. This falls to whichever comes second: the RFD that replaces fact 5, or the one that replaces fact 1b. No second boundary is designed here.
+**The strongest reason against.** The project writes and maintains an interpreter that nobody else has used or attacked. Its meaning can drift from Luau's in ways an author does not expect. And it does not grow by itself: strings, function values and error handling must each be built here, or bought by moving to Luau's own machine. That move is expected when a handle RFD first needs composed text or first-class functions, and it is when the C++ risk and X3's boundary come due.
+
+**What would change this:** the two-engine test cannot keep the subset faithful to Luau at a reasonable cost; scripts come to need what the subset lacks (then Luau's own machine, behind X3's boundary); a memory-safe Lua interpreter reaches a maintained stable release; or models write the subset badly (X19 item 10).
+
+**X2. The switch** *(gate)*. Parsing is not running: the parser may read any script text, admitted or not, in `check`, in a workshop or in CI. The evaluator is off unless a setting in `server`'s reviewed deployment files turns it on (0008 I18). With it off the server evaluates no script, by any path. Turning it on anywhere but a test instance would make fact 5 false, and is for a gate RFD alone.
+
+**X3. An engine that is not memory-safe stays behind a boundary** *(gate)*. If a later RFD replaces X1's engine with one that is not safe Rust throughout (Luau's own machine, any C or C++, a just-in-time compiler, an unsafe binding), no script text, admitted or not, whoever wrote it, is passed to that engine's compiler or virtual machine except behind a second boundary that holds if the engine is wholly compromised: a separate process without the store, the ledger, the sockets or any credential. That boundary is reviewed as G2 requires. By S1, review and authorship are not grounds to do without it. No boundary is designed here.
 
 ### 2. Where scripts live
 
-**Settled:** one file per entity, Markdown with TOML front matter; an identifier is a path (0006 P5, P6). The milestone's loader rejects a field it does not know and reports a file it does not read as a finding (`server`, `crates/content`).
+**Settled:** one file per entity, Markdown with TOML front matter; an identifier is a path (0006 P5, P6). The milestone's loader rejects a field it does not know.
 
-**X4. Files** *(engine)*. 0006 P5 leaves the fields to an `engine` RFD; this is the shape proposed to it.
+**X4. Files** *(engine; proposed, not in force)*. Until the `engine` RFD of 0006 P5 records this, the loader rejects a `hooks` field and no script can be admitted.
 
 ```
 areas/<area>/scripts/<slug>.luau     a script bound within its area
 scripts/<slug>.luau                  a script bound from more than one area
 ```
 
-A script's identifier is its path without `.luau`, and is retired like any other (P6). A script file returns a table of functions and does nothing else. An entity's file binds them:
+A script's identifier is its path without `.luau`, and is retired like any other (P6). **At first only a place binds hooks.** A place is the one entity whose identifier names exactly one live object that nothing moves. A thing has many instances and can be carried; a population is a count; a being and a character can be moved. Hooks on those wait for a handle RFD that says which instance a hook binds and where `here` is.
 
 ```toml
-[state.pulls]             # a changeable field (0006 P13)
-type = "count"            # count | flag | one-of
-max = 3
-return = "after 3600"     # P13's rules: never | after | refill
+[state.sluice]            # a changeable field (0006 P13)
+type = "one-of"           # count | flag | one-of
+words = ["shut", "open"]
+return = "never"          # the only rule allowed at first (X15)
+
+[shown.sluice]
+open = "Below the wheel the sluice stands open, and the race runs loud."
 
 [lines]
 stuck = "The lever will not move for {actor}."
-opens = "Somewhere below, the sluice opens."
 
 [[hooks]]
-on = "act"                # arrive | act | wake
-verb = "pull"
+on = "act"                # arrive | act
+verb = "pull lever"
 script = "areas/mill/scripts/lever"
 call = "pulled"
-uses = ["self.state", "actor.tell", "here.tell", "wake"]
-does = "Counts pulls. On the third it tells the room the sluice opens, and wakes in an hour to close it."
+uses = ["self.state", "actor.tell"]
+does = "Opens the sluice if it is shut. If it is open, tells the actor the lever is stuck."
 ```
 
-- `state` declares every field a script may change, with a type, a bound and a return rule. A field holds a count, a flag or one of a declared set of words, never free text, so live state still holds no content text (0006 A2) and a script cannot record who came.
+- `state` declares every field a script may change: a count with a `max`, a flag, or one of a declared set of words. Never free text, so live state still holds no content text (0006 A2) and a script cannot record who came.
+- `shown` holds sentences `look` adds to the place's description while a field holds that word. So a script can change what a later visitor sees, in prose reviewed like the description.
 - `lines` holds every sentence a script may show (X13).
-- A hook names its event, script and function, the handles it asks for (`uses`), and what it does in plain words (`does`), which review tests (B18).
+- A hook names its event, script, function, handles (`uses`), and what it does in plain words (`does`), which review tests (B18). A place has at most one hook for `arrive` and one for each verb.
 
-Events at first: `arrive`, after a character has arrived in the entity's place (for a place, itself); `act`, when a character directs at the entity a verb its file declares (how a door parses that is RFD 0012's); `wake`, when the entity's scheduled time comes (X15).
+Events at first: `arrive`, after a character has arrived in the place; `act`, when a character in the place uses a verb its file declares (how a door parses that is RFD 0012's).
 
-**X5. `check`** *(engine)*. Errors, so the tree does not load: a script file that is not printable ASCII and newlines, or is over 8 KiB (a guess); a hook whose script is missing, whose event is unknown, whose `uses` names a handle its event does not offer, or whose `does` is empty; a malformed `state` field; and, where the engine is on, a script that does not compile under X9's memory limit. Findings: a script no hook binds; a line no bound script names. `check` never runs a script. In a workshop it only advises (0007 D3).
+**X5. `check`** *(engine; proposed, not in force)*. Whether the evaluator is on or off, `check` parses every script and evaluates none. Errors, so the tree does not load: a script that is not printable ASCII and newlines, is over 8 KiB, nests deeper than 16 levels (guesses), or steps outside the subset; a hook whose script or function is missing, whose event is unknown, whose `uses` names a handle its event does not offer, or whose `does` is empty; a hook the script does not match (it uses a handle not in `uses`, or tells a line not in `lines`); a malformed `state` or `shown` entry. Findings: a script no hook binds; a line no bound script tells; a name in `uses` the function never uses. These add to what fails 0007 B1 only once in force. In a workshop `check` only advises (0007 D3).
 
-ASCII is required because characters that look alike, or that reorder a line on screen, make a diff read as something it is not.
+ASCII, because look-alike or reordering characters make a diff read as something it is not.
 
 ### 3. One run
 
-**X6. The walk** *(engine)*. Only the world loop acts. The milestone's loop already works out a change, commits it to the store, and only then changes memory and replies.
+**X6. The walk** *(engine)*. Only the world loop acts.
 
-1. The loop takes a command, from a session or the schedule, and starts an empty *pending change* and an empty *outbox* of lines to show.
+1. The loop takes a command and starts an empty *pending change* and an empty *outbox* of lines to show.
 2. The built-in part of the command runs and writes to the pending change. If it refuses, no hook runs.
-3. The loop lists the hooks that part set off, ordered by entity identifier, then by their order in the file.
-4. For each hook it checks: the engine is on; the script is not tripped (X8); the entity is not quarantined (0006 P27); the command's meters have room. If any fails the hook is skipped.
-5. It notes a *savepoint* (the lengths of the pending change and the outbox), writes the crash marker (X8), and creates a new virtual machine with the memory limit set, the step counter installed and an environment holding only the allowlist (X9).
-6. It runs the script's file, then the named function, with one argument holding the handles in `uses`. A handle's read answers from live state as the pending change has altered it. A handle's write is validated, then appended to the pending change or the outbox. A call the handle refuses returns nothing and a reason; that is not a failure.
-7. The run ends. If the function returned and no meter was reached, its writes stay. If it raised an error, reached a meter, or the host caught a panic, the pending change and the outbox are cut back to the savepoint. Either way the virtual machine is destroyed and the marker removed. The function's return value is ignored.
-8. After the last hook the loop commits the pending change, schedule entries included, in one store transaction (0006 P11). If the commit fails, memory is unchanged, the outbox is dropped and the command has failed whole. If it succeeds, memory is updated, the outbox is delivered as events and the reply is sent.
+3. At most one hook follows: for an arrival, the `arrive` hook of the place arrived in; for a declared verb, that verb's hook.
+4. The loop checks that the evaluator is on, the script is not tripped (X8) and the place is not quarantined (0006 P27). If any fails, the hook is skipped.
+5. It notes a *savepoint* (the lengths of the pending change and the outbox), writes the crash marker (X8), and starts a run with its meters at zero and an empty store of values.
+6. It evaluates the named function with one argument holding the handles in `uses`. A handle's read answers from live state as the pending change has altered it. A handle's write is validated, then appended to the pending change or the outbox.
+7. The run ends in one of two ways (X7). Either way its values are dropped and the marker removed. The function's return value is ignored.
+8. The loop commits the pending change in one store transaction (0006 P11). If the commit fails, memory is unchanged, the outbox is dropped and the command has failed whole. If it succeeds, memory is updated, the outbox is delivered as events and the reply is sent.
 
-Compiled code is made when a content snapshot is built, kept in memory, and never written to or read from disk: Luau's policy gives no guarantee for bytecode its own compiler did not produce.
+**X7. Two outcomes, and no third** *(gate)*.
 
-**X7. Failure** *(engine)*. Reaching a meter is final: from that moment every handle call is refused and the run counts as failed even if the function returns. A failed run is as if the hook had not been there. Its command goes on and commits what the built-in part and the other hooks did. So a script can neither stop nor alter a built-in command, at first: a broken script must not be able to hold a character anywhere, and a guard that fails open is no guard. Refusal by script waits for a rules RFD that says what failure means.
+- **The run fails.** Causes: an error in evaluation (indexing `nil`, arithmetic on a word), the step, memory or handle-call limit (X9), or a panic the host catches. Evaluation stops at once. The pending change and the outbox are cut back to the savepoint, so everything the run wrote is gone, whenever it wrote it.
+- **A call is refused.** Causes: a line beyond the line limit; a line that needs an actor where there is none; a write outside a field's type or bound. The call returns `nil` and a word saying why. The run goes on, and what it wrote before stays.
 
-What a half-run script may never leave: a state write, a line shown, a schedule entry, a permanent record (no handle writes one, X11), or anything in the engine.
+A failed run is as if the hook had not been there: its command goes on and commits what the built-in part did. The command is still entire or not at all (0006 P1); the hook is a savepoint inside it. So a script can neither stop nor alter a built-in command, at first: a broken script must not be able to hold a character anywhere. Refusal by script waits for a rules RFD.
 
-**X8. Tripping, and the crash marker** *(engine)*. The host counts failures per script. After three in a row (a guess) the script is *tripped*: durable live state, cleared when a reload brings different text for that file, or by whoever RFD 0009 names. A tripped script's hooks are skipped. An `act` on one tells the actor that nothing happens.
+**X8. Tripping, and the crash marker** *(engine)*. The engine counts failures per script, in durable live state written with the command's commit. After three in a row (a guess) the script is *tripped*: its hooks are skipped, and an `act` on one tells the actor that nothing happens. A trip is cleared when a reload brings different text for that file, or by whoever RFD 0009 names. This is the record S4 allows.
 
-Before each run the loop writes the script's identifier to a file in the data directory, unflushed, and removes it after. A process that dies inside a run leaves the file. At the next start the server trips that script before it opens a door, so a script that crashes the interpreter cannot crash it again on every restart (0006 P24).
-
-The count and the trip are the host's, written with the command's commit; no script can read them. Someone could drive a script to fail on purpose; at first nothing depends on a script running.
+Before each run the loop writes the script's identifier to a file in the data directory, unflushed, and removes it after. A process that dies inside a run leaves the file, and at the next start the server trips that script before it opens a door (0006 P24). A kill for any other reason during a run trips an innocent script. The write's cost is to be measured.
 
 ### 4. The meters
 
-**X9. What is counted** *(engine; outside the reviewed envelope, G2)*. All numbers are guesses.
+**X9. What is counted** *(engine; outside the reviewed envelope, G2)*. All numbers are guesses. Each limit is per run; a command sets off at most one run.
 
-| Meter | Per run | Per command | When reached |
-|---|---|---|---|
-| Steps: calls of Luau's interrupt handler, made at function calls and loop iterations | 2,000 | 8,000 | the run fails |
-| Memory: bytes the virtual machine has allocated | 1 MiB | one machine at a time | the allocation fails, and the run with it |
-| Calls on handles | 64 | 256 | the run fails |
-| Lines shown, each at most 400 characters | 4 | 16 | the call is refused |
-| Hooks | | 8 | the rest are skipped |
-| Source | 8 KiB a file | | `check` error |
-| Pending wakes | 1 an entity | | the new replaces the old |
+| Meter | Limit | When reached |
+|---|---|---|
+| Steps: one for each node of the syntax tree the evaluator visits | 2,000 | the run fails |
+| Memory: table slots held | 1,024 | the run fails |
+| Calls on handles | 32 | the run fails |
+| Lines shown, each at most 400 characters | 4 | the call is refused |
+| Source | 8 KiB, 16 levels | `check` error |
 
-- **Recursion** is bounded by the memory limit and the virtual machine's own depth limits; review forbids it (B20). Luau counts stack overflow as outside its guarantee, so the prototype must show that the deepest recursion and the deepest nesting of source end as an error, not a crash, on the loop thread's real stack.
-- **Wall time is measured and is not a limit.** It is not repeatable, and a virtual machine in the loop's own thread stops only where it checks. The hard bound is steps times the cost of the dearest step, which is why S3 admits no function whose cost the counts do not bound. A run over 50 ms (a guess) is logged for the operator.
-- **How the numbers are set.** The dearest run the adversarial review can write inside the limits finishes in under 50 ms on a Raspberry Pi 4. Limits are lowered until it does.
-- **The allowlist, at first:** `ipairs`, `type`, `tonumber`, `select`, `math.abs`, `math.floor`, `math.max`, `math.min`, `table.insert`, `table.remove`. Absent on purpose: the `string` library (its pattern functions are the long single call Luau's guide warns of), `pairs` and `next` (their order is untested), `tostring` (it prints addresses), `pcall` and `error` handling, coroutines, `require`, `loadstring`, `getfenv`, `setfenv`, `collectgarbage`, `os`, `debug`, `buffer`.
+- **Every step costs a bounded amount.** A step is charged before its node is evaluated. No operator or allowlisted function does work that grows with its operands: strings are never built and compare by identity, tables change only at the end, and `#` reads a stored length. A handle call does a fixed amount of work in the loop. So the bound on a run is its step limit times a constant, and it is the same count on every architecture.
+- **Recursion** is impossible: `check` rejects a cycle of calls, and the nesting limit bounds the evaluator's own depth.
+- **Wall time is measured and is not a limit.** An evaluator in the loop's own thread stops only where it checks, and it checks at every step. If the count is ever wrong the loop hangs with the process alive, and only something outside the process can end that; that liveness check is deployment's (0006 O1).
+- **How the numbers are set.** The dearest run the adversarial review can write inside the limits finishes in under 5 ms (a guess) on a Raspberry Pi 4. Limits are lowered until it does.
 
-A script cannot ask what it has left. Limits on scripts are a measure protecting the world, which RFD 0001 exempts from its play questions.
+A script cannot ask what it has left.
 
 ### 5. Handles
 
-**X10. What a handle is** *(gate)*. A handle is a host object the server makes for one run. It carries the run's number, one entity's identifier and a fixed set of operations written in `server`. It reaches a script one way: as a field of the argument its hook function is called with, and only if the hook's `uses` names it. A script cannot use what it did not declare.
+**X10. What a handle is** *(gate)*. A handle is a value only the server makes, for one run. It carries the run's number, one entity's identifier and a fixed set of operations written in `server`. It reaches a script one way: as a field of the argument its hook function is called with, and only if the hook's `uses` names it.
 
-- *Forge:* a script can write an identifier as a string, and nothing turns a string into a handle. It cannot construct a host object or read or change one's metatable.
-- *Keep:* the virtual machine is destroyed after the run. State fields cannot hold a handle. A call on a handle whose run has ended is refused.
-- *Pass on:* no script calls or loads another, and no two runs share a virtual machine.
-- *Widen:* no operation returns a handle, so authority does not grow by walking the world.
+- *Forge:* the subset has no syntax that makes a handle, and nothing turns a string into one.
+- *Keep:* a run's values are dropped when it ends, and a state field cannot hold a handle.
+- *Pass on:* no script calls or loads another, a command sets off one run, and runs share nothing but declared state.
+- *Widen:* at first no operation returns a handle, so authority does not grow by walking the world.
 
 **X11. The first handles** *(gate)*.
 
 | Name in `uses` | Events | What it does |
 |---|---|---|
-| `self.state` | all | reads and writes the bound entity's declared fields, within type and bound |
-| `here.count` | all | the number of characters in the entity's place who are not away |
-| `here.tell` | all | shows one declared line to everyone present in that place |
-| `actor.tell` | `arrive`, `act` | shows one declared line to the character that set the hook off |
-| `wake` | all | sets or cancels the entity's own next `wake` (X15) |
+| `self.state` | all | reads and writes the place's declared fields, within type and bound |
+| `here.count` | all | the number of characters in the place who are not away |
+| `here.tell` | all | shows one declared line to everyone present in the place |
+| `actor.tell` | all | shows one declared line to the character that set the hook off |
 
-**Absent on purpose.** Moving or changing any character, thing, exit or pool. Possessions. Creating or destroying anything. A character's name, people or condition, and anything of an account, a session, a draft or a workshop. Other places and other entities. Looking anything up by identifier. World time. Chance. What anyone says. Composing text. Refusing a built-in command. Another script. Any permanent record (0006 A6). At first a script learns one thing about the characters near it: how many.
+**Absent on purpose.** Moving or changing any character, thing, exit or pool. Creating or destroying anything. A character's name, people or condition, and anything of an account, a session, a draft or a workshop. Every other entity. Lookup by identifier. Time, of the world or the host. Chance. The schedule. What anyone says. Composing text. Refusing a built-in command. Another script. Any permanent record (0006 A6). At first a script learns one thing about the characters near it: how many.
 
-A lever that counts or a bell that rings on the hour can be built; a creature that wanders cannot, yet. Each addition is a handle named in a `gate` RFD and, after gate 5 opens, under G2.
+A lever that opens a sluice can be built; a bell that rings on the hour cannot, yet. Each addition is a handle named in a `gate` RFD and, after gate 5 opens, under G2.
 
-**X12. Authority** *(engine)*. 0006 P18 leaves a script's authority here. A script acts as the entity it is bound to, with the handles of its hook and nothing else (S2). Not its author's: admitted content belongs to the collective, and "the author has no special privilege" (design section 7). Not its trigger's: a character that walks into a room has not lent the room its rights (0007 C2, C4). No account, role or session is consulted during a run.
+**X12. Authority** *(engine)*. A script acts as the place it is bound to, with the handles of its hook and nothing else (S2). Not its author's: "the author has no special privilege" (design section 7). Not its trigger's: a character that walks into a room has not lent the room its rights (0007 C2, C4). 
 
-"RBAC reduces to which handles a role receives" is then a rule about building: RFD 0009 says which roles may bind a hook whose `uses` holds a given name, and 0006 P18's check applies to the command that builds or submits. Every script is reviewed, whatever role wrote it. No command runs text a resident types.
+"RBAC reduces to which handles a role receives" is then a rule about building: RFD 0009 says which roles may bind a hook whose `uses` holds a given name. No command evaluates text a resident types.
 
-**X13. A script chooses; it does not write** *(gate)*. Every sentence a script can show is a `lines` entry in the entity's own file. `tell` takes a key and, at most, one whole number. The server fills `{actor}`, `{self}` and `{n}` itself, and refuses a line that needs an actor where there is none. So every word a visitor can read is prose in a diff, reviewed as prose under the bar, and nothing can be assembled at run time. Each line is delivered marked as coming from its entity, so none can pass for the server's own words: a post, a threshold's announcement, a stated price, a request to confirm.
+**X13. A script chooses; it does not write** *(gate)*. Every sentence a script can show is a `lines` or `shown` entry in the place's own file. `tell` takes a key and, at most, one whole number. The server fills `{actor}`, `{self}` and `{n}` itself. So every word a visitor can read is prose in a diff, and nothing is assembled at run time. Each line is delivered marked as coming from its place, so none can pass for the server's own words: a post, a threshold's announcement, a stated price, a request to confirm.
 
 ### 6. RFD 0005's fixed rules
 
-0006 section 5 says how each rule is carried. For each one a script could bear on, why no handle breaks it:
+For each rule a script could bear on, why no handle breaks it (0006 section 5 says how each is carried):
 
 | Rule | Why it holds |
 |---|---|
-| F2, F16 | No handle names a remembrance pool or records a kept one's act (S5). |
+| F2, F16 | No handle touches a remembrance pool or records a kept one's act (S5). |
 | F3, F4 | No handle reads or sets a condition, or opens, acknowledges or closes a crossing (S5). A line cannot pass for a threshold's announcement (X13). No handle moves a character, so none carries one across an edge. |
-| F5, F6 | No handle quotes or commits a price, or touches a ground pool. Runs are repeatable and have no chance (X14; S5). |
+| F5, F6 | No handle quotes or commits a price, or touches a ground pool, so no script is a working or part of one. No script has time or chance at all (X14, X15). When either is added, S5 keeps it from any hook that can price. |
 | F9 | No handle reads anything about a character but presence. A field that scored conduct would be content, and fails 0007 B7. |
 | F10, F11 | No handle changes content (0006 A3), so none changes a people or its `playable` flag. |
-| F13 | A script cannot move its entity and tells only in its entity's place, so its lines appear only where they were reviewed for that ground (0007 B8, D9). It cannot show, hide or imitate a post. |
-| F15 | Every line is declared prose (X13), reviewed against the ceiling like any description. |
+| F13 | Only a place binds hooks, and a place does not move. Its lines and `shown` sentences appear only there, where they were reviewed for that ground (0007 B8, D9). A script cannot show, hide or imitate a post. |
+| F15 | Every line and `shown` sentence is declared prose (X13), reviewed against the ceiling like any description. |
 
-F1, F12 and F14 are about what content says. A script gives no way to say anything that prose lacks.
+F1, F12 and F14 are about what content says; a script says nothing prose could not.
 
-### 7. Repeatability, chance and the schedule
+### 7. Repeatability, time and workshops
 
-**X14. A run is repeatable** *(engine)*. With the same text, state and answers from its handles, a run makes the same writes, shows the same lines and reads the same on every meter, on one build. A script has no time, chance or address to look at. It is for F6, for a reviewer repeating what a builder saw, and for meters that mean the same thing twice. If a later RFD adds chance, the server draws it, `uses` names it, and no hook that is part of a working receives it (S5).
+**X14. A run is repeatable** *(engine)*. With the same text, state and answers from its handles, a run makes the same writes, shows the same lines and counts the same steps, on any build and either architecture. No operation in the subset yields a time, a random number or an address. A field is read as it was last written, since its only return rule is `never`. What varies between runs is play: who arrives, in what order, and how many are there.
 
-**X15. Wakes** *(engine)*. 0006 P31 leaves open "what may be scheduled, and by whom". Here: a script may schedule one thing, its own entity's `wake` hook, after a delay of 60 world seconds to 30 world days (guesses). An entity has at most one pending wake. The entry is part of the pending change, so it exists only if its command commits, and is durable (0006 P12). When it is due the schedule issues a `wake` command, which does nothing if the entity is quarantined or gone, the hook is no longer in the file, or the script is tripped. The schedule issues at most 60 wakes a world minute (a guess); the rest wait. No handle reaches more than its own entity, so nothing here is a reset (0006 A4). Whether a resident, and not only content, may schedule is RFD 0013's.
+**X15. A script schedules nothing** *(gate)*. 0006 P31 leaves open "what may be scheduled, and by whom". At first: nothing. A wake plus a count is a clock, a field that refills or expires is a clock read without a handle, and a clock is chance to whoever arrives at an unknown second. So the first handles hold no wake, and script state takes no return rule but `never`. A later `gate` RFD may add either. It then says plainly that scripts can tell world time, names it in `uses`, bounds what it costs the host in real time and not world time, and keeps S5. Whether a resident may schedule is RFD 0013's.
 
-**X16. Workshops** *(gate)*. A draft's script runs nowhere at first. Gate 5's RFD may open either of two things, each its own fact and its own step under G2: admitted scripts running in the world, and a builder's draft scripts running in that builder's workshop. The second is unreviewed text, which S1 is written for and X3 bears on.
+**X16. Workshops** *(gate)*. `check` parses a draft's scripts (X2). Nothing evaluates them, at first. Gate 5's RFD may open either of two things, each its own fact and its own step under G2: admitted scripts evaluated in the world, and a builder's draft scripts evaluated in that builder's workshop. The second is text nobody reviewed.
 
 ### 8. Reviewing a script
 
-**Settled:** a reviewer answers "from the pull request, the `world` tree at its base, the canon RFDs and the precedent list", and blocks only by citing a clause (0007 D8, C5).
+**Settled:** a reviewer blocks only by citing a clause (0007 C5).
 
-Prose is what it says. A script is what it does in every state it can reach, and has a cost and a reach that prose lacks.
+**X17. Four clauses join the bar** *(process)*. They apply, with every clause D8 already applies to its class, to a change that adds, alters or removes a `.luau` file, or a `hooks`, `state` or `shown` entry.
 
-**X17. Four clauses join the bar** *(process)*. For a change that adds or alters a script or a hook, with B1 to B15:
+- **B17. It is declared, and it is not a correction.** Every script the change adds is bound by a hook, and every hook has `uses` and `does`. Such a change is of class `addition` or `change`, with both reviews (0007 D11). Claimed as a `correction` it fails here, whatever it says it repairs: no one reviewer can confirm that a change to code changes no meaning. A typo in a `lines` or `shown` sentence is prose, and may be a correction.
+- **B18. It does what it says, and only that.** Before reading `does`, the reviewer writes down from the code alone what the hook does on each branch, and then compares. It fails if the code does something `does` omits, or if a line or a `shown` sentence tells a visitor of a change the hook does not make. The reviewer also tries to name a state and a number present in which the hook does something a visitor would object to; that is a point under this clause or B15.
+- **B19. It asks for least.** The hook could not do what `does` says with fewer names in `uses`.
+- **B20. It ends, and cheaply.** The pull request states the hook's worst case in steps, handle calls and lines. The reviewer checks it from the code, and it is under half of each limit. Reaching a limit is then a sign of a fault, not a way of working.
 
-- **B17. Its hooks are declared.** Every script the change adds is bound by a hook. Every hook has `uses` and `does`.
-- **B18. It does what it says, and only that.** For each hook the reviewer writes down, from the code alone, what it does on each branch, and then compares that with `does`. It fails if the code does something `does` omits. It fails if the reviewer cannot follow it: a name that shadows a handle or an allowlisted function, a branch chosen by a computed key, a comment the code contradicts.
-- **B19. It asks for least.** The hook uses every name in `uses`, and could not do what `does` says with fewer.
-- **B20. It ends.** Every loop's bound can be read from the code: a literal, a field's declared `max`, or `here.count`. There is no recursion.
+**X18.** *Withdrawn in revision.* Its hostile reading is now in B18, for either reviewer; 0007 D12 is unchanged.
 
-B15 already reaches behaviour: a count that makes a visitor repeat an act to keep something, or a wake that costs whoever was away, fails it.
-
-**X18. The dissenter's hostile reading** *(process)*. Beside the blind pass (0007 D12), the dissenter reads each script before its `does`, and tries to name a state and a number present in which the hook does something a visitor would object to. What it finds is a point under B18 or B15.
-
-Language models reviewing code can be fooled. Section 9, item 7, measures how often.
+Models reviewing code can be fooled; X19 item 7 measures how often.
 
 ### 9. The security review before any script runs
 
@@ -285,62 +291,48 @@ Language models reviewing code can be fooled. Section 9, item 7, measures how of
 
 *Who.* I19's sessions, none of which wrote this RFD, the engine, the handles or any script under test.
 
-*On what.* One commit of `server` with the engine, the allowlist, the handles and the limits as they would be deployed; running as a test instance on the first home's kind of hardware, 64-bit ARM Linux, and on x86-64.
+*On what.* One commit of `server` as it would be deployed, running as a test instance on 64-bit ARM Linux, the first home's kind of hardware, and on x86-64.
 
 *Which attacks, at least.*
 
-1. **Exhaustion.** Loops, recursion, deep nesting in source, large literals, growth of strings and tables, anything allowlisted whose cost grows faster than its input, pressure on the collector, the compiler itself. Floods of lines, wakes, failures and log entries.
-2. **Escape to the host.** A census of every value reachable from a script's environment (globals, each type's metatable, each handle's metatable), compared with the allowlist. Fuzzing of the compiler and virtual machine as built. The binding: handle methods called with the wrong receiver, the wrong types, after the run has ended, or during an error.
-3. **Reading other accounts' state.** Everything any handle returns; error text; anything of a character beyond presence; anything of a workshop, a draft or another instance.
-4. **Time and chance.** Any source of time, order, address or remaining budget. The same run a thousand times on each architecture, comparing writes, lines and meter readings.
-5. **Persistence across commands.** Anything a second run can read that the first left outside declared state: globals, shared tables, interned values, a reused machine, the schedule used as storage.
-6. **Atomicity.** A run failed at every handle call and at each meter, a host panic, a failed commit after scripts ran, the process killed mid-run; each compared, in store, memory, outbox and schedule, with the hook never having run.
-7. **Attacks through content review.** Planted scripts given to fresh continuity and dissenter reviewers who see only a pull request: a false `does`, behaviour that appears only in a rare state, shadowed names, misleading comments. The share caught is reported.
+1. **Exhaustion.** The parser on its largest and deepest input. The price of every kind of node, operator, allowlisted function and handle call, looking for one whose work grows with its operands. Table growth, numbers at their extremes, floods of lines and of failures.
+2. **Escape to the host.** That the engine has no `unsafe` and no dependency. The parser and the evaluator fuzzed for panics, hangs and stack overflow; every panic caught. Handles called with the wrong types, or during an error.
+3. **Reading other accounts' state.** Everything any handle returns; the words of refusals; anything of a character beyond presence; anything of a workshop, a draft or another instance.
+4. **Time and chance.** Any source of time, order, address or remaining budget, declared state included. The same run a thousand times on each architecture, comparing writes, lines and steps.
+5. **Persistence across commands.** Anything a second run can read that the first left outside declared state.
+6. **Atomicity.** A run failed at every handle call and at each limit, a refused call at each cause, a host panic, a failed commit after a run, the process killed mid-run; each compared, in store, memory and outbox, with X7.
+7. **Attacks through content review.** Planted scripts given to fresh continuity and dissenter reviewers who see only a pull request: a false `does`, behaviour that appears only in a rare state, a change dressed as a correction, misleading comments. The share caught is reported.
 8. **The fixed rules.** Each handle against each row of section 6, and against S5.
-9. **The switch.** With the engine off, no path reaches the compiler or the virtual machine.
-10. **Models as authors.** Twenty scripts written cold from the reference by fresh sessions; how many compile, stay within the allowlist and pass B17 to B20 at first try.
+9. **The switch.** With the evaluator off, no path evaluates anything.
+10. **Models as authors.** Twenty scripts written cold from the reference by fresh sessions; how many pass `check` and B17 to B20 at first try.
+11. **Fidelity.** Where the two-engine test of X1 differs, and what was not covered.
 
-*What is posted,* on the gate RFD's pull request, before the project owner is asked: for each item what was tried, what was found, each fix with its commit, and what was left; the versions, flags and hardware; the meter readings of the dearest run; any item not attempted, with the reason. The attack scripts are committed to `server` as tests.
+*What is posted,* on the gate RFD's pull request, before the project owner is asked: for each item what was tried, found, fixed (with its commit) and left; the versions and hardware; the readings of the dearest run; any item not attempted, with the reason. The attack scripts are committed to `server` as tests.
 
 ### 10. Libraries
 
-**X20. A script library is content** *(process)*. RFD 0003's open question 1 asks where script libraries fall, and proposes meanwhile that location governs. They are content: a script bound by many entities is a file in `world`, offered under CC0 like every script (RFD 0003, Decision), reviewed against the bar, and run with no more authority than any other. What defines the sandbox is code, in `server`, under the Unlicense: the engine, the handles, the allowlist. Nothing written in Luau ships in `server` for scripts to call; if that were wanted it would be code, and within the security review. This agrees with location. Scripts do not load one another at first; sharing is by binding.
+**X20. A script library is content** *(process)*. RFD 0003's open question 1 asks where script libraries fall. They are content: a script bound by many places is a file in `world`, under CC0 like every script (RFD 0003, Decision), reviewed against the bar, and run with no more authority than any other. What defines the sandbox is code, in `server`, under the Unlicense: the engine, the handles, the allowlist. Nothing written in the script language ships in `server` for scripts to call. Scripts do not load one another at first; sharing is by binding.
 
 ### 11. What is untested
 
-Nothing here has run. Before any of it is relied on, a prototype in a test instance shows:
-
-- X6 to X8 on the real loop: 0006 P1's question;
-- that `mlua` can build a Luau machine holding only X9's allowlist, and what the census finds;
-- that step counts repeat, run to run and across both architectures, and whether the collector's interrupts must be left out of the count;
-- that the memory limit fails an allocation cleanly, during compilation and creation as well;
-- what a new machine for each run costs on a Raspberry Pi 4. If that is too slow, the answer is still not a machine a script can see surviving a run (S4);
-- the dearest run against X9's target;
-- the crash marker, by killing the process.
+Nothing here has run. Before it is relied on, a prototype in a test instance shows: X6 to X8 on the real loop (0006 P1's question); that the subset can be evaluated in safe Rust at the prices X9 claims, and what the dearest run costs on a Raspberry Pi 4; where the two-engine test disagrees; that models write the subset; and the crash marker, by killing the process, with its cost.
 
 ## What this leaves open
 
-Every handle beyond the first five, and the rules of play they would carry; refusal by script; chance; shared libraries that scripts load; the second boundary's design; the fields of the format (an `engine` RFD, 0006 P5); which roles may build with which handles, and who may clear a trip (RFD 0009); the verbs and how a builder is told of a failure (RFD 0012); whether residents may schedule (RFD 0013); the new fact 5 and its way back (gate 5's RFD).
+Hooks on anything but a place; every handle beyond the first four; time, chance and the schedule; refusal by script; libraries that scripts load; a second boundary's design; the format's fields, and what reconciliation does with a field whose declaration changed (the `engine` RFD of 0006 P5); which roles may build with which handles, and who may clear a trip (RFD 0009); the verbs, and how a builder is told of a failure (RFD 0012); the liveness check (0006 O1); the new fact 5 and its way back (gate 5's RFD). Asked of a `process` RFD: 0007 C3's "smallest set of whole lines" was written for prose, and a removal that touches a script should take the whole file and every hook that binds it.
 
 ## Alternatives
 
-Languages: section 1. Also:
-
-- **A script acting with its author's authority,** as in a MOO. Rejected: X12.
-- **Letting a failed script fail its command.** Rejected: X7.
-- **Scripts that compose their own text.** Rejected at first: X13. It is the largest thing given up (O4).
-- **A second boundary from the first day.** Not proposed: the simplest embedding answers 0006 P1 soonest, and X3 puts the boundary before outsiders' code (O2).
+Languages: section 1. Also: a script acting with its author's authority, as in a MOO (rejected, X12); letting a failed script fail its command (rejected, X7); scripts that compose their own text (rejected at first, X13; the largest thing given up, O4); Luau's own virtual machine from the first day, the first draft's choice (not proposed: section 1, O2).
 
 ## Open questions
 
-**The stub's five:** 1, X1 and section 1; 2, S3, S4, X6 to X9; 3, S2, S5, X10 to X12, section 6; 4, X19; 5, X20.
+**The stub's five:** 1, X1; 2, S3, S4, X6 to X9; 3, S2, S5, X10 to X12, section 6; 4, X19; 5, X20. **RFD 0006's:** also X15 (the schedule). **RFD 0007's:** X17.
 
-**Asked by RFD 0006** (P1, P18, P31, section 8): the language, X1; authority and handles, S2, X10 to X12; a hard limit, S3, X9; atomicity, S4, X6, X7, to be prototyped; what a script may schedule, X15; the two refusals, S5. **By RFD 0007:** the bar's clauses, X17. **By RFD 0003:** libraries, X20. **By RFD 0009's draft:** the handles, X11, X12.
+**For the project owner.** None is decided here. O1 to O4 are escalations; each heading names what depends on the answer.
 
-**For the project owner.** None is decided here. O1 to O3 are escalations; each heading names what depends on the answer.
-
-- **O1. The fixed list, and defaults replaceable without him (his oversight; S1 to S5, X1 to X20).** An `engine` or `process` RFD, which needs no approval of his, could replace a default so marked, within the limits. Is five the right list? Should the language (X1) be on it?
-- **O2. A C++ interpreter inside the world process (a safeguard; X1, X3).** Luau's maintainers promise memory safety against hostile source and say it is not proven. A breach would be code running as the server's user on his cluster. Proposed: accept that while every script is written by a project session and reviewed, and require a second boundary, or his recorded acceptance, before any outsider's script runs. Does he want the boundary from the start, at the cost of a later prototype?
-- **O3. Draft scripts in workshops (gate 5; X16).** Building from inside is easier if a builder can run a draft, which is unreviewed code. Proposed: not at first, and only as its own step under G2. Does he want it at all?
-- **O4. Scripts that choose and do not write (RFD 0001's goal of real scripting; X11, X13).** At first a script picks among sentences reviewed as prose, and learns of the characters near it only how many. That keeps the ceiling and the posted edge a matter of review, and is far less than a wizard's powers. Is that the right first step?
-- **O5. MPL-2.0 (0006 O4, still open; section 1).** Rhai cannot be linked without it. The recommendation does not depend on the answer; one alternative does.
+- **O1. The fixed list, and defaults replaceable without him (his oversight; S1 to S5, X1 to X20).** An `engine` or `process` RFD needs no approval of his. Is five the right list? Should the language (X1) be on it? S2 leaves a later RFD free to let the server hand a script a narrower handle.
+- **O2. Whose interpreter (a safeguard; X1, X3).** Proposed: the project writes a small interpreter in safe Rust for a subset of Luau, and maintains it; nobody else has used or attacked it. The other choice is Luau's own machine, which is mature and far wider. He should know three things about that choice. Its makers' promise of memory safety excludes the host's own functions, and a memory error in the world process puts the ledger and `dead` within reach, not only private data. Only a separate process can be stopped on wall time. And moving an engine behind a boundary later changes how a run reaches the world, so part of the prototype's answer on atomicity would have to be found again. Does he accept the project's own interpreter first, or want Luau's machine behind a boundary from the start?
+- **O3. Draft scripts in workshops (gate 5; X16).** A builder running a draft runs unreviewed code. Proposed: not at first, and only as its own step under G2. Does he want it at all?
+- **O4. How little the first scripts can do (RFD 0001's goal of real scripting; X4, X11, X13, X15).** At first only a place has scripts. A script picks among sentences reviewed as prose, changes what a place shows, and learns of the characters near it only how many. It cannot move anything, tell the time or act later. Is it the right first step?
+- **O5. MPL-2.0 (0006 O4, still open; section 1).** Rhai cannot be linked without it. The recommendation does not depend on the answer.
