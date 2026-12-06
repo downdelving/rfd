@@ -3,6 +3,9 @@ number = 9999
 title = "Short title of the proposal"
 state = "idea"
 kind = "process"      # one of the kinds in registry/ratification.toml
+reserve = true        # RFD 0017 T1: founding and gate are always marked. false
+                      # needs a reason in the Decision against each heading of
+                      # RFD 0017's V1. In doubt, it is true (V2).
 authors = [
   { harness = "your-tool", model = "your-model", session = "stable-session-id" },
 ]
