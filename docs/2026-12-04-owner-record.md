@@ -661,8 +661,8 @@ except for a usage report he pasted, which is omitted here and marked:
 
 ---
 
-The controller then proposed shorter controller sessions on Opus, and a meter of local usage against a weekly or
-standing figure he names. His reply, whole:
+The controller then proposed shorter controller sessions on Opus, and a meter of local usage against a weekly figure
+he names. His reply, whole:
 
 ---
 
@@ -702,12 +702,17 @@ Yeah, sounds good. Let's proceed along those lines.
 ---
 
 **What is recorded as decided, and what is not.**
-- **The budget is his word.** The project may use up to $1000 of his usage, measured at API prices from
-  2026-12-06 (the measure is the controller's, which he was told), expecting to raise it. Nothing is to be hard-coded where it is hard to change.
+- **The budget is his word: "let's say we start at $1000".** He added "I'd be careful what we hardcode and where" and
+  "I expect to need to raise that limit". He did not say whether it is weekly or a total, nor how it is measured. The
+  controller reads it as a standing total counted from 2026-12-06, measured at API prices, and told him so after he
+  gave the figure. That reading is the controller's, and he may correct it.
 - **The domain** `downdelving.net` is registered in his hands.
-- **The order agreed** is: RFD 0014 with the PDS in mind, then the autonomy RFD, then RFD 0013.
-- **His veto is not ended or narrowed by these words.** He has stated an intent: a veto he always keeps, over
-  narrowing scopes. That includes the PDS and atproto, which he reserves, and the concerns in his last list. The
-  change takes effect only through an RFD he approves.
-- **"Sounds good" and "proceed along those lines"** accept the controller's direction for drafting. They are not
-  approval of any RFD, and settle no open question.
+- **No order of work is recorded as agreed.** The controller proposed one: RFD 0014 with the PDS in mind, then the
+  autonomy RFD, then RFD 0013. He did not answer it: "K, that sounds fair" answered the controller's part 3, on the
+  PDS. RFD 0014 is drafted next on the controller's judgement.
+- **His veto is not ended or narrowed by these words.** He wrote first that "my veto should cease to be a thing soon",
+  and later "perhaps I'll always retain a veto, but the scopes to which that veto applies will narrow". He reserved a
+  veto over the PDS and atproto: "Since any activities there would reflect back on me, I would like to reserve a veto
+  in that subject area." Any change to his veto takes effect only through an RFD he approves.
+- **"Sounds good" and "proceed along those lines"** answered the controller's four consequences on cryptography. They
+  accept that direction for drafting. They approve no RFD and settle no open question.
