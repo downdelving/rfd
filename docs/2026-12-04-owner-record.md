@@ -716,3 +716,24 @@ Yeah, sounds good. Let's proceed along those lines.
   in that subject area." Any change to his veto takes effect only through an RFD he approves.
 - **"Sounds good" and "proceed along those lines"** answered the controller's four consequences on cryptography. They
   accept that direction for drafting. They approve no RFD and settle no open question.
+
+### Where agent sessions run
+
+Later in the same session, on 2026-12-06 (UTC), the controller reported to him what RFD 0014's author had found:
+- sessions on his machine run as his macOS user, with `gh` signed in as him and able to write to repositories, change
+  workflows and delete repositories;
+- so any agent there could, technically, act as him on GitHub;
+- so the draft keeps `approval-by-convention` registered until he decides how his credentials are put out of agents'
+  reach, a question that would come to him with the RFD.
+
+His reply, whole:
+
+---
+
+Probably the thing to do would be to create a Docker container or to shift primary development activities into pods on Velaryon or something like that. We could retain this machine as an authoritative system, but perform most of the work with Claude Code sessions running on Velaryon.
+
+---
+
+This is recorded as a direction for drafting RFD 0014: agent sessions run in containers or pods, on Velaryon or the
+like, and his own machine stays authoritative. It is not recorded as his answer to any open question of RFD 0014.
+The question of how his credentials are put out of reach still comes to him with the RFD.
