@@ -11,7 +11,7 @@ authors = [
 [[reviews]]
 role = "generalist"
 verdict = "object"
-date = "2026-12-05"
+date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-05-scripting-generalist" }
 
 [[reviews]]
