@@ -482,3 +482,37 @@ fn the_base_registry_counts_too() {
         text(&out.stdout)
     );
 }
+
+#[test]
+fn an_unreadable_base_registry_fails_closed() {
+    let tmp = tree("broken-base-registry", "");
+    git_repo(&tmp);
+    write(tmp.path(), "registry/ratification.toml", "not [toml");
+    commit_all(&tmp);
+    write(tmp.path(), "registry/ratification.toml", RULES);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("idea"));
+    let args = ["--base", "HEAD", "--today", "2026-12-04"];
+
+    // An idea needs no line even so; the warning names the consequence.
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+    let stderr = text(&out.stderr);
+    assert!(
+        stderr.contains("registry/ratification.toml: cannot read this file at HEAD, so every kind needs approval"),
+        "stderr was {stderr:?}"
+    );
+
+    // Adding [human_approval] to it now does.
+    let approved = readme("idea").replace(
+        "+++\nBody",
+        "\n[human_approval]\nby = \"o\"\nwhere = \"w\"\ndate = \"2026-12-01\"\n+++\nBody",
+    );
+    write(tmp.path(), "rfd/0001-x/README.md", &approved);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    assert!(
+        text(&out.stdout).contains("[human_approval] is added or changed"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+}

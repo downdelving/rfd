@@ -63,6 +63,9 @@ pub struct Base {
     /// (RFD 0002 proposal 4: a registry change is judged under the rule on
     /// `main`).
     pub rules: Option<Rules>,
+    /// Whether the base's `registry/ratification.toml` exists but could not
+    /// be read. Then every kind needs approval (fails closed).
+    pub rules_unreadable: bool,
     /// Numbers, read from the directory name, of RFDs whose base `README.md`
     /// could not be read. A change to one needs a line (fails closed).
     pub unreadable: BTreeSet<u32>,
@@ -139,7 +142,7 @@ pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String
     }
 
     // An unreadable approvals file counts no line as added (fails closed).
-    // Unreadable base rules leave the head's; a warning says so.
+    // Unreadable base rules make every kind need approval (fails closed).
     let approvals = read_registry(
         root,
         base,
@@ -154,15 +157,16 @@ pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String
         base,
         "ratification.toml",
         parse_rules,
-        "only the head's rules are used",
+        "every kind needs approval",
         &mut warnings,
-    )?
-    .flatten();
+    )?;
+    let rules_unreadable = matches!(rules, Some(None));
     Ok((
         Base {
             rfds,
             approvals,
-            rules,
+            rules: rules.flatten(),
+            rules_unreadable,
             unreadable,
         },
         warnings,

@@ -443,6 +443,25 @@ fn a_kind_the_base_registry_marks_still_needs_approval() {
 }
 
 #[test]
+fn an_unreadable_base_registry_makes_every_kind_need_approval() {
+    let draft = rfd(4, "process", State::Discussion, Some(false));
+    let accepted = edited(draft.clone(), |m| m.state = State::Accepted);
+    let mut old = base(&[&draft]);
+    assert_eq!(
+        lines_needed(std::slice::from_ref(&accepted), &old, &[]).0,
+        vec![]
+    );
+
+    old.rules_unreadable = true;
+    let needs = needs_approval(std::slice::from_ref(&accepted), &old, &rules());
+    assert!(needs[&4].contains("could not be read"), "{needs:?}");
+    let p = check_ratification_at(std::slice::from_ref(&accepted), &rules(), &old);
+    assert_eq!(p.len(), 1, "{p:?}");
+    assert!(p[0].message.contains("human approval"), "{p:?}");
+    assert_needs_line(&[approved(accepted)], &old, 4, "set to accepted");
+}
+
+#[test]
 fn an_unreadable_base_readme_needs_a_line() {
     let r = rfd(5, "process", State::Accepted, Some(false));
     let mut old = base(&[]);

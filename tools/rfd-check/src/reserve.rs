@@ -10,22 +10,29 @@ use std::collections::BTreeMap;
 /// unmark every founding or gate RFD at once (RFD 0017, "Alternatives").
 pub const ALWAYS_MARKED: [&str; 2] = ["founding", "gate"];
 
-/// The head's registry and, if readable, the base's: a kind needs approval
-/// if either marks it (RFD 0002 proposal 4 judges a registry change under the
-/// rule on `main`; RFD 0017 V5 judges a split change whole).
-fn registries<'a>(rules: &'a Rules, base: &'a Base) -> Vec<&'a Rules> {
-    std::iter::once(rules).chain(base.rules.as_ref()).collect()
+/// The registries a kind is judged under: the head's and, if present, the
+/// base's; a kind needs approval if either marks it (RFD 0002 proposal 4
+/// judges a registry change under the rule on `main`; RFD 0017 V5 judges a
+/// split change whole). `None` when the base's could not be read: then every
+/// kind needs approval (fails closed).
+type Registries<'a> = Option<Vec<&'a Rules>>;
+
+fn registries<'a>(rules: &'a Rules, base: &'a Base) -> Registries<'a> {
+    (!base.rules_unreadable).then(|| std::iter::once(rules).chain(base.rules.as_ref()).collect())
 }
 
 /// Why `meta` on its own needs the owner's approval (RFD 0017 T2: a registry
 /// marks its kind, or it is marked by T1), or `None`.
-fn own_need(meta: &Meta, registries: &[&Rules]) -> Option<String> {
+fn own_need(meta: &Meta, registries: &Registries) -> Option<String> {
     if ALWAYS_MARKED.contains(&meta.kind.as_str()) {
         Some(format!("kind {:?} is always marked", meta.kind))
     } else if meta.reserve == Some(true) {
         Some("it is marked reserve = true".to_string())
+    } else if registries.is_none() {
+        Some("the base's registry could not be read, so every kind needs approval".to_string())
     } else if registries
         .iter()
+        .flatten()
         .any(|r| r.kinds.get(&meta.kind).is_some_and(|k| k.human_approval))
     {
         Some(format!(
@@ -128,7 +135,12 @@ fn lone_commit(base: &BaseRfd, head: &Rfd) -> bool {
 }
 
 /// Why this pull request needs a line for `head`, or an empty list.
-fn line_reasons(head: &Rfd, base: Option<&BaseRfd>, needs: bool, rules: &[&Rules]) -> Vec<String> {
+fn line_reasons(
+    head: &Rfd,
+    base: Option<&BaseRfd>,
+    needs: bool,
+    rules: &Registries,
+) -> Vec<String> {
     let meta = &head.meta;
     let mut why = Vec::new();
     if needs {
