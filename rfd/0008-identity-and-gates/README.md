@@ -1,7 +1,7 @@
 +++
 number = 8
 title = "Identity and the gates"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
