@@ -775,17 +775,21 @@ Approved.
 ---
 
 **What this records.**
-- **His approval of RFD 0014.**
-- **O1:** a Downdelving PDS. He says of his own account "I believe I'll keep it there", on Bluesky, so the PDS
-  would host only the project's accounts, which H6 allows.
-- **O2:** he prefers pods on Velaryon, on a condition in his words: "I would like to figure out a way to use my plan
+- **His approval of RFD 0014**, as at commit 9e90d80.
+- **O1:** "Downdelving PDS." He adds, of his own account, "I believe I'll keep it there", on Bluesky. That a project
+  PDS hosts only the project's own accounts and services is H6's rule, not his words.
+- **O2:** he prefers pods on Velaryon, on a condition in his words: "So I would like to figure out a way to use my plan
   in the pods. If we can't, then I think we'll need to keep work local for a while." Until that is worked out,
   `approval-by-convention` stays registered and nothing claims enforcement.
-- **O3: no.** N5's default, his review of everything that decides what runs, does not stand as drafted. What
-  replaces it is not settled by his words. N5 binds only from the switch (N7), so nothing changes today; the scope
-  of his review is for the autonomy RFD to settle before the switch.
-- **O4:** his words do not answer whether he also approves on GitHub. They state a preference, hedged "I believe":
-  from now he would like to approve only "processes that could receive my veto". That bears on the autonomy RFD,
-  and is not recorded as a ruling on any RFD's text.
-- **O5:** not adopted for now. He would like "approval via DM" eventually.
+- **O3:** "No, that's not really worth my time IMHO. I'm already just skimming, TBH." This conflicts with the text he
+  approved, whose N5 keeps his review of everything that decides what runs, and in which taking a path out of his
+  review is escalated to him. This record does not settle the conflict. Until he settles it, N5 stands as approved
+  text. The controller proposes that the autonomy RFD settle it with his approval; that proposal is the
+  controller's, not his.
+- **O4:** his line does not answer whether he also approves on GitHub; it states a wish, hedged "I believe": "From
+  this point, I believe I would only like to approve processes that could receive my veto." O4's default stands as
+  drafted. The controller asked him what he meant.
+- **O5:** "Yeah, we can skip that for now, but approval via DM would be good eventually." Approval by atproto
+  signature is not adopted. If "via DM" means a Bluesky message, it would conflict with H4, which makes nothing read
+  on atproto his recorded word, so it would need H4 superseded by a founding RFD.
 - **O6:** "That sounds reasonable", recorded as accepting O6 as drafted.
