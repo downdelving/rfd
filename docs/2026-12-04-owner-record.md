@@ -812,3 +812,25 @@ It is also recorded as his stated wish that his approval be needed only for thin
 changes no accepted RFD by itself. What needs his approval today is set by RFD 0002 and the registry. Narrowing it
 to his reserve, and settling the conflict between RFD 0014's N5 and his answer to O3, is for an RFD he approves.
 The reserve's contents as listed are the controller's summary of his earlier words, not a list he wrote.
+
+### Answer on RFD 0017's U1
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0017 (pull request #53, as at commit
+142f460), the controller put it to him with its question U1: which of four groups to release from his code-owner
+review. The four groups were:
+- (a) `AGENTS.md` and `CLAUDE.md`;
+- (b) the court's scripts;
+- (c) the back-door, role and gate registries;
+- (d) the tooling, which the controller said weakens the guard.
+
+The controller's words were "If unanswered, none is released. My suggestion: release (b) and (c), keep (a) and (d)."
+His reply, whole:
+
+---
+
+I agree with your suggested resolution.
+
+---
+
+This is recorded as his answer to RFD 0017's U1: release (b) and (c), keep (a) and (d). It is not recorded as his
+approval of RFD 0017, which he had been told to give by commenting "Approved" on the pull request.
