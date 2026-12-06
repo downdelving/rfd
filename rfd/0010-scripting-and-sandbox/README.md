@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-05-scripting-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-06 (UTC). Asked 'Do you approve it?' of RFD 0010, with S1 to S5 summarised, the choice between the project's own interpreter and Luau's machine behind a boundary put to him with the proposal recommended, and told that O1, O3 and O4 would stand as drafted, the project owner replied 'Ooh, interesting. Approved.' Text approved as at commit 54da47e. Recorded whole in docs/2026-12-04-owner-record.md, 'Approval of RFD 0010'."
+date = "2026-12-06"
 +++
 
 # Scripting language and sandbox
