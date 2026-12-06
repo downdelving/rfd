@@ -104,11 +104,11 @@ Why no path remains. On a pull request, `rfd-check` runs from the pull request's
 
 On `server` and `world`, `.github/`, the root Cargo and toolchain files and the deployment files are owned the same way: those carry 0010 X2's evaluator setting and 0011 Z2's configuration. 0011 Z6's comparison by hand stays for the rest.
 
-**N6. Review by kind** *(gate)*. The stub's question 7. Paths cannot see front matter, so the check turns kind into a path. A pull request that sets an RFD to `accepted`, or adds or changes its `[human_approval]`, where the registry marks the kind for approval, must add, in its own diff, a line to `registry/approvals.toml` naming the RFD and the commit approved; `rfd-check` fails otherwise. So must any pull request that changes the file of such an RFD whose base state is `accepted` or `committed`. The check exempts only a change it confirms, by comparing base and head, touches nothing but the `state` line and, on supersession, `superseded_by`. The kind judged is the stricter of the base's and the head's. That file is owned (N5), so GitHub requires his review of that pull request.
+**N6. Review by kind** *(gate)*. The stub's question 7. The check turns kind into a path. A pull request that sets an RFD to `accepted`, or adds or changes its `[human_approval]`, where the registry marks the kind for approval, must add, in its own diff, a line to `registry/approvals.toml` naming the RFD and the commit approved; `rfd-check` fails otherwise. So must any pull request that changes the file of such an RFD whose base state is `accepted` or `committed`. The check exempts only a change it confirms, by comparing base and head, touches nothing but the `state` line. Setting `superseded_by` is not exempt, so superseding such an RFD needs his review. The kind judged is the stricter of the base's and the head's. That file is owned (N5), so GitHub requires his review of that pull request.
 
 The check reads no reviews, needs no new permission and runs once per event, as now. No second job named `rfd-check` is added, since GitHub warns that "Using the same job name in multiple workflows can cause ambiguous status check results" (protected branches page). "Pull request authors cannot approve their own pull requests" ([required reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews)), so a change of his own to an owned path is opened again by a session through the App, and he approves it. Before the switch any session could review as him, so a passing N6 is never cited as his approval until then.
 
-**N7. The switch** *(process)*. `approval-by-convention` is removed in one pull request, approved by him under N5, once a project session that set none of it up has verified and posted each of these:
+**N7. The switch** *(process)*. `approval-by-convention` is removed in one pull request, approved by him under N5, once a project session that set none of it up has verified each of these and posted them, with the protection settings as they then stand:
 
 1. N1 and N3 are in place, and sessions author and push through the App only.
 2. H1 holds on every machine that runs sessions: none of the credentials it lists is present there or readable by a session (O2).
@@ -129,7 +129,7 @@ From the switch's commit, reviews, approvals, comments and merges under his acco
 
 His approval is still stated in his words and recorded in `[human_approval]`; N6 adds his review. A veto stays by convention: a false one only stops a merge. The founding sessions' dedications stand on each pull request's `Terms:` line, and nothing more needs recording.
 
-**N9. A history rewrite** *(gate)*. The stub's question 8. He alone, with his own account, lifts protection, rewrites and restores it; the App has no administration. A project session then checks the settings against the switch's and reports in an issue naming no material.
+**N9. A history rewrite** *(gate)*. The stub's question 8. He alone, with his own account, lifts protection, rewrites and restores it; the App has no administration. A project session then checks the settings against those posted at the switch and reports in an issue naming no material (RFD 0003, "Removal").
 
 ### 3. Identity on atproto
 
@@ -181,7 +181,7 @@ Follow-up work: N1 to N7, and `AGENTS.md`.
 
 ## Alternatives
 
-- **Owning a list of directories:** it misses root files that decide what runs. A machine account, or one App per agent, are answered in N1.
+- **Owning a list of directories:** it misses root files that decide what runs.
 - **Running the checker from the base branch** on `pull_request_target`: sound too, but N5 also covers the registries, with no second workflow.
 - **Reading his review from GitHub's API:** needs a new permission and a second run on one commit; N6 needs neither.
 
