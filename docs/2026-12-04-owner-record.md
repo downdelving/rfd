@@ -432,3 +432,50 @@ This is recorded as his answer to the first part of RFD 0006's O3 (he allows the
 to O6 (the two repositories may be created). He was not asked, and has not said, whether he reads the door as opening
 a gate; that part of O3 stays open. O1, O2, O4, O5 and O7 of RFD 0006 are unanswered. By RFD 0006's second limit, a
 default that records an answer of his changes only with him.
+
+### Approval of RFD 0008, and two answers
+
+In the same session, on 2026-12-05 (UTC), after both reviewers had approved RFD 0008 (pull request #31, text and
+review entries as at commit dec8e2a), the controller put it to him twice in the same terms, the second time as:
+
+"RFD 0008 needs three things: 1. **Your approval,** which also puts contribution terms version 1 in force for today's
+sessions. 2. **Back doors.** For each further door or tool: a gate RFD, your word each time, or a class allowed once?
+I recommend your word each time for now. 3. **Your own way in.** As drafted, you cannot telnet or SSH in from your
+laptop without a gate-3 RFD. Is that what you want? I will let the other five questions stand as drafted unless you
+say otherwise."
+
+The first time, the six fixed rules G1 to G6 were summarised to him, the terms text was linked, and he was told that
+before any outsider is admitted the RFD requires his statement that a lawyer has looked at it. The "other five" were
+described to him as: what "open" means (O1); replaceable defaults and the nine defaults of RFD 0007 this RFD adjusts
+(O2); only sessions he runs review and merge an outsider's work (O3); administrative release, including that a
+contributor away throughout can still lose a character to a deception that fools him (O4); and private DIDs behind a
+random account identifier (O6). His reply, whole:
+
+---
+
+1. Approved!
+2. My word is fine.
+3. Yes, but I will need to retain some ability to access this for administrative purposes, I would think. Even if that's kubectl shelling into the pod or something. Sound reasonable?
+
+---
+
+This is recorded as:
+
+- his approval of RFD 0008, and with it of contribution terms version 1 (`rfd/0008-identity-and-gates/terms-1.md` as
+  at commit dec8e2a), the first part of O5;
+- his answer to O7: a further back door, or a further tool on one, takes his recorded word each time. He was not
+  asked in those words whether allowing a door "opens a gate", and the record does not say he holds either view;
+- his answer to the first part of O8: yes, with the condition in his own words above, that he keeps some means of
+  administrative access, a shell in the server's pod being his example.
+
+The controller's reading of that condition, which is the controller's and not his: a shell on the machine or in the
+pod that runs the server is the operator's access to his own machine. It reaches the milestone's door on the terms
+its registry entry already states (any process of the user who owns the socket, and the superuser), and the server
+itself still accepts no connection from another machine, so fact 3 stays true. Where a reviewer reads reaching the
+door that way from his laptop as a wider reach (RFD 0008, I17), his words above are the recorded word I17 asks for,
+and the registry entry is to say so when the server is first deployed to the cluster.
+
+O1, O2, O3, O4, O6, the second part of O5 as a separate question, and the second part of O8 (where an
+internet-facing listener would run) he did not answer. He was told they would stand as drafted unless he said
+otherwise, and did not say otherwise. They stand as RFD 0008 drafts them, on the controller's judgment and not as
+rulings of his; he may answer any of them differently at any time.
