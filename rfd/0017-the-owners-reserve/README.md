@@ -1,7 +1,7 @@
 +++
 number = 17
 title = "The owner's reserve"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-06-owners-reserve-author" },
