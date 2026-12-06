@@ -11,6 +11,11 @@ fn door(id: &str, removal: Removal) -> BackDoor {
         added: "2026-12-04".into(),
         review_by: "2027-03-04".into(),
         removal,
+        word: vec![],
+        transport: None,
+        routes: None,
+        tool: vec![],
+        expires: None,
     }
 }
 
@@ -148,6 +153,11 @@ fn malformed_date_is_rejected() {
         "2026-01-32",
         "2026-1-01",
         "2026-01-0a",
+        "2027-02-30",
+        "2027-02-29",
+        "2100-02-29",
+        "2027-04-31",
+        "2027-99-99",
     ] {
         let mut d = manual("bad-review");
         d.review_by = bad.into();
@@ -198,4 +208,27 @@ fn shipped_registry_loads_with_its_entries() {
         "{:?}",
         messages(&report.warnings)
     );
+}
+
+#[test]
+fn dates_are_real_calendar_days() {
+    for good in [
+        "2028-02-29",
+        "2000-02-29",
+        "2027-02-28",
+        "2027-04-30",
+        "2027-12-31",
+    ] {
+        assert!(is_date(good), "{good}");
+    }
+    for bad in [
+        "2027-02-30",
+        "2027-02-29",
+        "1900-02-29",
+        "2027-06-31",
+        "2027-99-99",
+        "2027-00-01",
+    ] {
+        assert!(!is_date(bad), "{bad}");
+    }
 }

@@ -120,7 +120,7 @@ pub fn check_transitions(old: &BTreeMap<u32, State>, new: &[Rfd]) -> Vec<Problem
     let mut problems = Vec::new();
     let present: BTreeMap<u32, &Rfd> = new.iter().map(|r| (r.meta.number, r)).collect();
 
-    for (&number, _) in old {
+    for &number in old.keys() {
         if !present.contains_key(&number) {
             problems.push(Problem {
                 path: PathBuf::from("rfd"),

@@ -1,0 +1,29 @@
+# Doors exposed by this build of downdelving.
+# Compare with registry/back-doors.toml in downdelving/rfd.
+# There is no other listener: no TCP, no HTTP.
+#
+# An example of `downdelving doors` at format 1, as `server`'s main would
+# print it for the milestone's door once it prints format 1. The format is
+# defined in tools/rfd-check/src/exposed.rs.
+
+format = 1
+
+[[door]]
+id = "milestone-socket-door"
+kind = "tool"
+protocol = "mcp"
+transport = "unix-socket"
+socket = "<data>/door/world.sock"
+socket_mode = "0600"
+directory_mode = "0700"
+authentication = "none"
+use_log = "<data>/use.log"
+methods = ["initialize", "notifications/*", "ping", "tools/call", "tools/list"]
+
+[[door.tool]]
+name = "go"
+arguments = [{ name = "exit", type = "identifier" }]
+
+[[door.tool]]
+name = "look"
+arguments = []

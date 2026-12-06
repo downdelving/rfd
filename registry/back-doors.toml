@@ -2,6 +2,53 @@
 # Each one is registered here with a reason and a condition for its removal.
 # An entry whose removal condition is met must be removed together with the
 # thing it permits; `rfd-check` fails until that is done.
+#
+# The shape of an entry (RFD 0011, Z4 and Z7; `tools/rfd-check/src/doors.rs`
+# checks it and says the same):
+#
+#   [[door]]
+#   id, kind ("tool" or "process"), what, why, added_by,
+#   added and review_by ("YYYY-MM-DD"), and
+#   removal = { type = "manual", done = false }
+#           | { type = "date", on = "YYYY-MM-DD" }
+#           | { type = "rfd-committed", rfd = N }
+#   expires = { on = "YYYY-MM-DD", what = "..." }   optional: the date on which
+#             something outside the registry lapses, and what. The check warns
+#             from 30 days before and fails from 7 days before.
+#
+#   [[door.word]]          the project owner's words, one table a quotation:
+#   quote = "..."          verbatim and whole
+#   where = "..."          where they are recorded: the owner record's section,
+#                          or a link to his comment
+#   when = "YYYY-MM-DD"
+#   asked = "..."          optional: the question put to him, verbatim
+#
+# `word` is required of every `tool` entry, and of every entry whose `added`
+# date is on or after 2026-12-06, the day RFD 0011 was accepted.
+#
+# A `tool` entry also has, and a `process` entry does not:
+#
+#   transport = "unix-socket"   from a closed list, one value today
+#   routes = "..."              prose: for each deployment, every way of
+#                               becoming a process that can reach the door,
+#                               and who may use each (RFD 0011, Z9)
+#
+#   [[door.tool]]               one table a tool, at least one
+#   name = "..."
+#   arguments = [ { name = "...", type = "..." }, ... ]    [] for none
+#       type is one of "identifier", "identifiers", "integer", "issue",
+#       "one-of" (with values = ["...", ...], the stated set) or
+#       "text" (with justification = "...", why free text is needed)
+#   who = "..."                 who may call it
+#   instruction = "..."         on what instruction
+#   records = "..."             what it records
+#   pair = "..."                the tool that reverses it, or that the act
+#                               cannot be undone
+#   review = "..."              what review follows
+#
+# `review_by` passed draws a warning, and 30 days after it a failure.
+# `rfd-check doors --exposed <file>` compares a build's `doors` output with
+# the `tool` entries here (RFD 0011, Z6; format in tools/rfd-check/src/exposed.rs).
 
 [[door]]
 id = "approval-by-convention"
@@ -34,4 +81,36 @@ added_by = "RFD 0006, P30"
 added = "2026-12-05"
 review_by = "2027-03-05"
 removal = { type = "manual", done = false }
+transport = "unix-socket"
+routes = "One deployment: the development machine where the server runs today, as the project owner's own user, which owns the socket, serving the data directory there. Two routes, each a login on that machine and not a shell opened from another machine: as the project owner's own user, used by him and by project sessions that run as his user there; and as the superuser, used by him alone. A process so started reaches the door through `downdelving connect` or by opening the socket. No remote route: no SSH, `kubectl exec` or other shell from another machine reaches it (RFD 0011, Z9)."
 # Remove, with the door itself, when an authenticated front door exists (RFDs 0008 and 0012).
+
+# His reply, whole, to the question put to him (RFD 0011, "The door that
+# exists", shortfall 1). The question is quoted as the owner record gives it,
+# with its line breaks joined.
+[[door.word]]
+quote = "Yes to both."
+where = "Working session with the controller, after RFD 0006 was accepted; recorded in docs/2026-12-04-owner-record.md, \"Two answers on RFD 0006: the milestone's door and the repositories\"."
+when = "2026-12-05"
+asked = "1. **The milestone's door.** Do you allow an unauthenticated back door on a Unix socket only your user and root can reach, logged, with no build check yet? 2. **Two public repositories.** May I create `downdelving/server` and `downdelving/world`?"
+
+# The tools and their arguments as `server`'s `main` has them (c604a41,
+# crates/downdelving/src/mcp.rs). `go`'s `exit` names one of the exits of the
+# played character's place; the world refuses a name that is none of them.
+[[door.tool]]
+name = "look"
+arguments = []
+who = "A process of the project owner's own user, which owns the socket, or of the superuser, on the development machine, by the routes above. A call names no caller."
+instruction = "None: a call is play, made on no issue."
+records = "In `<data>/use.log`: the connection's `open` and `close`; a `call` record, flushed to disk, before the call reaches the world loop, and an `outcome` record after it. This door's standing exceptions apply (RFD 0011, \"The door that exists\"). No ledger record and no chronicle entry."
+pair = "None: `look` moves nothing and is not an administrative act."
+review = "None of each call. The door is reviewed at review_by (RFD 0011, Z7)."
+
+[[door.tool]]
+name = "go"
+arguments = [{ name = "exit", type = "identifier" }]
+who = "A process of the project owner's own user, which owns the socket, or of the superuser, on the development machine, by the routes above. A call names no caller."
+instruction = "None: a call is play, made on no issue."
+records = "In `<data>/use.log`: the connection's `open` and `close`; a `call` record with its arguments, flushed to disk, before the call reaches the world loop, and an `outcome` record after it. This door's standing exceptions apply (RFD 0011, \"The door that exists\"). No ledger record and no chronicle entry."
+pair = "None: `go` moves the played character through an exit of its place, which is play and not an administrative act."
+review = "None of each call. The door is reviewed at review_by (RFD 0011, Z7)."
