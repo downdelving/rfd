@@ -230,7 +230,9 @@ pub struct Finding {
     pub message: String,
 }
 
-/// True for `YYYY-MM-DD` with digits in the right places, month 01-12, day 01-31.
+/// True for `YYYY-MM-DD` naming a real day of the proleptic Gregorian
+/// calendar: month 01-12, and a day that month has (29 February only in a
+/// leap year).
 pub fn is_date(s: &str) -> bool {
     let b = s.as_bytes();
     if b.len() != 10 || b[4] != b'-' || b[7] != b'-' {
@@ -242,11 +244,19 @@ pub fn is_date(s: &str) -> bool {
     }
     let month = (b[5] - b'0') * 10 + (b[6] - b'0');
     let day = (b[8] - b'0') * 10 + (b[9] - b'0');
-    (1..=12).contains(&month) && (1..=31).contains(&day)
+    let year = s[0..4].parse::<u32>().unwrap_or(0);
+    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let days = match month {
+        2 if leap => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    (1..=12).contains(&month) && (1..=days).contains(&day)
 }
 
 /// Days since 1970-01-01 of a date that [`is_date`] accepts (proleptic
-/// Gregorian; a day 31 of a short month counts on into the next).
+/// Gregorian).
 fn day_number(s: &str) -> i64 {
     let n = |r: std::ops::Range<usize>| s[r].parse::<i64>().unwrap_or(0);
     let (y, m, d) = (n(0..4), n(5..7), n(8..10));

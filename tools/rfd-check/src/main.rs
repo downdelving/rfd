@@ -1,4 +1,4 @@
-use rfd_check::{read_base_states, run_checks, run_doors};
+use rfd_check::{is_date, read_base_states, run_checks, run_doors};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -18,19 +18,6 @@ enum Args {
         exposed: PathBuf,
         today: String,
     },
-}
-
-/// True for the shape `YYYY-MM-DD` (digits and hyphens only).
-fn date_shaped(s: &str) -> bool {
-    let b = s.as_bytes();
-    b.len() == 10
-        && b.iter().enumerate().all(|(i, c)| {
-            if i == 4 || i == 7 {
-                *c == b'-'
-            } else {
-                c.is_ascii_digit()
-            }
-        })
 }
 
 fn parse_args() -> Result<Args, String> {
@@ -54,8 +41,12 @@ fn parse_args() -> Result<Args, String> {
         }
     }
     let today = today.ok_or("--today is required")?;
-    if !date_shaped(&today) {
-        return Err(format!("--today {today:?} is not shaped YYYY-MM-DD"));
+    // A date that is not a real one would silently skip the review-by and
+    // expiry failures, so it is an argument error.
+    if !is_date(&today) {
+        return Err(format!(
+            "--today {today:?} is not a real date shaped YYYY-MM-DD"
+        ));
     }
     if doors {
         let exposed = exposed.ok_or("doors needs --exposed <file>")?;

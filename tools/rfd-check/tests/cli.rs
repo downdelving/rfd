@@ -139,6 +139,8 @@ fn malformed_today_and_bad_flags_exit_two() {
     let tmp = tree("bad-args", "");
     for extra in [
         vec!["--today", "tomorrow"],
+        vec!["--today", "2027-99-99"],
+        vec!["--today", "2027-02-30"],
         vec!["--today", "2026-12-04", "--bogus"],
         vec!["--today"],
         vec!["--today", "2026-12-04", "--base"],
@@ -334,6 +336,8 @@ fn doors_subcommand_bad_arguments_exit_two() {
         vec!["doors", "--today", "2026-12-06"],
         vec!["doors", "--exposed", file],
         vec!["doors", "--exposed", file, "--today", "soon"],
+        vec!["doors", "--exposed", file, "--today", "2027-99-99"],
+        vec!["doors", "--exposed", file, "--today", "2027-02-30"],
         vec![
             "doors",
             "--exposed",
