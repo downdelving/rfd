@@ -1,0 +1,23 @@
+# Who must review what on `rfd`: RFD 0017 T5, which replaces RFD 0014 N5's list.
+# GitHub reads this file from the base branch. The last matching line wins, and
+# a line with no owner leaves its paths without one. So everything is his by
+# default, a new path included, and only the paths below leave his review.
+# Enforced only once branch protection requires code-owner review; until RFD
+# 0014's switch (N7) it holds by honesty (`approval-by-convention`).
+
+*                           @ndouglas
+
+# Text nothing executes. The check reads each RFD's README.md as data and holds
+# it by RFD 0017 T2; every other file under /rfd/ (terms-1.md, for one) stays his.
+/rfd/*/README.md
+/hearings/
+
+# The check requires T1's field whatever the template says.
+/template/
+
+# Released by his answer to RFD 0017 U1 (owner record, "Answer on RFD 0017's U1").
+/court/
+/registry/back-doors.toml
+# T5 also releases registry/roles.toml and registry/gates.toml "once they
+# exist". They stay his until then, so the pull request that creates each is
+# his to review; it adds its line here (RFD 0017 V2: doubt means inside).
