@@ -1,4 +1,4 @@
-use rfd_check::{is_date, read_base_states, run_checks, run_doors};
+use rfd_check::{is_date, read_base, run_checks, run_doors};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -90,10 +90,10 @@ fn main() -> ExitCode {
     };
     let mut warnings = Vec::new();
     let old = match &base {
-        Some(base) => match read_base_states(&root, base) {
-            Ok((states, base_warnings)) => {
+        Some(base) => match read_base(&root, base) {
+            Ok((base, base_warnings)) => {
                 warnings = base_warnings;
-                Some(states)
+                Some(base)
             }
             Err(e) => {
                 eprintln!("rfd-check: {e}");

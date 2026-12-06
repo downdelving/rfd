@@ -40,8 +40,10 @@ fn rfd(state: State, kind: &str, reviews: Vec<Review>, human: Option<HumanApprov
             superseded_by: None,
             reviews,
             human_approval: human,
+            reserve: None,
         },
         body: String::new(),
+        text: String::new(),
     }
 }
 

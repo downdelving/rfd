@@ -12,6 +12,8 @@ pub struct Rfd {
     pub dir: PathBuf,
     pub meta: Meta,
     pub body: String,
+    /// The whole `README.md`, front matter included, as read from disk.
+    pub text: String,
 }
 
 /// True for `NNNN-slug`: four ASCII digits, `-`, then a non-empty run of
@@ -93,6 +95,7 @@ pub fn load_all(root: &Path) -> (Vec<Rfd>, Vec<Problem>) {
                 dir: rel_dir,
                 meta,
                 body,
+                text,
             }),
             Err(p) => problems.push(p),
         }

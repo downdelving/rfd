@@ -48,7 +48,7 @@ fn tree(name: &str, doors: &str) -> Tmp {
 
 fn readme(state: &str) -> String {
     format!(
-        "+++\nnumber = 1\ntitle = \"T\"\nstate = \"{state}\"\nkind = \"process\"\n\n\
+        "+++\nnumber = 1\ntitle = \"T\"\nstate = \"{state}\"\nkind = \"process\"\nreserve = false\n\n\
          [[authors]]\nharness = \"h\"\nmodel = \"m\"\nsession = \"s\"\n+++\nBody\n"
     )
 }
@@ -381,4 +381,38 @@ fn doors_subcommand_bad_arguments_exit_two() {
         "2026-12-06",
     ]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out.stdout));
+}
+
+#[test]
+fn approvals_line_is_read_from_the_diff() {
+    // RFD 0017 T2.3: unmarking needs a line added in the pull request's own
+    // diff to registry/approvals.toml, absent on the base.
+    let tmp = tree("approvals", "");
+    git_repo(&tmp);
+    let marked = readme("discussion").replace("reserve = false", "reserve = true");
+    write(tmp.path(), "rfd/0001-x/README.md", &marked);
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("discussion"));
+    let args = ["--base", "HEAD", "--today", "2026-12-04"];
+
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stderr: {}", text(&out.stderr));
+    assert!(
+        text(&out.stdout).contains("registry/approvals.toml naming RFD 1 "),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+
+    let line = "[[approval]]\nrfd = 1\ncommit = \"0123abc\"\n";
+    write(tmp.path(), "registry/approvals.toml", line);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    // A line already on the base is not one this change adds.
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &marked);
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("discussion"));
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
 }

@@ -93,8 +93,10 @@ fn rfd(number: u32, state: State) -> Rfd {
             superseded_by: None,
             reviews: vec![],
             human_approval: None,
+            reserve: None,
         },
         body: String::new(),
+        text: String::new(),
     }
 }
 

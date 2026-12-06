@@ -67,6 +67,9 @@ pub struct Meta {
     #[serde(default)]
     pub reviews: Vec<Review>,
     pub human_approval: Option<HumanApproval>,
+    /// RFD 0017 T1: whether the RFD touches the owner's reserve. Absent on
+    /// an existing RFD reads as unmarked; see `reserve.rs` for the rules.
+    pub reserve: Option<bool>,
 }
 
 /// Splits `text` into front matter and body and parses the front matter.
