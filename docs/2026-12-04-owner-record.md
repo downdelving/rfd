@@ -857,3 +857,52 @@ answer. The only later commit before this record is the owner-record section "An
 
 **What stands at default.** U2 (the reserve's headings) and U3 (no money but model usage without him) stand at their
 defaults, on the controller's judgement. He was told they would stand as drafted, and he did not answer them.
+
+### The GitHub App, and where its key lives
+
+**His question.** In the same session, on 2026-12-06 (UTC), after approving PR #57, he asked: "Should we create the
+GitHub App now? Can that be done through the API?"
+
+**The controller's answer, in summary.**
+- RFD 0014's N1 already has him create the App.
+- GitHub's manifest flow would hand the private key to the session that completes it, against N3, so he should
+  create the App by hand. The controller gave the settings: N1's permissions only, no webhook, installed on `rfd`,
+  `server` and `world` only.
+- For the key, the controller suggested a second macOS user running a token helper.
+
+**What he did, and his reply.** He created the App and pasted its public details: name "Downdelving", owned by
+`downdelving`, App ID 6087882, Client ID Iv23liwhC95q149Zo7CC. He said where he had saved its private key and wrote
+"(don't read it yet :))". Then, whole:
+
+---
+
+I'm not crazy about the idea of adding an additional macOS user account - that just seems a bit heavy. What
+alternatives would you consider?
+
+---
+
+The controller gave four alternatives:
+- a small token service in the cluster, which was its own pick;
+- the macOS Keychain, with access limited to one signed helper;
+- a YubiKey;
+- waiting until sessions run in pods.
+
+**His choice.** His next reply began with one sentence about why he stopped using a password manager, which bears on
+no decision here and is not recorded. The rest of the reply, whole:
+
+---
+
+Yes, I would aim for the small token service in the cluster. I'm less concerned about the Mac credential being stolen
+by a session, and at some point I think we need to accept that we can only do "well enough for a homelab project."
+Mmmm, does step-ca help with this?
+
+---
+
+**What this records.**
+- The App exists, with the identifiers above.
+- His aim is the controller's suggested option 1: a token service in the cluster that holds the App's key.
+- He is "less concerned" about sessions reading the credential the Mac uses to ask that service for tokens.
+- His words on "well enough for a homelab project" are recorded with their hedge ("I think"), as his view of how much
+  security to aim for. They are not a ruling that any particular risk is accepted.
+- Where the key is kept until the service exists is not settled by his words.
+- The service's design, and how step-ca bears on it, are for the reviewed change that builds it, under RFD 0014's N3.
