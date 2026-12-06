@@ -17,8 +17,12 @@
 //! kind = "tool"                  # required: "tool"
 //! transport = "unix-socket"      # required: compared with the entry's
 //! methods = ["initialize", "notifications/*", "ping", "tools/call", "tools/list"]
-//!                                # required: every JSON-RPC method it answers;
-//!                                # "notifications/*" means every notification
+//!                                # required: every JSON-RPC method it answers.
+//!                                # Each is one of "initialize", "ping",
+//!                                # "tools/list", "tools/call", or the literal
+//!                                # token "notifications/*": the door accepts
+//!                                # MCP's notifications and acts on none. No
+//!                                # other name under notifications/ is allowed
 //! setting = "..."                # only for a door a setting enables: that
 //!                                # setting (RFD 0011, Z5)
 //! protocol = "mcp"               # optional, for a reader, not compared:
@@ -42,6 +46,10 @@
 //! rfd = 13                       # the number of the RFD that builds it
 //! ```
 //!
+//! Each door's `id` appears once in a file, and each tool's `name` once in
+//! its door: a repeated one is not format 1, since a second table under one
+//! id or name would state a reach or a tool the entry does not.
+//!
 //! `tests/data/doors-format-1.toml` is the milestone's door in this format.
 //!
 //! # What fails
@@ -50,7 +58,7 @@
 //! or not); the file is not format 1; for each printed door, no `tool` entry
 //! has its `id`, that entry's removal condition is met, its `transport`
 //! differs, a method is none of the protocol's fixed methods (`initialize`,
-//! `ping`, `tools/list`, any `notifications/...`) or `tools/call` (Z5), a tool
+//! `ping`, `tools/list`, the token `notifications/*`) or `tools/call` (Z5), a tool
 //! is not in the entry, or an argument is not in the entry, is of another
 //! type, or has a value the entry does not list; an internal interface whose
 //! RFD is not accepted or committed.
@@ -68,9 +76,25 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// The protocol's fixed methods, which change nothing, and `tools/call`
-/// (RFD 0011, Z5). Any method beginning `notifications/` is one of "its
-/// notifications".
-pub const ALLOWED_METHODS: &[&str] = &["initialize", "ping", "tools/list", "tools/call"];
+/// (RFD 0011, Z5: "`initialize`, `ping`, `tools/list` and its
+/// notifications").
+///
+/// "Its notifications" are MCP's, a defined set, not any name a build puts
+/// under the prefix: a build answering a request named, say,
+/// `notifications/grant_role` would otherwise pass. Format 1 states them as
+/// one literal token, `notifications/*`, meaning "accepts MCP's
+/// notifications and acts on none", which is what the milestone's door does
+/// (it ignores every message without an id). A list of MCP's notification
+/// names was not chosen: it would change with each protocol version this
+/// check does not track, and a door that acts on any notification is a
+/// further method, for its entry and his word (RFD 0011, Z3 step 5).
+pub const ALLOWED_METHODS: &[&str] = &[
+    "initialize",
+    "ping",
+    "tools/list",
+    "tools/call",
+    "notifications/*",
+];
 
 /// The members of Z1's closed class of internal interfaces.
 pub const INTERFACES: &[&str] = &["porter", "courier"];
@@ -154,7 +178,23 @@ pub fn parse_exposed(text: &str) -> Result<Exposed, String> {
     }
     let exposed: Exposed =
         toml::from_str(text).map_err(|e| format!("doors output is not format 1: {e}"))?;
+    let mut ids = std::collections::BTreeSet::new();
     for door in &exposed.door {
+        if !ids.insert(door.id.as_str()) {
+            return Err(format!(
+                "doors output is not format 1: door {:?} is printed more than once",
+                door.id
+            ));
+        }
+        let mut names = std::collections::BTreeSet::new();
+        for tool in &door.tool {
+            if !names.insert(tool.name.as_str()) {
+                return Err(format!(
+                    "doors output is not format 1: door {:?}: tool {:?} is printed more than once",
+                    door.id, tool.name
+                ));
+            }
+        }
         if door.kind != "tool" {
             return Err(format!(
                 "doors output is not format 1: door {:?} has kind {:?}, not \"tool\"",
@@ -185,8 +225,6 @@ pub fn parse_exposed(text: &str) -> Result<Exposed, String> {
 
 fn method_allowed(m: &str) -> bool {
     ALLOWED_METHODS.contains(&m)
-        || m.strip_prefix("notifications/")
-            .is_some_and(|r| !r.is_empty())
 }
 
 /// Compares a build's doors with the registry. Problems about the registry

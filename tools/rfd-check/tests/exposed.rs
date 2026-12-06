@@ -65,7 +65,7 @@ format = 1
 id = "d"
 kind = "tool"
 transport = "unix-socket"
-methods = ["initialize", "notifications/initialized", "ping", "tools/call", "tools/list"]
+methods = ["initialize", "notifications/*", "ping", "tools/call", "tools/list"]
 
 [[door.tool]]
 name = "look"
@@ -274,19 +274,44 @@ fn transport_must_match() {
 
 #[test]
 fn methods_must_be_the_fixed_ones_or_tools_call() {
-    assert_one(
-        &check(&edit(EXPOSED, "\"ping\",", "\"ping\", \"resources/read\",")),
-        "method \"resources/read\"",
-    );
-    assert_one(
-        &check(&edit(EXPOSED, "\"ping\",", "\"ping\", \"notification/x\",")),
-        "method \"notification/x\"",
-    );
-    // Fewer is narrower, and any notification is a fixed method.
+    for bad in [
+        "resources/read",
+        "notification/x",
+        // Only the literal token stands for MCP's notifications; no other
+        // name under the prefix is a fixed method.
+        "notifications/grant_role",
+        "notifications/../admin/exec",
+        "notifications/initialized",
+        "notifications/",
+        "notifications/**",
+    ] {
+        assert_one(
+            &check(&edit(
+                EXPOSED,
+                "\"ping\",",
+                &format!("\"ping\", \"{bad}\","),
+            )),
+            &format!("method {bad:?}"),
+        );
+    }
+    // Fewer is narrower.
     assert_eq!(
-        check(&edit(EXPOSED, "\"ping\", ", "\"notifications/*\", ")),
+        check(&edit(EXPOSED, "\"notifications/*\", \"ping\", ", "")),
         Vec::<String>::new()
     );
+}
+
+#[test]
+fn a_door_or_tool_printed_twice_is_not_format_1() {
+    let door = &EXPOSED[EXPOSED.find("[[door]]").unwrap()..];
+    let e = parse_exposed(&format!("{EXPOSED}\n{door}")).expect_err("repeated door");
+    assert!(e.contains("door \"d\" is printed more than once"), "{e}");
+    let tool = "\n[[door.tool]]\nname = \"look\"\narguments = []\n";
+    let e = parse_exposed(&format!("{EXPOSED}{tool}")).expect_err("repeated tool");
+    assert!(e.contains("tool \"look\" is printed more than once"), "{e}");
+    // The same tool name in two different doors is fine.
+    let other = door.replace("id = \"d\"", "id = \"e\"");
+    assert!(parse_exposed(&format!("{EXPOSED}\n{other}")).is_ok());
 }
 
 #[test]
