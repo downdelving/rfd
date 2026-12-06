@@ -402,4 +402,23 @@ fn the_milestone_door_quotes_him_and_states_its_tools() {
     );
     let report = check_back_doors(&doors, &[], "2026-12-06");
     assert!(report.problems.is_empty(), "{:?}", report.problems);
+
+    // No wider than the question: "only your user and root can reach". Not
+    // "the user who owns the socket", which would cover whatever account
+    // ran the server; and Z9 names who may use each route.
+    let routes = d.routes.as_deref().unwrap();
+    assert!(
+        routes.contains("as the project owner's own user, used by him and by project sessions"),
+        "{routes}"
+    );
+    assert!(
+        routes.contains("as the superuser, used by him alone"),
+        "{routes}"
+    );
+    for t in &d.tool {
+        assert!(t.who.starts_with("A process of the project owner's own user, which owns the socket, or of the superuser"), "{}", t.who);
+    }
+    for text in std::iter::once(routes).chain(d.tool.iter().map(|t| t.who.as_str())) {
+        assert!(!text.contains("the user who owns the socket"), "{text}");
+    }
 }

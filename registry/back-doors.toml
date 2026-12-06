@@ -82,7 +82,7 @@ added = "2026-12-05"
 review_by = "2027-03-05"
 removal = { type = "manual", done = false }
 transport = "unix-socket"
-routes = "One deployment: the development machine where the server runs today, serving the data directory there. One route: a login on that machine, not a shell opened from another machine, as the user who owns the socket or as the superuser; any process so started reaches the door, through `downdelving connect` or by opening the socket. The project owner, and project sessions that run as his user there, use it. No remote route: no SSH, `kubectl exec` or other shell from another machine reaches it (RFD 0011, Z9)."
+routes = "One deployment: the development machine where the server runs today, as the project owner's own user, which owns the socket, serving the data directory there. Two routes, each a login on that machine and not a shell opened from another machine: as the project owner's own user, used by him and by project sessions that run as his user there; and as the superuser, used by him alone. A process so started reaches the door through `downdelving connect` or by opening the socket. No remote route: no SSH, `kubectl exec` or other shell from another machine reaches it (RFD 0011, Z9)."
 # Remove, with the door itself, when an authenticated front door exists (RFDs 0008 and 0012).
 
 # His reply, whole, to the question put to him (RFD 0011, "The door that
@@ -100,7 +100,7 @@ asked = "1. **The milestone's door.** Do you allow an unauthenticated back door 
 [[door.tool]]
 name = "look"
 arguments = []
-who = "Any process of the user who owns the socket, or of the superuser, on the development machine, by the route above. A call names no caller."
+who = "A process of the project owner's own user, which owns the socket, or of the superuser, on the development machine, by the routes above. A call names no caller."
 instruction = "None: a call is play, made on no issue."
 records = "In `<data>/use.log`: the connection's `open` and `close`; a `call` record, flushed to disk, before the call reaches the world loop, and an `outcome` record after it. This door's standing exceptions apply (RFD 0011, \"The door that exists\"). No ledger record and no chronicle entry."
 pair = "None: `look` moves nothing and is not an administrative act."
@@ -109,7 +109,7 @@ review = "None of each call. The door is reviewed at review_by (RFD 0011, Z7)."
 [[door.tool]]
 name = "go"
 arguments = [{ name = "exit", type = "identifier" }]
-who = "Any process of the user who owns the socket, or of the superuser, on the development machine, by the route above. A call names no caller."
+who = "A process of the project owner's own user, which owns the socket, or of the superuser, on the development machine, by the routes above. A call names no caller."
 instruction = "None: a call is play, made on no issue."
 records = "In `<data>/use.log`: the connection's `open` and `close`; a `call` record with its arguments, flushed to disk, before the call reaches the world loop, and an `outcome` record after it. This door's standing exceptions apply (RFD 0011, \"The door that exists\"). No ledger record and no chronicle entry."
 pair = "None: `go` moves the played character through an exit of its place, which is play and not an administrative act."
