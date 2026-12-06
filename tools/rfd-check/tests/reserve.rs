@@ -127,6 +127,7 @@ fn base(rfds: &[&Rfd]) -> Base {
             })
             .collect(),
         approvals: Some(vec![]),
+        ..Base::default()
     }
 }
 
@@ -196,8 +197,7 @@ fn existing_process_rfd_without_the_field_passes_unmarked() {
         check_marking(std::slice::from_ref(&r), Some(&base(&[&r]))),
         vec![]
     );
-    assert!(!is_marked(&r.meta));
-    assert!(needs_approval(std::slice::from_ref(&r), &BTreeMap::new(), &rules()).is_empty());
+    assert!(needs_approval(std::slice::from_ref(&r), &Base::default(), &rules()).is_empty());
     assert_eq!(check_ratification(&[r], &rules()), vec![]);
 }
 
@@ -315,9 +315,9 @@ fn stricter_of_base_and_head_keeps_the_need_for_approval() {
         m.reserve = Some(false);
         m.state = State::Accepted;
     });
-    let needs = needs_approval(std::slice::from_ref(&new), &base(&[&old]).rfds, &rules());
+    let needs = needs_approval(std::slice::from_ref(&new), &base(&[&old]), &rules());
     assert!(needs[&5].contains("at the base"), "{needs:?}");
-    let p = check_ratification_at(&[new], &rules(), &base(&[&old]).rfds);
+    let p = check_ratification_at(&[new], &rules(), &base(&[&old]));
     assert_eq!(p.len(), 1, "{p:?}");
     assert!(p[0].message.contains("human approval"), "{p:?}");
 }
@@ -381,6 +381,79 @@ fn the_lone_move_to_committed_needs_no_line() {
     assert_needs_line(&[more], &base(&[&old]), 8, "changes the file");
 }
 
+#[test]
+fn a_lone_move_to_superseded_needs_a_line() {
+    // Only the state changes, from accepted: the "moves to" reason alone
+    // would catch it, as well as the frozen file.
+    let old = rfd(8, "process", State::Accepted, Some(true));
+    let new = edited(old.clone(), |m| m.state = State::Superseded);
+    assert_needs_line(
+        std::slice::from_ref(&new),
+        &base(&[&old]),
+        8,
+        "moves to abandoned or superseded",
+    );
+    // From a state whose file is not frozen, it is the only reason.
+    let old = rfd(8, "process", State::Discussion, Some(true));
+    let new = edited(old.clone(), |m| m.state = State::Superseded);
+    assert_needs_line(
+        &[new],
+        &base(&[&old]),
+        8,
+        "it moves to abandoned or superseded (RFD 0017 T2.4)",
+    );
+}
+
+#[test]
+fn a_front_matter_edit_beside_the_move_to_committed_needs_a_line() {
+    let old = approved(rfd(8, "gate", State::Accepted, None));
+    let new = edited(old.clone(), |m| {
+        m.state = State::Committed;
+        m.title = "Retitled".into();
+    });
+    assert_needs_line(&[new], &base(&[&old]), 8, "changes the file");
+}
+
+#[test]
+fn reordered_lines_are_not_added() {
+    let draft = rfd(3, "gate", State::Discussion, None);
+    let accepted = approved(edited(draft.clone(), |m| m.state = State::Accepted));
+    let mut old = base(&[&draft]);
+    old.approvals = Some(vec![line(1), line(3)]);
+    let p = check_approval_lines(&[accepted], &old, &[line(3), line(1)], &rules());
+    assert_eq!(p.len(), 1, "{p:?}");
+}
+
+#[test]
+fn a_kind_the_base_registry_marks_still_needs_approval() {
+    // The head's registry drops `human_approval` for "process"; the base's
+    // still has it (RFD 0002 proposal 4).
+    let mut strict = rules();
+    strict.kinds.get_mut("process").unwrap().human_approval = true;
+    let old_rfd = approved(rfd(4, "process", State::Accepted, None));
+    let mut new = old_rfd.clone();
+    new.text = old_rfd.text.replace("Body", "Changed body");
+    let mut old = base(&[&old_rfd]);
+    assert_eq!(lines_needed(&[new.clone()], &old, &[]).0, vec![]);
+
+    old.rules = Some(strict);
+    assert_needs_line(&[new.clone()], &old, 4, "changes the file");
+    let needs = needs_approval(&[new], &old, &rules());
+    assert!(needs[&4].contains("registry marks kind"), "{needs:?}");
+}
+
+#[test]
+fn an_unreadable_base_readme_needs_a_line() {
+    let r = rfd(5, "process", State::Accepted, Some(false));
+    let mut old = base(&[]);
+    old.unreadable.insert(5);
+    assert_needs_line(std::slice::from_ref(&r), &old, 5, "could not be read");
+    // A readable copy of the same number at the base takes precedence.
+    let mut old = base(&[&r]);
+    old.unreadable.insert(5);
+    assert_eq!(lines_needed(&[r], &old, &[]).0, vec![]);
+}
+
 // T2.5: supersession.
 
 #[test]
@@ -398,16 +471,16 @@ fn a_superseder_of_a_founding_rfd_needs_approval() {
     let head = [gone, accepted];
     let old = base(&[&founding, &draft]);
 
-    let needs = needs_approval(&head, &old.rfds, &rules());
+    let needs = needs_approval(&head, &old, &rules());
     assert!(needs[&2].contains("supersedes RFD 0001"), "{needs:?}");
 
-    let p = check_ratification_at(&head, &rules(), &old.rfds);
+    let p = check_ratification_at(&head, &rules(), &old);
     assert_eq!(p.len(), 1, "{p:?}");
     assert_eq!(p[0].path, PathBuf::from("rfd/0002-x/README.md"));
     assert!(p[0].message.contains("human approval"), "{p:?}");
 
     let head = [head[0].clone(), approved(head[1].clone())];
-    assert_eq!(check_ratification_at(&head, &rules(), &old.rfds), vec![]);
+    assert_eq!(check_ratification_at(&head, &rules(), &old), vec![]);
     let (without, with) = lines_needed(&head, &old, &[1, 2]);
     assert_eq!(without.len(), 2, "{without:?}");
     assert_eq!(with, vec![]);
@@ -422,7 +495,7 @@ fn supersession_passes_the_need_down_a_chain() {
     let c = edited(rfd(3, "process", State::Accepted, Some(false)), |m| {
         m.supersedes = vec![2]
     });
-    let needs = needs_approval(&[a, b, c], &BTreeMap::new(), &rules());
+    let needs = needs_approval(&[a, b, c], &Base::default(), &rules());
     assert_eq!(needs.keys().copied().collect::<Vec<_>>(), vec![1, 2, 3]);
 }
 
@@ -446,7 +519,7 @@ fn a_renamed_directory_keeps_the_marking() {
         vec![]
     );
     // And it still needs approval, from the base's marking.
-    assert!(needs_approval(&[renamed], &base(&[&old]).rfds, &rules()).contains_key(&9));
+    assert!(needs_approval(&[renamed], &base(&[&old]), &rules()).contains_key(&9));
 }
 
 // The approvals file.

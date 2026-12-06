@@ -16,12 +16,12 @@ pub fn run_checks(root: &Path, old: Option<&Base>, today: &str) -> (Vec<Problem>
     let (rfds, mut problems) = load_all(root);
     problems.extend(check_numbering(&rfds));
 
-    let no_base = BTreeMap::new();
-    let base_rfds = old.map_or(&no_base, |b| &b.rfds);
+    let no_base = Base::default();
+    let base = old.unwrap_or(&no_base);
     // Unreadable rules still leave RFD 0017's marking, which is in the code.
     let rules = match load_rules(&root.join("registry/ratification.toml")) {
         Ok(rules) => {
-            problems.extend(check_ratification_at(&rfds, &rules, base_rfds));
+            problems.extend(check_ratification_at(&rfds, &rules, base));
             rules
         }
         Err(p) => {

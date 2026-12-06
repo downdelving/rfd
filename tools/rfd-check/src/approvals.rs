@@ -1,6 +1,7 @@
 //! `registry/approvals.toml`: RFD 0014's N6 lines, widened by RFD 0017's
 //! T2. A pull request that needs the owner's review adds a line here in its
-//! own diff; the file is owned (RFD 0017 T5), so GitHub waits for him. This
+//! own diff; once RFD 0017 T5 is built (T4 step 2) the file is owned, so
+//! GitHub waits for him. Until then a line holds by honesty. This
 //! module only reads the file; `reserve.rs` decides when a line is needed.
 //!
 //! # Format

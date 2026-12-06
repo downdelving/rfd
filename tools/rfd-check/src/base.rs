@@ -1,8 +1,8 @@
 //! Reads RFDs and the approvals file from a base git revision, for the
 //! checks that compare base and head.
 
-use crate::{parse_approvals, parse_rfd, ApprovalLine, Meta, Problem, State};
-use std::collections::BTreeMap;
+use crate::{parse_approvals, parse_rfd, parse_rules, ApprovalLine, Meta, Problem, Rules, State};
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -58,6 +58,14 @@ pub struct Base {
     /// is absent, `None` if it could not be read, in which case no line in
     /// the head counts as added.
     pub approvals: Option<Vec<ApprovalLine>>,
+    /// `registry/ratification.toml` at the base, if present and readable. A
+    /// kind needs approval if the base's or the head's registry says so
+    /// (RFD 0002 proposal 4: a registry change is judged under the rule on
+    /// `main`).
+    pub rules: Option<Rules>,
+    /// Numbers, read from the directory name, of RFDs whose base `README.md`
+    /// could not be read. A change to one needs a line (fails closed).
+    pub unreadable: BTreeSet<u32>,
 }
 
 impl Base {
@@ -68,8 +76,8 @@ impl Base {
 }
 
 /// Reads the RFDs and approvals file at `base`, plus warnings for old files
-/// that could not be read or parsed (an unreadable RFD is left out, so it
-/// cannot block later changes). A base with no `rfd/` directory, or a
+/// that could not be read or parsed. An unreadable RFD is left out of `rfds`
+/// and its number recorded in `unreadable`. A base with no `rfd/` directory, or a
 /// directory under `rfd/` with no `README.md`, is skipped silently. Works for
 /// any `root` inside a repository: all object paths are relative to `root`.
 /// Fails if `base` is not a commit, or if git fails after that.
@@ -89,6 +97,7 @@ pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String
     )?;
 
     let mut rfds = BTreeMap::new();
+    let mut unreadable = BTreeSet::new();
     let mut warnings = Vec::new();
 
     let listing = git(
@@ -115,35 +124,78 @@ pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String
             Ok((meta, text)) => {
                 rfds.insert(meta.number, BaseRfd { meta, text });
             }
-            Err(reason) => warnings.push(Problem {
-                path: PathBuf::from(&readme),
-                message: format!("cannot read this RFD's state at {base}: {reason}"),
-            }),
+            Err(reason) => {
+                // `rfd/NNNN-...`: the number, if the name has one.
+                let name = dir.rsplit('/').next().unwrap_or_default();
+                if let Some(n) = name.get(..4).and_then(|d| d.parse().ok()) {
+                    unreadable.insert(n);
+                }
+                warnings.push(Problem {
+                    path: PathBuf::from(&readme),
+                    message: format!("cannot read this RFD's state at {base}: {reason}"),
+                })
+            }
         }
     }
 
-    let path = "registry/approvals.toml";
-    let approvals = match read_blob(root, base, "registry/", path)? {
-        None => Some(Vec::new()),
-        Some(bytes) => {
-            let parsed = String::from_utf8(bytes)
-                .map_err(|e| format!("not valid UTF-8: {e}"))
-                .and_then(|text| parse_approvals(Path::new(path), &text).map_err(|p| p.message));
-            match parsed {
-                Ok(lines) => Some(lines),
-                Err(reason) => {
-                    warnings.push(Problem {
-                        path: PathBuf::from(path),
-                        message: format!(
-                            "cannot read the approvals file at {base}, so no line counts as added: {reason}"
-                        ),
-                    });
-                    None
-                }
-            }
-        }
+    // An unreadable approvals file counts no line as added (fails closed).
+    // Unreadable base rules leave the head's; a warning says so.
+    let approvals = read_registry(
+        root,
+        base,
+        "approvals.toml",
+        parse_approvals,
+        "no line counts as added",
+        &mut warnings,
+    )?
+    .unwrap_or(Some(Vec::new()));
+    let rules = read_registry(
+        root,
+        base,
+        "ratification.toml",
+        parse_rules,
+        "only the head's rules are used",
+        &mut warnings,
+    )?
+    .flatten();
+    Ok((
+        Base {
+            rfds,
+            approvals,
+            rules,
+            unreadable,
+        },
+        warnings,
+    ))
+}
+
+/// Reads and parses `registry/<name>` at `base`: `None` if absent,
+/// `Some(None)` with a warning if it cannot be parsed.
+fn read_registry<T>(
+    root: &Path,
+    base: &str,
+    name: &str,
+    parse: fn(&Path, &str) -> Result<T, Problem>,
+    then: &str,
+    warnings: &mut Vec<Problem>,
+) -> Result<Option<Option<T>>, String> {
+    let path = format!("registry/{name}");
+    let Some(bytes) = read_blob(root, base, "registry/", &path)? else {
+        return Ok(None);
     };
-    Ok((Base { rfds, approvals }, warnings))
+    let parsed = String::from_utf8(bytes)
+        .map_err(|e| format!("not valid UTF-8: {e}"))
+        .and_then(|text| parse(Path::new(&path), &text).map_err(|p| p.message));
+    Ok(Some(match parsed {
+        Ok(value) => Some(value),
+        Err(reason) => {
+            warnings.push(Problem {
+                path: PathBuf::from(&path),
+                message: format!("cannot read this file at {base}, so {then}: {reason}"),
+            });
+            None
+        }
+    }))
 }
 
 /// The blob `file` at `base`, if `dir` (with a trailing `/`) lists it.

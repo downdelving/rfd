@@ -10,22 +10,23 @@ use std::collections::BTreeMap;
 /// unmark every founding or gate RFD at once (RFD 0017, "Alternatives").
 pub const ALWAYS_MARKED: [&str; 2] = ["founding", "gate"];
 
-/// RFD 0017 T1: marked by kind or by `reserve = true`.
-pub fn is_marked(meta: &Meta) -> bool {
-    ALWAYS_MARKED.contains(&meta.kind.as_str()) || meta.reserve == Some(true)
+/// The head's registry and, if readable, the base's: a kind needs approval
+/// if either marks it (RFD 0002 proposal 4 judges a registry change under the
+/// rule on `main`; RFD 0017 V5 judges a split change whole).
+fn registries<'a>(rules: &'a Rules, base: &'a Base) -> Vec<&'a Rules> {
+    std::iter::once(rules).chain(base.rules.as_ref()).collect()
 }
 
-/// Why `meta` on its own needs the owner's approval (RFD 0017 T2: the
-/// registry marks its kind, or it is marked), or `None`.
-fn own_need(meta: &Meta, rules: &Rules) -> Option<String> {
+/// Why `meta` on its own needs the owner's approval (RFD 0017 T2: a registry
+/// marks its kind, or it is marked by T1), or `None`.
+fn own_need(meta: &Meta, registries: &[&Rules]) -> Option<String> {
     if ALWAYS_MARKED.contains(&meta.kind.as_str()) {
         Some(format!("kind {:?} is always marked", meta.kind))
     } else if meta.reserve == Some(true) {
         Some("it is marked reserve = true".to_string())
-    } else if rules
-        .kinds
-        .get(&meta.kind)
-        .is_some_and(|k| k.human_approval)
+    } else if registries
+        .iter()
+        .any(|r| r.kinds.get(&meta.kind).is_some_and(|k| k.human_approval))
     {
         Some(format!(
             "the registry marks kind {:?} for approval",
@@ -40,11 +41,8 @@ fn own_need(meta: &Meta, rules: &Rules) -> Option<String> {
 /// Matched by number (T2.1), at the stricter of base and head (T2.2), and
 /// passed on to every RFD whose `supersedes`, at base or head, names one that
 /// needs it (T2.5; RFD 0017 V5), repeated until nothing changes.
-pub fn needs_approval(
-    head: &[Rfd],
-    base: &BTreeMap<u32, BaseRfd>,
-    rules: &Rules,
-) -> BTreeMap<u32, String> {
+pub fn needs_approval(head: &[Rfd], base: &Base, rules: &Rules) -> BTreeMap<u32, String> {
+    let rules = &registries(rules, base);
     let mut needs = BTreeMap::new();
     let mut supersedes: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
     for rfd in head {
@@ -57,7 +55,7 @@ pub fn needs_approval(
             .or_default()
             .extend(&rfd.meta.supersedes);
     }
-    for (&n, b) in base {
+    for (&n, b) in &base.rfds {
         if let Some(reason) = own_need(&b.meta, rules) {
             needs.entry(n).or_insert(format!("at the base, {reason}"));
         }
@@ -130,7 +128,7 @@ fn lone_commit(base: &BaseRfd, head: &Rfd) -> bool {
 }
 
 /// Why this pull request needs a line for `head`, or an empty list.
-fn line_reasons(head: &Rfd, base: Option<&BaseRfd>, needs: bool, rules: &Rules) -> Vec<String> {
+fn line_reasons(head: &Rfd, base: Option<&BaseRfd>, needs: bool, rules: &[&Rules]) -> Vec<String> {
     let meta = &head.meta;
     let mut why = Vec::new();
     if needs {
@@ -205,11 +203,20 @@ pub fn check_approval_lines(
     }
     let added = |n: u32| count.iter().any(|(l, &c)| l.rfd == n && c > 0);
 
-    let needs = needs_approval(rfds, &base.rfds, rules);
+    let needs = needs_approval(rfds, base, rules);
+    let rules = &registries(rules, base);
     let mut problems = Vec::new();
     for rfd in rfds {
         let n = rfd.meta.number;
-        let why = line_reasons(rfd, base.rfds.get(&n), needs.contains_key(&n), rules);
+        let mut why = line_reasons(rfd, base.rfds.get(&n), needs.contains_key(&n), rules);
+        // Fails closed: with no readable base copy, nothing can show what
+        // this pull request changes, so it needs his review.
+        if base.unreadable.contains(&n) && !base.rfds.contains_key(&n) {
+            why.push(
+                "its README.md at the base could not be read, so the change cannot be judged"
+                    .to_string(),
+            );
+        }
         if why.is_empty() || added(n) {
             continue;
         }
