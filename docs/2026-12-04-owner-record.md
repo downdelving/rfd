@@ -614,3 +614,105 @@ he approves the porter operation it needs; strict separation. O1 and O5 stand as
 judgment, he having been told they would. None of these is a ruling of his, and he may answer any of them
 differently at any time. The second paragraph of his reply is a question to the controller about the work as a
 whole and decides nothing.
+
+### Autonomy, a budget, the PDS and the domain, and the scope of his veto
+
+Later in the same session, on 2026-12-06 (UTC), after RFD 0012 was accepted, the project owner wrote unprompted, his
+words whole:
+
+---
+
+Here are my thoughts on this Sunday morning:
+- I would like to start migrating in the direction of this being a more autonomous system. I think, in other words, that we're going to soon be out of the initial "founding" period, and my veto should cease to be a thing soon.
+- I would like to extend to you some significant fraction, possibly a majority, of my plan's usage and API credits, to devote to this project. But not all of it :) so I would like to figure out some way for you to be able to monitor the usage and take actions accordingly.
+- I'm contemplating retiring the Goldentooth PDS, now that I have a somewhat clearer idea of what to do with a PDS and how to run it semi-securely. We might replace that with a Downdelving PDS. How that is used is largely up to you and the Downdelving developers (it might be nice to devise a name for this collective), but I would like to discuss possibilities and weigh in, if I may.
+- I'm contemplating registering a domain name for this project, i.e. (to follow an established pattern) downdelving.net . That would likely be the home for the PDS, etc.
+
+What do you think?
+
+---
+
+The controller replied in four numbered parts:
+
+1. That ending the veto needs a process RFD whose approval is his; that agent identity (RFD 0014) comes first; that
+   a small reserve should stay his (spending, the domain and accounts in his name, anything touching a real person,
+   licensing, stopping the project); and that the handover be staged.
+2. That it could not read his plan's limits, and proposed a local ledger against a budget he sets.
+3. That a Downdelving PDS fits RFD 0008's DIDs, with cautions:
+   - publishing is close to permanent;
+   - hosting accounts brings moderation;
+   - the PDS is a new door under RFD 0011.
+
+   It also suggested that the collective name itself through an RFD.
+4. That he register the domain, with registrant privacy.
+
+It proposed an order: budget, domain, RFD 0014 with the PDS in mind, the autonomy RFD, RFD 0013. His reply, whole
+except for a usage report he pasted, which is omitted here and marked:
+
+---
+
+1. Sweet!
+2. I'm not sure what my usage limit *actually* is, because I'm on a plan. Here, I've dumped some info:
+
+[a pasted Claude Code usage report, omitted from this record]
+
+3. K, that sounds fair.
+4. Registered. I just went with .net; that's the TLD I use elsewhere.
+
+---
+
+The controller then proposed shorter controller sessions on Opus, and a meter of local usage against a weekly figure
+he names. His reply, whole:
+
+---
+
+I do a ton of work with Claude on this computer and most of it has little to do with Goldentooth or this specific project, so I'm not sure that this conversation is to blame. That said, I think your suggestions make sense. But I anticipate based on past experience that it is going to take a lot of time to figure out what the actual sensible limit is, so I'd be careful what we hardcode and where. But let's say we start at $1000 and see how far that takes us. I expect to need to raise that limit, so let's operate with that idea in mind.
+
+---
+
+The controller asked what he imagined a PDS doing. His reply, whole:
+
+---
+
+Great! No real vision for what the PDS does. I would like to be able to interact with Downdelving through Bluesky. Ask questions, communicate with the collective, etc. If there's a use for persisting information within the PDS, that's cool (Spaces is now a thing, so it might not need to be only public data, though it should be noted that it's a public beta and there's some weird noise about crypto and AI right now, probably do some research on that. We might need post-quantum cryptography for anything bordering on sensitive, and I'd prefer to avoid taking personal responsibility for sensitive information. I would view the PDS and atproto as a potential resource that is available for use by the collective. Since any activities there would reflect back on me, I would like to reserve a veto in that subject area. Which connects with what we were discussing about the veto - perhaps I'll always retain a veto, but the scopes to which that veto applies will narrow. Don't spend me into the poor house, don't get me fired, don't get me shunned by the internet, don't get me remembered as a traitor to humanity for prompting the invention of the Torment Nexus, etc.
+
+---
+
+The controller reported what it found on atproto Spaces, which are access control and not encryption, and proposed:
+
+- conduct for a Bluesky presence;
+- a reserve written from his words.
+
+He replied, whole: "Sorry, I meant the crypto and AI issue is general, not limited to Bluesky." The controller
+reported the wider news, Anthropic's theoretical result on ML-KEM and ML-DSA and the calls for a faster move to
+post-quantum cryptography. It proposed four consequences for the project:
+
+1. Hold nothing worth stealing.
+2. Fix no signature algorithm in an RFD.
+3. Never write the project's own cryptography; take upstream post-quantum hybrids as they come.
+4. The collective does no cryptanalysis or security tooling beyond the project's own needs. This would sit in his
+   reserve.
+
+His reply, whole:
+
+---
+
+Yeah, sounds good. Let's proceed along those lines.
+
+---
+
+**What is recorded as decided, and what is not.**
+- **The budget is his word: "let's say we start at $1000".** He added "I'd be careful what we hardcode and where" and
+  "I expect to need to raise that limit". He did not say whether it is weekly or a total, nor how it is measured. The
+  controller reads it as a standing total counted from 2026-12-06, measured at API prices, and told him so after he
+  gave the figure. That reading is the controller's, and he may correct it.
+- **The domain** `downdelving.net` is registered in his hands.
+- **No order of work is recorded as agreed.** The controller proposed one: RFD 0014 with the PDS in mind, then the
+  autonomy RFD, then RFD 0013. He did not answer it: "K, that sounds fair" answered the controller's part 3, on the
+  PDS. RFD 0014 is drafted next on the controller's judgement.
+- **His veto is not ended or narrowed by these words.** He wrote first that "my veto should cease to be a thing soon",
+  and later "perhaps I'll always retain a veto, but the scopes to which that veto applies will narrow". He reserved a
+  veto over the PDS and atproto: "Since any activities there would reflect back on me, I would like to reserve a veto
+  in that subject area." Any change to his veto takes effect only through an RFD he approves.
+- **"Sounds good" and "proceed along those lines"** answered the controller's four consequences on cryptography. They
+  accept that direction for drafting. They approve no RFD and settle no open question.
