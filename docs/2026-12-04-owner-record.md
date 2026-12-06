@@ -793,3 +793,22 @@ Approved.
   signature is not adopted. If "via DM" means a Bluesky message, it would conflict with H4, which makes nothing read
   on atproto his recorded word, so it would need H4 superseded by a founding RFD.
 - **O6:** "That sounds reasonable", recorded as accepting O6 as drafted.
+
+### What he meant on RFD 0014's O4
+
+Later in the same session, on 2026-12-06 (UTC), the controller asked him about his line on O4: by "only approve
+processes that could receive my veto", did he mean that his approval should be needed only for things inside his
+reserve (money, his job, his public standing including atproto, ethics, legal matters); and for those, was he happy
+to approve on GitHub too, or were words enough? His reply, whole:
+
+---
+
+04: Yes, my approval should be needed only for things inside my reserve. And I can approve those on GitHub; having a record there is less ambiguous.
+
+---
+
+This is recorded as his answer to RFD 0014's O4: for what needs his approval, he also approves on GitHub, as drafted.
+It is also recorded as his stated wish that his approval be needed only for things inside his reserve. That wish
+changes no accepted RFD by itself. What needs his approval today is set by RFD 0002 and the registry. Narrowing it
+to his reserve, and settling the conflict between RFD 0014's N5 and his answer to O3, is for an RFD he approves.
+The reserve's contents as listed are the controller's summary of his earlier words, not a list he wrote.
