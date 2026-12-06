@@ -812,3 +812,48 @@ It is also recorded as his stated wish that his approval be needed only for thin
 changes no accepted RFD by itself. What needs his approval today is set by RFD 0002 and the registry. Narrowing it
 to his reserve, and settling the conflict between RFD 0014's N5 and his answer to O3, is for an RFD he approves.
 The reserve's contents as listed are the controller's summary of his earlier words, not a list he wrote.
+
+### Answer on RFD 0017's U1
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0017 (pull request #53, as at commit
+142f460), the controller put it to him with its question U1: which of four groups to release from his code-owner
+review. The four groups were:
+- (a) `AGENTS.md` and `CLAUDE.md`;
+- (b) the court's scripts;
+- (c) the back-door, role and gate registries;
+- (d) the tooling, which the controller said weakens the guard.
+
+The controller's words were "If unanswered, none is released. My suggestion: release (b) and (c), keep (a) and (d)."
+His reply, whole:
+
+---
+
+I agree with your suggested resolution.
+
+---
+
+This is recorded as his answer to RFD 0017's U1: release (b) and (c), keep (a) and (d). It is not recorded as his
+approval of RFD 0017, which he had been told to give by commenting "Approved" on the pull request.
+
+### Approval of RFD 0017
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0017 (pull request #53), the
+controller put it to him. It summarised the six fixed rules V1 to V6 and asked him to approve by commenting
+"Approved" on the pull request, since GitHub does not let him approve a pull request opened under his own account.
+On the pull request, at 2026-12-06T15:19:30Z, a comment from the `ndouglas` account with no session header read,
+whole:
+
+---
+
+Approved.
+
+---
+
+(https://github.com/downdelving/rfd/pull/53#issuecomment-7459752101). In the session he then wrote, whole:
+"Commented." Together these are recorded as his approval of RFD 0017.
+
+**The text approved** is as at commit 6690bdf, which was the head when he commented. That commit carried his U1
+answer. The only later commit before this record is the owner-record section "Answer on RFD 0017's U1".
+
+**What stands at default.** U2 (the reserve's headings) and U3 (no money but model usage without him) stand at their
+defaults, on the controller's judgement. He was told they would stand as drafted, and he did not answer them.
