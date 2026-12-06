@@ -20,9 +20,12 @@ repositories = ["rfd", "server", "world"]
 permissions = { contents = "write", pull_requests = "write", issues = "write", metadata = "read" }
 created = "2026-12-06"
 created_by = "ndouglas"       # owner record, "The GitHub App, and where its key lives"
-# N3: the private key is held only by the Goldentooth token service
+# N3's intent: the private key is held by the Goldentooth token service
 # (goldentooth/github-app-token, namespace github-app-token), which mints
-# one-hour installation tokens over mutual TLS. No session receives the key.
+# one-hour installation tokens over mutual TLS, and sessions receive tokens,
+# never the key. Until RFD 0014's switch (N7) that is not enforced: the key is
+# also SOPS-encrypted in goldentooth/gitops, and sessions on his machine can
+# reach what he can (N3: "N3 enforces nothing" before the switch).
 key_holder = "goldentooth/github-app-token"
 
 # atproto accounts of the project, each with its DID (N10). None yet.
@@ -33,6 +36,11 @@ type = "RSA, RS256"
 chosen_by = "GitHub"
 
 [[key_type]]
-use = "The token service's TLS certificate, and the client certificate it accepts"
+use = "The token service's TLS server certificate"
+type = "RSA 2048"
+chosen_by = "cert-manager's default; the gitops Certificate sets no algorithm"
+
+[[key_type]]
+use = "The client certificate the token service accepts (downdelving-mac)"
 type = "ECDSA P-256"
-chosen_by = "Goldentooth's step-ca"
+chosen_by = "the step CLI's default"

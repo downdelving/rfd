@@ -18,5 +18,6 @@
 # Released by his answer to RFD 0017 U1 (owner record, "Answer on RFD 0017's U1").
 /court/
 /registry/back-doors.toml
-/registry/roles.toml
-/registry/gates.toml
+# T5 also releases registry/roles.toml and registry/gates.toml "once they
+# exist". They stay his until then, so the pull request that creates each is
+# his to review; it adds its line here (RFD 0017 V2: doubt means inside).
