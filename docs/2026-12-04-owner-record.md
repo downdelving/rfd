@@ -506,6 +506,21 @@ recommended, and the record does not say more than that. O1, O3 and O4 stand as 
 judgment, he having been told they would and not having said otherwise; they are not rulings of his. O5 (RFD 0006's
 O4) is unanswered. He may answer any of them differently at any time.
 
+### RFD 0010, O2: whose interpreter
+
+Later in the same session, on 2026-12-06 (UTC), after RFD 0010 was accepted, the controller told him that his reply
+"Ooh, interesting. Approved." had been recorded as his approval and not as a choice between the two interpreters,
+since he had chosen in no words of his own, and that one sentence from him would settle it. His reply, whole:
+
+---
+
+Sorry, yes. Go with the project's own interpreter. I meant "I agree."
+
+---
+
+This is recorded as his answer to RFD 0010's O2: the project's own interpreter (X1 as drafted), not Luau's machine
+behind a boundary from the start. X1 is therefore a default that records an answer of his.
+
 ### Approval of RFD 0009, and an answer
 
 In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0009 (pull request #38, text and
