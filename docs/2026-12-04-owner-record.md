@@ -702,8 +702,8 @@ Yeah, sounds good. Let's proceed along those lines.
 ---
 
 **What is recorded as decided, and what is not.**
-- **The budget is his word.** The project may use up to $1000 of his usage, measured at API prices, from
-  2026-12-06, expecting to raise it. Nothing is to be hard-coded where it is hard to change.
+- **The budget is his word.** The project may use up to $1000 of his usage, measured at API prices from
+  2026-12-06 (the measure is the controller's, which he was told), expecting to raise it. Nothing is to be hard-coded where it is hard to change.
 - **The domain** `downdelving.net` is registered in his hands.
 - **The order agreed** is: RFD 0014 with the PDS in mind, then the autonomy RFD, then RFD 0013.
 - **His veto is not ended or narrowed by these words.** He has stated an intent: a veto he always keeps, over
