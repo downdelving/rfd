@@ -29,16 +29,16 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 1. Your reserve is written down (V1): money, your job, your public standing (all of atproto and the PDS), ethics and harm, legal matters, and the rules that guard them.
 2. An RFD of any kind that touches it needs your approval; founding and gate RFDs still always do.
 3. Your veto over every RFD stays exactly as RFD 0002 has it. Nothing here narrows it, and the founding period does not end here.
-4. Your code-owner review keeps the checker, workflow, registries, records of your words and `AGENTS.md`; you choose what to release (U1).
+4. Your code-owner review keeps the checker, workflow, approval and identity registries, records of your words and `AGENTS.md`; by your answer to U1, it drops `/court/` and the door, role and gate registries.
 5. You can approve on GitHub, as you asked.
 
 **This RFD changes nothing in RFD 0002, opens no gate, adds no back door and changes no file outside its own directory.** If accepted, it fixes six things (V1 to V6) and adopts the rest as defaults (T1 to T7).
 
 **What it changes, all in RFD 0014,** each by name, as a change made by this RFD; 0014's text is not edited:
 
-- *N5* is replaced by T5, on 0014's own handoff: its O3 ("until the autonomy RFD narrows it") and its "What this leaves open" ("N5's ownership and N6's approvals file, so that narrowing is an edit of `CODEOWNERS` and the registry under his review").
+- *N5* is replaced by T5, on 0014's own handoff: its O3 ("until the autonomy RFD narrows it") and its "What this leaves open" ("N5's ownership and N6's approvals file, so that narrowing is an edit of `CODEOWNERS` and the registry under his review"). So his code-owner review, which 0014 added to grants under 0009 Y11 and door entries under 0011 Z3, is withdrawn by his answer to U1; both still take his recorded words, quoted verbatim.
 - *N6* is widened: "where the registry marks the kind for approval" reads "where the RFD needs his approval under T2", and the kind and marking are matched by RFD number.
-- *O3*: his answer is put to him again as U1, because T5's default does not follow it for tooling.
+- *O3*: his answer was put to him again as U1, which he has answered; T5 follows that answer, keeping the tooling.
 
 N7 is unchanged: founding RFDs still need him, so its item 3 stands. RFD 0014's H1 to H6, RFD 0008's G1 to G6, and every other fixed rule of an accepted RFD are untouched; where one asks for his word (0008 G2, G5, G6; 0009 R1, R3; 0011 K1, K5), it still does.
 
@@ -132,18 +132,18 @@ Until step 1 merges, the registry on `main` governs as today, and reviewers trea
 **T5. On `rfd`** *(gate)*. Replaces N5's list. `CODEOWNERS` names him for `*`, so a new path is owned by default, and then leaves without owner only:
 
 - each RFD's `README.md` (`/rfd/*/README.md`) and `/hearings/`, as N5 already releases them: text that nothing executes, the former read by the check as data and held by T2. Every other file under `/rfd/` stays owned, such as RFD 0008's `terms-1.md`, the contribution terms in force, because the check reads only `README.md` and could not enforce T2 on them; GitHub can;
-- `/template/`: the check requires the field T1 needs whatever the template says.
+- `/template/`: the check requires the field T1 needs whatever the template says;
+- by his answer to U1: `/court/`; `registry/back-doors.toml` (RFD 0011); and, once they exist, `registry/roles.toml` (RFD 0009, Y10) and `registry/gates.toml` (RFD 0008, I18). Today `registry/` holds only `back-doors.toml` and `ratification.toml`.
 
 He stays owner of everything else:
 
 - what decides what the check runs: `.github/` (the workflow and `CODEOWNERS`, which GitHub reads from the base branch), `tools/`, `Cargo.toml`, `Cargo.lock`, `.cargo/` and `rust-toolchain*`;
-- `registry/` whole: `approvals.toml` and `ratification.toml` are the approval mechanism; `identity.toml` names his DID (atproto, V1.3); back-door and role entries carry his word on doors and grants, which reach a served world (V2: doubt means inside);
+- the rest of `registry/`: `approvals.toml` and `ratification.toml` are the approval mechanism; `identity.toml` names his DID (atproto, V1.3); any other new registry file is owned by default;
 - `/docs/` whole, so that any record of his words is owned by where it lives, not by its filename;
 - `AGENTS.md` and `CLAUDE.md`, which every session and reviewer follows;
-- the root `README.md`, which states the licences (V1.5);
-- `/court/`, whose scripts (`count.py`, `prepare.py`, `spread.py`) run on his machine and decide rulings and seats (RFD 0016).
+- the root `README.md`, which states the licences (V1.5).
 
-**Why nothing unowned can switch off his review of the rest.** `CODEOWNERS` is read from the base branch and is owned. The check runs from the pull request's tree, but all it runs is owned, and the required check is pinned to GitHub Actions, where the App cannot set statuses (RFD 0014, N1). It reads unowned text only as data, RFD front matter, and any lowering there fails T2 without an owned line. Files beside an RFD's `README.md` are owned, since no check reads them. **Residual risk:** a new RFD wrongly marked `false` and missed by both reviewers (T3). And until RFD 0014's switch (N7), any session can act as him on GitHub, so all of this holds by honesty, as today.
+**Why nothing unowned can switch off his review of the rest.** `CODEOWNERS` is read from the base branch and is owned. The check runs from the pull request's tree, but all it runs is owned, and the required check is pinned to GitHub Actions, where the App cannot set statuses (RFD 0014, N1). It reads unowned text only as data, RFD front matter and the back-door registry; any lowering in front matter fails T2 without an owned line, and no registry it reads decides approval. Files beside an RFD's `README.md` are owned, since no check reads them. **Residual risk:** a new RFD wrongly marked `false` and missed by both reviewers (T3). A door, grant or gate entry merged without him, on a forged or misread quotation: RFD 0011 Z3 and RFD 0009 Y11 still require his verbatim words, checked by a fresh session against the owned owner record or his own GitHub comment, and a gate entry moves only with a gate RFD's acceptance, which needs his line (T2). `/court/` scripts run on his machine unreviewed by him; they decide hearings, not the reserve, and run only as RFD 0016 says. And until RFD 0014's switch (N7), any session can act as him on GitHub, so all of this holds by honesty, as today.
 
 **T6. On `server` and `world`** *(gate)*. As N5: `CODEOWNERS`, `.github/`, the root Cargo and toolchain files and the deployment files stay his.
 
@@ -167,19 +167,13 @@ He stays owner of everything else:
 - **A `reserve` kind instead of a field.** Kinds are exclusive; a `process` or `canon` RFD can touch the reserve.
 - **Reading founding and gate approval from the registry.** A registry edit could then unmark every founding RFD at once; T1 writes it into the check.
 - **Owning only a list of paths,** new paths unowned. A new file that decides what runs would arrive without him.
-- **Following his O3 answer in full now,** releasing tooling. It would let an unreviewed change to the check unmark the reserve; put to him as U1.
+- **Releasing the tooling too,** as his O3 answer read alone would. It would let an unreviewed change to the check unmark the reserve; he chose to keep it (U1).
 - **Ending the founding period here.** He has not declared it (V6).
 
 ## Open questions
 
 **For the project owner.** Each names its unanswered default, the narrower option. A bare "approved" answers none of them. An answer before your approval changes the draft; after it, a fixed rule changes only by a superseding RFD.
 
-- **U1. Your code-owner review (T5).** You said of reviewing every tooling change: "No, that's not really worth my time IMHO. I'm already just skimming, TBH." T5 does not follow that yet. Which of these would you release?
-  - (a) `AGENTS.md` and `CLAUDE.md`. Sessions follow them, and they carry the escalation list; an unreviewed edit could steer every session's judgement of the reserve.
-  - (b) `/court/`: its scripts run on your machine and decide hearing rulings and seats, though not inside the reserve.
-  - (c) The back-door, role and gate registries. Their entries quote your words, which can be checked against the owned owner record. `identity.toml`, `approvals.toml` and `ratification.toml` are not offered: they name your DID or are the approval mechanism.
-  - (d) The tooling: `.github/`, `tools/`, the Cargo files and toolchain. **This weakens the guard:** a change to the check could stop it enforcing T1 and T2, and nothing else would notice. A second required reviewer session is no substitute while every session acts through one account.
-
-  *Unanswered:* none released.
+- **U1. Your code-owner review (T5). Answered.** Put to you, quoting your O3 answer, were four releases: (a) `AGENTS.md` and `CLAUDE.md`; (b) `/court/`; (c) the back-door, role and gate registries; (d) the tooling, which would weaken the guard. The controller suggested "release (b) and (c), keep (a) and (d)". Your reply, whole: "I agree with your suggested resolution." (owner record, "Answer on RFD 0017's U1"). T5 releases (b) and (c) and keeps (a) and (d).
 - **U2. The reserve's headings (V1).** They are this RFD's reading of your words. Anything to add or drop? *Unanswered:* as drafted, with doubt meaning inside.
 - **U3. Money within the budget (V1.1).** Within the figure you set, may sessions commit money to anything but model usage, such as a paid service? *Unanswered:* no; each goes to you.
