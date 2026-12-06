@@ -555,3 +555,30 @@ does not submit its own character sheet; it needs `wizard`, as drafted. He did n
 the B14 emergency quarantine should be in the base set), which stands as drafted with O1 to O4, on the controller's
 judgment, he having been told they would and not having said otherwise. They are not rulings of his, and he may
 answer any of them differently at any time.
+
+### Approval of RFD 0011
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0011 (pull request #40, text and
+review entries as at commit 48abbcc), the controller put it to him. First: "Do you approve it?", with the five fixed
+rules K1 to K5 summarised, and the statement that a bare "approved" answers none of the four questions and that each
+then stands at its stated default. Second, as the question the controller thought really his (O1): whether a remote
+shell may drive the door, for which doors, and for him alone or his sessions too; he was told that if he did not
+answer, no remote route is registered, the door is not served in the cluster, and the first cluster deployment comes
+to him as a fresh proposal, and that the controller recommended leaving it unanswered. Third: that O2, O3 and O4
+would stand as drafted (agents may renew a door's review-by date three months at a time, chasing him and not
+waiting; the existing door keeps five named shortfalls for now; a door that falls due while the server runs waits
+for him; a rule of conduct binds project sessions with a shell as the server's user), with "Tell me if you see any
+differently". He was also told the three weaknesses the RFD states: that only a written rule stands between a
+session with a shell and the store; that a fabricated quotation of him in a registry entry would pass every check;
+and that the build check catches a mistake or a plain attempt, not a determined author. His reply, whole:
+
+---
+
+All looks fine. Approved!
+
+---
+
+This is recorded as his approval of RFD 0011. It is not recorded as an answer to O1: no remote route is registered,
+and the first cluster deployment is a fresh proposal put to him. O2, O3 and O4 stand as drafted, on the
+controller's judgment, he having been told they would and having said "All looks fine." They are not rulings of
+his, and he may answer any of them differently at any time.
