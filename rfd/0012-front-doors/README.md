@@ -13,6 +13,12 @@ role = "generalist"
 verdict = "object"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-06-front-doors-generalist" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-06"
+reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-06-front-doors-dissenter" }
 +++
 
 # Front doors: telnet, SSH and MCP; in-character and out-of-character modes
