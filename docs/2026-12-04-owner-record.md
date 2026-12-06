@@ -479,3 +479,29 @@ O1, O2, O3, O4, O6, the second part of O5 as a separate question, and the second
 internet-facing listener would run) he did not answer. He was told they would stand as drafted unless he said
 otherwise, and did not say otherwise. They stand as RFD 0008 drafts them, on the controller's judgment and not as
 rulings of his; he may answer any of them differently at any time.
+
+### Approval of RFD 0010
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0010 (pull request #35, text and
+review entries as at commit 54da47e), the controller put three things to him. First: "Do you approve it?", with the
+five fixed rules S1 to S5 summarised, and told that everything else is twenty defaults, the choice of language among
+them. Second, headed "The question that is really yours: whose interpreter" (O2): the proposal, that the project
+writes its own small interpreter in memory-safe Rust for a subset of Luau, which nobody else has used or attacked,
+whose fault means a crash or hang of the world and not a breach, and for which the project expects to pay twice; and
+the alternative, Luau's own machine behind a boundary from the start, with what the RFD says of it. The controller
+recommended the proposal. Third: that O1, O3 and O4 would stand as drafted (five fixed rules with the language a
+default; no draft scripts in workshops at first; only places have scripts at first, which the RFD says is far short
+of "real scripting"), with "Tell me if you see any of them differently", and that O5 no longer affects the
+recommendation. His reply, whole:
+
+---
+
+Ooh, interesting. Approved.
+
+---
+
+This is recorded as his approval of RFD 0010. He chose between the two interpreters in no words of his own: the
+proposal (X1) stands as the RFD's default because he approved the RFD with that choice put to him and the proposal
+recommended, and the record does not say more than that. O1, O3 and O4 stand as drafted on the controller's
+judgment, he having been told they would and not having said otherwise; they are not rulings of his. O5 (RFD 0006's
+O4) is unanswered. He may answer any of them differently at any time.
