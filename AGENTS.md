@@ -21,12 +21,12 @@ Repeating what his recorded word or an RFD he approved allows is not new.
 
 - **Doubt means inside** (V2). Proposer, reviewers and any session that sees it judge by effect; if any doubts, it is inside and escalated, unless his recorded word places it outside.
 - **Only his word** (V3). Nothing new inside is done except as his recorded word or an RFD he approved allows. **Inside, silence is never consent**, during the founding period or after.
-- **Acts that are not pull requests** (T3), such as spending, posting, registering or writing to someone: ask V1 first; if inside and not allowed, escalate and wait. Reviewers in `server` and `world` also ask whether a change is inside, escalating if so or in doubt.
+- **Acts that are not pull requests** (T3), such as spending, posting, registering or writing to someone: ask V1; if inside and not allowed, escalate and wait. Reviewers in `server` and `world` also ask whether a change is inside, escalating if so or unsure.
 - **Marking** (T1). `founding` and `gate` RFDs are always marked; `reserve = false` on one is an error. Any other new RFD states `reserve`; `false` needs a reason in the Decision against each V1 heading; in doubt, `true`. Reviewers check it like the kind, the dissenter arguing it is inside; one in doubt objects. An RFD taking up a marked RFD's matter is marked (T3).
 
 ## The budget, and which model
 
-Model usage is metered against a figure he sets (V1.1; RFD 0014, H1, H5). Practice, since RFD 0017 leaves metering open: before spawning agents or a stretch of work, run `meter.py --check` in the `meter` directory beside the checkouts on his machine: exit 1, tell him; exit 2, start nothing new and ask him. Spending on anything but model usage goes to him, whatever the budget (RFD 0017, U3 default).
+Model usage is metered against a figure he sets (V1.1; RFD 0014, H1, H5). Practice, since RFD 0017 leaves metering open: before spawning agents or a stretch of work, run `meter.py --check` in the `meter` directory beside the checkouts on his machine: exit 1, tell him; exit 2, start nothing new and ask him. Other spending goes to him, whatever the budget (RFD 0017, U3 default).
 
 Practice, not an RFD's rule: Opus for authoring and review agents, cheaper models for mechanical work.
 
@@ -40,7 +40,7 @@ RFD 0014's H1 to H6; its defaults N1 to N14 are not built.
 
 ## Propose an RFD
 
-1. Fetch; take one above the highest `rfd/NNNN-*` on `origin/main`, open branches and pull requests.
+1. Fetch; take one above the highest `rfd/NNNN-*` on `origin/main`, branches and pull requests.
 2. Create a worktree on a new branch `rfd/NNNN-slug`.
 3. Copy `template/README.md` to `rfd/NNNN-slug/README.md` (four digits, a hyphen, lowercase letters, digits and hyphens). Match `number`; fill every field and section. Choose `kind` and `reserve` deliberately; every reviewer checks them (RFD 0002, proposal 6; RFD 0017, T1).
 4. Open a pull request at once, to claim the number; it is the discussion and the record.
@@ -53,7 +53,7 @@ The court is optional, by default unused, and holds no hearing until its section
 
 Allowed moves (RFD 0002 leaves the table here; `rfd-check` enforces it): `idea` to `discussion` or `abandoned`; `discussion` to `idea`, `accepted` or `abandoned`; `accepted` to `committed`, `superseded` or `abandoned`; `committed` to `superseded`; `abandoned` to `idea`.
 
-Who (RFD 0002, proposal 1): the author moves to `discussion` when ready for review, and to `accepted` once the required reviews approve, no blocking point stands, and any approval he must give is recorded with its line. A non-author checks the review comments against the front matter and merges once it has been marked ready and a wait has passed, so that silence follows notice (proposal 5); an escalated one waits for his answer. Whoever first builds on or relies on an RFD moves it to `committed` by follow-up pull request. `abandoned`: the author, or anyone with the author's recorded agreement.
+Who (RFD 0002, proposal 1): the author moves to `discussion` when ready for review, and to `accepted` once the required reviews approve, no blocking point stands, and any approval he must give is recorded with its line. A non-author checks review comments against front matter and merges once it has been marked ready and a wait has passed, so that silence follows notice (proposal 5); an escalated one waits for his answer. Whoever first builds on or relies on an RFD moves it to `committed` by follow-up pull request. `abandoned`: the author, or anyone with the author's recorded agreement.
 
 A draft first lands on `main` as `accepted`, or as an `idea` or `discussion` stub. An accepted or committed RFD is frozen apart from its state moves; a correction that does not change meaning goes by a reviewed pull request saying so; anything else is a superseding RFD (proposal 7). Nothing is deleted or renumbered.
 
@@ -63,7 +63,7 @@ A draft first lands on `main` as `accepted`, or as an `idea` or `discussion` stu
 
 - A reviewer is a fresh session or subagent given the RFD, design document and committed RFDs, never the author's reasoning except when re-reading an RFD it objected to (RFD 0002, "Who may review"). It is no author's session, reviews in one role only, and judges in that role (`registry/ratification.toml`).
 - Post the review first as a pull request comment headed with role and session, each point labelled per [Conventional Comments](https://conventionalcomments.org/) (RFD 0002, "Review comments"): `issue (blocking)` objects; `question (blocking)` or `question (non-blocking)` needs an answer; `suggestion (non-blocking)`, `nitpick (non-blocking)`, `note` and `praise` never block. An unlabelled point in an `object` review blocks.
-- Then add a `[[reviews]]` entry (`role`, `reviewer`, `verdict`, `date`); any blocking point makes it `object`.
+- Then add a `[[reviews]]` entry (`role`, `reviewer`, `verdict`, `date`); any blocking point means `object`.
 - An `object` entry, or a standing blocking point in a comment, blocks acceptance (proposal 3). Only its reviewer, or a replacement in the same role, relabels or resolves it: the author revises, and that reviewer re-reads and replaces its own entry. Unresolved disagreement is escalated. An author never removes another's objection (proposal 2).
 - Roles, numbers of sessions and his approval by kind come from `registry/ratification.toml`, never memory or this file; it changes only by a `process` RFD, judged under the rule on `main` (proposal 4).
 
@@ -90,7 +90,7 @@ commit = "6690bdf"   # the commit approved, 7 to 40 lowercase hex; no other keys
 - **His words.** Quote him exactly, with where and when; never on inference, silence or an agent's say-so (RFD 0002; RFD 0017, "Terms"). Practice: quote whole, hedges intact. A bare "Approved." answers no open question; each stands at its default, never as his ruling. Session words go into the owner record (`docs/2026-12-04-owner-record.md`), by its own reviewed pull request, before a grant or door entry quotes them (RFD 0009, Y11; RFD 0011, Z3).
 - Every agent comment carries its session header (RFD 0002).
 - **Project sessions** are those he runs, started by him or on his instruction, on his machines and plans; no credential makes one (RFD 0008). On an outside account's change, only its or his reviews and merges count (I21).
-- **Standing answers.** Doors and tools: "My word is fine.", recorded as: each further door or tool takes his recorded word each time (RFD 0008, O7). His submissions: "For my own submissions, yes, they should receive the same review. I'm a guest." (owner record, "Approval of RFD 0007").
+- **Standing answers.** Doors and tools: "My word is fine.", recorded as: each further door or tool takes his recorded word each time (RFD 0008, O7; owner record, "Approval of RFD 0008, and two answers"). His submissions: "For my own submissions, yes, they should receive the same review. I'm a guest." ("Approval of RFD 0007").
 - **Veto.** He can veto any RFD at any time, on the pull request or in a session; an agent quotes it on the pull request with where and when, and it does not merge. No session vetoes or approves for him (RFD 0002; RFD 0017, V4).
 - **Founding period.** It lasts until he declares its end (RFD 0002; RFD 0017, V6). Words that look forward, such as "we're going to soon be out", are not a declaration. His words go into the owner record first, by their own reviewed pull request, then are quoted whole in an RFD that needs his approval (T7). Meanwhile, what neither registry nor marking sends to him merges on agent ratification after notice and the wait. After it, silence is consent only for what needs no approval of his: never inside the reserve, never for founding, gate or marked RFDs (V3; RFD 0002, proposal 8; T1, T2).
 - His code-owner review (RFD 0017, T5) and the switch are not built; the record holds by honesty (`approval-by-convention`; RFD 0002, "What the process rests on for now").
@@ -125,7 +125,7 @@ How: a pull request comment addressed to him, or an issue here for an act with n
 RFD 0008 states five gates as facts true today (I15). A change after which one would be false opens it, however split (G1), and needs a `gate` RFD with adversarial review and his approval (G2). Of every pull request anywhere, a reviewer asks I16's six questions: could anyone but him and project sessions write to a repository, enter the world, hold a pass or be listed; could an account arise another way; could a session open by another means or place; could an account hold a role; could an account or role do something new, or resident code run; is a default marked *(gate)* changed, or a safeguard removed, shortened, bypassed or made optional? Yes means an escalated `gate` RFD, but a new back door or tool waits for his recorded word (I16, I17). Unsure: escalate.
 
 - **Front doors** (RFD 0012). None listens on a server that is not a test instance until a `gate` RFD replaces fact 3; F1 to F5 bind every door.
-- **Roles** (RFD 0009). None is granted; `registry/roles.toml` stays empty until gate 4's RFD (Y11). R1 to R5 bind. A policy pull request names gate 5 (Y17); a grants one touches nothing else, and a fresh session checks his quoted words (Y11).
+- **Roles** (RFD 0009). None is granted; `registry/roles.toml` stays empty until gate 4's RFD. R1 to R5 bind. A policy pull request names gate 5 and is compared by hand (Y1, Y17); a grants one touches nothing else, and a fresh session checks his quoted words (Y11).
 - **Scripts** (RFD 0010). Fact 5 stands; every script in `world` is resident code. Parse, never evaluate: the evaluator is off unless `server`'s reviewed deployment files turn it on, and only a `gate` RFD turns it on beyond a test instance (X2); no script is admitted until the `engine` RFD sets the format (X4). Script changes meet B17 to B20 beside D8 (X17).
 - **Back doors** (RFD 0011). One exists only on his recorded word, with its entry in `registry/back-doors.toml` merged before its code and listed by `doors`, and is no wider than that entry (K1). Widening goes first by an escalated pull request here quoting him verbatim, checked by a fresh session, merged by a non-author, before any `server` code (Z3); narrowing needs no word of his. No network, loopback included (K2); log each use first (K3); no use is his word (K5). With a shell on a served world, keep to Z2: operator commands, I20's restoration and reading; reload only a checkout of `world`'s `main` descended from what is loaded (or, after a rewrite, the commit his words name); no hand edits; configuration only through reviewed deployment files. The milestone's door has five standing exceptions, which close before it is served elsewhere or a further door is put to him ("The door that exists"). No remote route is registered or used (Z9).
 
@@ -138,5 +138,5 @@ RFD 0008 states five gates as facts true today (I15). A change after which one w
 ## Working practices
 
 - Work in a git worktree, never the primary checkout; land changes on the protected `main` by pull request. Push after every meaningful commit. Do not delete branches or worktrees you did not create.
-- Before pushing, from the root: `cargo run -p rfd-check -- --today "$(date -u +%F)" --base origin/main` (no `--base` on `main`). Exit 0 means clean.
+- Before pushing, from the root: `cargo run -p rfd-check -- --today "$(date -u +%F)" --base origin/main` (no `--base` on `main`). Exit 0 is clean.
 - When you stop, leave the pull request description saying what is done, what is open, and what to do first; read it when picking up work.
