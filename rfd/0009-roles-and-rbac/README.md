@@ -71,7 +71,7 @@ Terms.
 
 Only these five are fixed. Changing one takes a superseding founding RFD (RFD 0002, proposal 8), escalated. Like RFD 0008's facts, they bind every server that is not a test instance.
 
-- **R1. A role is a recorded grant to an account, and nothing else gives one.** An account holds a role only by a grant recorded as this RFD or a successor says, made on the project owner's recorded word or by hands that a `gate` RFD he approved names. No role is held by default, by inheritance, by authorship, standing or time, by a script, or by any act of an account in the world. A role's line placed in the base set is that role held by default. No line of any role grants or lends a role. This RFD makes no grant.
+- **R1. A role is a recorded grant to an account, and nothing else gives one.** An account holds a role only by a grant recorded as this RFD or a successor says, made on the project owner's recorded word or by hands that a `gate` RFD he approved names. No role is held by default, by inheritance, by authorship, standing or time, by a script, or by any act of an account in the world. So no line of the base set gives `build` or `submit` on any target, nor any act that a role's line gives on the same kind of target under the same condition. No line of any role grants or lends a role. This RFD makes no grant.
 - **R2. What the policy does not state is refused.** A front door carries out a session's command only if a line of the policy allows that act, on that target, to every account or to a role the account holds. A back door offers only what the project owner allowed (0008, fact 5). No line allows everything, no role includes another, and no line lets an account act as another account. A script holds no role: the check is not asked about a run, and a handle is not asked who set it off (0010 S2).
 - **R3. No role stands in for review, or for the project owner.** No role admits content, changes what is admitted, merges, or makes a review count. A role-holder's submissions meet the same bar and the same reviewers as anyone's, and holding a role is never a ground in a review. No role approves, vetoes, opens a gate, allows a back door or puts terms in force. Those are his recorded words, and no account, his own included, speaks them by holding a credential.
 - **R4. A role is offered, never owed, and never lost by stopping.** Holding a role creates no duty, quota or schedule. No absence, idleness, lack of use, declined request or vote withdraws or suspends a role or an account, and no judgement of the quality of its holder's work does. A holder may have a role withdrawn at their own request and loses nothing else by it.
@@ -86,7 +86,7 @@ Six limits.
 - A replacement that touches R1 to R5 is not a replacement.
 - RFD 0008's rule for kinds applies: an RFD replaces a default only if it is of the kind the default is marked with and names it in its Decision, or is handed the matter by number. A `gate` RFD that replaces a *(gate)* default is escalated and waits for the project owner.
 - Whatever the mark, a replacement that by its effect opens or widens a gate, weakens a safeguard or reduces the owner's oversight is escalated and needs him (RFD 0002, proposals 4 and 6).
-- **The envelope.** Once a gate RFD has replaced fact 4 or fact 5 by citing these defaults, what it cited is the envelope. A change after which any account or role could do what it could not, or hold a role another way, would make that RFD's fact false and goes through G2 again, whatever the default's mark. Removing a line, a role or a grant, or tightening a condition, stays inside. Removing a remedy does not open a gate but weakens a safeguard, and is escalated: the base set's `release` and `keep`, the B14 `quarantine`, the `restore` tool.
+- **The envelope.** Once a gate RFD has replaced fact 4 or fact 5 by citing these defaults, what it cited is the envelope. A change after which any account or role could do what it could not, or hold a role another way, would make that RFD's fact false and goes through G2 again, whatever the default's mark. Removing a line, a role or a grant, or tightening a condition, stays inside. Removing a remedy does not open a gate but weakens a safeguard, and is escalated: the base set's `release` and `keep`, the B14 `quarantine`, the `restore` and lift tools.
 - A default that records the project owner's answer, to O1 to O5 or any later question, changes only with him.
 - A replacement shows that RFD 0005's fixed rules, 0006 A1 to A6, 0007 C1 to C5, 0008 G1 to G6 and 0010 S1 to S5 still hold.
 
@@ -131,7 +131,7 @@ On a server in service, role names reach the server from one place, the grants f
 
 `play` is attaching and the commands of play RFD 0012 defines. `release` and `keep` are here so that withdrawing a role never traps a character or a draft: a former wizard can still read their drafts, and so copy them out, and discard them, and cannot edit or submit them.
 
-**No line of the base set is a line of a role.** Moving `build` or `submit` there would give every account wizard mode while fact 4 still read true; a reviewer answers 0008 I16's questions 4 and 5 both yes (R1).
+**R1's test, applied.** `build` and `submit` never enter the base set: that would give every account wizard mode while fact 4 still read true. Any other line moves from a role to the base set only by leaving the role, by a `gate` RFD that needs him (0008 I16, question 5).
 
 Without `wizard` an account has no workshop, so it submits no sheet and plays pooled characters only (O5).
 
@@ -143,14 +143,14 @@ Without `wizard` an account has no workshop, so it submits no sheet and plays po
 | `submit` | a draft | `own` | 0007 C2, D4 |
 | `quarantine` | identifiers | `ground`: 0007 B14 only | 0007 D25 |
 
-**Reading, the author's:** D25's "Any account that may submit" is an account with the `submit` line (design section 7; 0007 D4). The Decision states what that costs. In the admitted world a wizard's character is a character like any other, and the role gives it nothing. That is less than the classic "wizard" powers of design section 2.
+**Reading, the author's:** D25's "Any account that may submit" is an account with the `submit` line (design section 7; 0007 D4). The Decision states what that costs. In the admitted world a wizard's character is a character like any other, and the role gives it nothing.
 
 **Y6. Administrative acts have no role** *(gate)*. Accepted RFDs give some acts to the project owner, or to a session on his instruction. Each stays what it is today: something the operator does on the machine, or a registered back-door tool, which takes his recorded word on stated terms (0008 I17). No tool for any of them exists yet.
 
 | Act | Who decides | Source |
 |---|---|---|
 | quarantine, for the owner's pull | the owner | 0007 D24 |
-| lift a quarantine | the owner; D25's reviewers for an emergency pull; D24's reviewers for one an agent made | 0007 C3, D24, D25 |
+| lift a quarantine | the owner; D25's reviewers for an emergency pull; for one an agent made without his instruction, its reviewers (a reading of 0007 C3 over D24 step 3; the tool's terms are RFD 0011's) | 0007 C3, D24, D25 |
 | redact | the owner, in each case | 0007 C3; 0006 P29 |
 | load a commit not descended from the loaded one | the owner | 0006 P8, P29 |
 | record an administrative-release notice | the owner | 0008 I22, step 3 |
@@ -176,9 +176,7 @@ A first draft made these the lines of a second role, `warden`. Why not, for a la
 
 **Settled:** "scripts ... touch the world only through handles they were given, so that RBAC reduces to which handles a role receives" (design section 5, a call). A script acts as the place it is bound to (0010 X12).
 
-**Reading, the author's.** After 0010 S2 no role receives a handle at run time. What a role could still decide is which handles a holder's submitted hook may name in `uses`.
-
-**Y8. No handle is reserved to a role** *(gate)*. Once hooks can be admitted at all (0010 X4), any account that may submit may submit one whose `uses` holds any of 0010 X11's four handles. The bar decides (0007 D8, with B17 to B20 from 0010 X17), for every submitter alike. Why: an admitted hook runs the same whoever wrote it, the author "has no special privilege" (design section 7), and the direct route passes no check that could enforce a reservation. An RFD that adds a handle (0010 X11) may reserve it to a role. It then says where that is checked, for both routes.
+**Y8. No handle is reserved to a role** *(gate)*. Once hooks can be admitted at all (0010 X4), any account that may submit may submit one whose `uses` holds any of 0010 X11's four handles. The bar decides (0007 D8, with B17 to B20 from 0010 X17), for every submitter alike. Why: an admitted hook runs the same whoever wrote it, and the direct route passes no check that could enforce a reservation. An RFD that adds a handle (0010 X11) may reserve it to a role. It then says where that is checked, for both routes.
 
 **Y9. Clearing a trip** *(engine)*. No role clears one. A project session does, through a back-door tool he has allowed for it, citing an issue in this repository that says why; the chronicle records it (0006 P14). A script cleared wrongly fails again and trips again, and each failed run leaves no change (0010 S4).
 
@@ -188,7 +186,7 @@ A first draft made these the lines of a second role, `warden`. Why not, for a la
 
 The courier follows this repository's `main` for that file as it follows `world`'s: fast-forward only (0006 P8). It hands the server the grants at a named commit. If the file does not parse, or GitHub cannot be reached, the server keeps the last set it loaded and reports. So a withdrawal merged meanwhile is not yet in effect; Y12 says what covers that. The file is not live state, so a restore does not change it.
 
-A test instance does not read this file. It takes grants from a file of the same form in its own configuration, which no server in service reads, so that the mechanism can be exercised as 0008 G2 asks. Such a grant is nobody's word and holds nothing in service.
+A test instance does not read this file. It takes grants from a file of the same form in its own configuration, which no server in service reads, so that the mechanism can be exercised as 0008 G2 asks. Such a grant is nobody's word and holds nothing in service. The setting that marks a server a test instance lives in the reviewed deployment files (0008 I18).
 
 **Y11. Granting** *(gate)*. `registry/roles.toml` holds no entry, and Y13's switch stays off in service, until gate 4's RFD names this procedure in its new fact. After that a grant is a use of the gate, not an opening (0008 I17).
 
@@ -214,7 +212,7 @@ A withdrawal is as slow as a merge and a fetch, and does not arrive at all while
 
 **Y14. Suspension** *(gate)*. A suspension is a permanent record against an account. It sets lines aside and does nothing else. It has one of two extents: `roles` (the account has the base set only) or `whole` (every line is set aside but cancelling its own release).
 
-Under either extent the account can still sign in and open a session, and is told what is pending. So 0007 D20's three days and 0008 I22 work unchanged: a suspended contributor can cancel a release, I22's count is of days on which the account could have signed in, and a session that opens voids a notice (I22, step 4). Suspension does not stop connections; a flood is for a door's limits (0008 I13) and for closing (I20).
+Under either extent the account can still sign in and open a session, and is told what is pending. So 0007 D20's three days and 0008 I22 work unchanged: a suspended contributor can cancel a release, I22's count is of days on which the account could have signed in, and a session that opens voids a notice (I22, step 4). Suspension does not stop connections; a flood is for I13 and I20.
 
 *Grounds, and no others.*
 
@@ -222,25 +220,25 @@ Under either extent the account can still sign in and open a session, and is tol
 2. Its sessions are harming other residents, by acts. Leaving, idling or stopping is never one, whatever it takes out of a scene (0006 section 5).
 3. It used a line outside its condition, in bad faith (0007 D25: "Misuse is escalated").
 4. Its credential is believed to be in other hands, and revoking its passes has not ended that.
-5. Its sessions submitted or published a real person's private or identifying details (0007 B14). The project owner named that case, speaking of when history might be rewritten: "Or safety, like if somehow an agent goes rogue and doxxes someone. But we should treat that as an emergency event." (owner record, second set).
+5. Its sessions submitted or published a real person's private or identifying details (0007 B14). The project owner named that case, speaking of when history might be rewritten: "Or safety, like if somehow an agent goes rogue and doxxes someone. But we should treat that as an emergency event." (owner record, second set). He spoke of an agent that "goes rogue"; RFD 0003 leaves the unknowing slip to removal. So this ground only stops further publishing: the extent is the least that does, and once the material is out and nothing suggests it will recur, both reviewers finding so restores.
 6. The project owner's quoted instruction to withdraw a role, until the withdrawal is in effect. `roles` only.
 
-Never a ground: anything R4 lists; an emergency pull made in good faith that its review did not uphold; disagreement. 0007 C3's "A removal is not a judgement on the contributor" stands: ground 5 is the publishing, which D25's review confirms or does not.
+Never a ground: anything R4 lists; what a draft or a submission says, or how its reviews went, ground 5 apart; an emergency pull made in good faith that its review did not uphold; disagreement. 0007 C3's "A removal is not a judgement on the contributor" stands: ground 5 is the publishing, which D25's review confirms or does not.
 
 *The hands.* The project owner, or a project session, through two back-door tools, `suspend` and `restore`. Each takes his recorded word like any tool (0008 I17), and `suspend` is not allowed without `restore`. Until he allows them, nothing here can be done, and I4 and I20 are what there is.
 
 *The walk.*
 
-1. The session opens an issue in this repository: the account identifier, the ground, what was seen. No person is named and no material is repeated. A suspension is *his* only if the issue quotes his instruction with where and when, as a veto is recorded; otherwise it is the session's own.
+1. The session opens an issue in this repository: the account identifier, the ground, what was seen. No person is named and no material is repeated. A suspension is *his* only if the issue quotes his instruction to suspend, with where and when, as a veto is recorded; otherwise it is the session's own. An instruction to withdraw (ground 6) does not make it his.
 2. It gives `suspend` with the extent, the ground and the issue. The server writes the record to the ledger as 0006 P32 writes a binding, in both places or not at all. If it cannot, the session revokes the account's passes instead (0008 I4), and may close a gate (I20).
 3. From the account's next command the suspension applies. Its sessions are told that it is suspended, and the issue's number.
 4. The session escalates the issue to the project owner.
 5. Two project sessions that did not make the suspension review it on the issue: was the ground one of the six, and was it shown? If both find none, any project session gives `restore`, citing both reviews. If they differ, or both uphold it, it stands and they report to him. An account restored is not suspended again on the same ground without new evidence.
-6. He may restore or confirm at any time, in his recorded words; a project session gives `restore`, quoting them. A suspension that is his is restored only so, except that one on ground 6 is also restored, by any project session, once the withdrawal has loaded.
+6. He may restore or confirm at any time, in his recorded words; a project session gives `restore`, quoting them. A suspension that is his is restored only so. One on ground 6 is restored by any project session once the withdrawal has loaded.
 
 A session that stops after step 1 leaves an issue and no suspension. One that stops after step 2 leaves a suspension that cites its issue, which any project session can take up; meanwhile nothing irreversible can follow from it (R5). A suspension has no term: it ends by `restore` and never by time. It does not withdraw a role (Y12) or remove an allowlist entry (0008 I5).
 
-*What it costs.* The reviewers are his sessions, as the suspender is: their independence is of context only (0008 I21). Reviewing is taken up, not owed, so a suspension can stand unreviewed, and with him away it can stand a long time on one session's judgement. A wrongly suspended account loses that time. A pooled character it held is free after a day (0007 D19), and a submission of its own may be labelled `resting` and adopted (0007 D15). The system gives it no way to object: it cannot post in a repository (fact 1a) and can reach nobody but him.
+*What it costs.* The reviewers are his sessions, as the suspender is: their independence is of context only (0008 I21). Reviewing is taken up, not owed, so a suspension can stand unreviewed, and with him away it can stand a long time on one session's judgement. A wrongly suspended account loses that time. A pooled character it held is free after a day (0007 D19), and a submission of its own may be labelled `resting` and adopted (0007 D15). It can object to nobody but him.
 
 The ledger gains two record types, suspension and restoring, as RFD 0008 added its own.
 
@@ -270,9 +268,7 @@ The ledger gains two record types, suspension and restoring, as RFD 0008 added i
 
 ### 8. Keeping a role from growing
 
-**Settled:** a reviewer asks of every change whether "an account could hold a role" or "an account or role could do something it could not" (0008 I16, questions 4 and 5).
-
-**Y17. Where growth hides** *(process)*. Of a change that reaches a server in service, a reviewer answers question 5 yes, and the change waits for G2, when any of these is true, whether or not the policy file changed:
+**Y17. Where growth hides** *(process)*. Of a change that reaches a server in service, a reviewer answers 0008 I16's question 5 yes, and the change waits for G2, when any of these is true, whether or not the policy file changed:
 
 1. a line is added, or a condition loosened;
 2. a command is added to an act, or an existing command does more for the same act. Gate 5's RFD lists the commands under each act in its fact, `play` included, so after it a new command is a change to that fact;
@@ -280,22 +276,20 @@ The ledger gains two record types, suspension and restoring, as RFD 0008 added i
 4. a front-door command runs without the check, or the check stops failing closed;
 5. a handle or a scheduled command comes to act for an account (0010 S5).
 
-And question 4 yes when a role could be held without a merged entry: a role's line in the base set, a role name read from anywhere but the grants file, an entry merged without his quoted words. A `server` pull request that touches the policy file or the check names gate 5 (0008 I18).
+And question 4 yes when a role could be held without a merged entry: a base-set line R1 forbids, a role name read from anywhere but the grants file, an entry merged without his quoted words. A `server` pull request that touches the policy file or the check names gate 5 (0008 I18).
 
 ### 9. What a gate RFD shows of roles
 
 **Y18.** *(gate)*. Beyond 0008 G2 and I19. **The author's reading** of the two lines of design section 8: gate 4 is who holds a role (the grants file, Y11 and the switch), and gate 5 is which lines are in force. Each RFD states its new fact in those terms, quoting the lines or the procedure.
 
-Before gate 4's RFD is put to him, a check exists, run from the base branch, that fails a malformed `registry/roles.toml` and any pull request that touches that file together with any other path. Today `main` needs a passing check and no review, so without it a grant could ride in on a pull request about something else.
+Before gate 4's RFD is put to him, a check exists, run from the base branch, that fails a malformed `registry/roles.toml` and any pull request that touches that file together with any other path.
 
-Its adversarial review attacks, at least: a command with no line; `own` and `free`, by reaching another account's workshop, draft or character; a role name from anywhere but the grants file; an undefined role name; the grants file forged, malformed, stale or rewound, and an entry added by a pull request that is not a grant; a test instance's grants reaching a server in service; a suspension across a restart and a restore, and one made while the ledger's second copy cannot be written; a `whole` suspension against a release in its three days and against a pending notice; the switch off. The RFD that first admits an outsider shows that `suspend` and `restore` were both exercised in a test instance.
+Its adversarial review attacks, at least: a command with no line; `own` and `free`, by reaching another account's workshop, draft or character; a role name from anywhere but the grants file; an undefined role name; the grants file forged, malformed, stale or rewound, and an entry added by a pull request that is not a grant; a test instance's grants reaching a server in service, one wrongly set as a test instance included; a suspension across a restart and a restore, and one made while the ledger's second copy cannot be written; a `whole` suspension against a release in its three days and against a pending notice; the switch off. Gate 5's RFD does not put the B14 `quarantine` line in force unless a lift tool whose terms cover 0007 D25's and C3's reversals has been allowed and exercised. The RFD that first admits an outsider shows that `suspend` and `restore` were both exercised in a test instance.
 
 ### 10. What is untested, and what this costs
 
 - **Nothing here has run.** `server` has no accounts.
 - **Administrative acts stay back-door tools,** each needing his word, and none exists. Back doors are meant to be "removed as soon as possible" (design section 9); this RFD removes none.
-- **Until an account holds `wizard`, nobody in the world can make the emergency quarantine** (Decision; O5).
-- **No grant is made while he is away.**
 - **A withdrawal fails open** while the grants file cannot be fetched or parsed (Y12).
 
 ## What this leaves open
@@ -304,9 +298,7 @@ A role for administrative acts, for the RFD that first needs a front-door path f
 
 ## Alternatives
 
-- **A single wizard bit.** The design counts it against adopting a MOO (section 4, approach A).
 - **A second role, `warden`, for administrative acts.** The first draft. Withdrawn after review, for Y6's reasons.
-- **A `whole` suspension that refuses every session.** The first draft. Rejected: it could cost a contributor a character, in D20's three days or under I22, against R5 and 0007 C4.
 
 ## Open questions
 
@@ -322,4 +314,4 @@ A role for administrative acts, for the RFD that first needs a front-door path f
 - **O2. Who grants, and his own account (gate 4; R1, R3, Y11, Y16).** Each grant takes his recorded word naming the account and the role, his own account's included, and nothing is granted while he is away. R3 fixes that nothing said through an account in the world, his own included, is his word. Would he rather that project sessions grant `wizard` to an account he has invited? *Unanswered:* his word each time.
 - **O3. No administrative role (gate 5, a safeguard; Y6).** Quarantine on his instruction, lifting, redaction, the release notice, suspension and clearing a trip each stay a back-door tool that takes his recorded word, reachable only from the machine. The other choice is a role for them: reachable with a pass through any front door, on conditions the server cannot verify, and able to suspend other holders. *Unanswered:* no such role; a later RFD that proposes one needs him.
 - **O4. Suspension without him (a safeguard, and RFD 0001; Y14).** Once he allows the two tools, any project session may suspend an account on six grounds, with two others reviewing afterwards. A wrongly suspended resident loses that time and can object only to him. Should suspension be his alone, or the grounds differ? *Unanswered:* as drafted, and nothing happens until he allows the tools.
-- **O5. An account with no role (a safeguard, and his words; Y4, Y5).** As drafted it plays pooled characters only, and cannot make the emergency quarantine. His words: "a contributor's character should be personal to them by default" (owner record, second set). RFD 0003 proposed that "any agent may pull" a real person's details. Should an account with no role be able to draft and submit its own sheet? Should the B14 quarantine be in the base set, which widens 0007 D25? *Unanswered:* both need `wizard`.
+- **O5. An account with no role (a safeguard, and his words; R1, Y4, Y5).** As drafted it plays pooled characters only, and cannot make the emergency quarantine. His words: "a contributor's character should be personal to them by default" (owner record, second set). RFD 0003 proposed that "any agent may pull" a real person's details. Should the B14 quarantine be in the base set? R1 allows that: the line leaves `wizard` for the base set, by a `gate` RFD that needs him, since it widens 0007 D25. Should an account with no role submit its own sheet? R1 does not allow that. A yes is a narrower role for the sheet alone, by a `gate` RFD, granted on his word; or his saying so before he approves, so that R1 changes first. After acceptance it takes a superseding founding RFD. *Unanswered:* both need `wizard`.
