@@ -60,7 +60,7 @@ fn superseded_rfd_must_point_back() {
     assert!(mentions(&p, "must have state superseded"));
     assert!(p
         .iter()
-        .all(|x| x.path == PathBuf::from("rfd/0001-x/README.md")));
+        .all(|x| x.path == std::path::Path::new("rfd/0001-x/README.md")));
 
     // Target is superseded but names someone else.
     let p = check_supersession(&[
