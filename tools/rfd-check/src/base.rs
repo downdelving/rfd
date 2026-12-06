@@ -1,7 +1,8 @@
-//! Reads RFD states from a base git revision, for the transition check.
+//! Reads RFDs and the approvals file from a base git revision, for the
+//! checks that compare base and head.
 
-use crate::{parse_rfd, Problem, State};
-use std::collections::BTreeMap;
+use crate::{parse_approvals, parse_rfd, parse_rules, ApprovalLine, Meta, Problem, Rules, State};
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -40,17 +41,50 @@ fn tree_entries(listing: &[u8]) -> Vec<(String, String)> {
         .collect()
 }
 
-/// States of the RFDs at `base`, keyed by RFD number, plus warnings for old
-/// `README.md` files that could not be read or parsed (their state is not
-/// known, but they must not block later changes). A base with no `rfd/`
-/// directory, or a directory under `rfd/` with no `README.md`, is skipped
-/// silently. Works for any `root` inside a repository: all object paths are
-/// relative to `root`. Fails if `base` is not a commit, or if git fails after
-/// that.
-pub fn read_base_states(
-    root: &Path,
-    base: &str,
-) -> Result<(BTreeMap<u32, State>, Vec<Problem>), String> {
+/// An RFD as it stands at the base: its front matter and its whole `README.md`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BaseRfd {
+    pub meta: Meta,
+    pub text: String,
+}
+
+/// What the checks need from the base revision.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Base {
+    /// The RFDs at the base, keyed by number, so that a renamed directory is
+    /// still the same RFD (RFD 0017 T2.1).
+    pub rfds: BTreeMap<u32, BaseRfd>,
+    /// The lines of `registry/approvals.toml` at the base: empty if the file
+    /// is absent, `None` if it could not be read, in which case no line in
+    /// the head counts as added.
+    pub approvals: Option<Vec<ApprovalLine>>,
+    /// `registry/ratification.toml` at the base, if present and readable. A
+    /// kind needs approval if the base's or the head's registry says so
+    /// (RFD 0002 proposal 4: a registry change is judged under the rule on
+    /// `main`).
+    pub rules: Option<Rules>,
+    /// Whether the base's `registry/ratification.toml` exists but could not
+    /// be read. Then every kind needs approval (fails closed).
+    pub rules_unreadable: bool,
+    /// Numbers, read from the directory name, of RFDs whose base `README.md`
+    /// could not be read. A change to one needs a line (fails closed).
+    pub unreadable: BTreeSet<u32>,
+}
+
+impl Base {
+    /// The state of each RFD at the base, for the transition check.
+    pub fn states(&self) -> BTreeMap<u32, State> {
+        self.rfds.iter().map(|(&n, r)| (n, r.meta.state)).collect()
+    }
+}
+
+/// Reads the RFDs and approvals file at `base`, plus warnings for old files
+/// that could not be read or parsed. An unreadable RFD is left out of `rfds`
+/// and its number recorded in `unreadable`. A base with no `rfd/` directory, or a
+/// directory under `rfd/` with no `README.md`, is skipped silently. Works for
+/// any `root` inside a repository: all object paths are relative to `root`.
+/// Fails if `base` is not a commit, or if git fails after that.
+pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String> {
     if base.starts_with('-') {
         return Err(format!("cannot resolve base revision {base:?}"));
     }
@@ -65,7 +99,8 @@ pub fn read_base_states(
         ],
     )?;
 
-    let mut states = BTreeMap::new();
+    let mut rfds = BTreeMap::new();
+    let mut unreadable = BTreeSet::new();
     let mut warnings = Vec::new();
 
     let listing = git(
@@ -78,34 +113,112 @@ pub fn read_base_states(
             continue;
         }
         let readme = format!("{dir}/README.md");
-        let children = git(
-            root,
-            &format!("cannot list {dir} at {base:?}"),
-            &["ls-tree", "-z", base, &format!("{dir}/")],
-        )?;
-        if !tree_entries(&children)
-            .iter()
-            .any(|(kind, path)| kind == "blob" && *path == readme)
-        {
+        let Some(bytes) = read_blob(root, base, &format!("{dir}/"), &readme)? else {
             continue;
-        }
-        let bytes = git(
-            root,
-            &format!("cannot read {readme} at {base:?}"),
-            &["show", &format!("{base}:./{readme}")],
-        )?;
+        };
         let parsed = String::from_utf8(bytes)
             .map_err(|e| format!("not valid UTF-8: {e}"))
-            .and_then(|text| parse_rfd(Path::new(&readme), &text).map_err(|p| p.message));
+            .and_then(|text| {
+                parse_rfd(Path::new(&readme), &text)
+                    .map(|(meta, _)| (meta, text))
+                    .map_err(|p| p.message)
+            });
         match parsed {
-            Ok((meta, _)) => {
-                states.insert(meta.number, meta.state);
+            Ok((meta, text)) => {
+                rfds.insert(meta.number, BaseRfd { meta, text });
             }
-            Err(reason) => warnings.push(Problem {
-                path: PathBuf::from(&readme),
-                message: format!("cannot read this RFD's state at {base}: {reason}"),
-            }),
+            Err(reason) => {
+                // `rfd/NNNN-...`: the number, if the name has one.
+                let name = dir.rsplit('/').next().unwrap_or_default();
+                if let Some(n) = name.get(..4).and_then(|d| d.parse().ok()) {
+                    unreadable.insert(n);
+                }
+                warnings.push(Problem {
+                    path: PathBuf::from(&readme),
+                    message: format!("cannot read this RFD's state at {base}: {reason}"),
+                })
+            }
         }
     }
-    Ok((states, warnings))
+
+    // An unreadable approvals file counts no line as added (fails closed).
+    // Unreadable base rules make every kind need approval (fails closed).
+    let approvals = read_registry(
+        root,
+        base,
+        "approvals.toml",
+        parse_approvals,
+        "no line counts as added",
+        &mut warnings,
+    )?
+    .unwrap_or(Some(Vec::new()));
+    let rules = read_registry(
+        root,
+        base,
+        "ratification.toml",
+        parse_rules,
+        "every kind needs approval",
+        &mut warnings,
+    )?;
+    let rules_unreadable = matches!(rules, Some(None));
+    Ok((
+        Base {
+            rfds,
+            approvals,
+            rules: rules.flatten(),
+            rules_unreadable,
+            unreadable,
+        },
+        warnings,
+    ))
+}
+
+/// Reads and parses `registry/<name>` at `base`: `None` if absent,
+/// `Some(None)` with a warning if it cannot be parsed.
+fn read_registry<T>(
+    root: &Path,
+    base: &str,
+    name: &str,
+    parse: fn(&Path, &str) -> Result<T, Problem>,
+    then: &str,
+    warnings: &mut Vec<Problem>,
+) -> Result<Option<Option<T>>, String> {
+    let path = format!("registry/{name}");
+    let Some(bytes) = read_blob(root, base, "registry/", &path)? else {
+        return Ok(None);
+    };
+    let parsed = String::from_utf8(bytes)
+        .map_err(|e| format!("not valid UTF-8: {e}"))
+        .and_then(|text| parse(Path::new(&path), &text).map_err(|p| p.message));
+    Ok(Some(match parsed {
+        Ok(value) => Some(value),
+        Err(reason) => {
+            warnings.push(Problem {
+                path: PathBuf::from(&path),
+                message: format!("cannot read this file at {base}, so {then}: {reason}"),
+            });
+            None
+        }
+    }))
+}
+
+/// The blob `file` at `base`, if `dir` (with a trailing `/`) lists it.
+fn read_blob(root: &Path, base: &str, dir: &str, file: &str) -> Result<Option<Vec<u8>>, String> {
+    let children = git(
+        root,
+        &format!("cannot list {dir} at {base:?}"),
+        &["ls-tree", "-z", base, dir],
+    )?;
+    if !tree_entries(&children)
+        .iter()
+        .any(|(kind, path)| kind == "blob" && path == file)
+    {
+        return Ok(None);
+    }
+    git(
+        root,
+        &format!("cannot read {file} at {base:?}"),
+        &["show", &format!("{base}:./{file}")],
+    )
+    .map(Some)
 }

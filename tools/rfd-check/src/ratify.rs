@@ -1,7 +1,9 @@
 //! Ratification check. The rules live only in `registry/ratification.toml`;
 //! this module enforces whatever that file says and names no role or count.
+//! Which RFDs need the owner's approval also follows RFD 0017's marking
+//! (`reserve.rs`).
 
-use crate::{Problem, Rfd, State, Verdict};
+use crate::{needs_approval, Base, Problem, Rfd, State, Verdict};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -42,13 +44,21 @@ pub struct Rules {
 /// minimum of zero reviewers (the owner's ruling, RFD 0002 "Ratification").
 /// Problems are reported against `path`.
 pub fn load_rules(path: &Path) -> Result<Rules, Problem> {
+    let text = fs::read_to_string(path).map_err(|e| Problem {
+        path: path.to_path_buf(),
+        message: format!("cannot read rules: {e}"),
+    })?;
+    parse_rules(path, &text)
+}
+
+/// As `load_rules`, from text already read (such as the base's copy).
+pub fn parse_rules(path: &Path, text: &str) -> Result<Rules, Problem> {
     let problem = |message: String| Problem {
         path: path.to_path_buf(),
         message,
     };
-    let text = fs::read_to_string(path).map_err(|e| problem(format!("cannot read rules: {e}")))?;
     let rules: Rules =
-        toml::from_str(&text).map_err(|e| problem(format!("invalid ratification rules: {e}")))?;
+        toml::from_str(text).map_err(|e| problem(format!("invalid ratification rules: {e}")))?;
     for (kind, rule) in &rules.kinds {
         if rule.reviewer_roles.is_empty() {
             return Err(problem(format!(
@@ -71,8 +81,16 @@ pub fn load_rules(path: &Path) -> Result<Rules, Problem> {
     Ok(rules)
 }
 
-/// Applies the rules to every RFD. Problems point at the RFD's `README.md`.
+/// Applies the rules to every RFD, with no base. Problems point at the RFD's
+/// `README.md`.
 pub fn check_ratification(rfds: &[Rfd], rules: &Rules) -> Vec<Problem> {
+    check_ratification_at(rfds, rules, &Base::default())
+}
+
+/// As `check_ratification`, judging the need for the owner's approval at the
+/// stricter of `base` and head (RFD 0017 T2.2).
+pub fn check_ratification_at(rfds: &[Rfd], rules: &Rules, base: &Base) -> Vec<Problem> {
+    let needs = needs_approval(rfds, base, rules);
     let mut problems = Vec::new();
     for rfd in rfds {
         let meta = &rfd.meta;
@@ -177,11 +195,16 @@ pub fn check_ratification(rfds: &[Rfd], rules: &Rules) -> Vec<Problem> {
         if meta.reviews.iter().any(|r| r.verdict == Verdict::Object) {
             report("an outstanding objection blocks acceptance".to_string());
         }
-        if kind.human_approval {
+        // RFD 0017 T2.6: an RFD needing approval, by kind or marking, is
+        // accepted only with `[human_approval]` recorded.
+        if let Some(reason) = needs.get(&meta.number) {
             match &meta.human_approval {
-                None => report(format!(
+                None if kind.human_approval => report(format!(
                     "kind {:?} requires human approval, but none is recorded",
                     meta.kind
+                )),
+                None => report(format!(
+                    "this RFD requires human approval because {reason} (RFD 0017 T2), but none is recorded"
                 )),
                 Some(h) => {
                     for (name, value) in [("by", &h.by), ("where", &h.r#where), ("date", &h.date)] {

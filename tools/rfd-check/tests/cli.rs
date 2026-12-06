@@ -48,7 +48,7 @@ fn tree(name: &str, doors: &str) -> Tmp {
 
 fn readme(state: &str) -> String {
     format!(
-        "+++\nnumber = 1\ntitle = \"T\"\nstate = \"{state}\"\nkind = \"process\"\n\n\
+        "+++\nnumber = 1\ntitle = \"T\"\nstate = \"{state}\"\nkind = \"process\"\nreserve = false\n\n\
          [[authors]]\nharness = \"h\"\nmodel = \"m\"\nsession = \"s\"\n+++\nBody\n"
     )
 }
@@ -225,20 +225,33 @@ fn base_works_when_root_is_a_subdirectory() {
 }
 
 #[test]
-fn unparseable_base_rfd_is_a_warning() {
+fn unparseable_base_rfd_is_a_warning_and_needs_a_line() {
+    // The warning is kept; the change itself fails closed (RFD 0017 T2):
+    // with no readable base copy, it needs a line to pass.
     let tmp = tree("broken-base", "");
     git_repo(&tmp);
     write(tmp.path(), "rfd/0001-x/README.md", "broken\n");
     commit_all(&tmp);
     write(tmp.path(), "rfd/0001-x/README.md", &readme("idea"));
+    let args = ["--base", "HEAD", "--today", "2026-12-04"];
 
-    let out = run_in(tmp.path(), &["--base", "HEAD", "--today", "2026-12-04"]);
-    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    assert!(
+        text(&out.stdout).contains("could not be read"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
     let stderr = text(&out.stderr);
     assert!(
         stderr.starts_with("warning: rfd/0001-x/README.md: cannot read this RFD's state at HEAD: "),
         "stderr was {stderr:?}"
     );
+
+    let line = "[[approval]]\nrfd = 1\ncommit = \"0123abc\"\n";
+    write(tmp.path(), "registry/approvals.toml", line);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
 }
 
 #[test]
@@ -381,4 +394,125 @@ fn doors_subcommand_bad_arguments_exit_two() {
         "2026-12-06",
     ]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out.stdout));
+}
+
+#[test]
+fn approvals_line_is_read_from_the_diff() {
+    // RFD 0017 T2.3: unmarking needs a line added in the pull request's own
+    // diff to registry/approvals.toml, absent on the base.
+    let tmp = tree("approvals", "");
+    git_repo(&tmp);
+    let marked = readme("discussion").replace("reserve = false", "reserve = true");
+    write(tmp.path(), "rfd/0001-x/README.md", &marked);
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("discussion"));
+    let args = ["--base", "HEAD", "--today", "2026-12-04"];
+
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stderr: {}", text(&out.stderr));
+    assert!(
+        text(&out.stdout).contains("registry/approvals.toml naming RFD 1 "),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+
+    let line = "[[approval]]\nrfd = 1\ncommit = \"0123abc\"\n";
+    write(tmp.path(), "registry/approvals.toml", line);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    // A line already on the base is not one this change adds.
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &marked);
+    commit_all(&tmp);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("discussion"));
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+}
+
+#[test]
+fn malformed_head_approvals_file_fails_the_run() {
+    let tmp = tree("bad-approvals", "");
+    write(
+        tmp.path(),
+        "registry/approvals.toml",
+        "[[approval]]\nrfd = 1\n",
+    );
+    let out = run_in(tmp.path(), &["--today", "2026-12-04"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(
+        text(&out.stdout).starts_with("registry/approvals.toml: invalid approvals file"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+}
+
+#[test]
+fn the_base_registry_counts_too() {
+    // RFD 0002 proposal 4: a pull request that drops `human_approval` for a
+    // kind is judged under the base's registry, so editing an accepted RFD
+    // of that kind in the same change still needs a line.
+    let tmp = tree("base-registry", "");
+    git_repo(&tmp);
+    let strict = RULES.replace("human_approval = false", "human_approval = true");
+    write(tmp.path(), "registry/ratification.toml", &strict);
+    let accepted = readme("accepted").replace(
+        "+++\nBody",
+        "\n[[reviews]]\nrole = \"reader\"\nverdict = \"approve\"\ndate = \"2026-12-01\"\n\
+         reviewer = { harness = \"h\", model = \"m\", session = \"r\" }\n\n\
+         [human_approval]\nby = \"o\"\nwhere = \"w\"\ndate = \"2026-12-01\"\n+++\nBody",
+    );
+    write(tmp.path(), "rfd/0001-x/README.md", &accepted);
+    commit_all(&tmp);
+    let args = ["--base", "HEAD", "--today", "2026-12-04"];
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    write(tmp.path(), "registry/ratification.toml", RULES);
+    write(
+        tmp.path(),
+        "rfd/0001-x/README.md",
+        &accepted.replace("Body", "Changed"),
+    );
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    assert!(
+        text(&out.stdout).contains("changes the file"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+}
+
+#[test]
+fn an_unreadable_base_registry_fails_closed() {
+    let tmp = tree("broken-base-registry", "");
+    git_repo(&tmp);
+    write(tmp.path(), "registry/ratification.toml", "not [toml");
+    commit_all(&tmp);
+    write(tmp.path(), "registry/ratification.toml", RULES);
+    write(tmp.path(), "rfd/0001-x/README.md", &readme("idea"));
+    let args = ["--base", "HEAD", "--today", "2026-12-04"];
+
+    // An idea needs no line even so; the warning names the consequence.
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+    let stderr = text(&out.stderr);
+    assert!(
+        stderr.contains("registry/ratification.toml: cannot read this file at HEAD, so every kind needs approval"),
+        "stderr was {stderr:?}"
+    );
+
+    // Adding [human_approval] to it now does.
+    let approved = readme("idea").replace(
+        "+++\nBody",
+        "\n[human_approval]\nby = \"o\"\nwhere = \"w\"\ndate = \"2026-12-01\"\n+++\nBody",
+    );
+    write(tmp.path(), "rfd/0001-x/README.md", &approved);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    assert!(
+        text(&out.stdout).contains("[human_approval] is added or changed"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
 }
