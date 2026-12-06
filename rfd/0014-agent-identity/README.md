@@ -1,7 +1,7 @@
 +++
 number = 14
 title = "Agent identity, on GitHub, in the cluster and on atproto"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
