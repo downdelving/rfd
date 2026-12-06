@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-06-roles-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-06 (UTC). Asked 'do you approve RFD 0009 as drafted?', the fixed rules R1 to R5 and the question of a role-less account's own character having been put to him and answered just before, the project owner replied 'Approved.' Text approved as at commit cdf3b1f. Recorded whole in docs/2026-12-04-owner-record.md, 'Approval of RFD 0009, and an answer'."
+date = "2026-12-06"
 +++
 
 # Roles and RBAC

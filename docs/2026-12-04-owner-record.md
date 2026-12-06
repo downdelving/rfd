@@ -505,3 +505,38 @@ proposal (X1) stands as the RFD's default because he approved the RFD with that 
 recommended, and the record does not say more than that. O1, O3 and O4 stand as drafted on the controller's
 judgment, he having been told they would and not having said otherwise; they are not rulings of his. O5 (RFD 0006's
 O4) is unanswered. He may answer any of them differently at any time.
+
+### Approval of RFD 0009, and an answer
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0009 (pull request #38, text and
+review entries as at commit cdf3b1f), the controller put three things to him. First: "Do you approve it?", with the
+five fixed rules R1 to R5 summarised, and told that there is one role, `wizard`, and no administrative role. Second,
+as the one question the controller thought really his (O5): that as drafted a newcomer with no role cannot have a
+character of their own, because a sheet is submitted from a workshop, submitting belongs to `wizard`, and R1 says
+submitting is never available to every account; his words "a contributor's character should be personal to them by
+default" were quoted to him; he was told to say so before approving if he wanted any admitted account to be able to
+submit its own sheet, and that the controller recommended approving as drafted. Third: that O1 to O4 would stand as
+drafted (the fixed list; every grant on his recorded word, his own account included; no administrative role; any
+project session may suspend on six grounds, reviewed afterwards by two others, once he allows the tools), with "Tell
+me if you see any differently". His reply, whole:
+
+---
+
+Yeah, that's fine - since agents are submitting their characters to (at least eventually) an automated process, it should be less painful of a delay than we humans have sometimes experienced requesting things from MUDs :)
+
+---
+
+The controller told him this was being recorded as his answer on the character question and not as his approval,
+and asked: "do you approve RFD 0009 as drafted?" His reply, whole:
+
+---
+
+Approved.
+
+---
+
+This is recorded as his approval of RFD 0009, and as his answer to the second part of O5: an account with no role
+does not submit its own character sheet; it needs `wizard`, as drafted. He did not speak to O5's first part (whether
+the B14 emergency quarantine should be in the base set), which stands as drafted with O1 to O4, on the controller's
+judgment, he having been told they would and not having said otherwise. They are not rulings of his, and he may
+answer any of them differently at any time.
