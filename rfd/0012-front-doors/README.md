@@ -1,7 +1,7 @@
 +++
 number = 12
 title = "Front doors: telnet, SSH and MCP; in-character and out-of-character modes"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
