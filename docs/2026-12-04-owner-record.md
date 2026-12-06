@@ -734,6 +734,8 @@ Probably the thing to do would be to create a Docker container or to shift prima
 
 ---
 
-This is recorded as a direction for drafting RFD 0014: agent sessions run in containers or pods, on Velaryon or the
-like, and his own machine stays authoritative. It is not recorded as his answer to any open question of RFD 0014.
-The question of how his credentials are put out of reach still comes to him with the RFD.
+This is recorded as a suggestion for drafting RFD 0014, in his own hedged terms: "Probably the thing to do would be"
+either "a Docker container" or "pods on Velaryon or something like that", and "We could retain this machine as an
+authoritative system, but perform most of the work with Claude Code sessions running on Velaryon." It is not recorded
+as a decision, nor as his answer to any open question of RFD 0014. The question of how his credentials are put out of
+reach still comes to him with the RFD.
