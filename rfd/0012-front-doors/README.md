@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-06"
 reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-06-front-doors-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Working session, 2026-12-06 (UTC). Asked 'Do you approve it?', the fixed rules F1 to F5 and the questions O1 to O5 with their unanswered defaults having been put to him, the project owner replied 'Approved.' Text approved as at commit 7f742d0. Recorded whole in docs/2026-12-04-owner-record.md, 'Approval of RFD 0012'."
+date = "2026-12-06"
 +++
 
 # Front doors: telnet, SSH and MCP; in-character and out-of-character modes

@@ -582,3 +582,35 @@ This is recorded as his approval of RFD 0011. It is not recorded as an answer to
 and the first cluster deployment is a fresh proposal put to him. O2, O3 and O4 stand as drafted, on the
 controller's judgment, he having been told they would and having said "All looks fine." They are not rulings of
 his, and he may answer any of them differently at any time.
+
+### Approval of RFD 0012
+
+In the same session, on 2026-12-06 (UTC), after both reviewers had approved RFD 0012 (pull request #42, text and
+review entries as at commit 7f742d0), the controller put it to him. First: "Do you approve it?", with the five fixed
+rules F1 to F5 summarised, and the statement that a bare "approved" answers none of the questions and that each then
+stands at its default. Second, as the three questions the controller thought really his: O2, whether "not yet" is
+acceptable for talking out of character in the world (if unanswered: not yet; the controller recommended "not
+yet"); O3, SSH by keys or the pass typed as a password (if unanswered: keys, and no SSH door meanwhile; the
+controller recommended keys); and O4, whether, once an out-of-character line exists, an attached session may use it
+(if unanswered: strict separation; the controller said it leaned towards opt-in for when the time comes). Third:
+that O1 (the fixed list) and O5 (a session that only waits keeps a pooled character without end, RFD 0007's rule
+standing as accepted and a bound proposed later needing him) would stand as drafted, with "Tell me if you see
+either differently". He was also told what the RFD states plainly about itself: that nothing said in the world is
+private, the rule binding the project's components and not other accounts; that speech is stored nowhere, so the
+only evidence of harm done by speech is a session's own account of what it saw; and that an agent running as the
+operator can read the pass file. His reply, whole:
+
+---
+
+Approved.
+
+How do you think this is going so far? What do you think about token usage, etc?
+
+---
+
+"Approved." is recorded as his approval of RFD 0012. It is not recorded as an answer to any of O1 to O5. O2, O3 and
+O4 stand at their unanswered defaults: no out-of-character talk in the world at first; keys, with no SSH door until
+he approves the porter operation it needs; strict separation. O1 and O5 stand as drafted, on the controller's
+judgment, he having been told they would. None of these is a ruling of his, and he may answer any of them
+differently at any time. The second paragraph of his reply is a question to the controller about the work as a
+whole and decides nothing.
