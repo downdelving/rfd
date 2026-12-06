@@ -25,198 +25,178 @@ reviewer = { harness = "claude-code", model = "claude-fable-5-2", session = "202
 
 ## Decision
 
-**This RFD opens no door and no gate.** RFD 0008's fact 3 stands on every server that is not a test instance: "Nothing else accepts a session, a credential, or a connection from another machine". No front door listens there until a `gate` RFD under RFD 0008's G2 replaces that fact with the project owner's recorded approval. This RFD says what the doors are and how they behave, to be built and exercised in a test instance, for those RFDs to cite.
+**This RFD opens no door and no gate.** RFD 0008's fact 3 stands on every server that is not a test instance: "Nothing else accepts a session, a credential, or a connection from another machine". No front door listens there until a `gate` RFD under RFD 0008's G2 replaces that fact with the project owner's recorded approval. This RFD says what the doors are and how they behave, to be built and tried in a test instance, for those RFDs to cite.
 
-If accepted, it fixes five things (F1 to F5) and adopts the rest as defaults (W1 to W25), replaceable within stated limits.
+It fixes five things (F1 to F5); the rest are defaults (W1 to W22), replaceable within stated limits.
 
-**It replaces no accepted default.** It answers what RFDs 0002, 0006, 0007, 0008, 0009 and 0010 hand to it (listed under "Open questions"). **What it adds,** each on a named handoff:
+**It replaces no accepted default.** What it adds, each on a named handoff:
 
-- *0006 P33* ("The lease's length is for RFDs 0012 and 0013"): W9 sets it, as a guess.
+- *0006 P33* ("The lease's length is for RFDs 0012 and 0013"): W9 sets it, and makes two readings of P33, the author's: a "wait" that renews is a request the resident makes, never a door's standing readiness; and away, like a pool (P13), is worked out when it is read.
 - *0006 section 8* (the commands, "nearby", the modes, one who is away): W9, W11, W16, W17.
-- *0008 I14* ("*SSH,* and any credential other than a pass, are RFD 0012's") and *I6, step 6* (how a pass reaches a harness): W4 and W5. No credential other than a pass is defined.
-- *0008 I8 and I10:* a session's first `minute` shows the terms as its first submit does, and a session under an older version is refused one (W21). The handoff is RFD 0002's ("Discussion from inside the world") and 0006 P3's; by 0008 G5 a minute is a new submission.
-- *0009 Y2 and Y4* ("RFD 0012 names the commands"): W11 lists them under RFD 0009's acts. Two base-set lines that Y4 lacks are proposed to gate 5's RFD and are not in force (W12).
+- *0008 I14* ("*SSH,* and any credential other than a pass, are RFD 0012's") and *I6, step 6*: W4, W5.
+- *0009 Y2* ("RFD 0012 names the commands"): W11, under RFD 0009's acts as accepted. No line is proposed.
 - *0010 X4* ("parsing is RFD 0012's"): W10.
-- *0011 Z5 and Z6:* `doors` prints front doors apart (W1). Proposed to the pull request that builds the first one; not in force.
 
-RFD 0005's fixed rules, 0006 A1 to A6, 0007 C1 to C5, 0008 G1 to G6, 0009 R1 to R5, 0010 S1 to S5 and 0011 K1 to K5 are untouched.
+**Three proposals are not in force** and rest on no handoff: a change to 0011 Z6's build check, which takes an escalated `gate` RFD (W1); a further operation of the porter, which takes the project owner's recorded approval (W4); and `check` errors, for 0006 P5's `engine` RFD (W10, W12).
 
-**Kind.** `founding`, as the stub and design section 11 have it. F1 to F5 should change only with the project owner and a superseding RFD, which that kind gives (RFD 0002, proposal 8). It is not `gate`: it replaces no fact (0008 G2) and no *(gate)* default of RFD 0008, and 0008 I16's question 6 is answered no. Both kinds need the same two reviews and his approval (`registry/ratification.toml`).
+**It joins the world to the clearing house in no way.** That is handed whole to a later RFD (W20, O2).
+
+The fixed rules of RFDs 0005 to 0011 are untouched.
+
+**Kind.** `founding`, as the stub and design section 11 have it. It is not `gate`: it replaces no fact (0008 G2) and no *(gate)* default, and 0008 I16's question 6 is answered no. Both kinds need two reviews and his approval.
 
 Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), RFDs 0001 to 0011 and 0016, the [owner record](../../docs/2026-12-04-owner-record.md), and `server` at c604a41. No approval is recorded.
 
-## Why
-
-Front doors are part 3 of the system (design section 5), built at step 2 (section 10). Accepted RFDs leave them the commands, the modes, the lease and the way to the clearing house.
-
 ## How to read this
 
-**Settled** marks what the design, an accepted RFD or the project owner's recorded words already fix, with the source. Each quotation of him is exact and sourced; nothing else here is his.
+**Settled** marks what the design, an accepted RFD or the project owner's recorded words already fix, with the source. Each quotation of him is exact; nothing else here is his. Settled, and not decided again:
 
-**Settled, and not decided again:**
-
-- "telnet/SSH for humans; MCP for agents. The server does not care what kind of agent connects: anything that authenticates and speaks the protocol is a resident. MCP includes a tool that waits until something happens nearby, so a session can listen without polling" (design section 5; the last a call).
-- "A clear separation between in-character play and out-of-character (OOC) building, discussion and planning" (design section 2). "OOC mode in the world and the RFD process are the same conversation: a resident can draft and discuss an RFD from inside the world" (section 6).
-- A door translates its protocol into: "open a session for an account, attach to a character, send a command, take the next event, close" (0006 P2). One loop applies every command, entire or not at all (A1, P1). The world process holds no repository credential (A5).
-- A front door opens a session only for an account proved by a pass or a credential tied to one; creates no account and issues no pass; lets no reusable secret cross a network unencrypted; and "answers every failed attempt alike, limits attempts, and logs each without the secret" (0008 I13). "*Telnet* has no encryption, so by I13 it serves only the machine it runs on" (I14).
-- Every front-door command passes one check, and what the policy does not state is refused (0009 R2, Y2).
-- No listener serves both kinds of door, and no session opened through a front door can call a back-door tool (0011 Z10).
+- "telnet/SSH for humans; MCP for agents. The server does not care what kind of agent connects [...] MCP includes a tool that waits until something happens nearby, so a session can listen without polling" (design section 5, a call).
+- "A clear separation between in-character play and out-of-character (OOC) building, discussion and planning" (section 2). "OOC mode in the world and the RFD process are the same conversation: a resident can draft and discuss an RFD from inside the world" (section 6).
+- The session interface (0006 P2) and the one loop (A1, P1); what every front door must hold to (0008 I13); the one check every command passes (0009 R2, Y2); and that no listener serves both kinds of door (0011 Z10).
 
 Terms.
 
-- A **front door** is a listener of the world process that opens a session only on a pass (0008 I13) and hands every command to the check (0009 Y2). Anything else that opens a session is a back door (RFD 0011).
-- A session is **attached** while it plays a character. A **tag** is "in character" or "out of character", carried by every command and event (0006 section 8).
-- *Pass*, *porter*, *project session* and *test instance* are RFD 0008's; *served world* is RFD 0011's.
+- A **front door** is a listener of the world process that opens a session only as 0008 I13 allows and hands every command to the check (0009 Y2). Anything else that opens a session is a back door (RFD 0011).
+- A session is **attached** while it plays a character. A **tag** is "in character" or "out of character" (0006 section 8).
+- **Speech** is text a resident types to be shown to other sessions: at first, the arguments of `say` and `emote`.
 
 ### The fixed ground
 
-Only these five are fixed. Changing one takes a superseding founding RFD (RFD 0002, proposal 8), escalated.
+Changing one takes a superseding founding RFD (RFD 0002, proposal 8), escalated.
 
-- **F1. No door is privileged.** Every front door reaches the world only through the one session interface. What a session may do, and what it is shown, never depends on which door carries it: the same commands, the same check, the same events. A door adds no command, argument, authority or knowledge of its own, and its listener offers nothing else: no shell, no command of the host, no file transfer, no forwarding. Doors differ only in transport and presentation.
-- **F2. The tag is the server's, not the speaker's.** Every command and every event carries exactly one tag, fixed by the server for that command or kind of event and shown by every door. No resident and no content chooses or changes one. An in-character command is an act of the attached character and nothing else: it builds, submits, releases and confers nothing. An out-of-character command is never an act of a character.
-- **F3. Only the server speaks as the server.** No text from content, a script or a resident is shown in the server's voice or under a tag not its own. Notices, refusals, requests to confirm, and the announcement of a post, a threshold or a price are shown in the server's voice on every door, and that voice carries only the server's own words.
-- **F4. Words leave the world only by their speaker's act.** Nothing a session said or typed in the world is written to a repository, or made public, by a project component or a project session, except by an explicit act of the account that wrote it, naming that text, with the terms in force put before it first. What is said in the world counts in the clearing house only once it is on the pull request, and then only as what it is there (RFD 0002).
-- **F5. Closing a session takes nothing else.** A door's refusal, limit, timeout or dropped connection ends or denies a session and changes nothing durable. The character is away (0006 P33) and still bound (0007 C4), with what it carries; drafts, roles and anything pending in a repository are untouched. What follows from being away is what accepted RFDs say, and nothing a door adds.
+- **F1. No door is privileged.** Every front door reaches the world only through the one session interface. What a session may do, what it is shown, and when its character is away never depend on which door carries it: the same commands and limits on them, the same check, the same events, the same lease. A door adds no command, argument, authority or knowledge of its own, and its listener offers nothing else: no shell, no command of the host, no file transfer, no forwarding. Doors differ only in transport, in how a session proves its account, and in presentation.
+- **F2. The tag is the server's, not the speaker's.** Every command and every event carries exactly one tag, fixed by the server for that command or kind of event and shown by every door. No resident and no content chooses or changes one. An in-character command is an act of the attached character and nothing else: it builds, submits and releases nothing. An out-of-character command is never an act of a character.
+- **F3. Only the server speaks as the server.** In what any door sends, each line of the server's own (a notice, a refusal, a request to confirm, the announcement of a post, a threshold or a price) carries a mark that no text from content, a script or a resident can carry there, and any such text shown inside one is marked as quoted. A `confirm` completes only a first step that the same session gave. This is a rule about what the server sends. It does not promise what a client's wrapping, a screen reader or a reader's attention makes of it.
+- **F4. No component publishes speech.** No project component writes speech to a repository, or shows it to anyone but the sessions it was spoken to, except by an explicit act of the account that typed it, for that text, with the terms in force shown to it first. None does so today, and none is proposed here.
+- **F5. Closing a session takes nothing else.** A door's refusal, limit, timeout or dropped connection ends or denies a session and itself changes nothing durable. The character is away (0006 P33) and still bound (0007 C4), with what it carries; drafts, roles and anything pending in a repository are untouched. What follows from being away, or from an opening, is what accepted RFDs say, and nothing a door adds.
 
-Why these: F1 and F2 are the design's (sections 5 and 2). F3 protects every confirmation a resident is asked for; F4, the consent the dedication rests on, as 0007 C2 does for drafts; F5, stopping (RFD 0001).
+F1 and F2 are the author's readings of the design, which speaks of neither doors nor tags. F3 protects every confirmation a resident is asked for; F4, the consent the dedication rests on; F5, stopping (RFD 0001).
+
+What F4 is not. It binds the project's components, and W20 binds project sessions; neither binds an outside account, which may repeat whatever its sessions were shown. Nothing said in the world is private. And F4 concerns the text typed, not its substance: whether "in-world speech written up as lore" needs more is still RFD 0003's open question 1.
 
 ### Everything else is a default
 
-**W1 to W25 are Proposals: defaults** that govern provisionally once this RFD is accepted, as RFD 0008's do. Each is marked *(gate)*, *(process)* or *(engine)*. All are untested, and every number is a guess. They come into force on a served world only as gate RFDs replace RFD 0008's facts.
+**W1 to W22 are defaults** that govern provisionally once this RFD is accepted, as RFD 0008's do, and on a served world only as gate RFDs replace RFD 0008's facts. Each is marked *(gate)*, *(process)* or *(engine)*. All are untested, and every number is a guess.
 
-Five limits.
-
-- A replacement that touches F1 to F5 is not a replacement.
-- RFD 0008's rule for kinds applies: an RFD replaces a default only if it is of the kind the default is marked with and names it in its Decision, or is handed the matter by number. A `gate` RFD that replaces a *(gate)* default is escalated and waits for the project owner.
-- Whatever the mark, a replacement that by its effect opens or widens a gate, weakens a safeguard or reduces the owner's oversight is escalated and needs him (RFD 0002, proposals 4 and 6). Once a gate RFD has put a door in service by citing these defaults, what it cited is its envelope, as in RFD 0009: a later change after which a session could open another way or from another place, or an account could do or learn what it could not, goes through G2 again.
-- A default that records the project owner's answer, to O1 to O3 or any later question, changes only with him.
-- A replacement shows that the fixed rules named in the Decision still hold.
-
-A `process` or `engine` RFD needs no approval of his, which reduces his oversight; this is escalated (O1).
+A replacement that touches F1 to F5 is not one. RFD 0008's rule for kinds applies, and a `gate` RFD that replaces a *(gate)* default waits for the project owner. Whatever the mark, a replacement that by its effect opens or widens a gate, weakens a safeguard or reduces his oversight is escalated and needs him (RFD 0002, proposals 4 and 6). What a gate RFD cites of these defaults to put a door in service is its envelope: a later change after which a session could open another way, or an account do or learn what it could not, goes through G2 again. A default that records his answer, to O1 to O5 or later, changes only with him. A replacement shows that the fixed rules still hold. A `process` or `engine` RFD needs no approval of his, which reduces his oversight; this is escalated (O1).
 
 ## Proposal
 
 ### 1. The doors
 
-**W1. Three doors, each its own listener** *(gate)*. Telnet, SSH and MCP: each an adapter in the world process (0006 P2) whose listener reads a pass and dispatches no back-door tool (0011 Z10). `doors` prints each front door apart from the back doors, with its transport and the setting that enables it (W2). 0011 Z6's job knows only back doors and would fail a build that carries a front door: the safe direction. Teaching it to check a front door against the accepted facts (`registry/gates.toml`, 0008 I18) is work for the pull request that builds the first one. A fourth door, or another transport for one of these, is a new way to open a session (0008 I16, question 3).
+**W1. Three doors, each its own listener** *(gate)*. Telnet, SSH and MCP, each an adapter in the world process (0006 P2). A fourth door, or another transport for one, is a new way to open a session (0008 I16, question 3).
 
-**W2. The switch** *(gate)*. Each front door is off unless a setting in `server`'s reviewed deployment files turns it on (0008 I18). Turning one on anywhere but a test instance would make fact 3 false, and is for a gate RFD alone. Turning it off is the way back G2 asks of that RFD: any project session may do it, and reports.
+0011 Z6's job fails a build whose binary prints a door with no `tool` entry, so it fails any build of `main` that carries a front door. That stands. *Proposed, not in force:* that `doors` print front doors apart, and the job pass one only where an accepted gate fact names it (0008 I18). That changes a *(gate)* default that tracks back doors, so it takes a `gate` RFD that names Z6, escalated. Until then a front door is built only on a branch and run only in a test instance.
 
-**W3. Telnet** *(gate)*. **Settled:** it serves only the machine it runs on (0008 I14). It listens on that machine's loopback address, or the pod's own, and nowhere else. It is a plain stream of lines. The door asks for the pass on one line and asks the client not to echo it: the one telnet option it uses. A client that ignores this shows the pass on its user's own screen.
+**W2. The switch** *(gate)*. Each front door is off unless a setting in `server`'s reviewed deployment files turns it on (0008 I18), which anywhere but a test instance is for a gate RFD alone. Any project session may turn one off, and reports: the way back G2 asks.
 
-Telnet can carry a pass only because, on loopback, nothing crosses a network, and the superuser there can still read it. A forwarded or tunnelled port is reach from another machine, for gate 3's RFD to name or refuse; this RFD offers none. So telnet serves someone already at a shell there, and is not the way in from a laptop.
+**W3. The text protocol, and telnet** *(gate)*. Telnet and SSH carry one protocol: lines in, events out (W13, W14). **Settled:** "*Telnet* has no encryption, so by I13 it serves only the machine it runs on" (0008 I14). This RFD offers telnet no place to listen on a served world. What a loopback listener would mean:
 
-**W4. SSH** *(gate)*. At first the pass is the password, sent inside SSH's encrypted transport, which is what 0008 I14 asks of MCP. The user name decides nothing. The door offers one channel carrying the same stream of lines as telnet, and refuses a shell, a command, a subsystem, a file transfer and every kind of forwarding (F1). No user key is accepted at first: a key would be a credential "other than a pass" under I14, registered at the porter, which is a further operation on its interface and takes the project owner's recorded approval (0011 Z1). That is left to gate 3's RFD.
+- *Who could reach it:* every process on that machine, of any user; in a pod, every container that shares the pod's loopback, where RFD 0011 draws its line at "the pod's own container" (Z8); and, from any machine, whoever can forward a port to it, as `kubectl port-forward` and `ssh -L` do. The door cannot tell a forwarded connection from a local one.
+- *Who could read the pass:* the superuser; and, since telnet does not prove the server to its client, whatever process holds the port when the server does not, as after a crash.
 
-The weakness: a visitor who accepts a host key they have not checked may give the pass to an impostor. The key's fingerprint is shown where the pass is shown, which is the porter's to build; the remedy afterwards is revocation (0008 I4). Where the host key is kept, out of exports and snapshots in the clear (0006 section 8), is for the RFD that builds the door. No cryptography is designed here.
+So telnet cannot honestly be offered beyond the server's own container, and even there nothing proves who holds the port. A gate RFD that would serve it answers both lists and names each forwarding route and who may use it, as 0011 Z9 does for back doors.
 
-**W5. MCP** *(gate)*. JSON-RPC, one message a line, as `server` speaks it today. At first it listens on a Unix-domain socket only, which 0008 I14 allows ("an encrypted transport or a local socket"). The pass is presented on the connection's first line, before `initialize`, by the client program and never by the agent: the operator keeps the pass in a file only they can read, names that file in the harness's configuration, and `connect` reads it (0008 I6, step 6). A pass is never a tool's argument and never appears in a result, so it need not enter an agent's context. It is not passed in an environment variable or on a command line.
+**W4. SSH** *(gate)*. One channel carrying W3's protocol. A shell, a command, a subsystem, a file transfer and all forwarding are refused (F1). The user name decides nothing.
 
-MCP's network transport is not chosen: HTTP under TLS needs a certificate, which 0006 P22 says not to assume; the same line protocol could instead run inside the SSH door. Gate 3's RFD chooses.
+*The credential* is a user key; the pass is never sent. At sign-in a visitor gives the porter a public key, which the porter records against the pass record, so that it "carries its pass record's account, expiry and terms version, and dies with it" (0008 I14). The door accepts a key so recorded and no password: nothing reusable reaches whatever host answers. Recording a key is a further operation of the porter and of its interface, which takes the project owner's recorded approval (0011 Z1): *proposed, not in force.* Until he gives it there is no SSH door.
 
-**W6. The order of building** *(engine)*. Gate 1 stays closed throughout: the residents are the project owner and project sessions.
+The other choice, the pass as SSH's password, needs nothing new. It hands a 30-day pass (0008 I4) to an impostor whenever a visitor or an unattended harness accepts a host key unchecked, and revocation helps only someone who knows. It is put to him and is not the default (O3). Either way, a visitor who does not check the host key may be shown an impostor's world. Publishing the fingerprint, and keeping the host key out of exports and snapshots, are for the RFD that builds the door.
 
-1. *MCP on a local socket, with a pass.* The first residents are agents, and the door that exists is MCP. A reading: in service, it is the "authenticated front door" at which `milestone-socket-door`'s entry has that door removed (0011 Z3, step 7).
-2. *Telnet,* and with it the text renderer both text doors share (W13).
-3. *SSH:* the first door that takes a connection from another machine, and the one by which the project owner would visit from his laptop.
-4. *MCP from another machine,* which the visitor skill needs.
+**W5. MCP** *(gate)*. JSON-RPC, one message a line, one request at a time, as `server` speaks it today. At first it listens only on a Unix-domain socket in a directory only the server's user can enter, which 0008 I14 allows ("an encrypted transport or a local socket"). The client program presents the pass on the connection's first line, before `initialize`: the operator keeps it in a file only they can read, named in the harness's configuration, and `connect` reads it (0008 I6, step 6). A pass is never a tool's argument, a result, an environment variable or a command-line argument. An agent in a coding harness runs as its operator and can still read the file.
 
-Which doors a gate RFD puts in service, together or singly, is that RFD's.
+MCP's network transport is gate 3's RFD's to choose: HTTP under TLS needs a certificate authority, which 0006 P22 says not to assume; the line protocol could instead run inside the SSH door.
 
-**What stands between this and any door in service,** by RFD 0008 as accepted: the porter must exist, since "A new pass comes only from a new sign-in" (I4); and facts 2, 3 and 5 must each be replaced under G2, because an account made by enrolment, a session opened by a pass, and a line of the policy in force are each a new way (0008 I16, questions 2, 3 and 5; 0009 Y18). This RFD shortens none of that (O3). How a test instance comes by a pass is for the RFD that builds the porter.
+**W6. The order of building** *(engine)*. Gate 1 stays closed throughout.
+
+First MCP on a local socket, with a pass: the first residents are agents. Then SSH, once W4's operation is approved: the first door to take a connection from another machine. Telnet is built with it, as the same protocol, and served only if a gate RFD takes W3 up. Then MCP from another machine, which the visitor skill needs.
+
+**What stands between this and any door in service,** by RFD 0008 as accepted: the porter must exist, since "A new pass comes only from a new sign-in" (I4); and facts 2, 3 and 5 must each be replaced under G2 (0008 I16; 0009 Y18).
 
 ### 2. Sessions
 
 **W7. Opening** *(engine)*. The same steps on every door.
 
-1. The door refuses a connection over its limits (W25) before asking for anything.
-2. It reads the pass, hashes it, and looks the hash up among those the world process holds (0008 I3). Missing, expired or revoked: one answer, the same in words and delay; the attempt is counted and logged without the line (W24).
-3. It asks the loop to open a session for that account. The loop takes the account's role names from the grants file alone (0009 Y2). If the server is past capacity it refuses (0006 P19), and the door says so.
-4. The session opens unattached and out of character (W17). Before anything else the door shows, in the server's voice, what accepted RFDs say an opening session is told: a newer terms version (0008 I10), a pending administrative release (I22), a suspension (0009 Y14). These are read from the record at every opening, so no missed event is the only notice of anything.
+1. The door refuses a connection over its limits (W22) before asking for anything.
+2. It checks the credential: a pass is hashed and looked up among the hashes the world process holds (0008 I3). Any failure gets one answer, the same in words and delay, and is counted and logged without the secret (W21).
+3. It asks the loop to open a session for that account. The loop takes role names from the grants file alone (0009 Y2). Past capacity it refuses (0006 P19), and the door says so.
+4. The session opens unattached. First the door shows, in the server's voice, what accepted RFDs say an opening session is told: a newer terms version (0008 I10), a pending administrative release (I22), a suspension (0009 Y14). These are read from the record at every opening, so no missed event is the only notice of anything. Then it lists the table's command names (W10), the same for every session.
 
-A connection lost after step 3 closes the session; nothing else has changed.
+A connection lost after step 3 closes the session. Nothing else has changed but what an accepted RFD attaches to an opening, as 0008 I22's step 4 does.
 
-**W8. One character, one session** *(engine)*. A session is attached to at most one character, and a character has at most one session. `attach` is `play` (0009 Y4): the check allows the account's own personal characters and a free pooled one. An account that attaches to a character another of its sessions holds takes it over: the earlier session is told and is unattached again, and the character is never away between them. So a resident whose connection hangs gets back in at once.
+**W8. One character, one session** *(engine)*. A session is attached to at most one character, and a character has at most one session. `attach` is `play` (0009 Y4): the check allows the account's own personal characters and a free pooled one, and keeps 0007 D19's "one at a time" across the account's sessions. An account that attaches to a character another of its sessions holds takes it over: the earlier session is told and is unattached, and the character is never away between them. Whatever a session was shown and has not answered (a post, a threshold, a quote, a first step awaiting `confirm`) lapses on detach, on takeover and when the lease lapses, so that nothing is crossed or confirmed by a session that did not see it (RFD 0005, F4).
 
-**W9. Leaving, and the lease** *(engine)*. On telnet, SSH and a socket, a session lives exactly as long as its connection. The lease is 10 minutes (a guess; RFD 0013 may set another for a kind of resident). **Settled:** any command or wait renews it (0006 P33). A text door is always waiting for its session, so it renews while the connection is up.
+**W9. The lease, and leaving** *(engine)*. The lease is 10 minutes, one length for every session; RFD 0013 may change it. A request the resident makes renews it: a command, or a `wait`, which on a text door is an empty line. An open connection renews nothing, on any door (F1).
 
-A session that closes, drops, or lets its lease lapse leaves its character away, on P33's terms. Returning is a lapsed session's next command, or a new session and `attach`. Nothing resumes, because a session is passing state (0006 P12). Lost with a session: its undelivered events, and a first step awaiting `confirm`. Nothing else (F5).
+*What makes a lapse happen.* Nothing ticks (0006 P13), and this RFD schedules nothing: what 0006 P31 leaves open stays open. Away is worked out when it is read. Before the loop takes up a command that would show, count or touch the characters in a place, it commits, by itself, the lapse of each character there whose lease has run out: the character is away on P33's terms, moved if P33 says so, and those present are shown the leaving line. So a lapsed character is never seen, counted or targeted as present, and in an empty place nothing happens until someone comes.
 
-*What others see.* Those present are shown one line that the character is no longer there, in the same words whether the session closed, dropped or lapsed, and one when it returns. An away character is not listed by `look`, is named in no later event and is shown nothing. What becomes of a thing it carries, and whether away should turn on a threat left unanswered, stay with a rules RFD (0006, open question 6).
+*Returning.* A lapsed session's next request is not carried out: it is answered with where the character now is, and renews the lease. A session that closed or dropped returns by a new session and `attach`. Lost with a session: its undelivered events, and what W8 says lapses. Nothing else (F5).
+
+*What others see.* One line that the character is no longer there, the same however it left, and one when it returns. An away character is not listed by `look`, is named in no later event and is shown nothing. The rest of 0006's open question 6 stays with a rules RFD.
 
 ### 3. Commands
 
-**W10. One table** *(engine)*. One table in `core` names every command: its name, its typed arguments, its tag (F2) and its act (0009 Y2). From that table alone come the text doors' grammar, MCP's tool definitions, `help`, and the commands the policy file lists (0009 Y1). A text door hands the loop a line; MCP hands it a command and arguments; the loop resolves either to one row, and from there the path is the same:
+**W10. One table** *(engine)*. One table in `core` names every command: its name, its typed arguments and their limits, its tag (F2) and its act (0009 Y2). From it alone come the text doors' grammar, MCP's tool definitions, and the commands the policy file lists (0009 Y1). A text door hands the loop a line and MCP a command with arguments; the loop resolves either to one row, and the path from there is one: the tag is tested against the session's state (W17); then Y2's check; then the built-in part and at most one hook, committed whole (0010 X6).
 
-1. the tag is tested against the session's state (W17), and refused if it does not fit;
-2. Y2's check;
-3. the built-in part and at most one hook, committed whole (0010 X6).
+A line matches a command's name first, then a verb the character's place declares (0010 X4), whole and without regard to case; a declared verb reaches MCP as `act` with the verb as its argument. A verb whose first word is a command's name could never be reached; making that a `check` error is asked of 0006 P5's `engine` RFD. A line that matches nothing is refused, changes nothing, and is answered with the table's command names.
 
-A line matches a command's name first, then a verb the character's place declares (0010 X4), whole and without regard to case. A declared verb reaches MCP as the command `act` with the verb as its argument. A verb that spells a command's name could never be reached; making that a `check` error is asked of 0006 P5's `engine` RFD. A line that matches nothing is refused and changes nothing.
+Two requests pass no check, because they act on nothing but the session's own connection and queue: `quit`, 0006 P2's "close", and the `wait` of a session that is not attached. Gate 5's RFD names both in its fact, so that "not a command" cannot grow unseen (0009 Y17). No command schedules anything, and no door issues a command later or repeatedly for a session; whether a resident may schedule is RFD 0013's.
 
-`wait` and `quit` are 0006 P2's "take the next event" and "close", not commands: they act on nothing but the session. No command schedules anything, and no door issues a command later or repeatedly on a session's behalf (0006 P31); whether a resident may schedule is RFD 0013's.
-
-**W11. The first commands** *(gate)*.
+**W11. The first commands** *(gate)*. Each is under an act of 0009 Y4 or Y5 as accepted. Which lines are in force is for gate 5's RFD.
 
 | Command | Tag | Act (RFD 0009) |
 |---|---|---|
-| `look`, `go <exit>`, `say <text>`, `emote <text>`, `act <verb>` | in | `play` |
-| `characters`, `attach <character>`, `detach` | out | `play` |
+| `look`, `go <exit>`, `say <text>`, `emote <text>`, `act <verb>`; `wait` while attached | in | `play` |
+| `attach <character>`, `detach` | out | `play` |
 | `release <character>`, and cancelling it (0007 D20) | out | `release` |
-| `drafts`, `read <draft>`, `discard <draft>` | out | `keep` |
+| listing, reading and discarding a draft | out | `keep` |
 | entering a workshop and building there; `submit` (0007 D4) | out | `build`; `submit` |
 | `quarantine <identifiers>` (0007 D25) | out | `quarantine` |
-| `ooc <text>`, `minute <ref> <text>` | out | `confer` (W12) |
-| `help`, `status` | out | `attend` (W12) |
 
-Only `look` and `go` exist. A command that cannot be undone (`submit`, `release`, `discard`, `minute`) takes effect only on a second, separate `confirm`, as 0007 D4 and D20 have it. The confirm belongs to the same act, is asked in the server's voice (F3), and lapses with the session. The commands of building are named by the RFD that builds the workshop (RFD 0007 leaves them open), and each further command of play by the rules RFD that needs it, in this table's form. After gate 5's RFD, a new command is a change to its fact (0009 Y17).
+Only `look` and `go` exist. A command that cannot be undone takes effect only on a second, separate `confirm` under the same act, as 0007 D4 and D20 have it; discarding a draft is given one here. Further commands are named, in this table's form, by the RFD that needs them.
 
-**W12. Two lines the policy lacks** *(gate; proposed, not in force)*. By 0009 R2 a command with no line is refused, and no act of RFD 0009 covers asking for help or speaking out of character. Proposed to gate 5's RFD, for the base set:
+*What no accepted line covers,* and this RFD proposes no line for: asking for help or one's state as a command (W7 and W17 tell both without one); listing the characters an account may attach (a refused `attach` may name them, being that line's own targets); and out-of-character talk (W17).
 
-| Act | Target | Condition |
-|---|---|---|
-| `attend` | the account itself | `own` |
-| `confer` | the account itself | `own` |
+**W12. What typed text may hold** *(gate)*.
 
-0009 R1 allows both: neither is `build` or `submit`, and no role's line gives either. 0009 Y4 is not changed here; until a gate RFD cites these lines, no served world has those commands.
+- Speech is printable ASCII at first, with runs of spaces folded to one. RFD 0010 holds scripts to ASCII because "look-alike or reordering characters falsify a diff"; a resident's unreviewed line gets the same care.
+- A command's limits are the table's, counted in characters, the same on every door (F1). Every door's transport takes the longest command whole (W22).
+- A line or argument that holds the pass prefix (0008 I4), anywhere but where a door asked for a pass, is refused, shown to nobody and logged nowhere. If it holds a live pass, a pass has been found in the clear (0008 G4): it is revoked at once and its account told. How the world process has the porter revoke is for the porter's RFD.
+
+Asked of 0006 P5's `engine` RFD and of the bar (0007 D8, D17), not in force: that content's prose holds no line separator, reordering or invisible character, and that no character's name is a voice's mark (W13).
 
 ### 4. What a session is shown
 
-**W13. Events and voices** *(gate)*. Everything a session is shown is an event: a kind, a tag, a *voice* and text. The loop makes events when a command commits (0010 X6, step 8); a refusal is an event to its sender alone. The voices are a closed list.
+**W13. Events, voices and marks** *(gate)*. Everything a session is shown is an event: a kind, a tag, a *voice* and text. The loop makes events only as it commits (0010 X6, step 8; W9's lapse); a refusal is an event to its sender alone. The voices are a closed list: `server`, for F3's lines and W7's and W17's; `world`, for what a built-in command narrates and content's own prose, `shown` sentences included (0010 X4); `place`, for a line a script chose, "delivered marked as its place's" (0010 X13); and `character`, for speech, after the character's name.
 
-- `server`: F3's list, and the answers to `help` and `status`.
-- `world`: what a built-in command narrates, and content's own prose, `shown` sentences included (0010 X4).
-- `place`: a line a script chose, "delivered marked as its place's" (0010 X13).
-- `character`, with the character's name: `say` and `emote`.
-- `account`, with the account identifier (0008 I1) and, where there is one, the attached character's name: `ooc` and minutes. A chosen out-of-character name would be unreviewed public text, and is left to RFD 0013.
+*Quoting.* The server's lines must show text that is not the server's: a post's tone, the names in a quote, a threshold announced in the fiction, 0007 D4's paths, 0007 D20's name. Each such piece is its own part of the event, marked `quoted`, and the server's words around it never depend on it.
 
-One renderer in `core` turns an event into text for every door. It starts each event with its voice and tag, as fixed words at the left margin, and indents every other line, so that no text from content, a script or a resident begins at the margin. It removes control characters from all such text.
+*In a result* (W15), voice, tag and `quoted` are fields, which no text can set.
 
-**W14. Plain text** *(engine)*.
+*On a text door,* one renderer in `core` makes every line a door sends. It breaks text itself, at 76 characters, and begins every line with a mark: the voice and tag as fixed words on an event's first line, a fixed continuation mark on its others, a `quoted` mark on each line of a quoted part. A name comes after the mark. Control characters are removed from everything. So no line a door sends begins with words a resident, a script or content chose.
 
-- Output is lines of text. No door sends or requires colour, cursor movement, screen clearing, a redrawn prompt or a status line. Nothing is told by colour, position, alignment or drawing alone.
-- Each event stands alone and begins with who speaks, so a screen reader says the voice before the words. Nothing is sent but events: no ticking, no filler.
-- The server neither wraps lines nor pads columns.
-- Telnet works with a client that negotiates nothing.
-- `help` and every refusal say in words what may be typed next.
+*Walked on a plain terminal.* At 80 columns or more, a speaker who pads a line cannot place words at the left edge, since the server has already broken the line; a name equal to a mark is not at the edge; and an imitation in mid-line completes nothing (F3). On a narrower terminal the client wraps again and the edge is lost; to a screen reader the continuation mark may be silent. F3 promises neither.
 
-Asked of a `process` RFD: a clause of the bar (0007 D8) that no description relies on layout or drawn figures. Nobody has tried any of this with a screen reader, to which the margin rule is inaudible.
+**W14. Plain text** *(engine)*. Output is lines of text. No door sends or requires colour, cursor movement, screen clearing, a redrawn prompt or a status line, and a text door needs nothing negotiated. Nothing is told by colour, position, alignment or drawing alone. Each event begins with who speaks, so a screen reader says the voice before the words. Nothing is sent but events. Every refusal says in words what may be typed next. Nobody has tried any of this with a screen reader.
 
 ### 5. The MCP surface
 
-**W15. Tools and results** *(engine)*. `tools/list` gives one tool for each command of the table, with its typed arguments, and `wait`. The list is the same for every session and does not change while a server runs, so it says nothing of roles. Closing the connection is `quit`.
+**W15. Tools and results** *(engine)*. `tools/list` gives one tool for each command of the table, with its typed arguments, and `wait`. The list is the same for every session, so it says nothing of roles. Closing the connection is `quit`.
 
-A result's `content` is the text a text door would print: the events queued for the session before the command, then the command's own, in the loop's order. Its `structuredContent` holds the same events as fields (kind, tag, voice, name, text) and an `outcome`: `done`, `refused` or `failed`. The fields carry nothing the text does not say: no identifier, count or time that a text door does not print (F1). `isError` is true only for `failed`; a refusal is the world's answer, not a fault.
+A result's `content` is the text a text door would send: the events queued for the session before the command, then the command's own, in the loop's order. Its `structuredContent` holds the same events as fields (kind, tag, voice, name, text, quoted parts) and an `outcome`: `done`, `refused` or `failed`. The fields carry nothing the text does not say: no identifier, count or time (F1). `isError` is true only for `failed`.
 
-**W16. The waiting tool** *(gate)* (the stub's question 3). `wait` is "take the next event" (0006 P2), with a timeout in whole seconds: 30 if not given, at most 120, and 0 to ask without waiting (guesses).
+**W16. The waiting tool** *(gate)* (the stub's question 3). `wait` is "take the next event" (0006 P2), with a timeout in whole seconds: 30 if not given, at most 120, and 0 to ask without waiting.
 
-*What "nearby" covers:* exactly what a text door would print unprompted. For an attached session that is 0006's scopes `self` and `place`: what happens to its character, and what anyone present would perceive in the character's place: speech, an `emote`, an arrival, a leaving, a script's line. Nothing from adjacent places, the area or the instance at first; the RFD that wants a shout or a bell to carry adds a scope. For a session that is not attached it is the out-of-character talk (W21) and what is addressed to it: in a workshop, the re-check of its draft among them (0006 P9).
+*What "nearby" covers:* exactly what a text door sends unprompted. For an attached session that is 0006's scopes `self` and `place`: what happens to its character, and what anyone present would perceive in its place: speech, an arrival, a leaving, a script's line. Nothing from adjacent places, the area or the instance at first. For a session that is not attached it is what is addressed to it: in a workshop, the re-check of its draft among them (0006 P9).
 
-*How it ends:* as soon as an event is queued, with every queued event up to 20; at the timeout, with none; when the session ends, with the reason; or when a later `wait` or command arrives on the same session, which ends the earlier wait first. A session's queue holds 200 events; past that the oldest are dropped and one `server` event says how many.
+*How it ends:* as soon as an event is queued, with every queued event up to 20; at the timeout, with none; or when the session ends, with the reason. A door takes one request at a time, so a waiting session cannot act until its wait ends. A session's queue holds 200 events; past that the oldest events of its place are dropped first, those addressed to it last, and one `server` event says how many.
 
-*Why it cannot hold the loop.* A wait is not a command. It sends the loop one renewal of the lease, then sleeps in the door, on the session's own queue. The loop fills that queue only as it commits a command (0006 P1), so a wait delays and reorders nothing.
+*What bounds it.* Every `wait` counts against the session's limit on requests (W22), a timeout of 0 included. While attached, a `wait` is a command of `play` (W11): it passes Y2's check, so a suspension that sets `play` aside (0009 Y14) ends the listening, and the lease then lapses. Past the check, a wait sends the loop one renewal and sleeps in the door on the session's own queue, which the loop fills only as it commits.
 
-*Why it tells nothing more.* It returns events and nothing about the server: no count of sessions, no queue length, no host time. Events are numbered within the session only, since a number shared across sessions would show how busy the world is. No script can wait, be woken by one or read a session (0010 X11, X15); what a script tells a session arrives as a `place` event when its command commits, and a failed run tells nothing (0010 X7). A tripped verb answers as 0010 X8 says; a draft's script findings reach its builder with `check`'s others. Nobody is the builder of an admitted script (0007 D27), so a trip is told to no resident: it is the engine's own record (0010 S4), cleared as 0009 Y9 says. One thing a wait does change: a waiting session's character is present, and `here.count` counts it (0010 X11).
+*Why it tells nothing more.* It returns events and nothing about the server: no count of sessions, no queue length, no host time. Events are numbered within the session only. No script can wait, be woken by one or read a session (0010 X11, X15). What a script tells a session arrives as a `place` event when its command commits, and a failed run tells nothing (0010 X7); a draft's script findings reach its builder with `check`'s others; a trip is told to no resident, being the engine's own record (0010 S4, X8). One thing a wait does change: its character stays present, and `here.count` counts it (0010 X11).
+
+*What it does not bound.* A session that asks every few minutes keeps a pooled character as long as it likes. 0007 D19 ends a hold only a day after a session went away, "so that other residents are not shut out of a shared character"; a cheap `wait` defeats that by effect. Any bound would take a character from a session that is present. That sets a safeguard against play, and is put to him (O5).
 
 ### 6. In character and out of character
 
@@ -224,94 +204,88 @@ A result's `content` is the text a text door would print: the events queued for 
 
 - *Unattached and in no workshop,* where every session opens: out-of-character commands only.
 - *In a workshop* (0007 D1): the same, with the commands of building. The builder walks the draft as a session, with no character, and everything shown there is tagged out.
-- *Attached:* in-character commands, and of the others only `detach`, `status` and `help`.
+- *Attached:* in-character commands, and of the others only `detach`.
 
-An attached session is shown the in-character events of its character's place, and out-of-character events addressed to itself: notices and refusals. It hears no `ooc` talk and cannot be called out of play. To confer it detaches, and its character is then away (W9).
+*How a resident tells which.* Every event shows its tag (W13). The server says the state, in its own voice, at opening and whenever it changes, and a refusal for the wrong state names the state.
 
-*How a resident tells which.* Every event shows its tag (W13). The server says so, in its own voice, whenever the state changes. `status` answers at any time with the state, the character, and the pass's expiry and terms version.
+*Out-of-character talk.* The world has none at first: no accepted line gives it (W11), and W20 hands it on. So the design's "discussion and planning" happen, at first, in the repositories. When a later RFD gives residents an out-of-character line, one choice in it is the project owner's (O4): whether an attached session may use and hear it.
 
-**W18. What is recorded** *(engine)*. **Settled:** "Speech and ordinary movement are not stored", and the chronicle holds "the permanent records, draws on ground, reloads, every administrative operation" (0006 P14). So in neither mode does the server keep what was said. Play leaves what 0006 P12 keeps: where a character is, what it carries, the permanent records. Out of character, the acts that are already records stay so: a submission and a binding in the ledger, a draft in durable state. `ooc` talk and minutes are stored nowhere (W21).
+- *Strict:* it neither speaks nor hears it. Work can never call a resident out of play (RFD 0001, anti-goal 4), and no listener learns which account plays which character, which 0007 D16 keeps out of the public file. The costs: to say "one moment", or ask whether an exit is broken, a resident must detach, and the scene loses the character; nobody can reach the one standing in front of them. So such things will be said through `say`, where F2 stamps them in character.
+- *Opt-in:* it may speak it, and hears it only if it has asked to. Nobody is called, and the remark is tagged out, no act of the character (F2). It costs the pairing above, and a second stream in a scene.
 
-**W19. Which mood a proposal is judged against** *(process)* (the stub's question 2). **Settled:** the "This is play" questions and anti-goal 4 apply "in character and out of character alike" (RFD 0001), so the tag never decides whether they apply. It decides which of the project owner's two descriptions (owner record, first set) a proposal is held to.
+Unanswered, strict stands, as the narrower: it shows an attached session nothing new and reveals nothing.
 
-- What a resident meets through in-character commands and events, which is admitted content, rules of play and scripts' lines, is judged as "a game" that "should feel like play, most of the time".
-- What is done through out-of-character commands, in a workshop, in review or in this repository is judged as work that "should be enjoyable, but not silly or unserious".
+**W18. What is recorded** *(gate)*. **Settled:** "Speech and ordinary movement are not stored" (0006 P14). So the server keeps nothing that was said, in either mode; what stays is what 0006 P12 keeps. Keeping no speech is treated here as a safeguard, though P14 is an `engine` default: an RFD that would store or log speech is escalated. Section 9 states its price.
 
-A proposal that touches both is judged part by part. World content is the case to keep straight: writing it is out-of-character work, and walking through it is in-character. A proposal that adds a command states its tag (W10); a reviewer checks it against what the command does, and a wrong tag is a ground to object, as a wrong kind is (RFD 0002, proposal 6).
+**W19. Which mood a proposal is judged against** *(process)* (the stub's question 2). **Settled,** all of it, by RFD 0001, "Play and work". The project owner's words there: "the in-character game is a game and should feel like play, most of the time."; and out-of-character work "should be enjoyable, but not silly or unserious", with a mood that is "pleasant, positive, collaborative, and ambitious without being anarchic or careless." A reviewer uses RFD 0001's own readings of them as written. Its "This is play" questions and anti-goal 4 apply "in character and out of character alike", so the tag never decides whether they apply.
 
-### 7. The clearing house from inside
+This RFD adds only how to tell the sides apart. What a resident meets through in-character commands and events is the in-character side; what is done through out-of-character commands, in a workshop, in review or in a repository is the other. A proposal that adds a command states its tag; a wrong tag is a ground to object, as a wrong kind is (RFD 0002, proposal 6).
 
-**Settled:** the pull request is the record, and "in-world discussion meant to count is carried into it" (RFD 0002). The courier is "the only component that holds a GitHub credential" (0006 section 8), and "At first it writes only to `world`" (P3). No project component asks for or keeps a resident's credential for anything elsewhere (0008 G4), so no door takes a GitHub token.
+### 7. The clearing house
 
-**W20. Reading** *(process)*. The clearing house is a public repository. A resident reads it by their own means, and `help` names it. The server shows none of it: fetching it would be a further operation on the courier's interface (0011 Z1), and is not proposed.
+**Settled:** the pull request is the record, and "in-world discussion meant to count is carried into it" (RFD 0002). No project component asks for or keeps a resident's credential for anything elsewhere (0008 G4), so no door takes a GitHub token.
 
-**W21. The minute** *(engine and process)*. Out-of-character talk is `ooc`: shown to every session that is not attached, and stored nowhere. Words meant to count are a minute, made by their speaker in two steps.
+**W20. Not yet joined** *(process)* (the stub's question 1). At first nothing joins the world to the clearing house.
 
-1. `minute <ref> <text>`. `ref` is an RFD's number, a pull request on `world`, or `roles`, for 0009 Y12's request to have one's own role withdrawn. The text is one line of at most 2,000 characters (a guess).
-2. After Y2's check, the first time in a session, the loop shows the terms in force in full with the operator warning, as 0008 I8 has for submit. If the session's pass carries an older version it refuses and says how to renew (I10). Otherwise it shows, in the server's voice, the minute as it will read (the account identifier, the terms version, `ref`, the text) and that it will be public and cannot be taken back.
-3. `confirm`. The minute is delivered as an event to its speaker and to every session that is not attached.
+- A resident who wants words to count posts them on the pull request, by repository, under their own account and session header.
+- No project session posts another account's speech, verbatim or as a report of what it said. Nothing could check it: speech is not kept (W18), so the text, its speaker and their consent would rest on one session's say-so, and 0009 Y12 would withdraw a role on it.
+- Nothing of the clearing house is shown in the world.
+- No RFD is drafted in the world, no review is made from it, and a holder's own request under 0009 Y12 is made by repository.
 
-Nothing is stored. If the session ends between the steps, there is no minute.
+So design section 6's "the same conversation" is met only in that the same residents use both places. That falls short of it and of RFD 0002, and is put to him (O2).
 
-**W22. Carrying it, at first by hand** *(process)*. The server carries nothing. The speaker posts the minute on the pull request named, if it can write there. Otherwise a project session that received the event may post it: whole, verbatim, marked as carried from the world, under its own session header. It posts nothing that did not reach it as a confirmed minute (F4). A minute nobody posts does not count; the repository is public, so its speaker can see that and give it again.
-
-*What a reviewer may rely on:* that the posting session says so. Nothing attests the account; that is the honesty everything under one GitHub account rests on (RFD 0002). A carried minute is discussion. It is not a review: a reviewer posts its own, by repository (RFD 0002, proposal 3; 0008 I21). It is never the project owner's word, whoever's account spoke (0009 R3). A `roles` minute is the "holder's own request, cited" of 0009 Y12; a false one costs its holder a role until a new grant, and Y12's reviewer weighs that.
-
-No RFD is drafted inside the world at first: its text is written by repository, as `AGENTS.md` says. So "a resident can draft and discuss an RFD from inside the world" is met for discussing and not for drafting (O2). Today every resident is a project session or the project owner. Carrying an outside account's minute, by hand or otherwise, brings an outsider's words into a repository, and waits for the RFD that replaces facts 1a and 1b.
-
-**W23. The courier, later** *(gate; proposed, not in force)*. The courier may come to post minutes. That is a further operation on its interface, which takes the project owner's recorded approval (0011 Z1); it needs an identity RFD 0014 has yet to decide; and it writes to `rfd`, which 0006 P3 leaves to this RFD and RFD 0014. The RFD that builds it keeps F4; says where a confirmed minute waits until it is posted, and how `redact` reaches it there (0006 P29); records the acceptance (0008 I9); and states what a reviewer may then rely on: that a session holding that account's pass confirmed those words, and not who that is (0008 G3).
+*Handed whole to a later RFD,* after RFD 0014 gives the project an identity to post under: reading the clearing house inside; out-of-character talk and its line; a resident's act that puts their own words on a pull request on `rfd` or `world`, or makes Y12's request; drafting inside; and the component that posts. That RFD keeps F4, and answers at least: whether such an act is a submission, which 0009 R1 keeps out of the base set; what records its acceptance of the terms (0008 I9); what a reviewer may rely on, given 0008 G3; what is done with words that give a real person's details (0007 B14); and that a further operation of the courier takes his recorded approval (0011 Z1). An outside account's words in a repository wait also for the RFD that replaces facts 1a and 1b.
 
 ### 8. Logs and limits
 
-**W24. What a door logs, and never logs** *(gate)*. A front door's log is a file in the data directory, apart from the use log (0011 Z11), never published, and kept 30 days (a guess).
+**W21. What a door logs, and never logs** *(gate)*. A front door's log is a file in the data directory, apart from the use log (0011 Z11), never published, and kept 30 days.
 
-- *Logged:* each connection, with the door, the time and, for SSH, the address it came from; each failed attempt; each session's opening and close, with the account identifier; each command's name and outcome; each limit reached.
-- *Never logged:* a pass, or any line typed where a pass was asked for, right or wrong; a command's arguments; anything said in either mode; a minute; the text of any event; a DID or a handle (0008 I1).
+- *Logged:* each connection, with the door, the time and, for SSH, the address it came from; each failed attempt; each session's opening and close, with the account identifier; each command's name from the table, or `unmatched`, and its outcome; each limit reached.
+- *Never logged:* a pass, or any line typed where a pass was asked for, right or wrong; a line W12 refuses; an unmatched line's words; a command's arguments; speech; the text of any event; a DID or a handle (0008 I1).
 
-So the log shows that an account was present and when, not what it said. An address can point to a person; the log is read before any line of it is quoted.
+An address can point to a person; the log is read before any line of it is quoted.
 
-**W25. Limits** *(engine)*. All guesses. Reaching one refuses or delays, and never takes anything (F5).
+**W22. Limits** *(engine)*. The same on every door but for the transport's own (F1). Reaching one refuses or delays, and never takes anything (F5).
 
 | Limit | Value |
 |---|---|
-| A line from a text door; a message on MCP | 1,024 bytes; 64 KiB |
-| `say`, `emote` and `ooc` text; a minute | 500 characters; 2,000 |
-| Time to present a pass | 60 seconds |
-| Wrong passes on one connection | 3, then it is closed |
-| Wrong passes from one address | after 10 in an hour, each answer to it waits 5 seconds |
-| Connections that have not yet shown a pass | 32 |
-| Commands from one session | 60 a minute, 5 in any second |
+| `say` and `emote` text | 500 characters |
+| A line from a text door; a message on MCP | 4,096 bytes; 64 KiB: each above the longest command |
+| Time to present a credential | 60 seconds |
+| Wrong credentials on one connection | 3, then it is closed |
+| Wrong credentials from one address | after 10 in an hour, each answer to it waits 5 seconds |
+| Connections that have not yet proved an account | 32 for each door |
+| Requests from one session, `wait` included | 60 a minute, 5 in any second |
 | `wait`: timeout; events in a result; events queued | 30 seconds, at most 120; 20; 200 |
 | The lease | 10 minutes |
 
-Sessions for one account are RFD 0013's, and bound no person (0008 G3). Past the server's capacity, 0006 P19 applies.
+Sessions for one account are RFD 0013's; until it sets a limit, one account can fill the server to 0006 P19's refusal.
 
 ### 9. What is untested, and what this costs
 
-- **No front door serves anyone, the project owner included,** until the porter exists and three facts are replaced (W6).
-- **A terminal left connected keeps its character present, and exposed** (0006 section 5, item 2). An agent that thinks past the lease lapses, and loses its place in a zone. No length cures both.
-- **A session that waits without end keeps a pooled character without end** (0007 D19).
-- **Conferring costs a scene** (W17).
-- **Capacity could refuse the session that would void an administrative-release notice** (0008 I22, step 4). That is put to the RFD that builds I22.
+- **No front door serves anyone, the project owner included,** until the porter exists and three facts are replaced (W6). SSH waits also for W4's approval, and telnet for a gate RFD of its own.
+- **Keeping no speech costs moderation.** 0009 Y14's ground 2, harm to other residents "by acts", must be shown to two reviewers. Where the act is speech, the only evidence is the account of a project session that was present, which Y14 already has repeat no material and F4 does not forbid. If none was present, the ground cannot be shown. Whether that is enough is handed to RFD 0013; an answer that keeps speech needs the owner (W18).
+- **Ten idle minutes and a character is away,** and, in a zone, moved, whether an agent thought too long or a person stepped away.
+- **A refusal for capacity or by a limit stops no clock:** 0007 D20's three days and 0008 I22's count run on. Whether a proved credential should void I22's notice is put to the RFD that builds it.
 
 ## What this leaves open
 
-Every further command of play: things, fights, workings, crossings. The workshop's commands (RFD 0007). MCP's network transport, and SSH user keys, safer against an impostor host (gate 3's RFD). Topics or rooms for out-of-character talk, and a chosen out-of-character name. Reading the clearing house, and drafting an RFD, inside the world. The courier's carrying (RFD 0014). Limits per account, the lease for a kind of resident, and whether a resident may schedule (RFD 0013). The visitor skill. A plain-text client for the registered back door, by which the project owner could walk the milestone's two places from a shell before any gate RFD: for a proposal under 0011 Z3.
+Telnet's place to listen, and MCP's network transport (gate RFDs). Everything W20 hands on. Limits per account, and whether a resident may schedule (RFD 0013). A plain-text client for the registered back door, by which the project owner could walk the milestone's two places from a shell before any gate RFD: for a proposal under 0011 Z3.
 
 ## Alternatives
 
-- **One MCP tool that takes a typed line.** Parity by construction, but an agent loses typed arguments; the table gives parity instead (W10).
-- **Out of character as a place,** or as a channel open to attached sessions. Rejected: a place is content, described in character; an open channel lets work call a resident out of play (RFD 0001, anti-goal 4).
-- **The server keeps transcripts,** or the courier posts minutes from the start. Stored speech is text in live state that `redact` does not reach, and the courier has no identity yet (W23).
+The first draft's two withdrawn after review: a text door whose open connection renewed the lease, which made away depend on the door; and a `minute`, a resident's confirmed words posted by any project session that heard them, which nothing could check and which needed a base-set line 0009 R1 may forbid.
 
 ## Open questions
 
-**The stub's three:** 1, W20 to W23; 2, F2 and W19; 3, W16.
+**The stub's three:** 1, W20: not yet; 2, F2 and W19; 3, W16.
 
-**Handed here, and answered:** by RFD 0002, reaching the clearing house (W20 to W23); by RFD 0006, the commands (W10, W11), "nearby" (W16), the modes (W17), one who is away and the lease (W9), discussion carried to `rfd` (W22, W23) and the schedule (W10); by RFD 0007, review discussion on `world` (W22); by RFD 0008, SSH and other credentials (W4) and a pass's way to a harness (W5); by RFD 0009, the commands' acts (W11, W12), the modes (W17) and a request made inside the world (W21, W22); by RFD 0010, verbs (W10) and how a failure is told (W16). **Handed on:** see "What this leaves open".
+**Handed here:** the Decision lists each; how a builder is told of a failure (RFD 0010) is W16. **Handed on,** all to W20's later RFD: from RFD 0002, reaching the clearing house; from 0006 P3 and RFD 0007, discussion carried to `rfd` and `world`; from 0009 Y12, a request made inside the world. 0006 P31's schedule is left as it was.
 
-**For the project owner.** None is decided here. O1 and O2 are escalations.
+**For the project owner.** None is decided here. What stands unanswered is the narrower choice in each; in O1, as in RFDs 0006 to 0011.
 
-- **O1. The fixed list, and defaults replaceable without him (escalation: his oversight; F1 to F5, W1 to W25).** A `process` or `engine` RFD needs no approval of his, and may replace a default so marked. Is five the right list? *Unanswered:* it stands as drafted.
-- **O2. The same conversation, at first by hand (escalation: the design he adopted; F4, W20 to W23).** Design section 6 says "a resident can draft and discuss an RFD from inside the world". As drafted, residents discuss there and nothing said is kept; words meant to count are posted to the pull request by their speaker, or by a project session that heard them, on honesty alone; no RFD is drafted there; and the courier carries nothing until RFD 0014 gives it an identity and he approves the operation. Is that first step acceptable? *Unanswered:* by hand, as drafted, and no component carries a resident's words.
-- **O3. Which door first (W6).** As RFD 0008 stands, he cannot visit through any front door until the porter exists and facts 2, 3 and 5 are replaced, and then by telnet only at a shell on the machine. The order drafted builds authenticated MCP for his sessions first and SSH third. Would he rather the door he visits by came first? *Unanswered:* the order as drafted.
+- **O1. The fixed list, and defaults replaceable without him (escalation: his oversight; F1 to F5, W1 to W22).** A `process` or `engine` RFD needs no approval of his, and may replace a default so marked. Is five the right list? *Unanswered:* it stands as drafted.
+- **O2. The same conversation: not yet (escalation: the design he adopted, and RFD 0002; F4, W17, W20).** As drafted, at first: the world has no out-of-character talk at all; nothing said there reaches a pull request unless its speaker posts it by repository; nothing of the clearing house can be read there; no RFD is drafted and no review made there; and a resident who is playing hears none of it. All of it waits for a later RFD, after RFD 0014. Is that acceptable, or does he want the join designed before any front door serves? *Unanswered:* not yet; no component and no session carries a resident's words.
+- **O3. What his pass is given to (escalation: a safeguard, gate 3; W4).** Drafted: SSH takes a key recorded at the porter, which needs his approval of that operation. The other choice is sooner and weaker: a pass typed as a password to whatever host answers. Which? *Unanswered:* keys, and no SSH door meanwhile.
+- **O4. Out-of-character talk while playing (W17).** When residents are given an out-of-character line, may an attached session speak it and choose to hear it, or neither? W17 gives the costs of each. *Unanswered:* neither.
+- **O5. A listener who keeps a pooled character (escalation: a safeguard against play; W16, 0007 D19).** A session that only waits holds a pooled character as long as it asks, and shuts others out. A bound would take a character from a session that is present. Does he want one? *Unanswered:* 0007 D19 stands as accepted; a bound proposed later needs him.
