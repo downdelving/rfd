@@ -11,6 +11,11 @@ fn door(id: &str, removal: Removal) -> BackDoor {
         added: "2026-12-04".into(),
         review_by: "2027-03-04".into(),
         removal,
+        word: vec![],
+        transport: None,
+        routes: None,
+        tool: vec![],
+        expires: None,
     }
 }
 

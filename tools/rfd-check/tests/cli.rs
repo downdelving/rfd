@@ -29,7 +29,7 @@ const RULES: &str = "[roles.reader]\ndescription = \"Reads.\"\n\n\
     [kinds.process]\nreviewer_roles = [\"reader\"]\nmin_reviewers = 1\nhuman_approval = false\n";
 
 const DOOR: &str = "[[door]]\nid = \"d\"\nkind = \"process\"\nwhat = \"w\"\nwhy = \"y\"\n\
-    added_by = \"a\"\nadded = \"2020-01-01\"\nreview_by = \"2020-06-01\"\n\
+    added_by = \"a\"\nadded = \"2020-01-01\"\nreview_by = \"2026-11-20\"\n\
     removal = { type = \"manual\", done = false }\n";
 
 fn write(root: &Path, rel: &str, text: &str) {
