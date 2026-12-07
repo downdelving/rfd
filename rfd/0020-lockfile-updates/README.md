@@ -23,7 +23,7 @@ authors = [
 - every `Cargo.toml`, a widening of your review, and every other path you own on `server` today;
 - `rfd`'s own `Cargo.lock`, unless you answer Q1.
 
-*How:* a new required CI job, `lockfile`, refuses anything but version bumps of packages already there. That an update fixes an advisory, at its lowest fixing version, rests on the reviewer, not on CI; until the switch, on honesty. Nothing leaves your review until you have added the job and made it required on `main`. `Cargo.lock` leaves `CODEOWNERS` last, by a pull request you review. No bot opens these pull requests.
+*How:* a new required CI job, `lockfile`, refuses any `Cargo.lock` change but version bumps of packages already there, unless a `Cargo.toml` changes too, which sends it to you. That an update fixes an advisory, at its lowest fixing version, rests on the reviewer, not on CI; until the switch, on honesty. Nothing leaves your review until you have added the job and made it required on `main`. `Cargo.lock` leaves `CODEOWNERS` last, by a pull request you review. No bot opens these pull requests.
 
 **Kind.** `gate`. It replaces, for `server`'s `Cargo.lock` only, RFD 0014's N5's last paragraph, as RFD 0017's T6 carries it ("As N5"): "On `server` and `world`, `.github/`, the root Cargo and toolchain files and the deployment files are owned the same way". Both are *(gate)* defaults, named here as RFD 0008's rule for kinds asks. Plainly, this narrows N5's principle, "Everything that decides what runs is his to review": `Cargo.lock` decides what runs. I16 question 6 is yes, 1 to 5 no (S5); the "yes to 6 only" path applies.
 
@@ -56,7 +56,7 @@ Only these five are fixed. Changing one takes a superseding `gate` RFD with his 
   2. it adds no package and removes none, counted by name and source;
   3. it lowers no version and changes no source;
   4. it passes every required check, `deny` included;
-  5. it cites RUSTSEC advisories that `deny` reports against `main`'s `Cargo.lock`, and moves each flagged package to the lowest version in the advisory's patched range that resolves, and nothing else. The test: on `main`, `cargo update -p <package> --precise <version>` for each flagged package must produce the head's `Cargo.lock` exactly. If it cannot, because the lowest fixing version needs other packages to move, the update is outside the class.
+  5. it cites RUSTSEC advisories that `deny` reports against `main`'s `Cargo.lock`, and moves each flagged package to the lowest version that resolves and is patched for all the advisories cited against it, and nothing else. The test: on `main`, `cargo update -p <package> --precise <version>` for each flagged package must produce the head's `Cargo.lock` exactly. If it cannot, because the lowest fixing version needs other packages to move, the update is outside the class.
 
   The `lockfile` check enforces items 1 to 3 (S6). Item 5 rests on the reviewer (S8). A bump that needs a new transitive package is outside the class. Only a pull request in the class leaves his review under this RFD.
 - **S2. Adding a crate stays his.** No pull request that adds, removes or replaces a package in `server`'s `Cargo.lock` merges without his code-owner review. Today that holds because `Cargo.lock` is his. After S7, it holds because the check routes any such change through a `Cargo.toml`, which is then his. Making any `Cargo.toml` unowned changes this rule.
@@ -146,7 +146,7 @@ Until step 5 merges, `Cargo.lock` stays his.
 **S8. The review** *(process)*. The reviewer checks:
 
 1. that the diff is in S1's class;
-2. S1.5: each cited advisory is reported by `cargo deny check advisories` on `main` and not on the head, and S1.5's `cargo update --precise` commands, run on `main`, reproduce the head's `Cargo.lock` exactly;
+2. S1.5: each cited advisory is reported by `cargo deny check advisories` on `main` and not on the head, and S1.5's `cargo update --precise` commands, run on `main`, reproduce the head's `Cargo.lock` exactly, and the `Cargo.lock` diff touches only the flagged packages' entries, since `cargo update` can move others itself;
 3. that `deny` and `check` pass;
 4. RFD 0008's I16 and RFD 0017's V1, as for any pull request.
 
