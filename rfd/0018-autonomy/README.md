@@ -7,6 +7,18 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-autonomy-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "approve"
+date = "2026-12-07"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-autonomy-generalist" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "approve"
+date = "2026-12-07"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-autonomy-dissenter" }
 +++
 
 # Process, and the owner's veto after the founding period
