@@ -1,8 +1,9 @@
 +++
 number = 2
 title = "The RFD process and governance"
-state = "committed"
+state = "superseded"
 kind = "founding"
+superseded_by = 18
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-04-rfd-0002-author" },
 ]
