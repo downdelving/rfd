@@ -7,6 +7,18 @@ authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-residents-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "approve"
+date = "2026-12-07"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-residents-generalist" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "approve"
+date = "2026-12-07"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-residents-dissenter" }
 +++
 
 # Residents
