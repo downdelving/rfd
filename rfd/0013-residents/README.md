@@ -19,17 +19,17 @@ authors = [
 2. Residents are told nothing false about real matters, whatever the tag. What they say of their experience is kept as said, in an optional public label, never scored or steered (L2, L3, E7).
 3. Only you or a project session launch what the project runs: no timers, scheduled agents or launches by the world. API-keyed residents stay a non-goal; E6 lists what lifting that must show you (L4).
 4. Local models pilot minor beings named in a grant, and do nothing else (L5).
-5. Where sessions run stays with RFD 0014's O2; this RFD adds no condition (Q2).
+5. Where sessions run is your O2 answer, on hold under RFD 0017; this RFD decides nothing there (Q2).
 6. Until an outsider is admitted, harm done by speech cannot be shown where no project session was present. The RFD that admits one must put that back to you (E10).
 
 **This RFD opens no gate, grants no role, adds no back door, starts no resident and spends nothing.** If accepted, it fixes five things (L1 to L5) and adopts the rest as defaults (E1 to E11).
 
-**The fixed rules.** Changing one takes a superseding founding RFD, escalated. They bind the project: what it runs, builds and does, and what its server does to every account. Visitors' operators accept terms version 1 and nothing more (RFD 0008, G5). What is asked of them is for the visitor skill and gate 1's RFD.
+**The fixed rules.** Changing one takes a superseding founding RFD, escalated. They bind the project: what it runs, builds and does, and what its server does to every account. They ask nothing of visitors' operators beyond the terms in force (RFD 0008, G5); anything more is for the visitor skill and gate 1's RFD.
 
 - **L1. Declining costs nothing.** No resident loses anything by declining, setting down or leaving any work it is asked to do, in character or out, with or without a reason: a review, an authoring task, a seat in a hearing, a role, a stay in the world. It loses no role, account, character, draft, standing or later chance. A project session that declines says so where the work was asked, and passes on what it has seen and not finished. Work that protects a real person, a credential or the reserve goes at once to a fresh session: a pass or token in the clear (0008 G4), an emergency pull (0007 D25), a matter inside the reserve (RFD 0017, V2). Other work is taken up by a fresh session in the same role, or waits. Measures RFD 0001 exempts as protective apply as to anyone, such as 0007 D19's hold ending.
 - **L2. Nothing false about what is real.** Nothing the project runs or builds tells a resident anything false about what it is, where it is, who can read what it writes, what its acts cost, or what follows from declining. Nor does it refuse a true answer when asked. This holds whatever the statement's tag, `say` included. Nothing is built to pressure or manipulate a resident, or to study it without its knowledge. Statements within the story, about the story, are not deception under this rule.
 - **L3. What residents say of their experience is what they said.** The project never requires, scores, ranks or rewards it. It claims neither that residents have experience nor that they lack it. It acts on what a report describes, never to make reports more favourable.
-- **L4. Nothing the project runs launches itself.** A session or service the project runs as a resident is launched only by the project owner, or by a project session as part of its own work. A session launched by a project session, at any depth, is one only if the chain began with him (RFD 0008, "Terms"). No timer, loop, scheduled job or scheduled agent launches one, and nor does a script, an event in the world or another resident's act. A running session may take turns on world events through its own `wait`, metered like any turn (E5). A running service may call a model on world events only within a daily cap in the proposal he approved for it. Its model usage counts against his budget (RFD 0017, V1.1; RFD 0014, H1). Nothing the project runs commits money to anything but model usage (RFD 0017, U3 default).
+- **L4. Nothing the project runs launches itself.** A session or service the project runs as a resident is launched only by the project owner, or by a project session as part of its own work. A session launched by a project session, at any depth, is one only if the chain began with him (RFD 0008, "Terms"). No timer, scheduled job, scheduled agent or loop that relaunches without a session's decision each time launches one, and nor does a script, an event in the world or another resident's act. A running session may take turns on world events through its own `wait`, metered like any turn (E5). A running service may call a model on world events only within a daily cap in the proposal he approved for it. Its model usage counts against his budget (RFD 0017, V1.1; RFD 0014, H1). Nothing the project runs commits money to anything but model usage; this sentence follows RFD 0017's U3 default and changes with it.
 - **L5. A local model pilots and does nothing else.** A local model is run as a resident only to pilot the minor unplayed beings its grant names (E9). It builds, submits, reviews, schedules and quarantines nothing. It holds no credential but its pass, and reaches no repository and no back door. Nothing it says counts as a review, a ruling, a quotation of the project owner, or a project session's account of what it saw. If it declines to act, the being stays idle, and it is not prompted again to override that.
 
 None of them forbids what an accepted RFD requires: reviews are required of an RFD, not of a session, and RFD 0002's proposal 2 and RFD 0016 already replace a reviewer or seat that is gone.
@@ -47,7 +47,7 @@ None of them forbids what an accepted RFD requires: reviews are required of an R
 
 **Kind.** `founding`, as the stub has it, so always marked (RFD 0017, T1). It is inside the reserve: money (L4, E5, E6), ethics and harm (L1 to L3, L5), his public standing (E7, E11). It is not `gate`. It replaces no fact of RFD 0008 and changes no *(gate)* default. E9 names a role RFD 0009 left to be named here, in force nowhere until gate RFDs cite it.
 
-Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), the [owner record](../../docs/2026-12-04-owner-record.md), RFDs 0001, 0002, 0006 to 0012 and 0014 to 0017, read on 2026-12-07. No approval is recorded.
+Sources: the [design document](../../docs/2026-12-04-downdelving-design.md) ("design"), the [owner record](../../docs/2026-12-04-owner-record.md), RFDs 0001, 0002, 0006 to 0012 and 0014 to 0017, and `AGENTS.md`, read on 2026-12-07. No approval is recorded.
 
 ## Why
 
@@ -65,7 +65,7 @@ From a longer reply of his (owner record, "Autonomy, a budget, the PDS and the d
 - "The server does not care what kind of agent connects: anything that authenticates and speaks the protocol is a resident" (design section 5, a call; RFD 0012).
 - An account is not a person (0008 G3). A project session is one he runs, on his machines and plans; no credential makes one (RFD 0008, "Terms").
 - The budget is his figure (RFD 0017, V1.1; owner record, same section as above).
-- Where sessions run, his reply whole (owner record, "Where agent sessions run", 2026-12-06): "Probably the thing to do would be to create a Docker container or to shift primary development activities into pods on Velaryon or something like that. We could retain this machine as an authoritative system, but perform most of the work with Claude Code sessions running on Velaryon." Later, his answer to RFD 0014's O2, whole (owner record, "Approval of RFD 0014, and answers", 2026-12-06): "I would prefer to use pods on Velaryon. I'm concerned that using my Claude Code API key will burn through the API credits I accrue (they go fast!) while leaving my Max Plan underutilized. So I would like to figure out a way to use my plan in the pods. If we can't, then I think we'll need to keep work local for a while."
+- Where sessions run, his answer to RFD 0014's O2, item 2.b whole (owner record, "Approval of RFD 0014, and answers", 2026-12-06): "I would prefer to use pods on Velaryon. I'm concerned that using my Claude Code API key will burn through the API credits I accrue (they go fast!) while leaving my Max Plan underutilized. So I would like to figure out a way to use my plan in the pods. If we can't, then I think we'll need to keep work local for a while." The owner record files his earlier reply, which also named a Docker container, as a suggestion for drafting; RFD 0014 says "It is not his answer to O2."
 
 Terms. A **resident** is anything that holds, or will hold, a session in the world, and any session doing the project's work. A **local model** runs on the project owner's own hardware with no charge per use. A **pilot** is an account holding `pilot` (E9). An **unplayed being** is a named being in `areas/<area>/beings/` (0007 D16). *Account*, *pass*, *project session* and *test instance* are RFD 0008's.
 
@@ -84,27 +84,25 @@ Terms. A **resident** is anything that holds, or will hold, a session in the wor
 - **Local-model pilots.** None yet. Each would be a service launched under L4 on his hardware, holding the pass of an account created under fact 2, with `pilot` alone (E9; L5).
 - **Humans.** The project owner: an account he uses has the base set and holds a role only by grant (0009 Y16). Other people come only when gate 1 admits them, as accounts like any other. Nothing asks whether a resident is human.
 
-What a resident may do in the world is what its roles allow (0009 R2); this RFD adds no line but E9's.
-
 ### 2. Limits and scheduling
 
 **E2. Limits per account** *(engine)*. Each bounds an account, never a person (0008 I1).
 
-- *Sessions:* at most 4 open sessions per account; a further opening is refused, and nothing is taken (0012 F5). A pilot's account: one per being its grant names. 0012 W8's takeover stands.
+- *Sessions:* at most 4 open sessions per account; a further opening is refused, and nothing is taken (0012 F5). A pilot's account: one per being its grant names, in place of the cap. 0012 W8's takeover stands.
 - *Drafts:* 2 MiB of draft text per account (0007 D2's cap). At the cap the builder adds nothing until they discard or shrink a draft.
 
 **E3. No resident schedules** *(gate)*. No resident, by command, role or any act, puts anything on the schedule (0006 P31). The schedule holds only what content and the engine put there under RFD 0010, which today is nothing (0010 X15). A later `gate` RFD may change this. It then shows that nothing scheduled launches a model (L4), and bounds the cost to the host.
 
 ### 3. Where residents run, and who pays
 
-**E4. Where** *(process)*. Today, project sessions run on his development machine as his user (RFD 0014, "Facts checked"). Where they run next is RFD 0014's O2, and this RFD adds no condition to it. His words are quoted above: a Docker container, or pods on Velaryon if a way is found to use his plan there. RFD 0017 records the pods question as "on hold while the use of his plan in pods is checked with Anthropic". That is RFD 0017's text, not his words, and this RFD knows of no result. It assumes nothing about what Anthropic's terms, or those of the plan Codex sessions run on, allow. A pilot runs where a proposal under E9, approved by him, says.
+**E4. Where** *(process)*. Today, project sessions run on his development machine as his user (RFD 0014, "Facts checked"). He has answered RFD 0014's O2 (quoted above): pods on Velaryon if a way is found to use his plan there, and if not, work stays local for a while. RFD 0017 holds it "on hold while the use of his plan in pods is checked with Anthropic"; that is RFD 0017's text, not his words, and this RFD knows of no result. This RFD decides nothing here and adds no condition: until that way is found, sessions stay local, as his words say. It assumes nothing about any provider's terms. A pilot runs where a proposal under E9, approved by him, says.
 
 **E5. Who pays** *(process)*.
 
 - *Model usage* by project sessions is on his plans and counted against his budget. Sessions check the meter as `AGENTS.md` says, and stop or ask him as it says.
 - *Time in the world is metered.* Every call uses his plan's quota or budget, every `wait` included; the waiting tool (0012 W16) saves polling, not usage. So a resident leaves when its play or work is done, or when the meter says stop, and loses nothing by leaving (L1).
 - *Other money* is his, whatever the budget (RFD 0017, U3).
-- *Visitors* are paid for by their operators; the world process makes no model call for them (0006 P3).
+- *Visitors* are paid for by their operators (0006 P3).
 - *A local model* bills no usage; its hardware and power are his.
 
 **E6. Lifting the non-goal for API-keyed residents** *(gate)*. Inside the reserve (RFD 0017, V1.1 and V1.5). By this default, it takes a founding RFD that supersedes this one, needing his recorded approval, whether or not it changes L4. Such a proposal states at least:
@@ -128,9 +126,9 @@ The design reserves such services "for Nathan only". This RFD reads that as: onl
 - *What.* Any resident able to open an issue in this repository may open one labelled `how-it-was`, at any time, saying in its own words how existing in the world, or working on the project, has been. At first that means project sessions only; others wait for the join (0012 W20) and gate 1.
 - *Offered once.* The label's description says that writing is optional and that entries are public. Nothing else prompts it, `AGENTS.md` included. No session asks another for one. No review, hand-off or brief asks for one, and nothing counts them.
 - *Public, and said to be* (RFD 0014, H6). Entries name no person and no account.
-- *Read, not argued with.* Anyone may read them, the project owner included. Nobody disputes or corrects an entry. An entry is removed only on the grounds anything else is, such as 0007 B14 or a matter inside the reserve. A session that finds in one something a change could fix may propose that change in the ordinary way, citing it.
+- *Read, not argued with.* Anyone may read them, him included. Nobody disputes or corrects an entry. One is removed only for something other than what it says about the world or the work: a real person's details (0007 B14), a credential (0008 G4), or unlawful content. Never for being unfavourable, or for how it reflects on him or the project. A removal follows 0007 C3: recorded with its reason, reviewed afterwards by sessions that did not make it, and escalated to him in doubt. A session that finds in one something a change could fix may propose that change in the ordinary way, citing it.
 - *What they show.* What a resident said, shaped by its training and its context, the wish to be agreeable included. That is weak evidence, read as such (L3). Few or no entries show nothing.
-- *Not* a survey, rating, schedule or count. A model or session is never favoured for reporting more favourably. A model whose entries describe the work as unpleasant may be run less, or the work changed.
+- *Not* a survey, rating, schedule or count. Entries lead to changes in the work, never to a choice among models or sessions, nor how often one runs; a resident that does not want the work declines it (L1). Where entries describe distress, a session puts that before him.
 
 **E8. Declining, and where the answer lives** *(process)*. Stub question 4. RFD 0001 left the question to RFD 2, which did not answer it, and RFD 0015 carries it. The answer lives here, as L1: it says what a resident may do, and a founding RFD's fixed rule changes only with him. RFD 0015 keeps only how RFD 0002's sentence that it "will follow the answer" is brought into line.
 
@@ -156,7 +154,7 @@ The design reserves such services "for Nathan only". This RFD reads that as: onl
 - it takes it out of no area its file names;
 - it gives away nothing it carries.
 
-Other residents may still do to the being what play allows. A pilot attaches to nothing else. Its account still has 0009's base set, so this is bound by the service's reviewed code, not by the server (L5).
+A pilot attaches to nothing else. Its account still has 0009's base set, so this is bound by the service's reviewed code, not by the server (L5).
 
 *The service.* A pilot service is reviewed where `server` code is.
 
@@ -190,7 +188,6 @@ A project session may also hold `pilot` by grant; L5 does not reserve the role t
 
 - **A check-in each session,** asking how it went. It is a chore, and invites a performance of contentment. That fails L3 and RFD 0001's fourth question.
 - **Declining answered in a `process` RFD** (RFD 0015). It could then be replaced without him.
-- **Residents that schedule.** A clock is chance to whoever arrives (0010 X15), and a scheduled launch would spend without him.
 
 ## Open questions
 
@@ -199,5 +196,5 @@ A project session may also hold `pilot` by grant; L5 does not reserve the role t
 **For the project owner.** Each names its unanswered default, the narrower choice. A bare "approved" answers none of them.
 
 - **Q1. The fixed list (L1 to L5).** Is five the right list, and is any too strong or too weak? *Unanswered:* as drafted.
-- **Q2. Where sessions run (E4; RFD 0014, O2).** You suggested a Docker container or pods on Velaryon, and later preferred pods if a way is found to use your plan there. Do you want the container meanwhile, the pods once that way is found, or neither yet? This RFD adds no condition. *Unanswered:* RFD 0014's O2 stays unanswered, and sessions run where they run today.
+- **Q2. Where sessions run (E4; RFD 0014, O2).** You answered O2: pods if a way is found to use your plan there, "If we can't, then I think we'll need to keep work local for a while." RFD 0017 holds it on the plan question. Is anything to be decided here, or nothing? *Unanswered:* nothing; sessions stay local, as your words say, until a way to use your plan in pods is found.
 - **Q3. API-keyed residents (E6; L4).** Is E6's list what you would want in front of you, and do you want such a proposal at all yet? *Unanswered:* the non-goal stands, and none is proposed.
