@@ -1007,3 +1007,23 @@ checks or its questions, which are for the RFD and his approval of it. "11's app
 #11. On it, at 2026-12-07T16:48:53Z, the `ndouglas` account submitted a review with state "Approved"
 (https://github.com/downdelving/server/pull/11#pullrequestreview-6225579537), on commit 701412b; it merged at
 2026-12-07T16:49:48Z. That approval covers #11 alone, not later updates.
+
+### Approval of RFD 0020
+
+In the working session on 2026-12-07 (UTC), after both reviewers had approved RFD 0020, "Lockfile-only dependency
+updates" (pull request #69), the controller put it to him: what leaves his review (a `server` pull request that fixes a
+published security advisory by raising versions already in `Cargo.lock`, at the lowest fixing version, and nothing
+else), what stays his, that the advisory limit rests on the reviewer and not on CI, the steps before anything leaves
+his review, and the two questions with their defaults:
+- Q1, whether `rfd`'s own `Cargo.lock` gets the same carve-out: `server` only;
+- Q2, whether routine version bumps leave his review too: no, only bumps an advisory requires.
+
+It asked him to approve by a review on GitHub. On the pull request, at 2026-12-07T17:42:48Z, the `ndouglas` account
+submitted a review with state "Approved" and no body
+(https://github.com/downdelving/rfd/pull/69#pullrequestreview-6226507265), on commit b529f30. In the session he then
+wrote, whole: "69 is approved." Together these are recorded as his approval of RFD 0020.
+
+**The text approved** is as at commit b529f30, the pull request's head when he reviewed it.
+
+**What stands at default.** His words answer neither Q1 nor Q2, so each stands at its default, as the RFD's text says,
+never as his ruling.

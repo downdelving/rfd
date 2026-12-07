@@ -1,7 +1,7 @@
 +++
 number = 20
 title = "Lockfile-only dependency updates"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-07"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-lockfile-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Pull request #69, review with state 'Approved' from the ndouglas account at 2026-12-07T17:42:48Z (https://github.com/downdelving/rfd/pull/69#pullrequestreview-6226507265), on commit b529f30, confirmed by the project owner in the working session with '69 is approved.'. Text approved as at commit b529f30. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0020'."
+date = "2026-12-07"
 +++
 
 # Lockfile-only dependency updates
