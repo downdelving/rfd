@@ -100,7 +100,11 @@ S6 to S9 are defaults. They govern provisionally once this RFD is accepted. None
 name: lockfile
 on:
   pull_request:          # no path filter: a required check must always report
-    types: [opened, synchronize, reopened, edited]   # edited: a base change re-runs it
+    # A branch filter is safe: the ruleset requires this check only on main.
+    # It keeps a pull request into another branch from running that branch's
+    # unprotected copy of the script on a head that main could then merge.
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]   # edited: a retarget to main re-runs it
 permissions:
   contents: read
 jobs:
@@ -112,11 +116,15 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python3 -I .github/scripts/test_lockfile_class.py
-      - run: >
+      - env:                 # never spliced into the shell: a branch name is untrusted
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: >
           python3 -I .github/scripts/lockfile_class.py
-          --base-ref "${{ github.event.pull_request.base.ref }}"
-          --base "${{ github.event.pull_request.base.sha }}"
-          --head "${{ github.event.pull_request.head.sha }}"
+          --base-ref "$BASE_REF"
+          --base "$BASE_SHA"
+          --head "$HEAD_SHA"
 ```
 
 The script uses only Python's standard library. It fails if any `git` command errors or a commit is missing, and at once unless `--base-ref` is `main`, so that a result computed against another base is never green. Otherwise it takes the merge base of the base and head commits and lists the files changed from there to the head, using `git diff --name-only --no-renames`. Then, in order:
@@ -152,7 +160,11 @@ The job runs the script from the pull request's own tree, but `/.github/` is his
    - one downgrade;
    - one source change;
    - one changing `Cargo.lock` and a source file;
-   - one opened into another branch, where it fails as not into `main`, then retargeted to `main`, where the re-run must fail on the lockfile rules.
+   - one opened into another branch, where the job does not run, then retargeted to `main`, where the re-run must fail on the lockfile rules;
+   - one opened into a branch with a hostile name, such as `x";true;exit;"`, then retargeted to `main`, where it must fail;
+   - with an out-of-class lock on one head commit, one into `main`, which fails, then a second from the same head into another branch whose script always passes; the first must stay blocked.
+
+   For each, no green `lockfile` result may exist on that head commit.
 
    One bump in the class must pass. The session posts the results on step 1's pull request and closes the throwaways.
 5. *Last.* A pull request removes `/Cargo.lock` from `CODEOWNERS`. It is his to review.
