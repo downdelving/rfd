@@ -927,3 +927,28 @@ wrote, whole: "Approved!" Together these are recorded as his approval of RFD 001
 **What stands at default.** Q1, Q2 and Q3 stand at their defaults. His words on them are "seem reasonable so far",
 recorded with "so far" intact: they leave him free to revisit the defaults, and they are not an answer that fixes
 them beyond what the approved text already says.
+
+### Approval of RFD 0018
+
+In the working session on 2026-12-07 (UTC), after both reviewers had approved RFD 0018 (pull request #63), the
+controller put it to him. It said that the RFD supersedes RFD 0002 whole, and that nothing narrows until the RFD
+recording the end of the founding period is accepted. It gave the three questions with their defaults:
+- J1, his veto outside the reserve after the end: A, as now (the default); B, an objection that holds an open pull
+  request until his own words clear it (the draft's recommendation); C, none;
+- J2, whether founding RFDs should be marked by effect rather than always (default and recommendation: no, which the
+  RFD says runs against his O4 wish);
+- J3, whether any code-owner paths leave his review (default: his review stays as it is).
+
+It asked him to approve by a review on GitHub. On the pull request, at 2026-12-07T14:17:16Z, the `ndouglas` account
+submitted a review with state "Approved" and no body
+(https://github.com/downdelving/rfd/pull/63#pullrequestreview-6222862810), on commit edac37b. In the session he then
+wrote, whole: "Approved on defaults." Together these are recorded as his approval of RFD 0018.
+
+**The text approved** is as at commit edac37b, the pull request's head when he reviewed it.
+
+**What stands at default.** By his words "on defaults", J1, J2 and J3 stand at their defaults: J1 at A, J2 at no
+change, J3 with T5 as it is. No answer of his to any of them is written into the RFD. A later answer to J1 or J2 needs a
+founding RFD that supersedes RFD 0018, as its text says.
+
+**What this does not record.** It is not a declaration that the founding period is over, and nothing in it narrows
+his veto or his approval.
