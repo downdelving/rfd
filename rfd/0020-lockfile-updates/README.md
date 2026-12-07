@@ -13,39 +13,50 @@ authors = [
 
 ## Decision
 
-**In short, for the project owner:**
+**In short, for the project owner.**
 
-1. An update on `server` that only raises versions already in `Cargo.lock` stops needing your review. A fresh session reviews it, a different session merges it, and `deny` must pass.
-2. Adding, removing or replacing a crate stays yours. So does a bump that brings in a new transitive package, and so does every `Cargo.toml`.
-3. A new required CI job, `lockfile`, holds the line. Until you have added it and made it required on `main`, nothing leaves your review. `Cargo.lock` leaves `CODEOWNERS` last, by a pull request you review.
-4. No bot opens these pull requests. Project sessions do.
-5. The `rfd` repository's own `Cargo.lock` stays yours unless you answer Q1.
+*What leaves your review:* a `server` pull request that fixes a published security advisory (RUSTSEC) by raising versions already in `Cargo.lock`, and changes nothing else. A fresh session checks it, a different session merges it, and `deny` must pass.
 
-**Kind.** `gate`. It replaces part of RFD 0017's T6, a *(gate)* default: "the root Cargo files ... stay his", as it applies to `server`'s `Cargo.lock`. It names T6 here, as RFD 0008's rule for kinds asks. RFD 0008's I16, question 6, is yes, since a safeguard, his review, is narrowed. Questions 1 to 5 are no: nobody new writes to a repository (S5), and nothing new runs in the world. So the "yes to 6 only" path applies: escalated, with his approval, and no G2 exercise, adversarial review or way back, since no fact moves.
+*What stays yours:*
+- adding, removing or replacing a crate, and any bump that brings in a new package;
+- routine bumps that fix no advisory, unless you answer Q2;
+- every `Cargo.toml`, a widening of your review, and every other path you own on `server` today;
+- `rfd`'s own `Cargo.lock`, unless you answer Q1.
 
-**Marking.** `reserve = true`. A `gate` RFD is always marked (RFD 0017, T1), and `rfd-check` rejects `false` on one. It also holds on its own grounds:
+*How:* a new required CI job, `lockfile`, holds the line. Nothing leaves your review until you have added it and made it required on `main`. `Cargo.lock` leaves `CODEOWNERS` last, by a pull request you review. No bot opens these pull requests.
 
-- *V1.6, the guard.* It narrows his review's paths. V1.6 and RFD 0018's M4 name T5's paths, which are `rfd`'s, and T6 is not named. Doubt means inside (V2), and narrowing T6 weakens the guard (V5).
+*Plainly:* this narrows RFD 0014 N5's principle, "Everything that decides what runs is his to review". `Cargo.lock` decides what runs.
+
+**Kind.** `gate`. It replaces part of two *(gate)* defaults, naming each, as RFD 0008's rule for kinds asks:
+
+- RFD 0014's N5, its last paragraph: "On `server` and `world`, `.github/`, the root Cargo and toolchain files and the deployment files are owned the same way". That paragraph is replaced for `server`'s `Cargo.lock` only.
+- RFD 0017's T6, which restates N5 for `server` and `world` ("As N5"). It is replaced in the same way.
+
+RFD 0008's I16 asks six questions. Question 6 is yes: a safeguard, his review, is narrowed. Questions 1 to 5 are no: nobody new writes to a repository (S5), and nothing new runs in the world. So the "yes to 6 only" path applies. That means escalation and his approval, without G2's exercise, adversarial review or way back, since no fact moves.
+
+**Marking.** `reserve = true`. `rfd-check` counts a `gate` RFD as marked and rejects `false` on one (RFD 0017, T1). It also holds on its own grounds:
+
+- *V1.6, the guard.* V1.6 and RFD 0018's M4 name T5's paths, not T6's or N5's. But this weakens the guard (V5), and doubt means inside (V2).
 - *RFD 0018, proposal 4.* It reduces his oversight.
-- *V1.5, licensing.* A new version can change a crate's licence. `deny` holds RFD 0006's P4 on every update (S4).
+- *V1.5, licensing.* A new version can change a crate's licence, so `deny` must pass on every update (S1).
 
-**What it changes.** T6 on `server`, for `Cargo.lock` only. T6 on `world`, and T5 on `rfd`, are unchanged unless he answers Q1. It also widens his review to every `Cargo.toml` on `server` (S7). No other accepted RFD's text changes, and no gate opens.
+**What it changes:** N5 and T6 on `server`, for `Cargo.lock` only, and his review widens to every `Cargo.toml` there. N5 and T6 on `world`, and T5 on `rfd`, are unchanged unless he answers Q1. No other accepted RFD changes, and no gate opens. Once S7 is done, `AGENTS.md` is corrected by a pull request he reviews.
 
-Sources: RFDs 0006, 0008, 0013, 0014, 0017 and 0018; the [owner record](../../docs/2026-12-04-owner-record.md); `server`'s `CODEOWNERS`, `deny.toml`, workflows, `main` ruleset and pull requests #10 and #11, read on 2026-12-07.
+Sources: RFDs 0006, 0008, 0013, 0014, 0017 and 0018; the [owner record](../../docs/2026-12-04-owner-record.md); and, on `server`, `CODEOWNERS`, `deny.toml`, the workflows, the `main` ruleset and #10 and #11. All were read on 2026-12-07.
 
 ## How to read this
 
 **Settled** marks his recorded words or an accepted RFD. Each quotation of him is exact. Nothing else here is his, and recommendations are this RFD's.
 
-**Settled, and not decided again.** The owner record, "Advisory updates and his review (2026-12-07)", has his question in the working session on 2026-12-07, whole: "Surely I won't need to approve security advisory updates moving forward, right?" The controller answered that, as the rules stand, he would, and proposed a narrow carve-out. His reply, whole: "Yes, draft it. 11's approved."
+**Settled, and not decided again.** The owner record's section "Advisory updates and his review (2026-12-07)" records his question in the working session on 2026-12-07, whole: "Surely I won't need to approve security advisory updates moving forward, right?" The controller answered that he would, as the rules stand, and proposed a narrow carve-out. His reply, whole: "Yes, draft it. 11's approved."
 
-**What his words do not settle.** They ask for this draft. They decide nothing in it: not the class, the check, or Q1. "11's approved." covers `server` #11 alone.
+**What his words do not settle.** They ask for this draft and decide nothing in it. "11's approved." covers `server` #11 alone. He asked about security advisory updates, so the default class is limited to them (S1). Anything wider is put to him (Q2).
 
 ## Why
 
-Under RFD 0017's T6, `server`'s root Cargo files are his under code-owner review, `Cargo.lock` included. So every security-advisory update waits for him. An example is `server` #11, which raised `serde_json` from 1.0.154 to 1.0.157 for RUSTSEC-2026-0649 and -0650. `main`'s `deny` job was red for every pull request until it merged. These updates are frequent and mechanical. Adding a crate is not, and it should stay his.
+Under T6, `server`'s root Cargo files are his under code-owner review, `Cargo.lock` included. So every security-advisory update waits for him. In #11, `serde_json` went from 1.0.154 to 1.0.157 for RUSTSEC-2026-0649 and -0650, and `main`'s `deny` job stayed red for every pull request until #11 merged.
 
-GitHub's code-owner rule goes by path, not by what a change does. So a carve-out needs a check that can tell a version bump from a new dependency, and it must be built before `Cargo.lock` leaves `CODEOWNERS`.
+GitHub's code-owner rule goes by path, not by what a change does. So a carve-out needs a check that can tell a version bump from a new dependency, and that check must be in place first.
 
 ## Proposal
 
@@ -53,34 +64,39 @@ GitHub's code-owner rule goes by path, not by what a change does. So a carve-out
 
 Only these five are fixed. Changing one takes a superseding `gate` RFD with his approval.
 
-- **S1. The class.** A **lockfile-only update** is a pull request on `server` that:
-  1. changes `Cargo.lock` and no other file;
-  2. adds no package and removes none, compared by name and source;
-  3. lowers no version;
-  4. changes no package's source;
-  5. passes every required check, `deny` included.
+- **S1. The class.** A **lockfile-only update** is a pull request into `server`'s `main` that meets all of these:
+  1. it changes `Cargo.lock` and no other file;
+  2. it adds no package and removes none, counted by name and source;
+  3. it lowers no version and changes no source;
+  4. it passes every required check, `deny` included;
+  5. it cites one or more RUSTSEC advisories that `deny` reports against `main`'s `Cargo.lock`, and changes only what fixing them requires: the flagged packages, and whatever `cargo update -p <package> --precise <version>` moves with them.
 
-  A bump that needs a new transitive package is not in the class, and it stays his. Only a pull request in the class leaves his review under this RFD.
-- **S2. Adding a crate stays his.** No pull request that adds, removes or replaces a package in `server`'s `Cargo.lock` merges without his code-owner review. Today this holds because `Cargo.lock` is his; after S7, because the check sends any such change through a `Cargo.toml`, which is then his.
-- **S3. Nothing leaves before the check is required.** `Cargo.lock` leaves `server`'s `CODEOWNERS` only after these three things:
-  1. the `lockfile` job (S6) is merged;
-  2. it is required on `main`;
-  3. it has been exercised (S7).
-
-  It leaves by a pull request he reviews.
-- **S4. Review still happens.** A lockfile-only update is reviewed by a fresh session that is not its author. The reviewer confirms the update is in the class, and a non-author merges it. Until RFD 0014's switch (N7), this holds by honesty (`approval-by-convention`).
-- **S5. No automation opens them.** No bot opens, pushes or merges these updates; project sessions do. Dependabot or Renovate would write to the repository through credentials that are not the project's. That would make RFD 0008's fact 1a false. A bot of the project's own, on a timer, would need the App's key or tokens in CI, where RFD 0014's N3 keeps the key with its helper alone. Neither launches a session, so RFD 0013's L4 is not what bars them.
+  The `lockfile` check enforces items 1 to 3 (S6). The reviewer confirms item 5 (S8). A bump that needs a new transitive package is outside the class. Only a pull request in the class leaves his review under this RFD.
+- **S2. Adding a crate stays his.** No pull request that adds, removes or replaces a package in `server`'s `Cargo.lock` merges without his code-owner review. Today that holds because `Cargo.lock` is his. After S7, it holds because the check routes any such change through a `Cargo.toml`, which is then his. Making any `Cargo.toml` unowned changes this rule.
+- **S3. Nothing leaves before the check is required.** `Cargo.lock` leaves `server`'s `CODEOWNERS` only after three things, and only by a pull request he reviews:
+  1. a check enforcing S1's items 1 to 3 is merged;
+  2. that check is required on `main`;
+  3. throwaway pull requests have shown it failing each kind of out-of-class change and passing an in-class one.
+- **S4. Review still happens.** A fresh session that is not the author reviews each lockfile-only update and confirms that it is in the class. A non-author merges it. Until RFD 0014's switch (N7), this holds by honesty.
+- **S5. No outside automation.** Nothing but a project session, acting in its own work, opens, pushes or merges these updates.
+  - Dependabot or Renovate would write through credentials that are not the project's, which would make RFD 0008's fact 1a false.
+  - A job of the project's own would need the App's key or tokens in CI, but RFD 0014's N3 keeps the key with its helper alone.
 
 ### Defaults
 
-**S6 to S9 are defaults.** They govern provisionally once this RFD is accepted. None is built.
+S6 to S9 are defaults. They govern provisionally once this RFD is accepted. None is built.
 
-**S6. The check** *(gate)*. A script, `.github/scripts/lockfile_class.py`, with tests beside it, and a workflow, `.github/workflows/lockfile.yml`:
+**S6. The check** *(gate)*. The check has three parts:
+
+- a script, `.github/scripts/lockfile_class.py`;
+- its tests, `.github/scripts/test_lockfile_class.py`, which load the module by path with `importlib.util.spec_from_file_location`, so that they run under `-I`;
+- a workflow, `.github/workflows/lockfile.yml`:
 
 ```yaml
 name: lockfile
 on:
   pull_request:          # no path filter: a required check must always report
+    types: [opened, synchronize, reopened, edited]   # edited: a base change re-runs it
 permissions:
   contents: read
 jobs:
@@ -94,73 +110,84 @@ jobs:
       - run: python3 -I .github/scripts/test_lockfile_class.py
       - run: >
           python3 -I .github/scripts/lockfile_class.py
+          --base-ref "${{ github.event.pull_request.base.ref }}"
           --base "${{ github.event.pull_request.base.sha }}"
           --head "${{ github.event.pull_request.head.sha }}"
 ```
 
-The script uses Python's standard library only (`tomllib`, `subprocess`). It works on the merge base of the base and head commits. It takes the files changed from the merge base to the head, and reads `Cargo.lock` at both commits with `git show`. Then:
+The script uses only Python's standard library. It fails at once unless `--base-ref` is `main`, so that a result computed against another base is never green. Otherwise it takes the merge base of the base and head commits and lists the files changed from there to the head, using `git diff --name-only --no-renames`. Then, in order:
 
 1. If `Cargo.lock` is unchanged, it passes.
 2. If any changed path is a `Cargo.toml`, it passes. Every `Cargo.toml` is his (S7), so GitHub already waits for him.
-3. Otherwise, if any file besides `Cargo.lock` changed, it fails.
-4. Otherwise it compares the two lockfiles. It fails on any of these:
-   - `Cargo.lock` is missing at the head;
-   - the top-level keys differ from `version` and `package`;
+3. If any other file besides `Cargo.lock` changed, it fails.
+4. It reads `Cargo.lock` at both commits with `git show` and fails if any of these hold:
+   - `Cargo.lock` is missing at either commit;
+   - the top-level keys are anything but `version` and `package`;
    - `version` changes;
    - the packages, counted by name and source, differ in any count;
-   - a package's version is lower;
-   - a registry package gains or loses its `checksum`.
+   - a version is lower;
+   - a version is a pre-release that was not there at the base;
+   - a registry package gains or loses its `checksum`;
+   - a `checksum` changes while the version stays the same.
 
-   Where a name and source has several versions, they are sorted and paired in order. Versions are compared by SemVer 2.0.0 precedence. Dependency lists are not compared: with the set of packages fixed, an edge can only point at a package already reviewed in.
+   Where a name and source has several versions, the script sorts them and pairs them in order. It compares versions by SemVer 2.0.0 precedence. It does not compare dependency lists: with the set of packages fixed, an edge can only point at a package already reviewed in.
 5. Otherwise it passes.
 
-Every failure names the rule broken and the package. It also says how to route the change to him: change a `Cargo.toml`, usually by raising the requirement of the dependency being bumped. If no requirement fits, a comment in the root `Cargo.toml` naming the update will do.
+Every failure names the rule broken and the package. It also tells the session how to route the change to him:
 
-The job runs the script from the pull request's own tree. Both files are under `/.github/`, which is his, so changing them waits for him. The required check is pinned to GitHub Actions, where the App cannot set statuses (RFD 0014, N1). This is the argument RFD 0017's T5 makes for `rfd-check`.
+- change a `Cargo.toml`, usually by raising the requirement of the dependency being bumped, or else by adding a comment in the root `Cargo.toml` naming the update;
+- list the packages added or replaced in the pull request's description.
 
-**S7. Code owners on `server`, and the order** *(gate)*. Replaces T6 on `server` for `Cargo.lock`. Every other T6 path stays his. Steps, each after the one before:
+The job runs the script from the pull request's own tree. Everything under `/.github/` is his, so a change to the job or the script waits for him. The required check is pinned to GitHub Actions, where the App cannot set statuses (RFD 0014, N1). RFD 0017's T5 makes the same argument for `rfd-check`.
 
-1. *A session's pull request.* It adds the script and its tests. It also changes `/Cargo.toml` in `CODEOWNERS` to an unanchored `Cargo.toml`, so that every crate's manifest is his. This widening needs no one, though `CODEOWNERS` is his to review. Today a crate's `Cargo.toml` is not his. Adding a crate reaches him only because `Cargo.lock` is his, and CI's `--locked` makes the lock change.
-2. *His part.* The App cannot change `.github/workflows/`. He adds `lockfile.yml`, as above, to that pull request or his own, and approves it.
-3. *His part.* In `server`'s `main` ruleset, he adds `lockfile`, source GitHub Actions, to the required status checks beside `check`, `deny` and `doors`.
-4. *Exercise.* A session that wrote none of steps 1 and 2 opens three throwaway pull requests:
-   - one adding a package to `Cargo.lock` alone, which must fail;
-   - one changing `Cargo.lock` and a source file, which must fail;
-   - one bump in the class, which must pass.
+**S7. Code owners on `server`, and the order** *(gate)*. The steps run in order, each after the one before:
 
-   It posts the results on step 1's pull request, then closes all three.
-5. *Last.* A pull request removes `/Cargo.lock` from `CODEOWNERS`. It is his to review, since `CODEOWNERS` is his.
+1. *A session's pull request.* It adds the script and its tests. It also changes `/Cargo.toml` in `CODEOWNERS` to an unanchored `Cargo.toml`, so that every crate's manifest is his. Today only the root `Cargo.toml` is his: adding a crate reaches him only through `Cargo.lock`, which CI's `--locked` forces to change. This pull request waits for his review, since it changes `.github/`.
+2. *His part.* The App cannot change `.github/workflows/`. He adds `lockfile.yml`, as above, and approves.
+3. *His part.* In `server`'s `main` ruleset, he adds `lockfile`, with source GitHub Actions, to the required status checks beside `check`, `deny` and `doors`.
+4. *Exercise.* A session that wrote none of steps 1 and 2 opens throwaway pull requests. Each of these must fail:
+   - one adding a package to `Cargo.lock` alone;
+   - one bump that brings in a new transitive package;
+   - one downgrade;
+   - one source change;
+   - one changing `Cargo.lock` and a source file;
+   - one opened into another branch, where it passes, then retargeted to `main`.
 
-Until step 5 merges, `Cargo.lock` stays his, as today.
+   One bump in the class must pass. The session posts the results on step 1's pull request and closes the throwaways.
+5. *Last.* A pull request removes `/Cargo.lock` from `CODEOWNERS`. It is his to review.
+6. *After.* A pull request corrects `AGENTS.md`, which is his to review.
 
-**S8. The review** *(process)*. The reviewer of a lockfile-only update checks five things:
+Until step 5 merges, `Cargo.lock` stays his.
 
-1. the diff is in S1's class;
-2. `deny` passes, with its licence and source checks;
-3. `check` passes, which runs `cargo test --locked`;
-4. each bump is a patch or minor release of a version already in use, or says why not;
-5. RFD 0008's I16 and RFD 0017's V1 are asked of it, as of any pull request.
+**S8. The review** *(process)*. The reviewer checks:
+
+1. that the diff is in S1's class;
+2. that each cited advisory appears in `cargo deny check advisories` against `main`'s lock, and not against the head's, and that nothing else moved;
+3. that `deny` and `check` pass;
+4. RFD 0008's I16 and RFD 0017's V1, as for any pull request.
 
 A reviewer in doubt escalates, and the update waits for him (V2).
 
-**S9. Learning of an advisory** *(process)*. `ci` runs `deny` on every push and pull request. A session that sees `deny` fail on advisories, on its own branch or on `main`, opens a lockfile-only update as a separate pull request first, as #11 was split from #10. No schedule is added, so no timer is involved (RFD 0013, L4).
+**S9. Learning of an advisory** *(process)*. `ci` runs `deny` on every push and pull request. A session that sees `deny` fail on advisories, on its own branch or on `main`, opens a lockfile-only update as a separate pull request first, as #11 was split from #10. No schedule is added.
 
-**Residual risk.** A compromised release of a crate already in use can still arrive in a version bump. `deny` catches published advisories, licence changes and yanked versions. The reviewer reads the bumps, but no one reads the source. That is also true today: his review of #11 did not include reading `serde_json`'s source.
+**Residual risk.** A compromised release of a crate already in use can still arrive in an advisory bump. `deny` catches published advisories, licence changes and yanked versions. Code-owner review today is of the diff, not of the crate's source, and that is unchanged. Such a crate's build scripts and procedural macros run wherever `server` is built, including Nathan's machine, where his credentials stay readable until the switch (RFD 0014, H1, N7). That is true of every build today. This RFD makes it no likelier, since it admits only bumps an advisory requires.
 
 ## What this leaves open
 
-- **New transitive packages** in a bump. Allowing them needs a superseding `gate` RFD with his approval (S1).
-- **A scheduled `deny` run on `main`**, so that an advisory shows up without a push. It would be his change to `.github/` and launches no session.
-- **`world`**, which has no lockfile today. When it gets one, T6 applies to it unchanged.
+- **New transitive packages** in a bump. Allowing them needs a superseding `gate` RFD (S1).
+- **A minimum release age** for bumps, or a scheduled `deny` run on `main`. Either would be his change to `.github/`.
+- **`world`**, which has no lockfile today. N5 and T6 apply to it unchanged.
 
 ## Alternatives
 
-- **Requiring his approving review inside the check**: the check would read pull request reviews and pass an out-of-class change only with one from `ndouglas`. That needs a `pull_request_review` trigger and API reads. Owning every `Cargo.toml` gives the same result, with GitHub's own rule doing the work.
-- **Allowing new transitive packages.** This is not the default. A new package is new code from a new author, which is what adding a crate means.
-- **Dependabot or Renovate.** Ruled out by S5. Allowing either would replace fact 1a, which is a G2 matter.
+- **Reading his approving review inside the check.** That would need a `pull_request_review` trigger and API reads. Owning every `Cargo.toml` gets the same result through GitHub's own rule.
+- **Allowing new transitive packages.** A new package is new code from a new author, which is what adding a crate means.
+- **Dependabot or Renovate.** S5 rules them out. Allowing either would replace fact 1a, which is a G2 matter.
+- **Any version-only bump.** This is put to him as Q2.
 
 ## Open questions
 
-**For the project owner.** A bare "approved" answers no question; Q1 then stands at its default, never as your ruling. An answer given before your approval is written into this RFD. After your approval, it needs a superseding RFD.
+**For the project owner.** A bare "approved" answers no question, and each stands at its default, never as your ruling. An answer given before your approval is written into this RFD. An answer after it needs a superseding RFD.
 
-- **Q1. Other lockfiles.** `rfd`'s `Cargo.lock`, which builds `rfd-check`, is yours under RFD 0017's T5. By your U1 answer, "tooling stayed". It is also what `server`'s `doors` job builds. Should lockfile-only updates there leave your review too, with the same check on `rfd`? That narrows T5, which changes RFD 0017 and needs your approval (V5). *Unanswered:* `server` only. `rfd`'s `Cargo.lock` stays yours.
+- **Q1. Other lockfiles.** `rfd`'s `Cargo.lock` builds `rfd-check`, which `server`'s `doors` job also builds. It is yours under RFD 0017's T5. Your answer to U1 was "I agree with your suggested resolution.", which kept the tooling with you (RFD 0018, "What is settled"). Should advisory updates there leave your review too, with the same check? That narrows T5 and needs your approval (V5). *Unanswered:* `server` only.
+- **Q2. Routine bumps.** Should any version-only bump on `server` leave your review, such as a `cargo update` that fixes no advisory, if it passes the same check and review? If yes, S1's item 5 is dropped. *Unanswered:* no; only bumps an advisory requires leave your review.
