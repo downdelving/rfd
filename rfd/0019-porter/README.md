@@ -39,7 +39,7 @@ authors = [
 
 Each of O1 to O6 has a default.
 
-It changes no accepted RFD's text. Sources: the [design document](../../docs/2026-12-04-downdelving-design.md); RFDs 0006, 0008, 0009 and 0011 to 0018; the [owner record](../../docs/2026-12-04-owner-record.md); `server` at 988324a; the [atproto OAuth specification](https://atproto.com/specs/oauth) ("the specification", cited by section); and `https://bsky.social/.well-known/oauth-authorization-server`, read on 2026-12-07.
+It changes no accepted RFD's text. As 0008's limits ask of a replacement: RFD 0005's fixed rules, 0006 A1 to A6 and 0007 C1 to C5 still hold. In particular, A5 holds because nothing in the world process reads a repository or holds a credential. Sources: the [design document](../../docs/2026-12-04-downdelving-design.md); RFDs 0006, 0008, 0009 and 0011 to 0018; the [owner record](../../docs/2026-12-04-owner-record.md); `server` at 988324a; the [atproto OAuth specification](https://atproto.com/specs/oauth) ("the specification", cited by section); and `https://bsky.social/.well-known/oauth-authorization-server`, read on 2026-12-07.
 
 ## Why
 
@@ -88,7 +88,7 @@ Each of these is true under every default below. Changing one takes a supersedin
 
 **M7. What it holds** *(engine)*.
 
-- *In memory, for at most 10 minutes, at most 16 at once:*
+- *In memory, for at most 10 minutes, with a limit of 16 of each kind at once:*
   - each sign-in in progress: `state`, PKCE verifier, DPoP key pair and nonce, issuer, and the typed DID;
   - each *browser session* (M9).
 - *Its process:* the porter sets no core dumps, and zeroes secrets after use.
@@ -175,18 +175,17 @@ A callback reachable from another machine would also need a gate 3 RFD.
 - `quote`: his statement that the DID is his, whole;
 - `where` and `when`, in the owner record (I5; fact 1b).
 
-*How the merged state is read.* The porter at every sign-in (M8, step 1), and the server at every `admit`, read the file from the tree of `refs/remotes/origin/main` in a local clone of `rfd`. Both use a git library under 0006 P4's licences, and run no git command. They fail closed (M4) if either is true:
+*How the merged state is read.* Neither the porter nor the world process runs or links git (0006 P3).
 
-- the file cannot be read;
-- that ref was last updated more than 24 hours ago.
+- *Taking a snapshot.* A project session, or he, runs a reviewed script in `server`. It fetches `rfd` and, only if the fetch succeeds, writes a *snapshot* into `<data>/porter/allowlist/`. The snapshot holds three things: the allowlist file and the terms file, from `origin/main`; that commit's id; and the time of the fetch.
+- *Reading it.* The porter reads the snapshot at every sign-in (M8, step 1), and the server at every `admit`. Neither needs a restart or a signal.
+- *Failing closed.* Both fail closed (M4) if the snapshot cannot be read, or if its fetch time is more than 24 hours old. A fetch that brings nothing new still renews the fetch time.
 
-A project session or he updates it with `git fetch`. No restart and no signal is needed.
+*Removal* (I5) takes effect at the next snapshot, and at most 24 hours after the last one. A removal's pull request is not complete until a project session has taken a snapshot on each machine running a porter, and posted the commit the snapshot records.
 
-*Removal* (I5) takes effect at the next fetch, and at most 24 hours after the merge, when staleness closes it. The removal's pull request is not complete until a project session has fetched on each machine running a porter, and posted the commit the porter's log shows.
+*Not proved:* the server's user can fake the snapshot.
 
-*Not proved:* the server's user can fake the clone.
-
-**M13. Terms and the warning** *(gate)*. These are read like M12. The terms version is set in the configuration, which a reviewer checks against `AGENTS.md` (0008 I7). Page `/` shows:
+**M13. Terms and the warning** *(gate)*. The terms are read from M12's snapshot. The terms version is set in the configuration, which a reviewer checks against `AGENTS.md` (0008 I7). Page `/` shows:
 
 - the terms in full;
 - point 4's operator warning, verbatim and set apart;
@@ -227,7 +226,7 @@ Today that is true of every session on his machine. RFD 0014's N7 puts his crede
 
 **M17. Order of work in `server`** *(engine)*. Each step is its own pull request, `Gates: none`, `Terms: 1`.
 
-1. *The ledger* (0006 P32), with M14's record types. On a test instance the second copy may be a second directory, and the log says so.
+1. *The ledger* (0006 P32), with M14's record types. P32 holds on a test instance too: the second copy is on a different device.
    - Tests: the chained checksum; refusal when either copy fails; replay; a gap keeps the server shut.
 2. *The live-pass table and lookup.*
    - Tests: expired, revoked and unknown hashes are refused; a revocation survives a restore.
@@ -239,16 +238,17 @@ Today that is true of every session on his machine. RFD 0014's N7 puts his crede
    - a replayed or unknown `state`, and a wrong `iss`;
    - revocation called when advertised;
    - the `Host`, `Origin` and form-token refusals;
-   - a removal taking effect after a fetch, and staleness closing;
+   - the snapshot script; a removal taking effect at the next snapshot; a fetch with nothing new renewing the fetch time; a stale snapshot closing;
    - no token, code, pass or DID appears in the log, the data directory or any response but `/callback`;
    - nothing listens beyond loopback.
-5. *His exercise,* on a test instance on his machine, once his DID is listed: the first real test of O1. He does it himself (M5). It is reported in an issue naming no DID.
+5. *His exercise,* on a test instance on his machine, once his DID is listed, starting with a fresh snapshot: the first real test of O1. He does it himself (M5). It is reported in an issue naming no DID.
 
 **M18. What is not proved** *(engine)*. 0008 I2's "What a DID does not prove" applies, and M16's list. Also:
 
 - the porter cannot tell whose browser it serves;
 - any local process or web page can use up the global limits, and so lock him out for a while;
 - the consent screen names a generic "localhost" client, which any local program can also present;
+- the browser-session cookie is not isolated by port, since `SameSite` treats every `127.0.0.1` port as the same site. Another local server his browser visits could receive it for up to 10 minutes, and so list and revoke his passes;
 - the server's clock decides expiry (0006 P22).
 
 ## What this leaves open
@@ -273,7 +273,7 @@ Handed on by name:
 
 ## Open questions
 
-**For the project owner.** Each has an unanswered default, the narrower choice. A bare "Approved." answers none of them.
+**For the project owner.** Each has an unanswered default: the narrower choice, except O6, as it says. A bare "Approved." answers none of them.
 
 - **O1. If Bluesky refuses a local-only client (M10).** The options:
   - (a) a hosted `client_id`, with M10's list from you, plus a gate 3 RFD if it is reachable from outside;
@@ -285,4 +285,4 @@ Handed on by name:
 - **O3. Passes for project sessions' accounts.** RFD 0013 E1 expects them, "proved by passes". But passes come only from a sign-in, and one DID has one account (0008 I2, I4). This is a gap between accepted RFDs; closing it takes a `gate` RFD. *Unanswered:* none are issued, and sessions keep the milestone's door.
 - **O4. Z15's tool to revoke all of an account's passes.** *Unanswered:* not proposed now. It comes with the first gate RFD that serves a door, as part of that RFD's way back.
 - **O5. Where the porter runs later (0008 O8, second part).** *Unanswered:* on your machine, on loopback, beside a test instance.
-- **O6. Is a session's `/revoke` a tool?** One reading: a bearer's revocation is the account's own act (0008 I4, I13), which G4 requires at once. On that reading it is not a back-door tool, and K2 does not apply. The other reading: it is Z15's tool, so it needs its own entry. K2 then bars it from loopback, and a found pass could not be revoked until the tool exists. *Unanswered:* the account's act, as M14 has it. This is the narrower choice against G4, which a fixed rule requires.
+- **O6. Is a session's `/revoke` a tool?** One reading: a bearer's revocation is the account's own act (0008 I4, I13), which G4 requires at once. On that reading it is not a back-door tool, and K2 does not apply. The other reading: it is Z15's tool, so it needs its own entry. K2 then bars it from loopback, and a found pass could not be revoked until the tool exists. *Unanswered:* the account's act, as M14 has it. This is not the narrower choice; it is the wider reading of Z15, chosen as the safer default because the narrower reading leaves G4, a fixed rule, unmet.
