@@ -19,13 +19,13 @@ The project decides things by RFD. Agents ratify RFDs among themselves under a r
 
 1. This RFD restates RFD 0002 whole, so that 0002 can be superseded, keeping every rule's meaning, section name and proposal number.
 2. Until the RFD recording the end of the founding period is accepted, nothing changes: your veto and your approval of founding RFDs stand exactly as RFD 0002 has them.
-3. Inside your reserve (RFD 0017, V1), your veto and approval stay whole unless you narrow them yourself (V4).
-4. What happens after that to your veto outside the reserve (J1), and to founding approval (J2), is decided only by your answers before you approve this RFD. Unanswered, both stay as they are; a later answer needs a founding RFD that supersedes this one.
+3. Inside your reserve (RFD 0017, V1), your veto and approval stay whole unless you narrow them yourself (V3 to V5).
+4. What happens after that to your veto outside the reserve (J1), and to founding approval (J2), is decided only by your answers before you approve this RFD. Unanswered, both stay as they are; a later answer needs a founding RFD that supersedes this one (and, for a "yes" to J2, a `gate` RFD).
 5. Your code-owner review stays as RFD 0017's T5 has it (J3).
 
 **What it supersedes.** RFD 0002, whole. Until accepted it names 0002 in its text only, as `rfd-check` requires. The pull request accepting it adds `supersedes = [2]`, sets RFD 0002 `superseded` with `superseded_by = 18`, and adds two lines of his to `registry/approvals.toml`, one for RFD 0018 and one for RFD 0002 (RFD 0014, N6; RFD 0017, T2.4). From then on, every reference to RFD 0002 in an accepted RFD or in `AGENTS.md`, RFD 0017's V1.6 included, reads as a reference to this RFD.
 
-**What else it changes in accepted RFDs: nothing,** unless he answers J2 "yes" before approving it, which would replace RFD 0017's T1, first bullet, under 0017's handoff to this RFD by number. It takes up RFD 0017's two handoffs ("What it hands on") and answers neither on his behalf. It makes three corrections to 0002's text that change no meaning, from RFD 0015's questions 7, 11 and, in part, 8 ("What this leaves open").
+**What else it changes in accepted RFDs: nothing,** unless he answers J2 "yes" before approving it, which would replace RFD 0017's T1, first bullet, as it applies to `founding` only, under 0017's handoff to this RFD by number; `gate` RFDs stay always marked. It takes up RFD 0017's two handoffs ("What it hands on") and answers neither on his behalf. It makes three corrections to 0002's text that change no meaning, from RFD 0015's questions 7, 11 and, in part, 8 ("What this leaves open").
 
 **Kind.** `founding`: it supersedes a founding RFD (proposal 8). Founding RFDs are always marked (RFD 0017, T1), and its matter is in the guard (V1.6), so it needs his approval.
 
@@ -33,16 +33,16 @@ The project decides things by RFD. Agents ratify RFDs among themselves under a r
 
 Only these six are fixed. Changing one takes a superseding founding RFD, with his approval.
 
-- **M1. Nothing of 0002 is lost.** Every rule of RFD 0002 that no accepted RFD has changed keeps its meaning here, under the same section name and proposal number. A reference to RFD 0002, by section, number or topic, reads the same against this RFD.
+- **M1. Nothing of 0002 is lost.** Every rule of RFD 0002 that no accepted RFD has changed keeps its meaning here, under the same section name and proposal number. A reference to RFD 0002, by section, number or topic, reads the same against this RFD, except as an answer of his to J1 or J2, written in before acceptance under M5, says from stage 2.
 - **M2. Nothing narrows before the end is recorded.** Until the RFD recording the end of the founding period (RFD 0017, T7) is accepted, his veto over any RFD and his approval of founding RFDs stand exactly as RFD 0002 has them. No session's reading of a remark of his as a declaration moves this.
-- **M3. Inside the reserve, his.** Inside the reserve his veto and approval stay whole, during the founding period and after it, unless he narrows them himself (RFD 0017, V4); silence is never consent there (V3). This RFD proposes no narrowing inside.
+- **M3. Inside the reserve, his.** Inside the reserve his veto and approval stay whole, during the founding period and after it, unless he narrows them himself: his veto by his own words (RFD 0017, V4), his approval only by an RFD superseding 0017 with his approval (V3, V5); silence is never consent there (V3). This RFD proposes no narrowing inside.
 - **M4. The guard is his.** How the founding period ends, any narrowing of his veto or approval, and any narrowing of the reserve, of T1's marking or of T5's owned paths, take his recorded approval (RFD 0017, V1.6, V5, V6). Widening V1's list is a change to RFD 0017 and needs him too (T2.5); marking more RFDs needs no one.
 - **M5. Only his answer narrows, and only by founding RFD.** His veto or founding approval outside the reserve narrows only by his own recorded words choosing how, written into this RFD before acceptance or into a founding RFD that supersedes it, with his approval. Words that look forward are not a declaration or a choice, and silence never narrows anything.
 - **M6. Nothing new stands in for him here.** This RFD builds no new reviewer of last resort; what leaves his review falls to review that exists. Later RFDs may still add reviewer roles under proposal 4.
 
 Everything else in "Proposal" keeps the status RFD 0002 gave it.
 
-Sources: RFDs 0001 to 0017, the [owner record](../../docs/2026-12-04-owner-record.md), the design document, `AGENTS.md`, `rfd-check` and the ruleset on `main`, read on 2026-12-07.
+Sources: RFDs 0001 to 0017, the [owner record](../../docs/2026-12-04-owner-record.md), `AGENTS.md`, `rfd-check` and the ruleset on `main`, read on 2026-12-07.
 
 ## How to read this
 
@@ -61,7 +61,7 @@ Sources: RFDs 0001 to 0017, the [owner record](../../docs/2026-12-04-owner-recor
 
 ## Why
 
-RFD 0017 found that his veto and founding approval cannot be narrowed by changing part of committed RFD 0002, and handed both to "the founding RFD that supersedes RFD 0002". So this RFD restates the process whole, points to what RFDs 0014, 0016 and 0017 settled since, and stages the narrowing so that nothing moves before he says so.
+RFD 0017 found that committed RFD 0002 cannot be changed in part, and handed his veto and founding approval to "the founding RFD that supersedes RFD 0002". So this RFD restates 0002 whole and stages the narrowing so that nothing moves before he says so.
 
 ## Proposal
 
@@ -124,11 +124,11 @@ RFD 0002 put these to him; each governs provisionally, as it did once RFD 0002 w
 
 ### After the founding period: the staged narrowing
 
-**Stage 1, until the RFD recording the end is accepted.** Nothing narrows (M2). His approval of founding RFDs is what the founding period is, so J1 and J2 take effect only after it; he can bring them forward only by declaring the end.
+**Stage 1, until the RFD recording the end is accepted.** Nothing narrows (M2). His approval of founding RFDs is what the founding period is, so J2 takes effect only after it; J1 waits too, by the staging this RFD chooses, as RFD 0017 handed it on ("at the latest when he declares the founding period over"). He can bring both forward only by declaring the end.
 
 **Stage 2, from that RFD's acceptance (T7).** Inside the reserve, nothing changes (M3). Outside it, his veto and founding approval are as this RFD's text then says. As drafted, with J1 and J2 unanswered, that is exactly as now. The RFD recording the end changes no text here; it only starts stage 2.
 
-**How an answer gets here.** An answer to J1 or J2 given before he approves this RFD is written into it, as a rule taking effect at stage 2, and he approves the text that carries it. An answer given later changes settled text of a founding RFD (proposal 7), so it needs a founding RFD that supersedes this one, with his approval (proposal 8). A later "yes" to J2 also replaces RFD 0017's T1, first bullet, a *(gate)* default, which RFD 0008's rule for kinds allows only to a `gate` RFD or one the holding text hands it to by number; 0017 handed it to this RFD alone, so it then needs a `gate` RFD too.
+**How an answer gets here.** An answer to J1 or J2 given before he approves this RFD is written into it, as a rule taking effect at stage 2, and he approves the text that carries it. An answer given later changes settled text of a founding RFD (proposal 7), so it needs a founding RFD that supersedes this one, with his approval (proposal 8). A later "yes" to J2 also replaces RFD 0017's T1, first bullet, as it applies to `founding`, a *(gate)* default, which RFD 0008's rule for kinds allows only to a `gate` RFD or one the holding text hands it to by number; 0017 handed it to this RFD alone, so it then needs a `gate` RFD too.
 
 **Inside, and marked.** As RFD 0017 keeps them apart: *inside* is by effect (V1, V2; doubt means inside); *marked* is T1's, and founding and gate RFDs are always marked. Whatever J1 says, a marked RFD still needs his approval to be accepted, to leave, or to change once accepted (T2), so he can always withhold it. What J1's B or C would remove is his veto over RFDs not inside by effect: open RFDs that are neither marked nor inside, and accepted or committed RFDs of any kind, founding and gate included.
 
@@ -136,22 +136,22 @@ RFD 0002 put these to him; each governs provisionally, as it did once RFD 0002 w
 
 If J1's B or C is written in, this RFD adds nothing to replace his veto (M6):
 
-- the registry's reviews by fresh sessions, the dissenter among them, are the last word on RFDs outside the reserve;
+- the registry's reviews by fresh sessions, the dissenter among them, are the last word on RFDs neither marked nor inside;
 - unresolved disagreement still goes to him, since the escalation list is in the guard, until an RFD he approves changes that;
 - proposal 2's replacement reviewer stands in for a session that is gone;
-- the court (RFD 0016) is optional, only for questions of taste, and decides nothing he must approve.
+- the court (RFD 0016) is optional and only for questions of taste.
 
 ### His review of tooling: RFD 0014's O3
 
 **What is settled.** His O3 answer conflicted with RFD 0014's N5, and the owner record left the conflict open. RFD 0017 put it to him as U1, quoting his O3 answer; he answered "I agree with your suggested resolution." and approved RFD 0017 with that answer in it. So for the four groups put to him it is settled: `/court/` and the back-door, role and gate registries left his review; `AGENTS.md`, `CLAUDE.md` and the tooling stayed. The later answer governs over O3.
 
-**What is not settled.** U1 did not ask about the rest of T5's owned list (`/docs/`, `approvals.toml`, `ratification.toml`, `identity.toml`, the root `README.md`, `.github/`), which he approved only as part of RFD 0017. Nor did he say whether it should narrow after the end. Every path T5 keeps is in the guard (V1.6). This RFD changes nothing in T5 and puts the question to him (J3); unanswered, his review stays as it stands.
+**What is not settled.** U1 did not ask about T5's other owned paths (`/docs/`, the other registries, the root `README.md`, `.github/`), nor whether his review should narrow after the end. All are in the guard (V1.6). This RFD changes nothing in T5 and asks him (J3).
 
 ### Follow-up work this RFD asks for
 
 From RFD 0002, as at 2026-12-07:
 
-- *Built in `rfd-check`:* a kind's need for approval judged under the stricter of the base's and head's registry; no session reviewing in two roles; no kind with no reviewers; approval required by kind or marking (RFD 0017, T1, T2).
+- *Built in `rfd-check`:* approval need judged under the stricter of base and head registries; no session in two roles; no kind without reviewers; approval by kind or marking (RFD 0017, T1, T2).
 - *Not built:* reviewer roles and minimums read from the base's registry, and ratification checked only for RFDs whose state changes (proposal 4); today `ratification.toml` being owned (T5) is the defence. A general freeze on accepted and committed RFDs beyond T2.4 (proposal 7); requiring `founding` kind of a superseder of a founding RFD (proposal 8; T2.5 requires only his approval); a place for escalations and the list of accepted RFDs (proposal 5). The end's RFD needs him by T7's marking.
 - `AGENTS.md`, on acceptance: cite this RFD for 0002.
 
@@ -160,20 +160,20 @@ From RFD 0002, as at 2026-12-07:
 **Handed on, by name:**
 
 - *The switch:* RFD 0014, N7.
-- *The budget's figure,* and its metering: his word and RFD 0017.
+- *The budget's figure* and metering.
 - *The PDS and the Bluesky bridge:* RFD 0014, O1, N13; inside the reserve (V1.3).
 - *Naming the collective:* RFD 0014, N14.
 - *The wait's length, the state table's home, RFD 0015's other questions.*
-- *Approval by Bluesky message:* RFD 0017 hands it to a founding RFD superseding H4; not this one.
+- *Approval by Bluesky message:* RFD 0017's handoff, not this RFD.
 
-**Corrections carried here, from RFD 0015.** RFD 0002 said his answers "are quoted on this pull request": that was pull request #8 (question 11). It said whether "this is play" binds out-of-character work "is asked of the owner by RFD 0001; this RFD does not answer it and will follow the answer": RFD 0001 carries his answer, and declining is RFD 0013's L1 (question 7). Each labelled proposal's status is stated above (question 8, in part).
+**Corrections carried here, from RFD 0015.** The pull request that quoted his answers to RFD 0002 was #8 (question 11). Whether "this is play" binds out-of-character work, which 0002 said it "will follow": RFD 0001 carries his answer, and declining is RFD 0013's L1 (question 7). Each labelled proposal's status is stated above (question 8, in part).
 
 Later `process` RFDs may add roles, kinds and requirements, or relax them, within proposal 4 and the reserve.
 
 ## Alternatives
 
 - **A partial change of RFD 0002.** RFD 0017's reviewers showed it is not allowed: a committed RFD changes only by being superseded, whole.
-- **Choosing for him.** His hedged "my veto should cease to be a thing soon" and the later, hedged "perhaps I'll always retain a veto" point different ways; picking one would be inference, which M5 forbids.
+- **Choosing for him.** His two hedged remarks point different ways; picking one would be inference (M5).
 - **A new reviewer of last resort,** such as a standing panel or a mandatory court: machinery he has not asked for.
 - **Dropping T1's marking of founding RFDs here.** It narrows the guard (V5) and would let fixed rules of founding RFDs change without him; put to him as J2 instead.
 
@@ -186,10 +186,10 @@ Your words on approval, for J1 and J2 ("Approval of RFD 0014, and answers", O4, 
 - **J1. Your veto outside the reserve, from stage 2.** The options:
   - *A. As now:* you can veto any RFD at any time, open or committed.
   - *B. An objection that holds until you answer:* outside the reserve by effect you can still block an open pull request by objecting on it. Only your own recorded words resolve it: proposal 2's replacement reviewer and proposal 3's "or a replacement" never apply to it, and silence, however long, never resolves it; the author revises and chases you. You lose your veto over accepted or committed RFDs not inside by effect, founding and gate RFDs among them; you can propose one that supersedes such an RFD, as anyone can, and a marked one still cannot change without your approval (T2).
-  - *C. No veto outside the reserve:* as B, without the objection; your comments there are review points like anyone's, as you said of the world ("For my own submissions, yes, they should receive the same review. I'm a guest.", owner record, "Approval of RFD 0007").
+  - *C. No veto outside the reserve:* as B, without the objection. You hold no reviewer role, so a comment of yours there blocks nothing, whatever its label; if you say a matter is inside, it is escalated as doubted (RFD 0017, V2). Your comments are review points like anyone's, as you said of the world ("For my own submissions, yes, they should receive the same review. I'm a guest.", owner record, "Approval of RFD 0007").
 
   *Recommended:* B. It keeps what you hedged ("perhaps I'll always retain a veto") while narrowing its scope, as "the scopes to which that veto applies will narrow" suggests. *Unanswered:* A.
-- **J2. Founding RFDs outside the reserve, from stage 2.** RFD 0017's T1 counts every founding RFD as marked, so all need your approval. Should a founding RFD instead be marked by effect, like any other kind? That replaces T1's first bullet and proposal 8's first half. *Recommended:* no, **which runs against your wish quoted above.** Founding RFDs (0001 to 0007 and 0009 to 0014) hold fixed rules meant to change only with you; fewer approvals can come from new matters taking unmarked kinds. This is this RFD's judgement, not a reading of you. *Unanswered:* no change; T1 and proposal 8 stand.
+- **J2. Founding RFDs outside the reserve, from stage 2.** RFD 0017's T1 counts every founding RFD as marked, so all need your approval. Should a founding RFD instead be marked by effect, like any other kind? That replaces T1's first bullet as it applies to `founding` (gate RFDs stay always marked) and proposal 8's first half. *Recommended:* no, **which runs against your wish quoted above.** Founding RFDs (0001 to 0007 and 0009 to 0014) hold fixed rules meant to change only with you; fewer approvals can come from new matters taking unmarked kinds. This is this RFD's judgement, not a reading of you. *Unanswered:* no change; T1 and proposal 8 stand.
 - **J3. Your code-owner review (RFD 0017, T5).** Your U1 answer kept `AGENTS.md`, `CLAUDE.md` and the tooling. Should any of T5's owned paths leave your review, now or after the end? *Unanswered:* T5 stands as it is.
 
 **Carried from RFD 0002, also yours:**
