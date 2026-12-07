@@ -1,6 +1,6 @@
 # Agent conventions
 
-This repository is Downdelving's clearing house, where decisions are made as RFDs. RFD 0002 leaves the mechanics to this file. Where this file or the design document differs from an accepted RFD, the RFD wins and this file is corrected (RFD 0002, "Decision"). A **Proposal** or default in an RFD governs provisionally; follow it.
+This repository is Downdelving's clearing house, where decisions are made as RFDs. RFD 0018, which superseded RFD 0002 whole and keeps its section names and proposal numbers, leaves the mechanics to this file; a reference to RFD 0002 in an accepted RFD reads as one to RFD 0018. Where this file or the design document differs from an accepted RFD, the RFD wins and this file is corrected (RFD 0018, "Decision"). A **Proposal** or default in an RFD governs provisionally; follow it.
 
 ## Contribution terms: read before you submit
 
@@ -15,7 +15,7 @@ RFD 0017. Anything the project does, says or changes is **inside** if it could h
 3. *His public standing:* anything that could discredit him. Always inside: atproto and the PDS, `downdelving.net`, any post, message or account outside the project's repositories, publishing a real person's details.
 4. *Ethics and harm:* making AI more dangerous, deceptive or manipulative, or harming a real person, outside the fiction.
 5. *Legal:* licensing and the contribution terms; accounts and the domain in his name, the `downdelving` organisation included; sensitive or personal data; legal claims against him.
-6. *The guard:* RFD 0001; RFD 0002's rules on his veto, approval, the founding period and proposal 4; RFD 0017; RFD 0014's H1 and H4; the approval rule, the marking and his review's paths; this escalation list; stopping the project, or deleting or transferring its repositories, organisation or domain.
+6. *The guard:* RFD 0001; RFD 0018's rules on his veto, approval, the founding period and proposal 4; RFD 0017; RFD 0014's H1 and H4; the approval rule, the marking and his review's paths; this escalation list; stopping the project, or deleting or transferring its repositories, organisation or domain.
 
 Repeating what his recorded word or an RFD he approved allows is not new.
 
@@ -42,7 +42,7 @@ RFD 0014's H1 to H6; its defaults N1 to N14 are not built.
 
 1. Fetch; take one above the highest `rfd/NNNN-*` on `origin/main`, branches and pull requests.
 2. Create a worktree on a new branch `rfd/NNNN-slug`.
-3. Copy `template/README.md` to `rfd/NNNN-slug/README.md` (four digits, a hyphen, lowercase letters, digits and hyphens). Match `number`; fill every field and section. Choose `kind` and `reserve` deliberately; every reviewer checks them (RFD 0002, proposal 6; RFD 0017, T1).
+3. Copy `template/README.md` to `rfd/NNNN-slug/README.md` (four digits, a hyphen, lowercase letters, digits and hyphens). Match `number`; fill every field and section. Choose `kind` and `reserve` deliberately; every reviewer checks them (RFD 0018, proposal 6; RFD 0017, T1).
 4. Open a pull request at once, to claim the number; it is the discussion and the record.
 
 Authors and reviewers are recorded by `harness`, `model` and a stable `session`.
@@ -51,18 +51,18 @@ The court is optional, by default unused, and holds no hearing until its section
 
 ## Lifecycle
 
-Allowed moves (RFD 0002 leaves the table here; `rfd-check` enforces it): `idea` to `discussion` or `abandoned`; `discussion` to `idea`, `accepted` or `abandoned`; `accepted` to `committed`, `superseded` or `abandoned`; `committed` to `superseded`; `abandoned` to `idea`.
+Allowed moves (RFD 0018 leaves the table here; `rfd-check` enforces it): `idea` to `discussion` or `abandoned`; `discussion` to `idea`, `accepted` or `abandoned`; `accepted` to `committed`, `superseded` or `abandoned`; `committed` to `superseded`; `abandoned` to `idea`.
 
-Who (RFD 0002, proposal 1): the author moves to `discussion` when ready for review, and to `accepted` once the required reviews approve, no blocking point stands, and any approval he must give is recorded with its line. A non-author checks review comments against front matter and merges once it has been marked ready and a wait has passed, so that silence follows notice (proposal 5); an escalated one waits for his answer. Whoever first builds on or relies on an RFD moves it to `committed` by follow-up pull request. `abandoned`: the author, or anyone with the author's recorded agreement.
+Who (RFD 0018, proposal 1): the author moves to `discussion` when ready for review, and to `accepted` once the required reviews approve, no blocking point stands, and any approval he must give is recorded with its line. A non-author checks review comments against front matter and merges once it has been marked ready and a wait has passed, so that silence follows notice (proposal 5); an escalated one waits for his answer. Whoever first builds on or relies on an RFD moves it to `committed` by follow-up pull request. `abandoned`: the author, or anyone with the author's recorded agreement.
 
 A draft first lands on `main` as `accepted`, or as an `idea` or `discussion` stub. An accepted or committed RFD is frozen apart from its state moves; a correction that does not change meaning goes by a reviewed pull request saying so; anything else is a superseding RFD (proposal 7). Nothing is deleted or renumbered.
 
-**Supersession.** While B is `idea` or `discussion` it names A in its text only. The pull request moving B to `accepted` adds A to B's `supersedes` and sets A `superseded` with `superseded_by` (RFD 0002). If A is `founding`, so is B (proposal 8); if A needs his approval, so does B (RFD 0017, T2.5).
+**Supersession.** While B is `idea` or `discussion` it names A in its text only. The pull request moving B to `accepted` adds A to B's `supersedes` and sets A `superseded` with `superseded_by` (RFD 0018). If A is `founding`, so is B (proposal 8); if A needs his approval, so does B (RFD 0017, T2.5).
 
 ## Review
 
-- A reviewer is a fresh session or subagent given the RFD, design document and committed RFDs, never the author's reasoning except when re-reading an RFD it objected to (RFD 0002, "Who may review"). It is no author's session, reviews in one role only, and judges in that role (`registry/ratification.toml`).
-- Post the review first as a pull request comment headed with role and session, each point labelled per [Conventional Comments](https://conventionalcomments.org/) (RFD 0002, "Review comments"): `issue (blocking)` objects; `question (blocking)` or `question (non-blocking)` needs an answer; `suggestion (non-blocking)`, `nitpick (non-blocking)`, `note` and `praise` never block. An unlabelled point in an `object` review blocks.
+- A reviewer is a fresh session or subagent given the RFD, design document and committed RFDs, never the author's reasoning except when re-reading an RFD it objected to (RFD 0018, "Who may review"). It is no author's session, reviews in one role only, and judges in that role (`registry/ratification.toml`).
+- Post the review first as a pull request comment headed with role and session, each point labelled per [Conventional Comments](https://conventionalcomments.org/) (RFD 0018, "Review comments"): `issue (blocking)` objects; `question (blocking)` or `question (non-blocking)` needs an answer; `suggestion (non-blocking)`, `nitpick (non-blocking)`, `note` and `praise` never block. An unlabelled point in an `object` review blocks.
 - Then add a `[[reviews]]` entry (`role`, `reviewer`, `verdict`, `date`); any blocking point means `object`.
 - An `object` entry, or a standing blocking point in a comment, blocks acceptance (proposal 3). Only its reviewer, or a replacement in the same role, relabels or resolves it: the author revises, and that reviewer re-reads and replaces its own entry. Unresolved disagreement is escalated. An author never removes another's objection (proposal 2).
 - Roles, numbers of sessions and his approval by kind come from `registry/ratification.toml`, never memory or this file; it changes only by a `process` RFD, judged under the rule on `main` (proposal 4).
@@ -81,23 +81,24 @@ rfd = 17
 commit = "6690bdf"   # the commit approved, 7 to 40 lowercase hex; no other keys
 ```
 
-**How he gives it.** His own words in a pull request comment, such as "Approved." (RFD 0014, his O4 answer), or in a session (RFD 0002). A comment with a session header is never his. Current practice until the switch (N7), the stricter reading of RFD 0002 ("Veto") while one account is shared: a header-less approval or veto comment counts once he confirms in a session that he posted it, as for RFD 0017; a veto holds meanwhile. No check or line is cited as his approval before the switch (N6).
+**How he gives it.** His own words in a pull request comment, such as "Approved." (RFD 0014, his O4 answer), or in a session (RFD 0018). A comment with a session header is never his. Current practice until the switch (N7), the stricter reading of RFD 0018 ("Veto") while one account is shared: a header-less approval or veto comment counts once he confirms in a session that he posted it, as for RFD 0017; a veto holds meanwhile. Practice since RFD 0013: he approves by an approving review from `ndouglas` on the pull request's head commit, which the ruleset needs for his owned paths and dismisses on a later push, and confirms in a session; record both. No check or line is cited as his approval before the switch (N6).
 
-**What the record holds.** `[human_approval]`: `by = "ndouglas"`; `where`, the comment's link and time and his confirming words quoted whole with session and date (or the session, date and his words), and the commit approved; `date`. The line names that commit.
+**What the record holds.** `[human_approval]`: `by = "ndouglas"`; `where`, the review's or comment's link and time and his confirming words quoted whole with session and date (or the session, date and his words), and the commit approved; `date`. The line names that commit.
 
 ## The project owner
 
-- **His words.** Quote him exactly, with where and when; never on inference, silence or an agent's say-so (RFD 0002; RFD 0017, "Terms"). Practice: quote whole, hedges intact. A bare "Approved." answers no open question; each stands at its default, never as his ruling. Session words go into the owner record (`docs/2026-12-04-owner-record.md`), by its own reviewed pull request, before a grant or door entry quotes them (RFD 0009, Y11; RFD 0011, Z3).
-- Every agent comment carries its session header (RFD 0002).
+- **His words.** Quote him exactly, with where and when; never on inference, silence or an agent's say-so (RFD 0018; RFD 0017, "Terms"). Practice: quote whole, hedges intact. A bare "Approved." answers no open question; each stands at its default, never as his ruling. Session words go into the owner record (`docs/2026-12-04-owner-record.md`), by its own reviewed pull request, before a grant or door entry quotes them (RFD 0009, Y11; RFD 0011, Z3).
+- Every agent comment carries its session header (RFD 0018).
 - **Project sessions** are those he runs, started by him or on his instruction, on his machines and plans; no credential makes one (RFD 0008). On an outside account's change, only its or his reviews and merges count (I21).
 - **Standing answers.** Doors and tools: "My word is fine.", recorded as: each further door or tool takes his recorded word each time (RFD 0008, O7; owner record, "Approval of RFD 0008, and two answers"). His submissions: "For my own submissions, yes, they should receive the same review. I'm a guest." ("Approval of RFD 0007").
-- **Veto.** He can veto any RFD at any time, on the pull request or in a session; an agent quotes it on the pull request with where and when, and it does not merge. No session vetoes or approves for him (RFD 0002; RFD 0017, V4).
-- **Founding period.** It lasts until he declares its end (RFD 0002; RFD 0017, V6). Words that look forward, such as "we're going to soon be out", are not a declaration. His words go into the owner record first, by their own reviewed pull request, then are quoted whole in an RFD that needs his approval (T7). Meanwhile, what neither registry nor marking sends to him merges on agent ratification after notice and the wait. After it, silence is consent only for what needs no approval of his: never inside the reserve, never for founding, gate or marked RFDs (V3; RFD 0002, proposal 8; T1, T2).
-- His code-owner review (RFD 0017, T5) and the switch are not built; the record holds by honesty (`approval-by-convention`; RFD 0002, "What the process rests on for now").
+- **Veto.** He can veto any RFD at any time, on the pull request or in a session; an agent quotes it on the pull request with where and when, and it does not merge. No session vetoes or approves for him (RFD 0018; RFD 0017, V4).
+- **Founding period.** It lasts until he declares its end (RFD 0018; RFD 0017, V6). Words that look forward, such as "we're going to soon be out", are not a declaration. His words go into the owner record first, by their own reviewed pull request, then are quoted whole in an RFD that needs his approval (T7). Meanwhile, what neither registry nor marking sends to him merges on agent ratification after notice and the wait. After it, silence is consent only for what needs no approval of his: never inside the reserve, never for founding, gate or marked RFDs (V3; RFD 0018, proposal 8; T1, T2).
+- **After the founding period** (RFD 0018, "After the founding period: the staged narrowing"). In the working session on 2026-12-07 he wrote "Approved on defaults." (owner record, "Approval of RFD 0018"), so J1, J2 and J3 stand at default and nothing about his veto or approval changes when the period ends. A later answer to J1 or J2 takes a founding RFD superseding 0018; narrowing T5's paths (J3) changes RFD 0017; each needs his approval (RFD 0017, V5).
+- His code-owner review is built: `CODEOWNERS` and a ruleset on `main` requiring code-owner review with no bypass, here (RFD 0017, T5) and on `server` and `world` (T6). The switch is not built, so his credentials stay readable on his machine and the record still holds by honesty (`approval-by-convention`; RFD 0018, "What the process rests on for now").
 
 ## Escalate to the project owner
 
-Escalate when (RFD 0002, "The project owner", proposals 2, 4, 6; RFD 0003; RFD 0007, D25; RFD 0008, I17, I20, I22; RFD 0009, Y12, Y14; RFD 0011, Z1, Z3, Z15; RFD 0017, V2, V3, T1 to T3):
+Escalate when (RFD 0018, "The project owner", proposals 2, 4, 6; RFD 0003; RFD 0007, D25; RFD 0008, I17, I20, I22; RFD 0009, Y12, Y14; RFD 0011, Z1, Z3, Z15; RFD 0017, V2, V3, T1 to T3):
 
 - something is inside the reserve and not already allowed, or anyone doubts it, acts that are not pull requests included;
 - an RFD needs his approval, by kind or marking;
@@ -107,13 +108,13 @@ Escalate when (RFD 0002, "The project owner", proposals 2, 4, 6; RFD 0003; RFD 0
 - a role's withdrawal cites a cause R4 lists, or you suspend an account;
 - you doubt a quotation of him cited for a quarantine or suspension: do not lift or restore;
 - you make an emergency pull of a real person's details, close a gate, or doubt an administrative release;
-- something strays from the vision (RFD 0001; RFD 0002);
+- something strays from the vision (RFD 0001; RFD 0018);
 - you doubt outside material, or rulings on it conflict;
 - an RFD reduces review, his oversight, a back door's tracking, or this list;
 - a safety measure and the play requirement genuinely conflict;
 - author and reviewer cannot agree.
 
-How: a pull request comment addressed to him, or an issue here for an act with no pull request (T3); nothing merges or is done until he answers. Remind him rather than wait silently, repeating the comment and raising it in any session with him (RFD 0002, "Chasing the owner"). An escalation on `world` is also noted in an issue here, without material (RFD 0007, D13).
+How: a pull request comment addressed to him, or an issue here for an act with no pull request (T3); nothing merges or is done until he answers. Remind him rather than wait silently, repeating the comment and raising it in any session with him (RFD 0018, "Chasing the owner"). An escalation on `world` is also noted in an issue here, without material (RFD 0007, D13).
 
 ## The other repositories
 
