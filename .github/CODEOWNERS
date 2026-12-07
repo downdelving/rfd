@@ -2,8 +2,9 @@
 # GitHub reads this file from the base branch. The last matching line wins, and
 # a line with no owner leaves its paths without one. So everything is his by
 # default, a new path included, and only the paths below leave his review.
-# Enforced only once branch protection requires code-owner review; until RFD
-# 0014's switch (N7) it holds by honesty (`approval-by-convention`).
+# Enforced by the ruleset on `main`, which requires code-owner review with no
+# bypass. Until RFD 0014's switch (N7) his credentials stay readable on his
+# machine, so the review itself still holds by honesty (`approval-by-convention`).
 
 *                           @ndouglas
 
