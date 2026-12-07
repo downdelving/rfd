@@ -1,7 +1,7 @@
 +++
 number = 19
 title = "The porter"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-07"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-porter-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Pull request #66, review with state 'Approved' from the ndouglas account at 2026-12-07T16:22:45Z (https://github.com/downdelving/rfd/pull/66#pullrequestreview-6225103020), on commit 38f385f, confirmed by the project owner in the working session with 'Approved.'. Text approved as at commit 38f385f. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0019'."
+date = "2026-12-07"
 +++
 
 # The porter
