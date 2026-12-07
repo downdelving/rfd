@@ -1,9 +1,10 @@
 +++
 number = 18
 title = "Process, and the owner's veto after the founding period"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 reserve = true
+supersedes = [2]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-autonomy-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-07"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-autonomy-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Pull request #63, review with state 'Approved' from the ndouglas account at 2026-12-07T14:17:16Z (https://github.com/downdelving/rfd/pull/63#pullrequestreview-6222862810), on commit edac37b, confirmed by the project owner in the working session with 'Approved on defaults.'. Text approved as at commit edac37b. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0018'."
+date = "2026-12-07"
 +++
 
 # Process, and the owner's veto after the founding period
