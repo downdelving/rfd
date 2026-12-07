@@ -1053,7 +1053,7 @@ other part of #31, which still goes through review and his code-owner review of 
 
 ### Fewer reviews (2026-12-07)
 
-In the working session on 2026-12-07 (UTC), after RFD 0020's correction had been put to him, he wrote, whole:
+In the working session on 2026-12-07 (UTC), he wrote, whole:
 
 ---
 
