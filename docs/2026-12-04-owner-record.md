@@ -976,3 +976,34 @@ wrote, whole: "Approved." Together these are recorded as his approval of RFD 001
 
 **What stands at default.** His words answer none of O1 to O6, so each stands at its default, as the RFD's text says,
 never as his ruling.
+
+### Advisory updates and his review (2026-12-07)
+
+In the working session on 2026-12-07 (UTC), while `server` pull request #11 waited for his code-owner review, he
+asked. #11 raised `serde_json` in `Cargo.lock` from 1.0.154 to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+His question, whole:
+
+---
+
+Surely I won't need to approve security advisory updates moving forward, right?
+
+---
+
+**The controller's answer, in summary.** As the rules stand, yes: under RFD 0017's T6 the root Cargo files on
+`server`, `Cargo.lock` included, are his under code-owner review, so every such update waits for him. It proposed a
+narrow carve-out by RFD: an update that only raises versions in `Cargo.lock` would leave his review, held by a CI check,
+while adding a crate would stay his.
+
+His reply, whole:
+
+---
+
+Yes, draft it. 11's approved.
+
+---
+
+**What this records.** He asked for a draft of that carve-out. His words decide nothing in it: not its scope, its
+checks or its questions, which are for the RFD and his approval of it. "11's approved." refers to `server` pull request
+#11. On it, at 2026-12-07T16:48:53Z, the `ndouglas` account submitted a review with state "Approved"
+(https://github.com/downdelving/server/pull/11#pullrequestreview-6225579537), on commit 701412b; it merged at
+2026-12-07T16:49:48Z. That approval covers #11 alone, not later updates.
