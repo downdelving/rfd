@@ -1027,3 +1027,26 @@ wrote, whole: "69 is approved." Together these are recorded as his approval of R
 
 **What stands at default.** His words answer neither Q1 nor Q2, so each stands at its default, as the RFD's text says,
 never as his ruling.
+
+### Approval of the correction to RFD 0020
+
+In the working session on 2026-12-07 (UTC), the controller put to him rfd pull request #71, a correction to RFD 0020's
+S6 workflow (passing refs through `env:` and filtering to pull requests into `main`) found by the review of server #16,
+saying it changes no meaning and needs his approval under RFD 0017 T2.4. On the pull request, at 2026-12-07T18:33:11Z,
+the `ndouglas` account submitted a review with state "Approved" and no body
+(https://github.com/downdelving/rfd/pull/71#pullrequestreview-6227316408), on commit 9e86c4b, which carried the
+approvals line naming the corrected text at ee1f5bd. In the session he then wrote, whole: "Approved." Together these
+are recorded as his approval of that correction.
+
+### The porter without an upstream atproto OAuth library
+
+RFD 0019's M17 step 4 says the porter is built "on an upstream atproto OAuth library under P4's licences". The builder
+of server #31 found none fit (one under MPL-2.0, which `deny.toml` does not allow; one that panics on a failed code
+exchange and revokes the wrong token; all bringing 230 or more crates and none refusing private addresses) and built
+the OAuth client on smaller pieces. Both reviewers of #31 held that this departure needs his word, not only his
+code-owner review. In the working session on 2026-12-07 (UTC) the controller asked him whether it is all right for the
+porter to do this without an upstream atproto OAuth library. He wrote, whole: "Okayed without atproto OAuth library."
+
+**What this records.** His agreement that the porter in server #31 may be built without an upstream atproto OAuth
+library, departing from that wording of M17 step 4. It does not change RFD 0019's text, and it is not a ruling on any
+other part of #31, which still goes through review and his code-owner review of its dependencies.
