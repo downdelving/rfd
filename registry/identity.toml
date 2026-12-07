@@ -44,3 +44,8 @@ chosen_by = "cert-manager's default; the gitops Certificate sets no algorithm"
 use = "The client certificate the token service accepts (downdelving-mac)"
 type = "ECDSA P-256"
 chosen_by = "the step CLI's default"
+
+[[key_type]]
+use = "The porter's DPoP key, a fresh pair for each sign-in, held in memory only and dropped after the exchange (RFD 0019 M1, M7, M8)"
+type = "ECDSA P-256, ES256"
+chosen_by = "the atproto OAuth specification, which requires ES256 of every client and server for DPoP; the porter offers no other"
