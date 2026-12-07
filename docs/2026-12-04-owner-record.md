@@ -1086,3 +1086,18 @@ Yeah, please do. And include #3 TBH. If y'all get rowdy I'll just cancel my Clau
 **What this records.** He asked for a draft of all three changes. His words decide nothing in it: not its scope, its
 safeguards, its notice period or its questions, which are for the RFD and his approval of it. His last sentence is his
 own remark about stopping the sessions; it is quoted whole and is not read as a rule, a mechanism or a waiver.
+
+### Approval of RFD 0021
+
+In the working session on 2026-12-07 (UTC), after both reviewers had approved RFD 0021, "Fewer reviews for the owner"
+(pull request #75), and after #74 had merged, the controller put it to him: what approving it settles (that his
+approval in his own words comes before the record is written; that his "always feel free to include my statements"
+would extend to plain remarks recorded without his review; that a misquotation could stand for up to three days if he
+misses the notice), the one open question, O1, whether the notice is three days (the default) or 24 hours, and that
+he should say "approved" in the session and approve #75 on GitHub. He wrote, whole: "Approved!"
+
+The controller then told him his GitHub review had not yet come through, and that O1 stays at three days unless he
+says otherwise. On the pull request, at 2026-12-07T22:38:24Z, the `ndouglas` account submitted a review with state
+"Approved" and no body (https://github.com/downdelving/rfd/pull/75#pullrequestreview-6230867448), on commit 93b889b.
+In the session he wrote, whole: "K, approved. 3 days is fine." Together these are recorded as his approval of RFD 0021,
+and "3 days is fine." as his answer to O1: the notice is three days.

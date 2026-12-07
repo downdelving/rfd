@@ -1,7 +1,7 @@
 +++
 number = 21
 title = "Fewer reviews for the owner"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-07"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-fewer-reviews-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Pull request #75, review with state 'Approved' from the ndouglas account at 2026-12-07T22:38:24Z (https://github.com/downdelving/rfd/pull/75#pullrequestreview-6230867448), on commit 93b889b, confirmed by the project owner in the working session with 'K, approved. 3 days is fine.'. Text approved as at commit 93b889b. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0021'."
+date = "2026-12-07"
 +++
 
 # Fewer reviews for the owner
@@ -173,4 +178,4 @@ L1 needs no step but the first. Until step 3 merges, every record of his words s
 
 **For the project owner.** A bare "approved" answers no question; each stands at its default, never as your ruling. An answer before your approval is written in. After it, a change needs a superseding RFD.
 
-- **O1. The notice (L4).** Should an entry merge after 24 hours, instead of three days? *Unanswered:* three days, as for a release on `world` (RFD 0007, D20).
+- **O1. The notice (L4). Answered.** Should an entry merge after 24 hours, instead of three days? *Unanswered:* three days, as for a release on `world` (RFD 0007, D20). Your reply, whole: "K, approved. 3 days is fine." (owner record, "Approval of RFD 0021"). L4 keeps three days.
