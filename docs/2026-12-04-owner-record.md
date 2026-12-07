@@ -952,3 +952,27 @@ founding RFD that supersedes RFD 0018, as its text says.
 
 **What this does not record.** It is not a declaration that the founding period is over, and nothing in it narrows
 his veto or his approval.
+
+### Approval of RFD 0019
+
+In the working session on 2026-12-07 (UTC), after both reviewers had approved RFD 0019, "The porter" (pull request
+#66), the controller put it to him. It summarised what the RFD does, including the operations his approval covers by
+name (Decision item 4), what rests on honesty until the porter runs as its own user, and that his own test run needs a
+second device for the ledger's second copy. It gave the six questions with their defaults:
+- O1, if Bluesky refuses a local-only client: nothing is hosted and the porter waits;
+- O2, his pass and agents: his alone;
+- O3, passes for project sessions' accounts: none are issued;
+- O4, the tool that revokes all of an account's passes: not proposed now;
+- O5, where the porter runs later: on his machine, on loopback, beside a test instance;
+- O6, whether a session's `/revoke` is a tool: no, it is the account's own act (the RFD says this default is the wider
+  reading of RFD 0011 Z15).
+
+It asked him to approve by a review on GitHub. On the pull request, at 2026-12-07T16:22:45Z, the `ndouglas` account
+submitted a review with state "Approved" and no body
+(https://github.com/downdelving/rfd/pull/66#pullrequestreview-6225103020), on commit 38f385f. In the session he then
+wrote, whole: "Approved." Together these are recorded as his approval of RFD 0019.
+
+**The text approved** is as at commit 38f385f, the pull request's head when he reviewed it.
+
+**What stands at default.** His words answer none of O1 to O6, so each stands at its default, as the RFD's text says,
+never as his ruling.
