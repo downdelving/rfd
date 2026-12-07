@@ -7,6 +7,18 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-porter-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "approve"
+date = "2026-12-07"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-porter-generalist" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "approve"
+date = "2026-12-07"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-porter-dissenter" }
 +++
 
 # The porter
