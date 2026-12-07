@@ -18,12 +18,12 @@ authors = [
 1. The porter is a separate program on your machine. It answers your browser on `127.0.0.1` only, and is off unless a test instance's deployment files turn it on. Nothing is hosted, and nothing touches `downdelving.net`, DNS or a PDS (M10, M11, O5).
 2. You sign in at your own provider (Bluesky) with the `atproto` scope alone. The porter checks who you are and asks Bluesky to end the session it created, which Bluesky's metadata offers. It then drops the tokens and their key, and shows you a pass once, in the page that finished the sign-in (M1, M8).
 3. No session should start your sign-in, see your tokens, hold your pass or touch the porter's socket. Until the porter runs as a user no session shares, this rests on honesty. A session that ignored it could make a pass for your account (M5, M16, M18).
-4. Your approval of this RFD also approves, by name, operations beyond what RFD 0011 Z1 gives the porter: the interface's `passes`, `revoke` and `revoke-pass`, and the pages `/passes` and `/revoke`, the latter with no sign-in (M9, M11).
+4. Your approval of this RFD also approves, by name, operations beyond what RFD 0011 Z1 gives the porter: the interface's `passes`, `revoke` and `revoke-pass`, the pages `/passes` and `/revoke`, the latter with no sign-in; and the allowlist snapshot, which a session's script writes and the porter and server re-read on every call, a watched file in 0011's terms (M9, M11, M12).
 5. Whether Bluesky accepts a local-only client is untested. If it refuses, nothing is hosted until you decide (O1).
 6. A pass a session finds is revoked by presenting it, as the account's own act and not a tool; you may rule otherwise (O6). Revoking all of an account's passes is a tool, and is not proposed (O4).
 7. This RFD opens no gate.
 
-**Kind.** `gate`. It replaces one *(gate)* default by name: 0008 I4's "It stores the hash, the account, the terms version accepted and an expiry". Under this RFD the server stores them, written at the porter's request (M2, M14). It also reads 0011 Z1, a *(gate)* default, in M9 and O6. So 0008 I16's question 6 is yes. No fact moves, so I16's "yes to 6 only" path applies: escalated, his approval, and no G2 exercise, adversarial review or way back. The other five questions are no, because the interface serves only a test instance (M11). It answers two handoffs: 0012 W12 (M14) and 0011 Z15 (M14, O4, O6).
+**Kind.** `gate`. It replaces one *(gate)* default by name: 0008 I4's "It stores the hash, the account, the terms version accepted and an expiry". Under this RFD the server stores them, written at the porter's request (M2, M14). It also reads 0011 Z1, a *(gate)* default, in M9, M12 and O6. So 0008 I16's question 6 is yes. No fact moves, so I16's "yes to 6 only" path applies: escalated, his approval, and no G2 exercise, adversarial review or way back. The other five questions are no, because the interface serves only a test instance (M11). It answers two handoffs: 0012 W12 (M14) and 0011 Z15 (M14, O4, O6).
 
 **Marking.** `reserve = true`. That is required of a `gate` RFD, and it holds on its own grounds:
 
@@ -39,26 +39,20 @@ authors = [
 
 Each of O1 to O6 has a default.
 
-It changes no accepted RFD's text. As 0008's limits ask of a replacement: RFD 0005's fixed rules, 0006 A1 to A6 and 0007 C1 to C5 still hold. In particular, A5 holds because nothing in the world process reads a repository or holds a credential. Sources: the [design document](../../docs/2026-12-04-downdelving-design.md); RFDs 0006, 0008, 0009 and 0011 to 0018; the [owner record](../../docs/2026-12-04-owner-record.md); `server` at 988324a; the [atproto OAuth specification](https://atproto.com/specs/oauth) ("the specification", cited by section); and `https://bsky.social/.well-known/oauth-authorization-server`, read on 2026-12-07.
+It changes no accepted RFD's text. As 0008's limits ask: 0005's fixed rules, 0006 A1 to A6 and 0007 C1 to C5 still hold. A5 holds because nothing in the world process reads a repository or holds a credential. Sources: the [design document](../../docs/2026-12-04-downdelving-design.md); RFDs 0006, 0008, 0009 and 0011 to 0018; the [owner record](../../docs/2026-12-04-owner-record.md); `server` at 988324a; the [atproto OAuth specification](https://atproto.com/specs/oauth) ("the specification"); and Bluesky's authorization-server metadata, read 2026-12-07.
 
 ## Why
 
 No front door serves anyone, the owner included, until the porter exists (0008 I4; 0012, section 9).
 
-**Settled:**
-
-- RFD 0008: I1 to I6 and G4.
-- RFD 0011: Z1, K1 to K5 and Z15.
-- RFD 0012: W2, W5, W7, W12 and W21.
-- RFD 0006: P11 and P32.
-- RFD 0014: H1, H6, N7 and N12.
+**Settled:** 0008 I1 to I6 and G4; 0011 Z1, K1 to K5 and Z15; 0012 W2, W5, W7, W12 and W21; 0006 P11 and P32; 0014 H1, H6, N7 and N12.
 
 Two of his recorded words bear on this, quoted whole:
 
 - On 0008's O8 (owner record, "Approval of RFD 0008, and two answers", 2026-12-05): "Yes, but I will need to retain some ability to access this for administrative purposes, I would think. Even if that's kubectl shelling into the pod or something. Sound reasonable?" He did not answer O8's second part, on where an internet-facing listener would run.
 - On his account (owner record, "Approval of RFD 0014, and answers", 2026-12-06): "a. Downdelving PDS. My own account is on Bluesky, and I believe I'll keep it there."
 
-`downdelving.net` is registered in his hands (owner record, "Autonomy, a budget, the PDS and the domain, and the scope of his veto"). Neither quotation speaks to the porter.
+`downdelving.net` is registered in his hands (owner record). Neither quotation speaks to the porter.
 
 ## Proposal
 
@@ -134,23 +128,15 @@ Beyond these calls, the porter touches no atproto endpoint or repository.
 
 **M10. Local only** *(gate)*.
 
-- The porter listens on `127.0.0.1:<port>` alone. It reaches the server only by M11.
-- It accepts no connection from another machine, and opens no world session.
-- It calls out only as M8 says.
+The porter listens on `127.0.0.1:<port>` alone, reaches the server only by M11, accepts no connection from another machine, opens no world session, and calls out only as M8 says.
 
-*The client.* The specification's general rule is a `client_id` that is "a fully-qualified web URL", with metadata "on the public web" ("Client ID Metadata Document"). It makes "a special exception ... for clients with `client_id` having origin `http://localhost` (with no port number specified)". Redirects then go to `127.0.0.1`, "port numbers are not matched", and the client "works as a public client" ("Localhost Client Development"). But "Authorization Servers are encouraged to support this exception - including in production environments - but it is optional." Bluesky's metadata says `client_id_metadata_document_supported`; whether it accepts localhost clients is untested (O1).
+*The client.* The specification's general rule is a `client_id` that is "a fully-qualified web URL", with metadata "on the public web" ("Client ID Metadata Document"). It makes "a special exception ... for clients with `client_id` having origin `http://localhost` (with no port number specified)". Redirects then go to `127.0.0.1`, "port numbers are not matched", and the client "works as a public client" ("Localhost Client Development"). But "Authorization Servers are encouraged to support this exception - including in production environments - but it is optional." Whether Bluesky accepts localhost clients is untested (O1).
 
 The porter's `client_id` is `http://localhost?redirect_uri=http%3A%2F%2F127.0.0.1%3A<port>%2Fcallback&scope=atproto`, a public client with no key. The identity check is the client's own, so I6 is not weakened.
 
 *What a hosted client would need from him,* not proposed:
 
-- a DNS record at the registrar for a name on `downdelving.net`;
-- a host serving the metadata over HTTPS, with a TLS certificate;
-- a callback on that origin;
-- a choice of public or confidential client (H6);
-- his recorded word for each (RFD 0017, V1.3, V1.5, V3).
-
-A callback reachable from another machine would also need a gate 3 RFD.
+a DNS record at the registrar for a name on `downdelving.net`; a host serving the metadata over HTTPS, with a TLS certificate; a callback on that origin; a choice of public or confidential client (H6); and his recorded word for each (RFD 0017, V1.3, V1.5, V3). A callback reachable from another machine also needs a gate 3 RFD.
 
 ### 3. The interface
 
@@ -177,9 +163,16 @@ A callback reachable from another machine would also need a gate 3 RFD.
 
 *How the merged state is read.* Neither the porter nor the world process runs or links git (0006 P3).
 
-- *Taking a snapshot.* A project session, or he, runs a reviewed script in `server`. It fetches `rfd` and, only if the fetch succeeds, writes a *snapshot* into `<data>/porter/allowlist/`. The snapshot holds three things: the allowlist file and the terms file, from `origin/main`; that commit's id; and the time of the fetch.
+- *Taking a snapshot.* A project session, or he, runs a reviewed script in `server`. It fetches `rfd` and, only if the fetch succeeds, writes a *snapshot* into `<data>/allowlist/`. That is outside `<data>/porter/`, and is not the porter's data under M5. It writes into a new directory and renames it into place in one step. The snapshot holds three things: the allowlist file and the terms file, from `origin/main`; that commit's id; and the time of the fetch.
 - *Reading it.* The porter reads the snapshot at every sign-in (M8, step 1), and the server at every `admit`. Neither needs a restart or a signal.
-- *Failing closed.* Both fail closed (M4) if the snapshot cannot be read, or if its fetch time is more than 24 hours old. A fetch that brings nothing new still renews the fetch time.
+- *Failing closed.* Both fail closed (M4) in any of these cases:
+  - the snapshot cannot be read, or a file in it is missing or does not parse;
+  - its files name different commits;
+  - it has no terms file for the configured version;
+  - its fetch time is more than 24 hours old.
+
+  A fetch that brings nothing new still renews the fetch time.
+- *On a served world,* reading on every call must first be squared with 0011 Z1's rule on configuration read at start. That is for the gate RFD that serves one.
 
 *Removal* (I5) takes effect at the next snapshot, and at most 24 hours after the last one. A removal's pull request is not complete until a project session has taken a snapshot on each machine running a porter, and posted the commit the snapshot records.
 
@@ -222,7 +215,7 @@ On a test instance, it also says that that instance's records do not carry over 
 - reading the porter's memory;
 - driving his browser.
 
-Today that is true of every session on his machine. RFD 0014's N7 puts his credentials out of session reach, but does not by itself move sessions off this machine or user. So this RFD claims no enforcement until the porter and server run as a user no session shares. A proposal to deploy elsewhere says how.
+Today that is true of every session on his machine; RFD 0014's N7 does not by itself change it. So no enforcement is claimed until the porter and server run as a user no session shares.
 
 **M17. Order of work in `server`** *(engine)*. Each step is its own pull request, `Gates: none`, `Terms: 1`.
 
@@ -238,17 +231,17 @@ Today that is true of every session on his machine. RFD 0014's N7 puts his crede
    - a replayed or unknown `state`, and a wrong `iss`;
    - revocation called when advertised;
    - the `Host`, `Origin` and form-token refusals;
-   - the snapshot script; a removal taking effect at the next snapshot; a fetch with nothing new renewing the fetch time; a stale snapshot closing;
+   - the snapshot script, and its atomic rename; each refusal of a malformed or inconsistent snapshot; a removal taking effect at the next snapshot; a fetch with nothing new renewing the fetch time; a stale snapshot closing;
    - no token, code, pass or DID appears in the log, the data directory or any response but `/callback`;
    - nothing listens beyond loopback.
-5. *His exercise,* on a test instance on his machine, once his DID is listed, starting with a fresh snapshot: the first real test of O1. He does it himself (M5). It is reported in an issue naming no DID.
+5. *His exercise,* on a test instance on his machine, once his DID is listed, starting with a fresh snapshot, and with the ledger's second copy on a second device such as an external drive (P32): the first real test of O1. He does it himself (M5). It is reported in an issue naming no DID.
 
 **M18. What is not proved** *(engine)*. 0008 I2's "What a DID does not prove" applies, and M16's list. Also:
 
 - the porter cannot tell whose browser it serves;
-- any local process or web page can use up the global limits, and so lock him out for a while;
+- any local process or web page can use up the global limits, locking him out a while;
 - the consent screen names a generic "localhost" client, which any local program can also present;
-- the browser-session cookie is not isolated by port, since `SameSite` treats every `127.0.0.1` port as the same site. Another local server his browser visits could receive it for up to 10 minutes, and so list and revoke his passes;
+- the browser-session cookie is not isolated by port (`SameSite` ignores ports), so another local server his browser visits could, for 10 minutes, list and revoke his passes;
 - the server's clock decides expiry (0006 P22).
 
 ## What this leaves open
@@ -266,10 +259,10 @@ Handed on by name:
 
 ## Alternatives
 
-- **A hosted client on `downdelving.net` now.** It works with any provider, but it is inside his reserve and needs DNS, a host and TLS (O1).
-- **Proving a DID by a record in its own repository** (0008, "Alternatives"). This is not atproto OAuth, which the design calls for.
-- **Pass records kept by the porter.** That means two stores to keep in step, and no revocation by the world process alone.
-- **Reading the allowlist once, at start.** A removal would then wait on a restart (I5).
+- **A hosted client now:** inside his reserve; needs DNS, a host and TLS (O1).
+- **Proving a DID by a record in its repository** (0008): not atproto OAuth.
+- **Pass records kept by the porter:** two stores, and no revocation by the world process alone.
+- **Reading the allowlist only at start:** removals wait on a restart (I5).
 
 ## Open questions
 
