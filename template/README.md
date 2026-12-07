@@ -19,7 +19,8 @@ authors = [
 # reviewer = { harness = "your-tool", model = "your-model", session = "a-different-session-id" }
 #
 # Only fill this in after the project owner has stated approval in their own words;
-# `where` says where they said it.
+# `where` says where they said it. To accept on this RFD's own pull request with one
+# review of his, follow RFD 0021's L1 (AGENTS.md, "Approval").
 # [human_approval]
 # by = "PLACEHOLDER: who approved"
 # where = "PLACEHOLDER: link to the comment, or the session and its date"
