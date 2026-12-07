@@ -26,7 +26,9 @@ authors = [
    - *Leaves:* entries of your words in a new file, `docs/owner-words-unreviewed.md`. They are checked by a fresh session against the session transcript, and merge after three days' notice (O1).
    - *Stays:* the owner record. So does every entry that holds your approval, an answer, a veto or its withdrawal, a confirmation that a comment is yours, a declaration, or anything inside your reserve or in doubt (E3).
    - *Rests on reviewers:* that the checker asks V1 of each entry and keeps those out.
-   - *Rests on honesty:* the transcript itself, which any session on your machine can write. A misquotation can stand for three days unless you see the notice. Your veto and correction stand at any time, by your words alone (E4).
+   - *Rests on a reading:* publishing entries without your review rests on this RFD's reading of your "always feel free to include my statements", said of the reviewed owner record. Approving this RFD settles that reading.
+   - *Rests on honesty:* the transcript itself, which any session on your machine can write. A misquotation can stand for three days unless you see the notice; approving this RFD accepts that risk. Your words in "Fewer reviews" asked for a draft and accepted nothing.
+   - Your veto and correction stand at any time, by your words alone (E4).
 
 **Kind.** `gate`. L2 replaces part of RFD 0017's T5, a *(gate)* default, which RFD 0008's rule for kinds allows only to a `gate` RFD naming it. Under RFD 0008's I16, question 6 is yes (his review, a safeguard, narrows), and 1 to 5 are no; the "yes to 6 only" path applies, as for RFDs 0017 and 0020. It supersedes no founding RFD and changes no founding text, so it is not `founding`.
 
@@ -46,7 +48,7 @@ Each quotation of him is exact; nothing else here is his.
 
 Also settled: his O3 answer, "No, that's not really worth my time IMHO. I'm already just skimming, TBH." ("Approval of RFD 0014, and answers"); his U1 answer, "I agree with your suggested resolution." ("Answer on RFD 0017's U1"), which kept the tooling his; and, asked whether statements of his quoted to the hearings could be added to the public record, "always feel free to include my statements" ("Seventh set").
 
-**What his words do not settle.** They ask for a draft of all three changes and decide nothing in it. That "always feel free to include my statements" allows publishing accurate entries beyond the hearings is this RFD's reading, which his approval would settle. His last sentence names his own backstop. This RFD neither relies on it nor reads it as a waiver.
+**What his words do not settle.** They ask for a draft of all three changes and decide nothing in it. "always feel free to include my statements" was said of adding hearing quotations to the owner record, which he reviews. That it allows publishing entries he does not review is this RFD's reading, never his word; his approval would settle it. His last sentence names his own backstop. This RFD neither relies on it nor reads it as a waiver.
 
 ## Why
 
@@ -84,7 +86,7 @@ L1 to L7 are defaults. They govern provisionally once this RFD is accepted. None
 3. *His approval,* in his own words, in a session or a comment, on P′. If he approved together with his answers, his words cover P with those answers, and his review in step 5 is what covers P′ as written; the record says so.
 4. *The acceptance commit,* A, on P′, changes only these: `state = "accepted"`; `[human_approval]`; a line in `registry/approvals.toml` naming P′; and an owner-record section quoting his words whole, if given in a session. The approvals file is owned, so GitHub requires his review.
 5. *His review and confirmation.* He submits one approving review on the head. He then confirms in a session that he gave it, as `AGENTS.md`'s practice asks today.
-6. *Merge.* A non-author checks four things: the review is on the head; P′ is an ancestor of the head; the RFD's file, the line and the owner-record section are unchanged since A; and anything else since A came only from merging `main`. It then merges with a merge commit, never squash or rebase, so that P′ is in `main`'s history. The merge commit's message records the review's link and time and his confirming words, whole.
+6. *Merge.* A non-author checks: the review is on the head; P′ is an ancestor of the head; the RFD's file, the line and the owner-record section are unchanged since A; and anything else since A came only from merging `main`. It also checks that his confirming words for that review exist. It then merges with a merge commit, never squash or rebase, so that P′ is in `main`'s history. The merge commit's message records the last review's link and time and his confirming words, whole.
 
 **What `[human_approval]` says.** It is written before the review exists, so it states only what has happened, and the condition GitHub sets on merging. It cannot name A, the commit that holds it. Its shape, with placeholders:
 
@@ -99,7 +101,7 @@ date = "<the date of his words>"
 
 - the branch is updated only by merging `main` into it, never by rebase, which would orphan P′;
 - the author merges `main` in just before A, and asks for his review only when no other pull request of his is waiting to merge;
-- if `main` moves anyway, the author merges it in, and he approves the new head once more, with nothing of the RFD changed.
+- if `main` moves anyway, the author merges it in, and he approves the new head once more, with nothing of the RFD changed, and confirms that review in a session too.
 
 **Before A.** A review he gives before A counts as his approval only with his words, as today. A then dismisses it, and he approves A.
 
@@ -107,16 +109,16 @@ date = "<the date of his words>"
 
 #### Change 3: his words
 
-**L2. A separate file** *(gate)*. A new file, `docs/owner-words-unreviewed.md`, leaves his code-owner review. The rest of `/docs/` stays his, the owner record included. So the record that RFD 0009's Y11, RFD 0011's Z3 and T5's residual-risk paragraph check quotations against stays owned by path. Their text needs no change. The file opens by saying what it is: his words, checked by a session, not reviewed by him, never his permission (E3). Publishing them rests on his "always feel free to include my statements", read as above.
+**L2. A separate file** *(gate)*. A new file, `docs/owner-words-unreviewed.md`, leaves his code-owner review. The rest of `/docs/` stays his, the owner record included. So the record that RFD 0009's Y11, RFD 0011's Z3 and T5's residual-risk paragraph check quotations against stays owned by path. Their text needs no change. The file opens by saying what it is: his words, checked by a session, not reviewed by him, never his permission (E3). Publishing them rests on this RFD's reading of "always feel free to include my statements" (see "How to read this"), not on his word.
 
 **L3. The check** *(process)*.
 
 - *Who.* A fresh project session that neither wrote the entry nor was the session in which he spoke.
-- *Session words.* The pull request names the transcript file, `~/.claude/projects/<project>/<session-id>.jsonl`, and the UTC time of his message. The message must be in that main session file, never a subagent's transcript, whose first user message is an agent's prompt. It must have `type` `"user"`, be neither a tool result nor `isMeta`, and have `isSidechain` false. The quotation must match it character for character, whole.
+- *Session words.* The pull request names only the Claude Code session id and the UTC time of his message; the checker finds that session's main transcript file on his machine. The message must be in that main file, never a subagent's transcript, whose first user message is an agent's prompt. It must have `type` `"user"`, be neither a tool result nor `isMeta`, and have `isSidechain` false. The quotation must match it character for character, whole.
 - *Reading.* The checker reads only that message and the agent's message just before it, and quotes nothing else from the transcript, anywhere.
 - *The entry's other statements.* It confirms that the account of what was put to him is fair, that nothing outside the quotation is presented as his, and that the entry says what it does not decide.
-- *V1.* It asks V1 of the entry and E3's list. Anything inside, or in doubt, goes to the owner record with his review.
-- *Words on GitHub.* The comment or review by the `ndouglas` account, by its link.
+- *V1.* It asks V1 of the entry and E3's list. Anything inside, or in doubt, goes to the owner record with his review. The standing clause may leave little for this route; that is the safe side.
+- *Words on GitHub.* The comment or review by the `ndouglas` account, by its link. The account is shared until the switch, so such words count only once he confirms them in a session.
 - *Not this route:* words that a checker cannot read this way.
 - *Append only.* The pull request only adds an entry, or changes one only by L5.
 - *The result:* a comment with its session header.
@@ -125,7 +127,7 @@ The check catches mistakes, not dishonesty. Any session on his machine can write
 
 **L4. Notice** *(process)*. Once the check passes, the author posts a comment addressed to him, quoting the entry. It also raises the entry in its next session with him. If the author's session is gone, the controller of his next working session raises it. After three days (O1) with no word of his against it, a non-author merges.
 
-**Why this is outside V3.** V3 forbids silence as consent inside the reserve. E3 and L3 keep entries to words that touch nothing in V1, and his recorded word allows publishing his statements. A misquotation can still stand for up to three days if he misses the notice. That is a mistake about words outside the reserve, which L5 corrects. It is the risk he accepted with "include #3".
+**Why this is outside V3.** V3 forbids silence as consent inside the reserve. E3 and L3 keep entries to words that touch nothing in V1. That publishing them is allowed at all is this RFD's reading of the "Seventh set", not his word. A misquotation can still stand for up to three days if he misses the notice. That is a mistake about words outside the reserve, which L5 corrects. His approval of this RFD would accept that risk; his words asking for the draft did not.
 
 **L5. Veto and correction** *(process)*. Before the merge, his word against an entry stops it. After the merge, an entry he disputes is not cited from the moment he says so. A pull request then adds his correction, quoted whole, and marks the disputed entry "disputed by him", naming where. Or it removes the entry, if he asks. It needs only L3's check that the words are his, and no notice.
 
