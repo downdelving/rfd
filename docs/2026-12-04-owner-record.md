@@ -906,3 +906,24 @@ Mmmm, does step-ca help with this?
   security to aim for. They are not a ruling that any particular risk is accepted.
 - Where the key is kept until the service exists is not settled by his words.
 - The service's design, and how step-ca bears on it, are for the reviewed change that builds it, under RFD 0014's N3.
+
+### Approval of RFD 0013
+
+In the working session on 2026-12-07 (UTC), after both reviewers had approved RFD 0013 (pull request #61), the
+controller put it to him. It summarised the five fixed rules L1 to L5 and the three questions with their defaults:
+- Q1, whether L1 to L5 are the right list (default: as drafted);
+- Q2, whether anything about pods is decided here (default: nothing; sessions stay local until a way to use his plan
+  in pods is found);
+- Q3, whether he wants a proposal for API-keyed residents yet (default: no).
+
+It asked him to approve by a review on GitHub, since a comment no longer counts. In the session he wrote, whole:
+"Yes, the defaults seem reasonable so far." The controller replied that this did not approve the RFD. On the pull
+request, at 2026-12-07T03:04:10Z, the `ndouglas` account submitted a review with state "Approved" and no body
+(https://github.com/downdelving/rfd/pull/61#pullrequestreview-6215113756), on commit 5557077. In the session he then
+wrote, whole: "Approved!" Together these are recorded as his approval of RFD 0013.
+
+**The text approved** is as at commit 5557077, the pull request's head when he reviewed it.
+
+**What stands at default.** Q1, Q2 and Q3 stand at their defaults. His words on them are "seem reasonable so far",
+recorded with "so far" intact: they leave him free to revisit the defaults, and they are not an answer that fixes
+them beyond what the approved text already says.
