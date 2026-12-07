@@ -1,0 +1,6 @@
+# The owner's approvals, one line per approval or other move that RFD 0017's T2 reserves to him (RFD 0014, N6).
+# Each line goes in the diff of the pull request that relies on it. His words are in docs/2026-12-04-owner-record.md.
+
+[[approval]]
+rfd = 13
+commit = "5557077"

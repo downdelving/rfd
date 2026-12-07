@@ -1,7 +1,7 @@
 +++
 number = 13
 title = "Residents"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-07"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-residents-dissenter" }
+
+[human_approval]
+by = "ndouglas"
+where = "Pull request #61, review with state 'Approved' from the ndouglas account at 2026-12-07T03:04:10Z (https://github.com/downdelving/rfd/pull/61#pullrequestreview-6215113756), on commit 5557077, confirmed by the project owner in the working session with 'Approved!'. Text approved as at commit 5557077. Recorded in docs/2026-12-04-owner-record.md, 'Approval of RFD 0013'."
+date = "2026-12-07"
 +++
 
 # Residents
