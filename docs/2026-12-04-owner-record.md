@@ -1050,3 +1050,39 @@ porter to do this without an upstream atproto OAuth library. He wrote, whole: "O
 **What this records.** His agreement that the porter in server #31 may be built without an upstream atproto OAuth
 library, departing from that wording of M17 step 4. It does not change RFD 0019's text, and it is not a ruling on any
 other part of #31, which still goes through review and his code-owner review of its dependencies.
+
+### Fewer reviews (2026-12-07)
+
+In the working session on 2026-12-07 (UTC), he wrote, whole:
+
+---
+
+K, great. Looking forward to reviewing fewer of these :)
+
+---
+
+The controller then offered to draft RFDs taking routine review off him, but only if he asked for them. His reply,
+whole:
+
+---
+
+no no no, feel free to suggest things to take off my plate. Let's continue.
+
+---
+
+**The controller's proposal, in summary.** Three changes, each by RFD: (1) one review per RFD that needs his
+approval, instead of a review of the RFD and another of the pull request that accepts it; (2) the tooling (`tools/`
+and the root Cargo files on `rfd`) leaving his code-owner review for review by two fresh sessions; (3) entries in this
+record leaving his review for a check by a fresh session against the session transcript and a notice period. It
+recommended 1 and 2 and called 3 "maybe", since his review is the main guard against his being misquoted. His reply,
+whole:
+
+---
+
+Yeah, please do. And include #3 TBH. If y'all get rowdy I'll just cancel my Claude subscription 🤷‍♂️
+
+---
+
+**What this records.** He asked for a draft of all three changes. His words decide nothing in it: not its scope, its
+safeguards, its notice period or its questions, which are for the RFD and his approval of it. His last sentence is his
+own remark about stopping the sessions; it is quoted whole and is not read as a rule, a mechanism or a waiver.
