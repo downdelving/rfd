@@ -1120,18 +1120,18 @@ pages or his provider's, connects to the porter's socket, or reads the porter's 
 All times below are UTC, in the working session; it was the evening of 2026-12-07 in US Eastern time.
 
 **The test instance.** For RFD 0019 M17 step 5, the controller asked whether local config files could stand in for
-reviewed deployment files for this one test sign-in, and set out where the ledger's second copy could live. He asked,
+reviewed deployment files for this one test sign-in, and said the ledger's second copy needs a drive formatted APFS or Mac OS Extended. He asked,
 whole, at 02:51: "Why not use a disk image as the ledger drive?" After the controller explained that an image on his
-Mac's own disk would not satisfy RFD 0006's P32, he asked, whole, at 02:53: "How large would this image be, for
+Mac's own disk would pass the server's check but not give the protection RFD 0006's P32 is for, he asked, whole, at 02:53: "How large would this image be, for
 testing? Could we keep it and sync it to S3 or something? Or to Lefford? Is this for testing or for something more like
 staging?" The controller answered (a test instance, a 50 MB image, no syncing) and proposed: a 50 MB image, ideally on
 another disk; no syncing; local config files; deleting it all afterwards or keeping it, as he liked. It asked "Shall I
 go ahead on that basis?" He wrote, whole, at 02:55: "Yeah, go ahead with that. Lefford's a big file server,
 lefford.local"
 
-When the controller sent him the run-sheet, he wrote, whole, at 02:57: "How about you do that?" The controller set up
-the test instance itself (directories, configs, the image on Lefford, the snapshot, starting the server and porter),
-and did not enter the sign-in, which RFD 0019 M5 keeps to him.
+When the controller sent him the run-sheet, he wrote, whole, at 02:57: "How about you do that?" The controller did the setup itself (the release build, the image on Lefford, the directories and configs, the
+snapshot) and gave him the commands to start the server and porter, which he ran himself. It did not start either
+process or enter the sign-in, which RFD 0019 M5 keeps to him.
 
 **What this records.** His choice, for this test sign-in only: local config files instead of deployment files, and the
 ledger's second copy on a 50 MB APFS disk image on Lefford, a separate file server, not synced anywhere. It settles
@@ -1150,8 +1150,8 @@ the log's `revocation` line, whether to keep the test instance, and to stop both
 
 ---
 
-**What this records.** His report that step 5 issued a pass, so Bluesky accepted the porter's localhost client (RFD
-0019 O1), and that the provider session was ended (M8 step 6, class `revoked`). No session saw the pass, the log or
+**What this records.** His report that step 5 issued a pass, from which the controller concludes that Bluesky accepted the
+porter's localhost client (RFD 0019 O1), and that the provider session was ended (M8 step 6, class `revoked`). No session saw the pass, the log or
 the sign-in. On his second point, the controller judged the test instance had no further purpose (issue #80
 records the result, naming no DID), and after he had stopped both processes, it detached the image and deleted it and
 `~/downdelving-test`.
