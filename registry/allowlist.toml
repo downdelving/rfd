@@ -1,0 +1,9 @@
+# Who may sign in at the porter: RFD 0019 M12. Each entry quotes, whole, the
+# owner's statement that the DID is his, with where and when it is recorded in
+# docs/2026-12-04-owner-record.md (RFD 0008 I5; fact 1b). Owned by him (T5).
+
+[[entry]]
+did = "did:plc:cbiqaf3je5podxe65mwwbge2"
+quote = "K, my did is did:plc:cbiqaf3je5podxe65mwwbge2"
+where = "docs/2026-12-04-owner-record.md, 'His DID (2026-12-07)'"
+when = 2026-12-07
