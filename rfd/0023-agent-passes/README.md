@@ -31,7 +31,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 2. *Where agents will play.* Only there: none of your world's live state, deleted after use. In your world they keep the milestone's back door; the front door cannot serve it for anyone, you included, until gate 3's RFD. You chose this, "and then" your real world through the door (O1).
 3. *What stays.* Nothing listens that does not already, and no tool or interface operation is added. The accounts hold no role, bind no personal character, never meet your DID or a porter, and nothing done under them is your word (J2, J5).
 4. *What rests on readings.* Approving this RFD settles the readings under "Readings, escalated" and the I14 change: chiefly, that on a scratch test instance the configuration may declare project accounts and their pass hashes, and that the pass file a session keeps for its harness is the bearer's copy, not a project record (J3).
-5. *What rests on honesty.* Until the switch (RFD 0014, N7), every session runs as your user and could break J1 to J6; they hold because sessions keep them.
+5. *What rests on honesty.* Until the switch (RFD 0014, N7), every session runs as your user and could break J1 to J6; they hold because sessions keep them. After the switch, a session sharing the server's user can still read pass files (0012 W5; 0019 M16).
 6. *What it costs you.* This review; two answers, each with a narrow default (O2, O3); and model usage, capped per walk and counted against your budget (RFD 0013, E5). Nothing on atproto or `downdelving.net`.
 7. This RFD opens no gate.
 
@@ -52,7 +52,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 **Readings, escalated (RFD 0017, V2).**
 
-- *0011 K5 and Z1, the configuration route.* K5's sentence on operator access and Z1's limit on configuration speak of a served world. So on a scratch test instance the configuration read at start may declare project accounts and their pass hashes as U1 and U3 say. Nothing else in K5's list is done with operator access on a test instance under this reading (J6).
+- *0011 K5 and Z1, the configuration route.* K5's sentence on operator access and Z1's limit on configuration speak of a served world. So on a scratch test instance the configuration read at start may declare project accounts and their pass hashes as U1 and U3 say. The reading frees nothing else in K5's list on a test instance, and J6 keeps his identity out of reach on any instance.
 - *0008 G4 and 0019 M2.* "A credential the project issues is stored only as a hash" governs the project's records: its store, ledger, configuration, data directory, logs, snapshots and repositories. A bearer's copy that its harness must read is not "stored" by the project, as G4's own list of wrong places implies. M2's "in the clear only in the one response that shows it", read literally, would be broken by every operator's pass file under 0012 W5; so it governs the porter, which no project pass touches. M2 is fixed, so changing it would take a superseding `gate` RFD; this is a reading.
 - *0008 I18 (process).* The door's setting and the porter's interface being off are in a reviewed file in `server` (U8), and the 24-hour cap and the refusals are fixed in reviewed code (U3). What remains, a scratch instance's account, hash and `not_after`, is its own data, carries no fact or *(gate)* default (the server caps whatever it says), and dies with the instance, so it is not I18's settings. His use of local config files for his own test sign-in was "for this test sign-in only" (owner record, "The first sign-in") and is not relied on.
 - *0008 I9 (process and engine).* I9 names "the ledger record of I6 step 5" as an account's acceptance. U1's creation record is read as that record for a project account, which no `gate` RFD could change; a new terms version takes a new instance. U6 forbids submissions, so nothing rests on it.
@@ -111,7 +111,7 @@ Changing one takes a superseding `gate` RFD, escalated.
 - **J3. Only the hash in the project's records.** No project record, configuration, data directory, log or repository holds a project pass in the clear; the server and ledger hold only its hash (G4; M2). The pass is in the clear only in its file, kept as 0012 W5 says, and in the memory of the script that makes it and of `connect`.
 - **J4. Nothing new reaches the world.** No door, tool, operator command or interface operation is added. A project pass comes only from the configuration read at start (Z1).
 - **J5. Apart from his identity** (0019 M5, M16). A data directory holding a project account never has the porter's interface on, an allowlist configured, or a DID binding in its ledger.
-- **J6. No pass for him but by the porter.** On any instance, no project session creates, writes or causes a pass or pass record for an account bound to a DID or created for him, by any means but the porter's sign-in.
+- **J6. No pass for him but by the porter.** On any instance, no project session creates, writes or causes a pass or pass record for his DID, or for an account bound to it or created for him, by any means but his own sign-in at the porter. Fake DIDs in tests (0019 M17) are outside this rule; RFD 0022's question stays open.
 
 ### Everything else is a default
 
@@ -153,7 +153,7 @@ U1 to U8 govern provisionally once this RFD is accepted. 0008's rule for kinds a
 
 0008 I14: "A door whose only proof is a local anchor is a back door and stays registered (fact 3)." A project pass is a local anchor's proof, carried by a pass: it shows only that whoever wrote the configuration could act as the server's user, up to a day before (I2), and nothing of who holds it (G3). Read plainly, the MCP door accepting one is a back door, needing K1's entry and his word, on every server.
 
-So this RFD changes I14 for this case rather than read around it. The sentence keeps fact 3 true, and fact 3 does not bind a test instance. G2 asks that the front door be exercised as it will be used, not registered as something else. On a served world nothing changes: such a door would be a back door, one more reason for J1. The change narrows the reach of K1 through a term it relies on, which 0011's limits escalate as weakening a back door's tracking; this RFD is escalated for that too.
+So this RFD changes I14 for this case rather than read around it. The sentence keeps fact 3 true, and fact 3 does not bind a test instance. G2 asks that the front door be exercised as it will be used, not registered as something else. On a served world nothing changes: such a door would be a back door, one more reason for J1. The change narrows the reach of K1 through a term it relies on, which 0011's limits escalate as weakening a back door's tracking; this RFD is escalated for that too. It changes no fixed rule: 0011 defines a back door as a means "that is not a front door (0008 I13; 0009 Y2)", so K1's reach was always set by 0008's *(gate)* door definitions, as every gate-3 RFD that makes a door a front door will narrow it; and on a test instance "Whom they bind" already lets a branch's door run without K1's entry.
 
 ### RFD 0022
 
