@@ -13,6 +13,12 @@ role = "dissenter"
 verdict = "object"
 date = "2026-12-08"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-passes-dissenter-2" }
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-08"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-passes-generalist-2" }
 +++
 
 # Passes for project sessions
