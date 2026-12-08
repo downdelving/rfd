@@ -16,9 +16,9 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 [[reviews]]
 role = "generalist"
-verdict = "object"
+verdict = "approve"
 date = "2026-12-08"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-passes-generalist-3" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-passes-generalist-4" }
 +++
 
 # Passes for project sessions
