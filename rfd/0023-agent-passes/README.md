@@ -15,47 +15,68 @@ authors = [
 
 **In short, for the project owner:**
 
-1. *What changes.* On a test instance, project sessions get an account of their own and a pass for it, and play through the MCP front door instead of the milestone's back door. The account is declared in that instance's configuration; a session makes the pass and gives the server only its hash. Nothing new listens, and no tool or interface operation is added (U1 to U5).
-2. *What stays.* The world on your machine is a served world. There, by RFD 0011's K5 and RFD 0008's fact 3, no project session can be given a pass, and sessions keep the milestone's door. This RFD does not change that; O1 asks what should, later. Your pass stays yours alone (RFD 0019, O2). The accounts hold no role, bind no personal character, and nothing done under them is your word (J2, U6).
-3. *What rests on honesty.* Until the switch (RFD 0014, N7), every session runs as your user. Nothing technical stops one declaring such an account on the served world's data directory, reading another session's pass file, or worse. J1 to J4 hold because sessions keep them.
-4. *What it costs you.* This review and two answers, each with a narrow default (O1, O2). Model usage when agents play, counted against your budget as any session's (RFD 0013, E5). No money otherwise, and nothing on atproto or `downdelving.net`.
-5. This RFD opens no gate.
+1. *What this is for.* Before the MCP door can serve your world, gate 3's RFD must show it exercised and attacked on a test instance by fresh sessions (RFD 0008, G2, I19). Today only your pass could do that, and it is yours alone (RFD 0019, O2). Here, on throwaway test instances, a project session gets an account and pass of its own.
+2. *Where agents will play.* Only there: none of your world's live state, deleted after use. In your world they keep the milestone's back door; the front door cannot serve it for anyone, you included, until gate 3's RFD. You chose this first, and your real world through the door next (O1).
+3. *What stays.* Nothing listens that does not already, and no tool or interface operation is added. The accounts hold no role, bind no personal character, never meet your DID or a porter, and nothing done under them is your word (J2, J5).
+4. *What rests on a reading.* That the pass file a session keeps for its harness is the bearer's copy, which RFD 0008's G4 does not forbid, while every project record holds only the hash (J3). Reviewers doubted the first draft's version of this, so it is escalated to you; approving this RFD settles it.
+5. *What rests on honesty.* Until the switch (RFD 0014, N7), every session runs as your user, and could forge a test instance's marker, read another's pass file, or reach the porter or your credentials. J1 to J5 hold because sessions keep them. After the switch, a session sharing the server's user can still read pass files (0012 W5; 0019 M16).
+6. *What it costs you.* This review; one answer, with a narrow default (O2); naming a second device for the test ledgers (U8); and model usage, capped per walk and counted against your budget (RFD 0013, E5). Nothing on atproto or `downdelving.net`.
+7. This RFD opens no gate.
 
-**Kind.** `gate`. It replaces three *(gate)* defaults by name: 0008 I2's proof of a local anchor, 0008 I4's "A new pass comes only from a new sign-in", and RFD 0019 O3's unanswered default. So 0008 I16's question 6 is yes. Questions 1 to 5 are no: the facts bind only servers that are not test instances (0008 I15), and this RFD gives nothing on any other. The "yes to 6 only" path applies, as RFD 0019 and the draft RFD 0022 take it: escalated, needing his approval, without G2's exercise, adversarial review or way back. It changes no fixed rule, so it is not `founding`.
+**Kind.** `gate`. It replaces *(gate)* defaults by name, so 0008 I16's question 6 is yes. Questions 1 to 5 are no: the facts bind only servers that are not test instances (I15), and on those, `main`'s builds included, nothing here issues a pass, since a served world's ledger cannot carry U2's marker. The "yes to 6 only" path applies: escalated, needing his approval, without G2's exercise, adversarial review or way back. It changes no fixed rule (see "Readings"), so it is not `founding`.
 
-**Marking.** `reserve = true`, as every `gate` RFD (RFD 0017, T1), and on its own grounds: it says what identities project sessions hold and what agents may do (V1.6, by way of 0014 H1; V2), and it takes up the matter of RFDs 0008, 0011, 0013 and 0019, all marked (T3).
+**Marking.** `reserve = true`, as every `gate` RFD (RFD 0017, T1), and on its own grounds: it says what identities project sessions hold (V1.6, by way of 0014 H1), and it takes up the matter of RFDs 0008, 0011, 0013 and 0019, all marked (T3).
 
-**What it changes, by name.**
+**What it changes, by name.** Each change applies only to a *project account* (U1) on a test instance; elsewhere the text stands.
 
-- *0008 I2:* a local anchor is proved by reach to a socket, "or, for a project account on a test instance, by a pass made under RFD 0023".
-- *0008 I4:* "A new pass comes only from a new sign-in" gains "or, for a project account on a test instance, from its configuration under RFD 0023".
-- *0019 O3:* its unanswered default, "none are issued, and sessions keep the milestone's door", becomes: on a test instance, passes are made as RFD 0023 says; on a served world none are, and sessions keep the milestone's door.
+- *0008 I2:* a local anchor is proved by reach to a socket, "or, for a project account, by a pass made under RFD 0023".
+- *0008 I4:* "After a sign-in, the porter shows a pass once" and "A new pass comes only from a new sign-in" gain "or, for a project account, as RFD 0023's U3 says"; its 30 days become 24 hours.
+- *0008 I14:* its last sentence, "A door whose only proof is a local anchor is a back door", does not reach a front door accepting a project pass on a test instance. See "The back-door question".
+- *0019 M14:* "I4's numbers stand" and "The server sets the expiry, 30 days" give way to U3 for project passes.
+- *0019 O3:* its default, "none are issued, and sessions keep the milestone's door", becomes: on a test instance, passes are made as U3 says; on a served world none are, and sessions keep the milestone's door.
 
-It changes nothing in 0013: E1's "accounts created under 0008's fact 2, proved by passes" is what U1 and U3 carry out, on test instances. 0012's O3 concerns SSH and is untouched. Still holding, unchanged: 0008 G1 to G6 and its facts; 0011 K1 to K5, Z1 and Z2; 0012 F1 to F5 and W5; 0019 M1 to M5, M11 and O2.
+**Named and unchanged.** 0008 I3 *(engine)* describes the porter; passes come only from it by I4, which is changed above. 0008 I9 and I10: U1's creation record is the account's acceptance; a new terms version takes a new instance. 0013 E1's "accounts created under 0008's fact 2, proved by passes" is what U1 and U3 carry out. All fixed rules, and 0019 M11, M15 and O2, hold.
 
-Sources, read 2026-12-08: RFDs 0007 to 0014, 0017, 0019 and 0021; the draft RFD 0022 (pull request #82); `AGENTS.md`; `registry/back-doors.toml`; the [owner record](../../docs/2026-12-04-owner-record.md); `server` at 72e7886 and `front-door/mcp` at 0912a84.
+**Readings, escalated (RFD 0017, V2).**
+
+- *0008 G4 and 0019 M2.* "A credential the project issues is stored only as a hash" governs the project's records: its store, ledger, configuration, data directory, logs, snapshots and repositories. A bearer's copy that its harness must read is not "stored" by the project, as G4's own list of wrong places implies, and as 0012 W5's file shows for any pass. M2's "in the clear only in the one response that shows it" governs the porter, which no project pass touches.
+- *0008 I18 (process).* The lifetime and refusals are fixed in code reviewed in `server`. A scratch instance's account, hash and expiry are its own data, carry no fact or *(gate)* default, and die with it, so they are not I18's settings (as RFD 0022's draft S4 reads W2 for scratch instances).
+- *0011 K5, on the porter.* K5 lets an internal interface issue "the enrolment and passes that 0008 I3 and I6 give the porter". Whether that follows a later `gate` RFD amending I6 is unsettled; this RFD does not rely on it (O1).
+
+Sources, read 2026-12-08: RFDs 0006, 0007 to 0014, 0017 to 0019, 0021; the draft RFD 0022 (#82); `AGENTS.md`; `registry/back-doors.toml`; the [owner record](../../docs/2026-12-04-owner-record.md); `server` at 72e7886 and `front-door/mcp` at 0912a84.
 
 ## Why
 
-The MCP front door exists on `server`'s branch `front-door/mcp` (pull requests #43 to #45): a pass on a Unix socket, `look`, `go`, `attach`, `detach` and `wait`. Nobody may use it. RFD 0019 O2's default keeps his pass his alone, and O3's says of project sessions "none are issued, and sessions keep the milestone's door". So the door has served fake passes in tests only. A dissenting review of RFD 0022 argued that putting the door on `main` is premature while it has no user.
+The MCP front door exists on `server`'s branch `front-door/mcp` and has served fake passes in tests only. G2 and I19 need it exercised and attacked on a test instance by sessions that wrote neither it nor its RFD. Without this RFD, every such run needs his pass, which 0019 O2 keeps his.
 
-The controller asked him who should use the door first: agents, with passes of their own; he, with his own pass; or nobody yet. In the working session on 2026-12-08 (UTC) he replied, whole: "Yeah, let's go with the agents."
+In the working session on 2026-12-08 he answered "Yeah, let's go with the agents." to a question, not recorded verbatim here, on who should use the door first. Both reviewers of this RFD's first draft doubted that it meant test instances only. The controller then asked him, whole:
 
-That chose which RFD to draft first. It decides nothing in this RFD's content, and is not his approval of any of it. His words go into the owner record by their own reviewed pull request before this RFD is put to him.
+> Both reviewers want changes, and both raise the same point. You chose "agents", but the accepted rules only allow agent passes on throwaway test worlds. The generalist confirmed the strict reading of K5: your real world counts as "served", and K5 shuts every pass route there.
+>
+> So I need to check what you meant. Which of these do you want?
+>
+> 1. **Agents test the door on throwaway worlds (my recommendation for now).** This is RFD 0023, fixed up, and costs you one review. Agents can exercise and attack the door without your pass, which any later step needs anyway. In your real world, agents stay on the milestone back door.
+> 2. **Agents play your real world through the door.** This needs one of two things, both in your reserve and both much later:
+>    - a founding change loosening K5;
+>    - atproto identities for each agent, on a PDS at downdelving.net.
+> 3. **Agents play your real world sooner, through the old back door.** The existing back door would be widened on your word to allow attach and `wait`. It's quicker, but it's not the authenticated door, and it expands an unauthenticated route.
+>
+> If you pick 1, I'll then draft 2's identity route as the next RFD.
+
+He replied, whole, at about 19:15 UTC: "Yeah, 1, and then 2."
+
+That set this RFD's scope and what follows. It is not his approval of this text, and it did not choose between option 2's routes. His words go into the owner record with the acceptance commit (RFD 0021, L1 step 4). This RFD does not answer RFD 0022's dissenting review: a test instance can run the branch's door without 0022.
 
 ## What the accepted rules allow
 
-**Settled:**
+**Settled.** A served world is one on a server that is not a test instance (0011); the milestone's world on his machine is one. There:
 
-- "On a served world a project session does none of these with operator access either, except to create a local account in the server's configuration as 0008's fact 2 has it" (0011 K5). "These" include issuing a pass. Back doors never issue one, whoever uses them. An internal interface issues none "beyond the enrolment and passes that 0008 I3 and I6 give the porter", which follow a sign-in.
-- The interface's caller "is that component, never a session"; "an operation someone decides to perform is a tool" (0011 Z1). So a session calling the porter's `admit` is using a back-door tool.
-- The configuration read at start is an operator command, not a back door, while it "carries no operation on a served world's live state or records" (Z1).
-- A served world is one on a server that is not a test instance (0011). The milestone's world on his machine is one.
-- Fact 3: no front door accepts a session on a served world until gate 3's RFD (0008 I15; 0012 W2).
-- "A credential the project issues is stored only as a hash" (0008 G4). Pass records live "only in the server's ledger and store" (0019 M2).
-- The collective's DID "anchors no world account, is never listed, and signs into no porter" (0014 N12). Per-agent atproto accounts wait for a later RFD and his word (N10; 0013 E11).
+- "a project session does none of these with operator access either, except to create a local account in the server's configuration" (0011 K5), "these" including issuing a pass; no back door issues one, "whoever makes it";
+- a configuration key that operates on "a served world's live state or records" is a back door (0011 Z1), so none issues a pass, used by him or anyone;
+- a session calling the interface performs a tool: "an operation someone decides to perform is a tool" (Z1);
+- fact 3 keeps every front door off until gate 3's RFD (0008 I15; 0012 W2).
 
-**The author's reading.** On a served world no route to a pass for a project session exists without superseding RFD 0011, a founding RFD, or creating atproto identities for agents, which is his alone to start. On a test instance, K5's sentence on operator access does not apply, and the configuration may act on records. The narrowest route that works now is therefore a test instance's configuration, and nothing else.
+**The author's reading.** On a test instance, K5's sentence on operator access and Z1's limit on configuration do not apply. The narrowest route that works now is a test instance's configuration.
 
 ## Proposal
 
@@ -63,100 +84,76 @@ That chose which RFD to draft first. It decides nothing in this RFD's content, a
 
 Changing one takes a superseding `gate` RFD, escalated.
 
-- **J1. Test instances only.** No project account is declared, and no pass made for one, on a served world or with a served world's data directory. There, project sessions keep the milestone's door.
-- **J2. Never his.** A project account is never his account, never bound to a DID and never listed. His pass is never given to one. Nothing done under one is his word, his approval or a review of his (0009 R3; 0011 K5; 0014 H1).
-- **J3. Only the hash.** No project component holds a project account's pass in the clear. The server stores its hash, and its record in the ledger (G4; M2).
-- **J4. Nothing new reaches the world.** This RFD adds no door, tool, operator command or interface operation. A project account's pass comes only from the configuration read at start (0011 Z1).
+- **J1. Scratch test instances only.** No project account is declared, and no project pass made, except on a scratch test instance under U2: never on a served world, never with a served world's data directory, never on a standing instance without his recorded word.
+- **J2. Never his.** A project account is never his, never bound to a DID and never listed. His pass is never used for one or given to a session (0019 M15). Nothing done under one is his word, his approval or a review of his (0009 R3; 0011 K5; 0014 H1).
+- **J3. Only the hash in the project's records.** No project record, configuration, data directory, log or repository holds a project pass in the clear; the server and ledger hold only its hash (G4; M2). The pass is in the clear only in its file, kept as 0012 W5 says, and in the memory of the script that makes it and of `connect`.
+- **J4. Nothing new reaches the world.** No door, tool, operator command or interface operation is added. A project pass comes only from the configuration read at start (Z1).
+- **J5. Apart from his identity** (0019 M5, M16). A data directory holding a project account never has the porter's interface on, an allowlist configured, or a DID binding in its ledger.
 
 ### Everything else is a default
 
-U1 to U8 govern provisionally once this RFD is accepted. Each is marked *(gate)* or *(engine)*. 0008's rule for kinds and limits apply. All are untested, and every number is a guess.
+U1 to U8 govern provisionally once this RFD is accepted. 0008's rule for kinds and limits apply. All are untested, and every number is a guess.
 
-**U1. Who the account is** *(gate)*. A test instance's configuration may declare *project accounts*: one, by default (O2). On a scratch instance that is a scratch configuration; a standing instance's deployment files are his to review (0008 I18). On first start the server writes a ledger record creating each: a random identifier (0008 I1), `anchor = "local"`, `for = "project-sessions"`, and the terms version in force, which project sessions accept by `AGENTS.md`'s practice (0008 I9). That is fact 2's kind of account: created by a project session or him, in the configuration, for his sessions' use.
+**U1. The account** *(gate)*. A scratch instance's configuration may declare *project accounts*: one, by default (O2). At first start the server writes a ledger record creating each: a random identifier (0008 I1), `anchor = "local"`, `for = "project-sessions"`, and the terms version in force, which project sessions accept by `AGENTS.md`'s practice (I9). It is fact 2's kind of account, and a seat, not an agent: any project session may take it (G3).
 
-An account is a seat, not an agent. Any project session may take it; it is no role's, no model's and no session's identity (0008 G3). Accounts per role or per session were considered (see "Alternatives").
-
-**U2. Only where the server is told it is a test instance** *(gate)*. `serve --test-instance` creates a fresh data directory with a marker file. The server refuses a configuration declaring a project account unless the data directory holds that marker. The milestone's data directory holds none, and J1 forbids declaring an account there by any means, a forged marker included. This catches a mistake, not a determined session.
+**U2. The genesis marker** *(gate)*. `serve --test-instance` refuses any data directory that exists, and writes, as the new ledger's first record, a genesis record holding a random instance identifier and `test_instance = "project-sessions"`, chained like any other (0006 P32). The server honours a project account only when the genesis record carries that marker, and in such a ledger it refuses to turn the porter's interface on, read an allowlist or write a DID binding (J5). A served world's ledger cannot gain the marker without rewriting its chain, a hand edit 0011 Z2 forbids, and a new chain is a new world. It catches a slip such as `--test-instance --data <the milestone's directory>`. It never makes a server a test instance (I15 is the server's property), and only J1 stops a session determined to forge it.
 
 **U3. Making a pass** *(gate)*.
 
-1. The session that runs the test instance, or he, runs a reviewed script in `server`. From the operating system's random source it makes `ddpass1_` and 256 random bits, as 0019 M14 has it. It writes the pass to a file of mode 0600, in a directory of mode 0700, outside the data directory. It writes the pass's SHA-256 hash into the instance's configuration, beside its account. It prints neither.
-2. At start the server refuses a hash already recorded as revoked or expired. Otherwise, the first time it sees the hash, it writes a ledger record issuing it to that account, with an expiry 7 days on by its own clock (0006 P22). It writes a revocation for any other live pass of that account.
+1. The session that runs the instance runs a reviewed script in `server`. It makes `ddpass1_` and 256 random bits from the operating system (0019 M14). It writes the pass to a file of mode 0600 in `<instance>/pass/`, mode 0700, beside the data directory, never in it. Into the instance's configuration, never a repository's, it writes the pass's SHA-256 hash, the genesis identifier and `not_after`, 24 hours on (a guess). It prints neither pass nor hash.
+2. At start the server refuses to start, naming no pass, if a declared hash is revoked, past `not_after`, or names another genesis. Otherwise, the first time it sees the hash, it writes a ledger record issuing it, expiring at `not_after`, and revokes any other live pass of that account.
 3. One account holds at most one live pass.
 
-The 7 days are shorter than I4's 30 because renewal costs nothing but U3 again.
+24 hours, not 30 days: a scratch instance lives for one piece of work, and renewal is U3 again.
 
-*The author's reading of G4:* the file is the operator's, as a pass file is under 0012 W5. The script hands it to the operator and keeps no copy, so no project component stores it in the clear. If a reviewer doubts this, it is escalated (RFD 0017, V2).
+**U4. Rotating and revoking** *(gate)*. Running U3 again and restarting rotates. Removing the hash and restarting revokes. So does the world process, on finding the pass in a line or draft (0019 M14). A session that finds a project pass in the clear anywhere but its file revokes it at once and tells whoever runs the instance (G4). Deleting `<instance>` deletes data, configuration and pass file together, and a copied configuration fails the genesis check.
 
-**U4. Rotating and revoking** *(gate)*. Whoever runs the instance rotates by running U3 again and restarting. Removing the hash and restarting revokes the pass. So does the world process, on finding the pass in a line or draft (0019 M14), and the porter's `/revoke` where a porter runs (0019 O6). A session that finds a project pass in the clear anywhere else revokes it at once and tells whoever runs that instance (G4). Deleting the test instance ends everything in it.
-
-**U5. Reaching the harness** *(engine)*. The playing session's harness names the file in its MCP configuration: `downdelving connect --data <dir> --pass-file <file>` (0012 W5). `connect` refuses a file that others may read. Making and using the pass needs no other secret: no porter, socket of the porter, allowlist, DID or pass of his (0019 M5). As W5 says, the agent can read its own pass file. That pass reaches nothing but that account on that instance.
+**U5. Reaching the harness** *(engine)*. The playing session's harness runs `downdelving connect --data <instance>/data --pass-file <instance>/pass/<file>` (0012 W5); `connect` refuses a file that others may read. No porter, allowlist, DID or pass of his is involved (0019 M5). The pass reaches nothing but its account on its instance.
 
 **U6. What the account may do** *(gate)*.
 
-- The base set (0009 Y4) and nothing more. This RFD grants nothing. A grant follows 0009 R1 and Y11, as for any account.
-- Pooled characters only. No personal character is bound to a project account, so its `own` lines have no target.
-- RFD 0013 E2's limits: four sessions, and 0007 D19's one pooled character at a time across them. 0012 W8's takeover stands.
-- It creates no account, issues no pass, changes no allowlist and holds no DID binding (0011 K5). It makes no submission; none exists without the courier.
+- The base set (0009 Y4). This RFD grants nothing; a grant follows R1 and Y11.
+- Pooled characters only; no personal character is bound to it.
+- RFD 0013 E2's limits; 0007 D19's one pooled character at a time; 0012 W8's takeover.
+- No account, pass, allowlist change, DID binding or submission (0011 K5; no courier exists).
 
-**U7. Telling it apart** *(gate)*.
+**U7. Telling it apart** *(gate)*. The ledger marks it `anchor = "local"`, `for = "project-sessions"`; public records name only the identifier (I1). Reports and issues call it a project account, never his or "the owner". In the world every door shows every session alike (0012 F1); asked, a project session answers truly what it is (0013 L2).
 
-- *In records:* the ledger's creation record marks it `anchor = "local"`, `for = "project-sessions"`. His account is bound to his listed DID; an outsider's will be bound to theirs. Public records name only the identifier (0008 I1).
-- *In the world:* every door shows every session the same (0012 F1), so nothing marks it there. Asked, a project session answers truly what it is (0013 L2).
+**U8. Building and the first walk** *(engine)*.
 
-**U8. Building it** *(engine)*. One `server` pull request, on the front door's branch until RFD 0022 or its successor lets the door reach `main`. It contains the configuration keys; the marker and `--test-instance`; U1's and U3's ledger records; the script; and tests. The tests cover: a declared account refused without the marker; a revoked, expired or second hash refused; rotation revoking the old pass; a removed hash revoked at start; no pass in any log or in the data directory. It names RFD 0023 in its `Gates:` line and says no fact moves (0008 I18). Then a project session plays one walk through the door on a scratch test instance, reports it in a `server` issue naming no pass, and deletes the instance.
+- *Code.* One `server` pull request on the front door's branch, `Gates:` naming RFD 0023 and saying no fact moves (I18). It reaches `main` only when RFD 0022, or its successor, names this route among what `main` may carry. Tests: `--test-instance` refusing an existing directory; a declared account refused without the marker; the interface, allowlist and DID binding refused with it; a revoked, expired, second or foreign-genesis hash refused; rotation; a removed hash revoked; no pass in any log, the configuration or the data directory.
+- *Ledger.* P32 holds on a test instance (0019 M17): the second copy is on a different device. He names that device for agent instances; his choice of Lefford covered only his own sign-in. Until he names one, no walk.
+- *Budget.* Before the walk, `meter.py --check`, proceeding only on exit 0. One walk takes at most one hour and 100 tool calls (guesses).
+- *The walk.* A project session plays one walk through the door on a scratch instance, reports it in a `server` issue naming no pass, and deletes the instance.
 
-### The milestone's door
+### The back-door question
 
-This RFD does not retire it. Its world is served, and J1 keeps project accounts off it. Retiring it needs three things: gate 3's RFD serving the MCP door on that world (G2); a route to passes there for project sessions (O1); then 0011 Z3 step 7, code out first. The first two are his. This RFD reads nothing into the entry's "when an authenticated front door exists".
+0008 I14: "A door whose only proof is a local anchor is a back door and stays registered (fact 3)." A project pass is a local anchor's proof, carried by a pass: it shows only that whoever wrote the configuration could act as the server's user, up to a day before (I2), and nothing of who holds it (G3). Read plainly, the MCP door accepting one is a back door, needing K1's entry and his word, on every server.
 
-### Order with RFD 0022
+So this RFD changes I14 for this case rather than read around it. The sentence keeps fact 3 true, and fact 3 does not bind a test instance. G2 asks that the front door be exercised as it will be used, not registered as something else. On a served world nothing changes: such a door would be a back door, one more reason for J1.
 
-Neither needs the other. A test instance may run the branch's door before RFD 0022 (0011, "Whom they bind"), or `main`'s after it (0022 Q1). This RFD needs nothing of RFD 0022 but that it keep front doors off served worlds, which its Q1 does.
+### RFD 0022
 
-The proposed order is this RFD first. Then RFD 0022 goes to him with a user, which meets its dissenter's main objection. If this is accepted first, RFD 0022's Decision item 2 and "What this does not decide", which quote O3's old default, are revised before it is put to him. Taken together, they are two RFDs, each with its own review.
-
-### What rests on honesty
-
-Before the switch (0014 N7), all of it. Every session runs as his user on his machine. Any one can:
-
-- write a marker into the milestone's data directory and declare an account there;
-- read another session's pass file;
-- call the porter's interface;
-- read his credentials.
-
-J1 to J4 bind because sessions keep them, as session identity does (0008, "Terms"). After the switch, a session that shares the server's user can still read pass files (W5; 0019 M16).
-
-### What is not proved
-
-A project pass proves only that whoever wrote the configuration could act as the server's user, up to 7 days before. That is a local anchor's proof, carried by a pass (0008 I2, "What a DID does not prove"). It shows nothing of which session, model or person holds it (G3).
+Neither needs the other; U8's code stays on the branch until 0022 or its successor names it. 0022's draft S4 permits scratch instances with "fake DIDs and passes admitted through the porter's interface". Test code calling the interface inside a test binary is no session's decided operation; a session admitting by hand is a tool, which K5 bars from issuing a pass, and a fake DID fakes an anchor (I2, G3). 0022 should narrow S4 to the former and cite this route for the latter.
 
 ## What this leaves open
 
-- Project sessions on a served world (O1), with gate 3's RFD.
-- Accounts per agent or atproto identities for agents (0014 N10, N14; 0013 E11).
-- Standing test instances, whose deployment files are his to review.
-- Retiring the milestone's door.
+- Project sessions in a served world (O1), which the controller plans to draft next.
+- Standing test instances with project accounts, which take his word.
+- Retiring the milestone's door: gate 3's RFD serving the MCP door on his world, a route to passes there, then 0011 Z3 step 7.
 
 ## Alternatives
 
-- *An operator command that admits a local account and mints a pass through the porter's interface.* A session calling the interface is a tool (Z1), and no back-door tool issues a pass (K5), on any server.
-- *A second interface operation.* Its caller could not be a session (Z1), and K5 allows nothing beyond a sign-in's passes.
-- *The porter, for local accounts.* I4 and I6 tie its passes to a sign-in; reading K5 as following a changed I4 would widen a fixed rule through a default.
-- *The server writing the pass into a file itself.* The project would then store it in the clear (G4).
-- *An account per agent role or per session.* Roles carry no world identity, and sessions are short: accounts would multiply and be abandoned, each a permanent ledger record (0006 A6), for no gain in proof (G3).
-- *An account of the project, one for all sessions, on a served world.* That is O1's option (a).
-- *Agent DIDs on a project PDS.* None exists, and making one is his (0014 O1, N10; RFD 0017, V1.3).
-- *His own pass in a session.* 0019 O2 says no by default, and he chose agents first.
+- *An operator command, a session calling the porter's interface, or a second interface operation.* The first two are back-door tools (Z1), and no back door issues a pass (K5), on any server; a new operation's caller could not be a session (Z1).
+- *The porter, with a local enrolment amending I6.* It rests on K5's reference following a changed I6, which is unsettled; O1 lists it.
+- *The server writing the pass file itself.* The world process would then have held the clear pass, against I3: it "sees ... pass hashes".
+- *Showing the pass once, for the session to save.* The pass would then sit in the session's transcript, a log G4 names; the file is narrower.
+- *An account per role or session.* Accounts would multiply, each a permanent ledger record (0006 A6), for no gain in proof (G3).
+- *His own pass in a session.* 0019 O2 says no by default, and he chose agents to go first.
 
 ## Open questions
 
-**For the project owner.** Neither is decided here. Each default is the narrower choice. A bare "Approved." answers neither.
+**For the project owner.** A bare "Approved." answers none; each stands at its default, never as your ruling.
 
-- **O1. Project sessions on a served world** (gate 3; 0011 K5; 0014 N10, N12). When gate 3's RFD would serve the MCP door on your machine's world, how should project sessions get passes there?
-  - (a) A founding RFD superseding RFD 0011, to let K5's exception for operator access cover a project account's pass hash in the reviewed deployment files.
-  - (b) An atproto identity for each agent or seat, signing in at the porter. That is inside your reserve, and needs 0014 N12 changed.
-  - (c) Not yet.
-
-  *Unanswered:* (c). None is issued on a served world, sessions keep the milestone's door, and the question returns with gate 3's RFD.
-- **O2. How many project accounts on one test instance** (U1). More accounts let several agents play together on one instance; one account lets one agent hold a pooled character at a time (0007 D19). *Unanswered:* one. A further account takes your recorded word.
+- **O1. Project sessions in your world.** Routes, each inside your reserve: (a) a founding RFD superseding 0011, letting K5's exception cover a project account's pass; (b) atproto identities for each agent, needing 0014 N10, 0013 E11 *(gate)*, and either your statement under fact 1b or gate 1; (c) the porter route above, if K5's reference is read to follow it; (d) widening the milestone's back door, on your word, to attach, detach and `wait` for a fact-2 account (0008 I17; 0011 K1, Z3), once its five standing exceptions close: sooner, but not the front door; (e) not yet. Your answer, whole, to the question quoted in "Why": "Yeah, 1, and then 2." The author's reading, not yours: (e) for now, so nothing is issued in your world; then a route under that question's option 2, (a) or (b); (d) not chosen. You did not choose between (a) and (b); the controller offered to draft (b) next.
+- **O2. Accounts per scratch instance** (U1). More let several agents play together on one instance; one lets one agent hold a pooled character at a time. *Unanswered:* one (a guess). A further account takes your recorded word.
