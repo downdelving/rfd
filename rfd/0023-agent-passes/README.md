@@ -49,7 +49,14 @@ Sources, read 2026-12-08: RFDs 0006, 0007 to 0014, 0017 to 0019, 0021; the draft
 
 The MCP front door exists on `server`'s branch `front-door/mcp` and has served fake passes in tests only. G2 and I19 need it exercised and attacked on a test instance by sessions that wrote neither it nor its RFD. Without this RFD, every such run needs his pass, which 0019 O2 keeps his.
 
-In the working session on 2026-12-08 he answered "Yeah, let's go with the agents." to a question, not recorded verbatim here, on who should use the door first. Both reviewers of this RFD's first draft doubted that it meant test instances only. The controller then asked him, whole:
+In the working session on 2026-12-08, at 16:12:17 UTC, the controller sent a message that opened with a status report on the MCP front door, the parked RFD 0022 and the untested harness trial, and ended, whole:
+
+> **Still open for you:** who uses the door first?
+> 1. **Agents (my recommendation):** project sessions get passes of their own. That needs a new RFD, in your reserve.
+> 2. **You:** with your own pass.
+> 3. **Not yet:** the door stays on its branch.
+
+He replied, whole, at 16:28:51 UTC: "Yeah, let's go with the agents." Both reviewers of this RFD's first draft doubted that it meant test instances only. At 16:42:14 UTC the controller asked him, whole:
 
 > Both reviewers want changes, and both raise the same point. You chose "agents", but the accepted rules only allow agent passes on throwaway test worlds. The generalist confirmed the strict reading of K5: your real world counts as "served", and K5 shuts every pass route there.
 >
@@ -63,7 +70,7 @@ In the working session on 2026-12-08 he answered "Yeah, let's go with the agents
 >
 > If you pick 1, I'll then draft 2's identity route as the next RFD.
 
-He replied, whole, at about 19:15 UTC: "Yeah, 1, and then 2."
+He replied, whole, at 19:15:44 UTC: "Yeah, 1, and then 2."
 
 That set this RFD's scope and what follows. It is not his approval of this text, and it did not choose between option 2's routes. His words go into the owner record with the acceptance commit (RFD 0021, L1 step 4). This RFD does not answer RFD 0022's dissenting review: a test instance can run the branch's door without 0022.
 
