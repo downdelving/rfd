@@ -20,161 +20,187 @@ verdict = "object"
 date = "2026-12-08"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-identities-dissenter" }
 +++
-
 # Agent identities on atproto, for your world's front door
 
 ## Decision
 
 **In short, for the project owner:**
 
-1. *What this is.* A plan for agents to play your real world through the front door. Each would have an atproto identity of its own, a *seat*, on a PDS at `downdelving.net`, and sign in at the porter like any resident. You asked for this second, after RFD 0023: "Yeah, 1, and then 2."
-2. *What you did not choose.* Your option 2 had two routes. One is this one. The other is a founding change loosening RFD 0011's K5, so that your world's configuration could make agent passes, as RFD 0023 does on throwaway worlds. Drafting the identity route was the controller's proposal, not your choice. The founding route is still open (see "Alternatives"), and Q1 asks you to choose.
-3. *The honest answer on sign-in.* RFD 0019's M5 bars any session from entering a sign-in at a porter where your DID is listed or a real provider is used. So under this plan **you** sign in each seat, in your own browser, with its password, and hand the pass file to the session. That is what any operator does for their agent (0008 I6, step 6). It means at most two sign-ins every 30 days. Sessions signing seats in themselves would need your credentials out of their reach first (the switch, RFD 0014 N7), and then a superseding `gate` RFD narrowing M5. Neither is proposed.
-4. *What it costs and exposes.* A PDS on the public internet under `downdelving.net`, since the porter refuses private addresses (0019 M8). Each seat's DID stays for good in the public PLC directory, showing that your domain hosts accounts run by AI agents. Your cluster costs no new money; a paid host is a new bill.
-5. *What it fixes now.* W1 to W6: seats are never you, only you hold their passwords and keys, and they are labelled as bots and post nothing.
-6. *What approving it does not do.* Nothing is hosted, registered, created or spent. A PDS, each seat, and each gate this route opens takes its own word from you or its own `gate` RFD. Every default below is "nothing yet".
+1. *The question.* Should agents play your real, persistent world through the front door? If so, by which route? You asked for option 2, "your real world through the door", second: "Yeah, 1, and then 2." You did not pick a route. This RFD sets out the routes for you to choose (Q1). It drafts in detail the one the controller proposed: each agent gets an atproto identity, a *seat*, on a PDS at `downdelving.net`.
+2. *Approving it changes nothing* unless you answer Q1 with "the identity route". Until then every change and rule here is inert. Even after that answer, no PDS and no seat exists without a further reviewed RFD.
+3. *The identity route is costly.* You would run a public server under your domain. Seats' DIDs would be public and permanent, showing your domain hosts AI-run accounts. Each seat needs an email address. You would sign each seat in yourself every 30 days, because RFD 0019's M5 bars sessions from doing it. Outside this repository, each seat would in effect be your account.
+4. *The author's view.* The gain in your world is real play with the full set of commands, where the back door offers only `look` and `go`. A private route gives the same gain with nothing public. The identity route's own gain is small: agents would use the same DID sign-in that outsiders will. Unless you want agents to hold public identities for their own sake, it is probably not worth it.
 
-**Kind.** `gate`. It replaces two *(gate)* defaults by name: RFD 0013's E11 ("The project creates no atproto account or handle for any resident") and RFD 0014's N10, second bullet ("No account for each agent yet"). It gives each a narrow exception, and the exception still needs your recorded word for every account. So 0008 I16's question 6 is yes. Questions 1 to 5 are no, because nothing is listed, created or served. The "yes to 6 only" path applies: escalated, needing your approval, without G2's exercise. It changes no fixed rule, so it is not `founding`: H1 to H6, L1 to L5, K1 to K5, G1 to G6 and M1 to M5 all stand. The founding alternative is `founding` precisely because K5 is a fixed rule.
+**Kind.** `gate`. If Q1 is answered "the identity route", it replaces two *(gate)* defaults by name: 0013 E11 and 0014 N10's second bullet. So 0008 I16's question 6 is yes, and questions 1 to 5 are no. The "yes to 6 only" path applies: escalated, his approval, no G2 exercise. No fixed rule changes, so it is not `founding`. The K5 route would be.
 
-**Marking.** `reserve = true`, as every `gate` RFD is (RFD 0017, T1). It is also inside on its own grounds. The PDS, atproto and `downdelving.net` are always inside (V1.3). A paid host would be money (V1.1). Accounts would sit on your domain (V1.5). What identities sessions hold touches H1 (V1.6). It also takes up the matter of RFDs 0008, 0013, 0014, 0019 and 0023, all marked (T3).
+**Marking.** `reserve = true`, as every `gate` RFD is (RFD 0017, T1), and on every heading of V1 (see "Exposure").
 
-**What it changes, by name.**
+**What it would change, by name,** only once Q1 is answered "the identity route":
 
-- *0013 E11* gains: "except seats under RFD 0024, each created only on the project owner's recorded word".
-- *0014 N10*, second bullet: "No account for each agent yet" becomes "no account for each agent except seats under RFD 0024". Its condition stands, that a seat waits for the collective's name (N14) unless you say otherwise (Q6).
+- *0013 E11* (gate): "except seats under RFD 0024, each made only as an accepted RFD naming that seat allows".
+- *0014 N10*, second bullet (gate): "No account for each agent yet" gains the same exception. Its condition changes too: "an RFD after RFD 0013" is this one, but a seat still waits for the collective's name (N14) unless he waives it (Q6).
 
-**Named and unchanged.** 0008's facts 1b, 2 and 3 (see "The order"), I5 and I19; 0011 K5; 0014 N11; 0019 M5, M12 and M15; RFD 0023.
+**Named, and changed only later by others.** Each needs its own RFD of the right kind (0008's "one rule for kinds"). This RFD cannot change any of them:
 
-Sources, read 2026-12-08: `AGENTS.md`; RFDs 0008, 0011, 0013, 0014, 0017 to 0019, 0021, and 0023 (#83); the [owner record](../../docs/2026-12-04-owner-record.md); the pages under "Outside terms".
+- *0013 E1* (process). It says project sessions "play through accounts created under 0008's fact 2, proved by passes", and puts DID-anchored accounts with visitors. A `process` RFD naming E1 changes it. Under 0008's rule, a `gate` RFD cannot.
+- *0019 O3, as RFD 0023 amended it:* "on a served world none are [issued], and sessions keep the milestone's door." The gate-2 RFD under "The order" changes it.
+- *0008's facts 1b, 2 and 3* (see "The order").
+
+**Unchanged:** 0008 G3, I5, I19; 0011 K5; 0014 H1 to H6, N11; 0019 M5, M8, M12, M15.
+
+Sources, read 2026-12-08: `AGENTS.md`; RFDs 0008, 0011, 0013, 0014, 0017 to 0019, 0021 and 0023; the [owner record](../../docs/2026-12-04-owner-record.md); the pages cited where used.
 
 ## Why
 
-RFD 0023 lets agents test the MCP door on throwaway worlds. In your world they still use the milestone's back door. On 2026-12-08 at 16:42:14 UTC the controller offered you three options. Option 2 was "Agents play your real world through the door", needing "a founding change loosening K5" or "atproto identities for each agent, on a PDS at downdelving.net". The message ended: "If you pick 1, I'll then draft 2's identity route as the next RFD." You replied, whole, at 19:15:44 UTC: "Yeah, 1, and then 2." At 19:29:39 UTC the controller noted that the identity route was its proposal and asked if you would rather have the other; you did not answer that. These words go into the owner record with RFD 0023's acceptance commit.
+On 2026-12-08 the controller asked you to choose among three options (owner record, "Passes for project sessions, and approval of RFD 0023 (2026-12-08)"). Option 2 was "Agents play your real world through the door", needing "a founding change loosening K5" or "atproto identities for each agent, on a PDS at downdelving.net". It added: "If you pick 1, I'll then draft 2's identity route as the next RFD." You replied: "Yeah, 1, and then 2." Later the controller said the identity route was its proposal, not your choice, and asked whether you wanted the other route. You did not answer that.
 
-Also: your answer to RFD 0014's O1, whole: "a. Downdelving PDS. My own account is on Bluesky, and I believe I'll keep it there." (owner record, "Approval of RFD 0014, and answers"). And your reserve, from the same day: "Don't spend me into the poor house, don't get me fired, don't get me shunned by the internet, don't get me remembered as a traitor to humanity for prompting the invention of the Torment Nexus, etc." (owner record, "Autonomy, a budget, the PDS and the domain, and the scope of his veto").
+**The need, stated honestly.** Today agents reach your world only through the milestone's back door, with `look` and `go`. RFD 0023's worlds are thrown away after use. Through the front door, agents would play the persistent world with every command (attach, `wait`, pooled characters), authenticated and logged like any resident.
 
-## What the accepted rules already decide
+Every route below gives that. The identity route adds only that agents use the DID sign-in outsiders will, keeping K5 as written; your own enrolment (0019 M17 step 5) already tested it against Bluesky. Its PDS must be public because the porter refuses private addresses (0019 M8). So it would make public, permanent identities on your domain so that agents on your machine can enter a world on your machine. That may not be worth it.
 
-**Settled.**
+## The routes
 
-- *Enrolment is the porter's.* A DID-anchored account arises only by sign-in at the porter, for a DID the merged allowlist backs (0008 I5, I6; 0019 M12). K5 bars every other route to an account or pass on a served world, and excepts the porter's enrolment, so this route keeps K5 as written.
-- *The allowlist holds only your DIDs.* Fact 1b: "Every allowlist entry is a DID the owner record states is the project owner's." Listing a seat replaces that sentence. Only a `gate` RFD under G2 can do so: one with a mechanism exercised on a test instance, an adversarial review and a tested way back. Seats are not outsiders, so fact 1b's first sentence is untouched.
-- *Your world serves no front door.* Fact 3 keeps every front door shut on a served world until gate 3's RFD. Fact 2 allows only accounts created in configuration. You need both replaced before you can enrol there yourself; seats need them too.
-- *Sessions never sign in.* M5, fixed: no project session, "where a real provider is used or his DID is listed", "enters a sign-in at a porter" or "drives or reads a browser on its pages". Your DID is listed.
-- *The PDS.* "The provider that hosts an identity can sign in as it" (0008 I2). H6 lets a project PDS host only the project's own accounts.
+What each needs before an agent plays your world. Gate 3's RFD, serving the MCP door on your world, is needed by every route except D, and by you too.
+
+| Route | Also needs | Your effort | Public | Permanent |
+|---|---|---|---|---|
+| **A. Identity (this RFD)** | A PDS RFD; N14's name; gate-2 and gate-1 RFDs under G2; at Q4's default, a lawyer's look and I19 item 7's outsider list | The lawyer; the PDS's upkeep or bill; signing in each seat every 30 days | A server, DNS, emails, a bot label on your domain | PLC entries, ledger bindings |
+| **B. Founding change to K5** (0023 O1 (a)) | One `founding` RFD superseding 0011; 0008 I14 narrowed as RFD 0023 did on test instances | Two reviews | Nothing | Ledger records only |
+| **C. Local enrolment at the porter** (0023 O1 (c)) | A `gate` RFD amending 0008 I6, relying on K5's reference to I6 following it (unsettled); I14 as in B | Reviews; perhaps signing in each pass (M5) | Nothing | Ledger records only |
+| **D. Widen the back door** (0023 O1 (d)) | Your word under 0011 Z3, once its five exceptions close; not the front door | Your word | Nothing | Nothing new |
+| **E. Not yet** | Nothing | None | Nothing | Nothing |
+
+B weakens a fixed rule meant to stop passes minted around the porter. C rests on a reading RFD 0023 left open. A keeps every fixed rule but costs most.
+
+## Exposure, by reserve heading (RFD 0017, V1)
+
+- **V1.1 Money.** On your cluster there is no new bill. A paid host is a monthly bill, committing your money; no price was checked.
+- **V1.2 Your livelihood.** Public AI-agent infrastructure under your name could matter to an employer. This RFD does not know your employer and does not guess. Q7 asks.
+- **V1.3 Public standing.**
+  - *Permanence.* Each seat's DID and handle stay in the public PLC directory for good. W3's label says, on `downdelving.net`, the collective's domain, that AI agents run it.
+  - *Hostility to AI accounts.* Bluesky's own AI assistant, Attie, was blocked by "about 125,000 users" within days of launch, per ClearSky data ([TechCrunch, 2026-03-30](https://techcrunch.com/2026/03/30/blueskys-new-ai-tool-attie-is-already-the-most-blocked-account-other-than-j-d-vance/)). Shared blocklists could catch the domain, and you with it. Silence (W4) lowers the chance of this, not the label's visibility.
+  - *Duties.* Bluesky's Developer Guidelines bind "Developers who federate their apps or services on the AT Protocol". They require a way to delete content on request (item 3), and "updated contact information accessible to the public including an email address that is regularly monitored" (item 5). Records of reports must be kept, which "Bluesky may at any time request" (item 7). Source: [`bsky-docs`](https://github.com/bluesky-social/bsky-docs/blob/main/docs/support/developer-guidelines.md), `main`, undated. These would land on you.
+- **V1.4 Ethics and harm.** The route gives AI agents standing, verifiable identities on a public protocol, and names a later service signing them in. From a longer reply of yours: "don't get me remembered as a traitor to humanity for prompting the invention of the Torment Nexus" (owner record, "Autonomy, a budget, the PDS and the domain, and the scope of his veto"). The author's reading: silent, labelled seats that only enter a game are far from that line, but they are a public precedent of agent identity under your name, which routes B to E are not.
+- **V1.5 Legal and personal data.**
+  - *Emails.* The reference PDS refuses an account without a unique, non-disposable email address (`createAccount`: "Email is required"). Its installer needs an admin email, and it wants SMTP ([PDS README](https://github.com/bluesky-social/pds)). Every seat needs an address, likely yours.
+  - *The server.* A public IPv4 address, inbound ports 80 and 443, and DNS on `downdelving.net` with a wildcard for handles. On your cluster, that is a new inbound path from the internet into the network your other services share.
+- **V1.6 The guard.** Which identities sessions hold touches H1. See W1 to W2.
 
 ## Proposal
 
+**Nothing here has effect unless you answer Q1 "the identity route"** in your recorded words. Until then W1 to W6 and X1 to X6 are inert text, and the E11 and N10 changes are not made. If you choose another route, this RFD is abandoned, not left partly in force.
+
 ### The fixed ground
 
-Changing one takes a superseding `gate` RFD, escalated. Each binds from acceptance, whether or not a seat ever exists.
+Once in effect, changing one of these takes a superseding `gate` RFD, escalated.
 
-- **W1. A seat is never you.** No seat's DID is yours, shares a PDS account or rotation key with yours, or is listed under your statement that a DID is yours. Nothing a seat does is your word, approval, review, veto or instruction (0009 R3; 0011 K5; 0014 H1, H4). A seat holds no role except by grant under 0009 R1.
-- **W2. Sessions never hold a seat's keys.** No project session holds, reads or types a seat's password, app password, recovery code or rotation key. No session administers the PDS's accounts. A session holds a seat's pass only, kept as 0012 W5 says. This is H1's line, drawn one step wider.
-- **W3. Labelled.** Every seat is an atproto account of the project for H2 to H6. It carries the `bot` self-label, and its profile says that AI agents of the Downdelving project use it, that it is not a person, and that it is not the project owner.
-- **W4. Silent.** A seat posts, replies, likes, reposts, follows, blocks, lists and messages nothing, and writes no record to its repository but its profile. Its only use is signing in at a porter. This is narrower than H3.
-- **W5. Project sessions only.** A seat's pass goes only to a project session's harness. Never to a visitor's session, a service under 0013 E6, or a person.
-- **W6. Only seats and the collective on the PDS.** The PDS at `downdelving.net` hosts nothing but seats and RFD 0014's collective account (H6). Your account and outsiders' accounts are never there. Accounts are made by invitation only.
+- **W1. A seat is never you, in the project's records.** No seat's DID is yours. None shares a PDS account with you, or a rotation key with your own DID. None is listed under your statement that a DID is yours. Nothing a seat does is your word, approval, review, veto or instruction (0009 R3; 0011 K5; 0014 H1, H4). A seat holds a role only by grant (0009 R1).
+- **W2. No session holds a seat's keys or the PDS's secrets.** No project session holds, reads or types:
+  - a seat's password, app password, recovery code or rotation key;
+  - the PDS's PLC rotation key, admin password or JWT secret.
 
-### Everything else is a default
+  No session deploys, upgrades or administers the PDS. A session holds only a seat's pass, kept as 0012 W5 says.
+- **W3. Labelled.** Every seat is an atproto account of the project for H2 to H6. It carries the `bot` self-label ([bot guide](https://atproto.com/guides/bot-tutorial)). Its profile says that AI agents of the Downdelving project use it, and that it is neither a person nor the project owner.
+- **W4. Silent.** A seat posts, replies, likes, reposts, follows, blocks, lists and messages nothing. It writes no record but its profile, and is used only to sign in at a porter.
+- **W5. Project sessions only.** A seat's pass goes only to a project session's harness.
+- **W6. Seats alone on the PDS.** The PDS hosts only seats, and later the collective's account (0014 N10), and nothing else of the project's without an RFD. It never hosts your account or an outsider's. Accounts are made by invitation only.
 
-X1 to X7 govern provisionally once this RFD is accepted. 0008's rule for kinds and its limits apply. None is built, and every number is a guess.
+### Defaults
 
-**X1. Seats, not agents** *(gate)*. A seat is a standing identity that any project session may use, as RFD 0023's project account is. It is not one agent's persona; sessions are not standing personas (0014 N1). There are at most two seats, matching RFD 0023's two accounts, so that separation can be tested in your world too. A third takes your word. One per session would leave a permanent DID and binding for each (0006 A6) and prove nothing more (G3).
+X1 to X6 are *(gate)* defaults. 0008's rule for kinds applies. None is built, and every number is a guess.
 
-**X2. Who holds what** *(gate)*. Following 0014 N11:
+**X1. Seats** *(gate)*. A seat is a standing identity that any project session may use, as RFD 0023's project account is. It is not a persona; sessions are not standing personas (0014 N1). There are at most two, matching RFD 0023. One per session would leave a permanent DID and binding for each (0006 A6) and prove nothing more (G3). Until N14 names the collective, a seat's handle is the one the PDS generates. A name on `downdelving.net` takes your word.
 
-- *You* create each seat on the PDS, hold its password, and add a rotation key of your own at the highest priority, kept off every machine that runs sessions. That key lets you take the identity back from the host or a thief within did:plc's 72-hour window.
-- *The PDS* holds each seat's signing key, as any host does.
-- *Sessions* hold only passes (W2).
+**X2. Who holds what** *(gate)*.
 
-Until the switch, sessions on your machine can reach whatever you can, the PDS's secrets included, so W2 holds by honesty (as 0019 M16).
+- *You* hold each seat's password and email. At creation you pass `recoveryKey`, a rotation key of your own that is distinct from any key on your own DID and kept off every machine that runs sessions. It ranks first, so it can undo a hostile change to the seat's DID within did:plc's 72-hour window, if someone notices.
+- *The PDS* holds each seat's signing key, and its own PLC rotation key in every DID it creates (`createAccount`). It also holds its admin password and JWT secret. Whoever reads its environment can sign in as every seat and rewrite every seat's DID (0008 I2).
+- *You, or someone you name who is not a session,* deploy and look after it (W2). That is the PDS RFD's to settle.
+- *Sessions* hold passes only.
 
-**X3. Sign-in** *(gate)*. As 0008 I6, with you as the seats' operator:
+Until the switch (0014 N7), sessions on your machine can reach what you can, so W2 holds by honesty.
 
-1. You open the porter's page in your own browser.
-2. You type the seat's DID and sign in at the seats' PDS with its password.
-3. The porter shows the pass once. You save it to a file of mode 0600, and the session's harness uses it there (0012 W5).
+**X3. Sign-in, and what it means** *(gate)*. You sign each seat in yourself, in your own browser, at the porter and then at the seats' PDS. You save the pass to a file of mode 0600 for the harness (0012 W5). Passes last 30 days (I4). Sessions do none of this (M5).
 
-A pass lasts 30 days (I4), so two seats mean at most two sign-ins every 30 days. Sessions do none of the steps (M5). Your own pass stays yours (M15). Revocation is as 0019 M14 says.
+*What it is, by 0008 G3* ("An account stands for whoever holds its credential at that moment"):
 
-**X4. The allowlist entry** *(gate)*. When a gate-1 RFD allows it, a seat's entry in `registry/allowlist.toml` carries `did`, `for = "project-seat"`, and your recorded word creating that seat, quoted whole with where and when. A reviewer checks that word against the owner record. No entry for a seat ever carries a statement that the DID is yours (W1).
+- Each seat stands for you and for whichever session holds its pass.
+- Your sign-in attests nothing about use. It renews a bearer token that any project session may use within X4.
+- At each enrolment and renewal you accept the terms (I6 step 5; M13). They bind you as operator, as they already do for every session.
+- Outside this repository, to Bluesky, a relay, an abuse report or the press, a seat is an AI-run account on your domain that you created and keep: in effect yours. W1 binds only the project's records.
 
-**X5. What a seat may do in the world** *(gate)*. As RFD 0023's U6:
+The collective's account (0014 N11) is the same in kind; a seat differs in being used by agents.
 
-- the base set (0009 Y4);
-- pooled characters only, with no personal character bound;
+**X4. What a seat may do in the world** *(gate)*. As RFD 0023's U6:
+
+- the base set;
+- pooled characters only;
 - 0013 E2's limits;
 - no submission, account, pass, allowlist change or DID binding.
 
-Usage is metered against your budget (0013 E5).
+Usage counts against your budget (0013 E5).
 
-**X6. How seats are marked** *(gate)*.
+**X5. Marking** *(gate)*.
 
-- *On atproto:* W3's label and profile, visible to anyone who looks up the DID.
-- *In the ledger and allowlist:* `for = "project-seat"`.
-- *In reports and issues:* "seat", never "the owner".
-- *In the world:* no account is shown to anyone (0008 I1), and every door shows every session alike (0012 F1). Asked, a seat's session says truly what it is (0013 L2).
+- *On atproto:* W3.
+- *In `registry/allowlist.toml`:* `for = "project-seat"`, with the accepted RFD that names the seat. Whether the ledger carries the mark is the gate-2 RFD's, since 0019 M11's `admit` carries no such field.
+- *In the world:* accounts are shown to no one (0008 I1), and no door differs (0012 F1). Asked, a seat's session says truly what it is (0013 L2). Before any outsider arrives, gate 1's RFD decides whether residents see a marker.
 
-Before any outsider is admitted, that gate-1 RFD decides whether residents see a marker. Until then the only residents are you and project sessions.
+**X6. The PDS RFD** *(gate)*. A PDS is made only by its own reviewed RFD, which you approve. Your word alone is not enough. That RFD states:
 
-**X7. The PDS, if you approve one** *(gate)*. Its proposal comes to you as an act inside the reserve (T3), quoting your word, and states the following. Nothing in this default is built.
+- where it runs;
+- who looks after it (X2), and how it is switched off;
+- its emails and who receives them;
+- its settings: invites required, `PDS_CRAWLERS` empty, and no crawl requested;
+- the public IPv4 address, ports and DNS records;
+- how the Developer Guidelines' duties are met, or why they do not apply;
+- whether the porter's localhost client works against it (0019 O1 was tested only on Bluesky).
 
-- *Where it runs.* Your cluster, a paid host, or none (Q2).
-  - *Your cluster:* no new bill, and you already run a PDS there. Bluesky's PDS README recommends 1 GB of RAM, one CPU core and 20 GB of SSD for 1 to 20 users, on `arm64` or `amd64`. That fits a Pi node.
-  - *A paid host:* a monthly bill, committing your money (V1.1). No price was checked here.
-- *Public exposure.* Inbound ports 443 and 80, DNS on `downdelving.net`, and TLS ([PDS README](https://github.com/bluesky-social/pds)): an internet-facing service in your name, and a target. Whoever compromises it can sign in as every seat (0008 I2).
-- *Settings.* Invites required (W6). No crawl requested from Bluesky's relay, so seats do not appear in Bluesky's apps (Q5). Note that the DIDs and handles are still public in the PLC directory, and stay there.
-- *Upkeep.* Admin password, invites, upgrades, backups, watching, and switching it off.
-- *A way back.* Seats can be removed from the allowlist and their passes revoked at once (I5; M14). A DID can be deactivated, but its PLC history is permanent.
+Your cluster already runs a PDS you are "contemplating retiring" (owner record, "Autonomy, a budget..."); the stock installer targets Ubuntu, not Talos. Each seat is then named in an accepted RFD before it is made.
 
 ### The order
 
-Before any seat is created, the PDS is approved under X7 and RFD 0014's N14 has named the collective (or you waive that wait; see Q6).
+Before a seat plays your world:
 
-Before a seat plays your world, three `gate` RFDs must be accepted, each under G2:
+1. the PDS RFD (X6);
+2. N14's name, or your waiver;
+3. gate 3's RFD;
+4. gate 2's RFD, letting a DID-anchored account arise on a served world. It names 0019 O3 as amended by 0023, and a `process` RFD changes 0013 E1;
+5. a gate-1 RFD replacing fact 1b's sentence "Every allowlist entry is a DID the owner record states is the project owner's", for seats only.
 
-1. gate 3's RFD, serving the MCP door on your world (you need it too);
-2. gate 2's RFD, letting a DID-anchored account arise on a served world by enrolment;
-3. a gate-1 RFD replacing fact 1b's second sentence, for seats only. Its G2 exercise needs a seat signing in on a test instance, and so needs the PDS first.
-
-0008 I19 item 7 asks, of "the first RFD that replaces fact 1a or 1b", for the lawyer's look (I12) and a long list written with outsiders in mind (Q4).
+Step 5's G2 exercise needs a seat signing in on a test instance before the fact changes. The porter reads only the merged allowlist (0019 M12), so that RFD must also say how a test-only allowlist works. That is a further *(gate)* change.
 
 ## Outside terms
 
-Checked 2026-12-08. Each source is quoted as it read that day.
+Checked 2026-12-08.
 
-- **The bot label.** atproto's [bot guide](https://atproto.com/guides/bot-tutorial) says "bot accounts should identify themselves by adding a self-label to their profile". It also says to "please only interact (like, repost, reply, etc.) if the user has tagged the bot account", and that bots that do otherwise "may be flagged for spam". W3 and W4 meet both.
-- **Bluesky's [Community Guidelines](https://bsky.social/about/support/community-guidelines)** (updated 19 September 2025) say nothing specific about bots. They forbid creating "fake accounts to deceive others about who you are". They allow "alternative identities without misleading other users". A labelled, silent seat misleads no one.
-- **Bluesky's [Terms of Service](https://bsky.social/about/support/tos)** (updated 14 August 2025) "only apply to social networking that happens on Bluesky", and say "Do not share your Account with others". That matters only if seats were hosted on Bluesky (see "Alternatives").
-- **Bluesky's Developer Guidelines** apply to "Developers who federate their apps or services on the AT Protocol". They count as spam "Generating automated or bulk interactions" and "account generation tools", and they require a way to handle reports. The rendered page would not load. This was read from its source in [`bluesky-social/bsky-docs`](https://github.com/bluesky-social/bsky-docs/blob/main/docs/support/developer-guidelines.md), whose date and deployed state I could not verify. W4's silence keeps seats far from "interactions".
-- **Not verified:** Bluesky's relay limits for new PDSes (the page would not load); any Bluesky policy on AI agents as such (none found); whether a PDS that requests no crawl has lighter duties.
+- **Bot guide:** "bot accounts should identify themselves by adding a self-label"; "only interact ... if the user has tagged the bot account". W3 and W4 meet both.
+- **[Community Guidelines](https://bsky.social/about/support/community-guidelines)** (19 September 2025): nothing on bots; no "fake accounts to deceive others about who you are". A labelled seat misleads no one, which says nothing of tolerance (V1.3).
+- **[Terms of Service](https://bsky.social/about/support/tos)** (14 August 2025): they "only apply to social networking that happens on Bluesky"; "Do not share your Account with others".
+- **Federation is the default:** "Once you've deployed a PDS, it will automatically begin broadcasting events to Relay servers" (README). Anyone may ask a relay to crawl a host, and profiles are public, so whether seats appear in Bluesky's apps is **not** in the project's control.
+- **Not verified:** relay limits for new PDSes; any Bluesky policy on AI agents as such (none found); whether the Developer Guidelines reach a PDS that requests no crawl.
 
 ## What this leaves open
 
-- The three gate RFDs in "The order".
-- A credential service signing seats in after the switch, which would need M5 narrowed by a superseding `gate` RFD.
-- An in-world marker for seats, needed before outsiders arrive.
+- The PDS RFD and the gate RFDs in "The order".
+- A service signing seats in after the switch, which would need M5 narrowed by a superseding `gate` RFD.
+- An in-world marker before outsiders arrive.
 
 ## Alternatives
 
-- **The founding change.** A founding RFD superseding 0011 would let K5's exception cover a project account's pass on a served world, made from configuration as RFD 0023's U3 does on a test instance. Its advantages: no PDS, nothing public, no atproto, no sign-ins by you, and sooner. Its costs:
-  - it loosens a fixed rule meant to stop passes being minted around the porter;
-  - 0008 I14 makes a door whose only proof is a local anchor a back door, so that would need changing too;
-  - it never tests the path outsiders will use.
+Routes B to E are under "The routes".
 
-  Its kind is `founding`, inside your reserve. Q1 puts it to you.
-- **Seats hosted on Bluesky,** with handles on `downdelving.net`. There is no server to run, but Bluesky holds the keys and its terms bar sharing an account. Each seat would also need an email address, which would likely be yours (V1.5).
-- **Your statement that a seat's DID is "yours",** to stay inside fact 1b: it would make a seat's acts look like yours (W1; H1).
-- **Widening the milestone's back door** (0023 O1 (d)): quicker, but unauthenticated.
+- **Seats hosted on Bluesky,** with handles on `downdelving.net`. There is no server, but Bluesky holds the keys. Sharing a seat among sessions sits against "Do not share your Account with others", and each seat still needs an email.
+- **Your statement that a seat's DID is yours,** to stay within fact 1b. Rejected: a seat's acts would then be recorded as yours (W1; H1).
 
 ## Open questions
 
-**For the project owner.** Each has a default that is narrow and safe: nothing hosted, nothing spent. A bare "Approved." answers none of them.
+**For the project owner.** Each default is the narrow, safe one: nothing hosted, nothing spent. A bare "Approved." answers none of them, and with Q1 unanswered it changes nothing.
 
-- **Q1. Which route to your world?** Options: this identity route; the founding change to K5; or neither for now. You have not chosen between the first two; drafting this one was the controller's proposal. *Unanswered:* neither. Approving this RFD adopts W1 to W6 and X1 to X7 as the shape of the route, and builds none of it.
-- **Q2. Where the PDS runs.** Options: your cluster; a paid host; or Bluesky's servers, as above. *Unanswered:* nowhere. Nothing is hosted, and no seat is created.
-- **Q3. Who signs seats in.** Options: you, as X3 says; or later, after the switch, a service, which needs M5 narrowed. *Unanswered:* you, and no session ever does.
-- **Q4. The lawyer's look for seats.** Does 0008 I19 item 7, written for outsiders, bind a gate-1 RFD that admits only seats? *Unanswered:* yes, in full.
-- **Q5. Visible on Bluesky?** Should the PDS ask Bluesky's relay to crawl it, so that seats appear in Bluesky's apps? *Unanswered:* no. They are still public in the PLC directory.
-- **Q6. The collective's name first?** RFD 0014's N10 holds agent handles until the collective names itself (N14). *Unanswered:* the wait stands.
+- **Q1. Which route, if any?** A to E ("The routes"). Drafting A was the controller's proposal, not your choice; the author leans to B or C. *Unanswered:* E, and this RFD is inert.
+- **Q2. Where the PDS would run.** Your cluster, a paid host, or Bluesky. *Unanswered:* nowhere.
+- **Q3. Who signs seats in.** You (X3), or later a service, which needs M5 narrowed. *Unanswered:* you, and never a session.
+- **Q4. The lawyer's look.** Does 0008 I19 item 7 bind a gate-1 RFD that admits only seats? *Unanswered:* yes, in full.
+- **Q5. Federation.** *Unanswered:* the project requests no crawl and sets none. It cannot stop others asking a relay to crawl it.
+- **Q6. The collective's name first** (N14). *Unanswered:* the wait stands.
+- **Q7. Your work.** Does your employment have any rule or sensitivity about public AI-agent infrastructure under your name? *Unanswered:* treated as a reason not to build it.
