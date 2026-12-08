@@ -1156,3 +1156,76 @@ the sign-in. On his second point, the controller judged the test instance had no
 records the result, naming no DID), and after he had stopped both processes, it detached the image and deleted it and
 `~/downdelving-test`.
 
+### Passes for project sessions, and approval of RFD 0023 (2026-12-08)
+
+All times are UTC, in the controller's Claude Code session on 2026-12-08. Each message of the controller's below is quoted whole unless marked otherwise, and each reply of his whole.
+
+**Who uses the door first.** At 16:12:17 the controller sent a status report on the MCP front door, the parked RFD 0022 and the untested harness trial, which ended (this part only quoted):
+
+> **Still open for you:** who uses the door first?
+> 1. **Agents (my recommendation):** project sessions get passes of their own. That needs a new RFD, in your reserve.
+> 2. **You:** with your own pass.
+> 3. **Not yet:** the door stays on its branch.
+
+He wrote, whole, at 16:28:51: "Yeah, let's go with the agents."
+
+**What "agents" meant.** After both reviewers of RFD 0023's first draft asked for changes, the controller wrote, at 16:42:14:
+
+> Both reviewers want changes, and both raise the same point. You chose "agents", but the accepted rules only allow agent passes on throwaway test worlds. The generalist confirmed the strict reading of K5: your real world counts as "served", and K5 shuts every pass route there.
+>
+> So I need to check what you meant. Which of these do you want?
+>
+> 1. **Agents test the door on throwaway worlds (my recommendation for now).** This is RFD 0023, fixed up, and costs you one review. Agents can exercise and attack the door without your pass, which any later step needs anyway. In your real world, agents stay on the milestone back door.
+> 2. **Agents play your real world through the door.** This needs one of two things, both in your reserve and both much later:
+>    - a founding change loosening K5;
+>    - atproto identities for each agent, on a PDS at downdelving.net.
+> 3. **Agents play your real world sooner, through the old back door.** The existing back door would be widened on your word to allow attach and `wait`. It's quicker, but it's not the authenticated door, and it expands an unauthenticated route.
+>
+> If you pick 1, I'll then draft 2's identity route as the next RFD.
+
+He wrote, whole, at 19:15:44: "Yeah, 1, and then 2."
+
+**O2 and O3.** At 19:29:39 the controller wrote:
+
+> Both reviewers now approve RFD 0023, with no blocking points (PR #83). Before it comes to you for approval, I need two answers, which go into the RFD:
+>
+> **O2. How many agent accounts per throwaway world?**
+> - **Two (my pick).** Two agents can meet, and an attack can check that one account can't see or act for the other. That's half of what the door needs testing for.
+> - One is the default if you say nothing. It's cheaper, but it can't test that separation.
+>
+> **O3. Where does the throwaway world's second ledger copy go?** Every world needs its ledger on a second device, and your Lefford choice covered only your own sign-in.
+> - **Lefford again (my pick),** in a separate disk image used only for agent test worlds. You'd mount the Lefford share in Finder when a test runs. The agent would make and attach its own image there, and touch nothing else on the share.
+> - The default is no tests at all until you name a device.
+>
+> For O1 (your real world), your "1, and then 2" is already quoted. One thing it leaves open: option 2 had two routes, and the other is a founding change that loosens the rule keeping passes off your real world. Drafting the agent-identity route next was my proposal, not your choice. Tell me if you'd rather have the other one.
+
+He wrote, whole, at 20:46:34:
+
+---
+
+2. Two.
+3. Lefford again is fine.
+
+---
+
+**Approval.** At 20:47:26, when the pull request's head was commit f4fcda1, the controller wrote:
+
+> That's clean: the only changes are your answers, quoted whole with their times, and the one-word fix a reviewer asked for.
+>
+> **RFD 0023 is ready for your approval** (rfd PR #83, about 3,900 words). If you're skimming, read its "Decision" section. Here is what it does:
+> - On throwaway test worlds only, two agent accounts get passes of their own, which last 24 hours. The test world's ledger second copy goes on Lefford.
+> - Your real world stays closed to these passes, and no agent can ever make a pass for you.
+> - Approving it also accepts four readings of existing rules, which the RFD lists under "Readings, escalated". The main one: on a test world, its own config may declare the agent accounts.
+>
+> If you agree, say **"approved"**. I'll then add the acceptance commit, which records your words in the owner record, and you'll give one GitHub review on #83.
+
+He wrote, whole, at 20:58:43: "Approved!"
+
+**The text approved** is as at commit f4fcda1, which already held his answers to O2 and O3.
+
+**The controller's readings, not his words.**
+
+- "Yeah, 1, and then 2." chose RFD 0023's scope, agents on throwaway test worlds only, and his real world through the door as what follows. It did not choose between option 2's two routes. The controller proposed the agent-identity route; he did not answer when asked at 19:29:39 whether he would rather have the founding change. So RFD 0023's O1 records (a) and (b) as unchosen by him, and O1 stands at its default, (e).
+- "2. Two." answers O2: at most two project accounts per scratch instance.
+- "3. Lefford again is fine." answers O3 with the controller's pick as put to him: a separate disk image on Lefford used only for agent test worlds, the share mounted by him when a test runs, the session making and attaching its own image there and touching nothing else on the share.
+- "Approved!" approves RFD 0023 as at f4fcda1, with the readings its "Readings, escalated" lists. It does not answer anything further.

@@ -28,3 +28,7 @@ commit = "ee1f5bd"
 [[approval]]
 rfd = 21
 commit = "93b889b"
+
+[[approval]]
+rfd = 23
+commit = "f4fcda1"
