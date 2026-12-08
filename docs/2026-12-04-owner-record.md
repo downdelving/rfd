@@ -1101,3 +1101,15 @@ says otherwise. On the pull request, at 2026-12-07T22:38:24Z, the `ndouglas` acc
 "Approved" and no body (https://github.com/downdelving/rfd/pull/75#pullrequestreview-6230867448), on commit 93b889b.
 In the session he wrote, whole: "K, approved. 3 days is fine." Together these are recorded as his approval of RFD 0021,
 and "3 days is fine." as his answer to O1: the notice is three days.
+
+### His DID (2026-12-07)
+
+In the working session on 2026-12-07 (UTC), after the porter (server #31) merged, the controller told him that RFD
+0019 M17 step 5 needs his DID in `registry/allowlist.toml`, with his own statement that it is his (M12), and that it
+would sit in the public `rfd` repository beside his name. He said he could not find it; the controller gave him ways
+to resolve his handle. He then wrote, whole: "K, my did is did:plc:cbiqaf3je5podxe65mwwbge2"
+
+**What this records.** His statement that `did:plc:cbiqaf3je5podxe65mwwbge2` is his DID, quoted in the first entry of
+`registry/allowlist.toml`. Listing it lets that DID sign in at a porter (RFD 0019 M3, M12); it grants nothing else.
+From the merge, RFD 0019 M5 binds every session: none enters a sign-in at a porter, drives or reads a browser on its
+pages or his provider's, connects to the porter's socket, or reads the porter's memory or data.
