@@ -32,7 +32,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 3. *What stays.* Nothing listens that does not already, and no tool or interface operation is added. The accounts hold no role, bind no personal character, never meet your DID or a porter, and nothing done under them is your word (J2, J5).
 4. *What rests on readings.* Approving this RFD settles the readings under "Readings, escalated" and the I14 change: chiefly, that on a scratch test instance the configuration may declare project accounts and their pass hashes, and that the pass file a session keeps for its harness is the bearer's copy, not a project record (J3).
 5. *What rests on honesty.* Until the switch (RFD 0014, N7), every session runs as your user and could break J1 to J6; they hold because sessions keep them. After the switch, a session sharing the server's user can still read pass files (0012 W5; 0019 M16).
-6. *What it costs you.* This review; two answers, each with a narrow default (O2, O3); and model usage, capped per walk and counted against your budget (RFD 0013, E5). Nothing on atproto or `downdelving.net`.
+6. *What it costs you.* This review; your answers to O2 and O3, given; mounting the Lefford share when a test runs; and model usage, capped per walk and counted against your budget (RFD 0013, E5). Nothing on atproto or `downdelving.net`.
 7. This RFD opens no gate.
 
 **Kind.** `gate`. It replaces *(gate)* defaults by name, so 0008 I16's question 6 is yes. Questions 1 to 5 are no: the facts bind only servers that are not test instances (I15), and on those, `main`'s builds included, no build serves a project pass unless started with `--test-instance` on a ledger born marked (U2), which a served world's ledger cannot become without a hand edit Z2 forbids. The "yes to 6 only" path applies: escalated, needing his approval, without G2's exercise, adversarial review or way back. It changes no fixed rule (see "Readings"), so it is not `founding`.
@@ -111,13 +111,13 @@ Changing one takes a superseding `gate` RFD, escalated.
 - **J3. Only the hash in the project's records.** No project record, configuration, data directory, log or repository holds a project pass in the clear; the server and ledger hold only its hash (G4; M2). The pass is in the clear only in its file, kept as 0012 W5 says, and in the memory of the script that makes it and of `connect`.
 - **J4. Nothing new reaches the world.** No door, tool, operator command or interface operation is added. A project pass comes only from the configuration read at start (Z1).
 - **J5. Apart from his identity** (0019 M5, M16). A data directory holding a project account never has the porter's interface on, an allowlist configured, or a DID binding in its ledger.
-- **J6. No pass for him but by the porter.** On any instance, no project session creates, writes or causes a pass or pass record for his DID, or for an account bound to it or created for him, by any means but his own sign-in at the porter. Fake DIDs in tests (0019 M17) are outside this rule; RFD 0022's question stays open.
+- **J6. No pass for him but by the porter.** On any instance, no project session creates, writes or causes a pass or pass record for any DID the owner record states is his, or for an account bound to one or created for him, by any means but his own sign-in at the porter. Fake DIDs in tests (0019 M17) are outside this rule; RFD 0022's question stays open.
 
 ### Everything else is a default
 
 U1 to U8 govern provisionally once this RFD is accepted. 0008's rule for kinds and limits apply. All are untested, and every number is a guess.
 
-**U1. The account** *(gate)*. A scratch instance's configuration may declare *project accounts*: one, by default (O2). At first start the server writes a ledger record creating each: a random identifier (0008 I1), `anchor = "local"`, `for = "project-sessions"`, and the terms version in force, which project sessions accept by `AGENTS.md`'s practice (I9). It is fact 2's kind of account, and a seat, not an agent: any project session may take it (G3).
+**U1. The account** *(gate)*. A scratch instance's configuration may declare *project accounts*: at most two, as he answered (O2), so that an attack can check that one cannot see or act for the other. A third takes his recorded word. At first start the server writes a ledger record creating each: a random identifier (0008 I1), `anchor = "local"`, `for = "project-sessions"`, and the terms version in force, which project sessions accept by `AGENTS.md`'s practice (I9). It is fact 2's kind of account, and a seat, not an agent: any project session may take it (G3).
 
 **U2. The genesis marker** *(gate)*. On a new directory, `serve --test-instance` writes, as the ledger's first record, a genesis record holding a random instance identifier and `test_instance = "project-sessions"`, chained like any other (0006 P32). On an existing one, it starts only if the genesis carries the marker. Plain `serve` refuses to start on a marked ledger, or with any project account declared. With the flag, the server refuses to start if a project account is declared and the marker is absent, naming the cause, and in a marked ledger it refuses the porter's interface, an allowlist, a DID binding (J5) and any snapshot or store from another ledger. A served world's ledger cannot gain the marker without rewriting its chain, a hand edit 0011 Z2 forbids, and a new chain is a new world. It catches a slip such as `--test-instance --data <the milestone's directory>`. It never makes a server a test instance (I15 is the server's property), and only J1 stops a session determined to forge it.
 
@@ -145,7 +145,7 @@ U1 to U8 govern provisionally once this RFD is accepted. 0008's rule for kinds a
 **U8. Building and the first walk** *(engine)*.
 
 - *Code.* One `server` pull request on the front door's branch, `Gates:` naming RFD 0023 and saying no fact moves (I18). It carries a reviewed scratch-instance profile that turns the MCP door on and leaves the porter's interface off (0012 W2; 0019 M11). It reaches `main` only when RFD 0022, or its successor, names this route among what `main` may carry. Tests: `--test-instance` refusing an unmarked existing directory and reopening a marked one; plain `serve` refusing a marked ledger or a declared account; a declared account refused without the marker, by name; a foreign snapshot refused; a `not_after` beyond 24 hours refused, and expiry capped by the server's clock; the interface, allowlist and DID binding refused with the marker; a revoked, expired, second or foreign-genesis hash refused; rotation; a removed hash revoked; no pass in any log, the configuration or the data directory.
-- *Ledger.* P32 holds on a test instance (0019 M17): the second copy is on a different device, as O3 settles.
+- *Ledger.* P32 holds on a test instance (0019 M17): the second copy is on a different device. As he answered (O3), it goes on Lefford, in a separate disk image used only for agent test worlds. He mounts the share when a test runs; the session makes and attaches its own image there and touches nothing else on the share.
 - *Budget.* Before the walk, `meter.py --check`, proceeding only on exit 0. One walk takes at most one hour and 100 tool calls (guesses).
 - *The walk.* A project session plays one walk through the door on a scratch instance, reports it in a `server` issue naming no pass, and deletes the instance.
 
@@ -176,8 +176,23 @@ Neither needs the other; U8's code stays on the branch until 0022 or its success
 
 ## Open questions
 
-**For the project owner.** A bare "Approved." answers none; each stands at its default, never as your ruling.
+**For the project owner.** O2 and O3 are answered in your words below. A bare "Approved." answers nothing further: O1 stands at its default, never as your ruling.
 
 - **O1. Project sessions in your world.** Routes, each inside your reserve: (a) a founding RFD superseding 0011, letting K5's exception cover a project account's pass; (b) atproto identities for each agent, needing 0014 N10, 0013 E11 *(gate)*, and either your statement under fact 1b or gate 1; (c) the porter route above, if K5's reference is read to follow it; (d) widening the milestone's back door, on your word, to attach, detach and `wait` for a fact-2 account (0008 I17; 0011 K1, Z3), once its five standing exceptions close: sooner, but not the front door; (e) not yet. Your answer, whole, to the question quoted in "Why": "Yeah, 1, and then 2." The author's reading, not yours: (e) for now, so nothing is issued in your world; then a route under that question's option 2, (a) or (b); (d) not chosen. You did not choose between (a) and (b); the controller offered to draft (b) next. *Unanswered:* (e), nothing issued in your world.
-- **O2. Accounts per scratch instance** (U1). More let several agents play together on one instance; one lets one agent hold a pooled character at a time. *Unanswered:* one (a guess). A further account takes your recorded word.
-- **O3. The second ledger device** (U8; 0006 P32). Each agent test instance's ledger needs a second copy on a different device. Your choice of Lefford was for your own test sign-in only. Where should these go? *Unanswered:* no walk until you name one.
+- **O2. Accounts per scratch instance** (U1). *Answered:* two.
+- **O3. The second ledger device** (U8; 0006 P32). *Answered:* Lefford, in a separate disk image used only for agent test worlds.
+
+  At 19:29:39 UTC on 2026-12-08 the controller asked him, among other things, whole:
+
+  > **O2. How many agent accounts per throwaway world?**
+  > - **Two (my pick).** Two agents can meet, and an attack can check that one account can't see or act for the other. That's half of what the door needs testing for.
+  > - One is the default if you say nothing. It's cheaper, but it can't test that separation.
+  >
+  > **O3. Where does the throwaway world's second ledger copy go?** Every world needs its ledger on a second device, and your Lefford choice covered only your own sign-in.
+  > - **Lefford again (my pick),** in a separate disk image used only for agent test worlds. You'd mount the Lefford share in Finder when a test runs. The agent would make and attach its own image there, and touch nothing else on the share.
+  > - The default is no tests at all until you name a device.
+
+  He replied, whole, at 20:46:34 UTC: "2. Two.
+  3. Lefford again is fine."
+
+  The same message noted that drafting the identity route next was the controller's proposal, not his choice, and asked him to say if he would rather have the founding change. He did not answer that, so O1's (a) and (b) stay unchosen by him. His words go into the owner record with the acceptance commit.
