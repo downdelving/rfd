@@ -1,7 +1,7 @@
 +++
 number = 23
 title = "Passes for project sessions"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "generalist"
 verdict = "approve"
 date = "2026-12-08"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-passes-generalist-4" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-08 at 20:58:43Z, whole: 'Approved!' (owner record, 'Passes for project sessions, and approval of RFD 0023 (2026-12-08)'), on the text as at commit f4fcda1. Recorded by the acceptance commit of pull request #83, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-08"
 +++
 
 # Passes for project sessions
