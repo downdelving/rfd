@@ -1,9 +1,9 @@
 //! Runs every check against a repository tree.
 
 use crate::{
-    check_approval_lines, check_back_doors, check_marking, check_numbering, check_ratification_at,
-    check_supersession, check_transitions, load_all, load_approvals, load_back_doors, load_rules,
-    Base, Problem, Rules,
+    check_approval_lines, check_back_doors, check_front_doors, check_marking, check_numbering,
+    check_ratification_at, check_supersession, check_transitions, load_all, load_approvals,
+    load_back_doors, load_front_doors, load_rules, Base, Problem, Rules,
 };
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -49,12 +49,22 @@ pub fn run_checks(root: &Path, old: Option<&Base>, today: &str) -> (Vec<Problem>
     }
 
     let mut warnings = Vec::new();
-    match load_back_doors(&root.join("registry/back-doors.toml")) {
+    let back = match load_back_doors(&root.join("registry/back-doors.toml")) {
         Ok(doors) => {
             let report = check_back_doors(&doors, &rfds, today);
             problems.extend(report.problems);
             warnings.extend(report.warnings);
+            doors
         }
+        Err(p) => {
+            problems.push(p);
+            Vec::new()
+        }
+    };
+    // RFD 0022, S3: checked on every run, so a malformed entry fails here
+    // and not first on a build of `server`.
+    match load_front_doors(&root.join("registry/front-doors.toml")) {
+        Ok(front) => problems.extend(check_front_doors(&front, &back, &rfds)),
         Err(p) => problems.push(p),
     }
 

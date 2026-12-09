@@ -1,0 +1,68 @@
+# Doors exposed by this build of downdelving, at format 2.
+# Compare with registry/back-doors.toml and registry/front-doors.toml in downdelving/rfd:
+#   rfd-check doors --exposed <this output> --today <UTC date>
+# There is no other listener but the internal interfaces: no TCP, no HTTP.
+
+format = 2
+
+[[door]]
+id = "milestone-socket-door"
+kind = "tool"
+protocol = "mcp"
+transport = "unix-socket"
+socket = "<data>/door/world.sock"
+socket_mode = "0600"
+directory_mode = "0700"
+authentication = "none"
+# not bound in a run with [mcp] door = true, in the configuration read at start
+use_log = "<data>/use.log"
+methods = ["initialize", "notifications/*", "ping", "tools/call", "tools/list"]
+
+[[door.tool]]
+name = "go"
+arguments = [{ name = "exit", type = "identifier" }]
+
+[[door.tool]]
+name = "look"
+arguments = []
+
+[[door]]
+id = "mcp-front-door"
+kind = "front"
+protocol = "mcp"
+transport = "unix-socket"
+socket = "<data>/mcp/mcp.sock"
+socket_mode = "0600"
+directory_mode = "0700"
+authentication = "pass"
+setting = "[mcp] door = true, in the configuration read at start"
+project_accounts = "[project_accounts] on = true, in the configuration read at start"
+log = "<data>/door.log"
+methods = ["initialize", "notifications/*", "ping", "tools/call", "tools/list"]
+
+[[door.tool]]
+name = "attach"
+arguments = [{ name = "character", type = "identifier", required = false }]
+
+[[door.tool]]
+name = "detach"
+arguments = []
+
+[[door.tool]]
+name = "go"
+arguments = [{ name = "exit", type = "identifier" }]
+
+[[door.tool]]
+name = "look"
+arguments = []
+
+[[door.tool]]
+name = "wait"
+arguments = [{ name = "timeout", type = "integer", required = false }]
+
+[[interface]]
+# socket = "<data>/porter/porter.sock", socket_mode = "0600", directory_mode = "0700"
+# operations = ["admit", "passes", "revoke", "revoke-pass"]
+name = "porter"
+rfd = 19
+setting = "[porter] interface = true, in the configuration read at start"
