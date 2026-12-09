@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-routeb-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-09"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-routeb-dissenter-k7q" }
 +++
 
 # Project-session passes on a served world
