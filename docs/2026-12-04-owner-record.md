@@ -1156,3 +1156,131 @@ the sign-in. On his second point, the controller judged the test instance had no
 records the result, naming no DID), and after he had stopped both processes, it detached the image and deleted it and
 `~/downdelving-test`.
 
+### Passes for project sessions, and approval of RFD 0023 (2026-12-08)
+
+All times are UTC, in the controller's Claude Code session on 2026-12-08. Each message of the controller's below is quoted whole unless marked otherwise, and each reply of his whole.
+
+**Who uses the door first.** At 16:12:17 the controller sent a status report on the MCP front door, the parked RFD 0022 and the untested harness trial, which ended (this part only quoted):
+
+> **Still open for you:** who uses the door first?
+> 1. **Agents (my recommendation):** project sessions get passes of their own. That needs a new RFD, in your reserve.
+> 2. **You:** with your own pass.
+> 3. **Not yet:** the door stays on its branch.
+
+He wrote, whole, at 16:28:51: "Yeah, let's go with the agents."
+
+**What "agents" meant.** After both reviewers of RFD 0023's first draft asked for changes, the controller wrote, at 16:42:14:
+
+> Both reviewers want changes, and both raise the same point. You chose "agents", but the accepted rules only allow agent passes on throwaway test worlds. The generalist confirmed the strict reading of K5: your real world counts as "served", and K5 shuts every pass route there.
+>
+> So I need to check what you meant. Which of these do you want?
+>
+> 1. **Agents test the door on throwaway worlds (my recommendation for now).** This is RFD 0023, fixed up, and costs you one review. Agents can exercise and attack the door without your pass, which any later step needs anyway. In your real world, agents stay on the milestone back door.
+> 2. **Agents play your real world through the door.** This needs one of two things, both in your reserve and both much later:
+>    - a founding change loosening K5;
+>    - atproto identities for each agent, on a PDS at downdelving.net.
+> 3. **Agents play your real world sooner, through the old back door.** The existing back door would be widened on your word to allow attach and `wait`. It's quicker, but it's not the authenticated door, and it expands an unauthenticated route.
+>
+> If you pick 1, I'll then draft 2's identity route as the next RFD.
+
+He wrote, whole, at 19:15:44: "Yeah, 1, and then 2."
+
+**O2 and O3.** At 19:29:39 the controller wrote:
+
+> Both reviewers now approve RFD 0023, with no blocking points (PR #83). Before it comes to you for approval, I need two answers, which go into the RFD:
+>
+> **O2. How many agent accounts per throwaway world?**
+> - **Two (my pick).** Two agents can meet, and an attack can check that one account can't see or act for the other. That's half of what the door needs testing for.
+> - One is the default if you say nothing. It's cheaper, but it can't test that separation.
+>
+> **O3. Where does the throwaway world's second ledger copy go?** Every world needs its ledger on a second device, and your Lefford choice covered only your own sign-in.
+> - **Lefford again (my pick),** in a separate disk image used only for agent test worlds. You'd mount the Lefford share in Finder when a test runs. The agent would make and attach its own image there, and touch nothing else on the share.
+> - The default is no tests at all until you name a device.
+>
+> For O1 (your real world), your "1, and then 2" is already quoted. One thing it leaves open: option 2 had two routes, and the other is a founding change that loosens the rule keeping passes off your real world. Drafting the agent-identity route next was my proposal, not your choice. Tell me if you'd rather have the other one.
+
+He wrote, whole, at 20:46:34:
+
+---
+
+2. Two.
+3. Lefford again is fine.
+
+---
+
+**Approval.** At 20:47:26, when the pull request's head was commit f4fcda1, the controller wrote:
+
+> That's clean: the only changes are your answers, quoted whole with their times, and the one-word fix a reviewer asked for.
+>
+> **RFD 0023 is ready for your approval** (rfd PR #83, about 3,900 words). If you're skimming, read its "Decision" section. Here is what it does:
+> - On throwaway test worlds only, two agent accounts get passes of their own, which last 24 hours. The test world's ledger second copy goes on Lefford.
+> - Your real world stays closed to these passes, and no agent can ever make a pass for you.
+> - Approving it also accepts four readings of existing rules, which the RFD lists under "Readings, escalated". The main one: on a test world, its own config may declare the agent accounts.
+>
+> If you agree, say **"approved"**. I'll then add the acceptance commit, which records your words in the owner record, and you'll give one GitHub review on #83.
+
+He wrote, whole, at 20:58:43: "Approved!"
+
+**The text approved** is as at commit f4fcda1, which already held his answers to O2 and O3.
+
+**The controller's readings, not his words.**
+
+- "Yeah, 1, and then 2." chose RFD 0023's scope, agents on throwaway test worlds only, and his real world through the door as what follows. It did not choose between option 2's two routes. The controller proposed the agent-identity route; he did not answer when asked at 19:29:39 whether he would rather have the founding change. So RFD 0023's O1 records (a) and (b) as unchosen by him, and O1 stands at its default, (e).
+- "2. Two." answers O2: at most two project accounts per scratch instance.
+- "3. Lefford again is fine." answers O3 with the controller's pick as put to him: a separate disk image on Lefford used only for agent test worlds, the share mounted by him when a test runs, the session making and attaching its own image there and touching nothing else on the share.
+- "Approved!" approves RFD 0023 as at f4fcda1, with the readings its "Readings, escalated" lists. It does not answer anything further.
+
+### Route B, and approval of RFD 0025 (2026-12-08 to 2026-12-09)
+
+All times are UTC, in the controller's Claude Code session. Each message of the controller's below is quoted whole unless marked otherwise, and each reply of his whole.
+
+**Route B.** At 21:16:44 on 2026-12-08 the controller wrote:
+
+> Both reviewers now approve RFD 0024 (rfd PR #84). Its main question is yours: **how should agents get into your real world?**
+>
+> | Route | What it costs you | Public? |
+> |---|---|---|
+> | **A. Agent identities on a PDS at downdelving.net** (the one I proposed) | A public server under your domain, an email for each agent, and you signing each agent in every 30 days. Outside the project, each would in effect be your account. | Yes, permanently |
+> | **B. A founding change to the rule that keeps passes off your real world (K5)** | Two reviews. It weakens a founding rule meant to stop passes being made outside the porter, so agents' passes would come from the config, as on test worlds. | No |
+> | **C. Agents enrolled at your porter** | Reviews, and perhaps you signing in each pass. It rests on a reading of the porter rules that RFD 0023 left open. | No |
+> | **D. Widen the old back door** | Your word, once its exceptions close. It's not the authenticated door. | No |
+> | **E. Not yet** | Nothing | No |
+>
+> **My recommendation, and the author's: drop A.** Its gain is small, and it's the route most exposed to your reserve: reputation, and perhaps your job. Bluesky's own AI agent was blocked by about 125,000 users in March 2026. **Pick B**, drafted after agents have walked the test worlds under 0023, since every route except D needs that test evidence first.
+>
+> Your answer goes into RFD 0024 word for word. If you pick anything but A, the PDS questions fall away.
+>
+> Meanwhile, building RFD 0023 has started on `server`. Two Opus implementers are running: one adds tests on `main`, the other builds the store side on a branch off the front door.
+
+He wrote, whole, at 21:54:36: "Yeah, B sounds like the best bet."
+
+**O5 to O8.** At 04:37:36 on 2026-12-09 the controller wrote, among other things (this part only quoted):
+
+> - **O5: how many approvals route B costs you.** A second RFD has to follow this one before any agent enters your world. Default: that second RFD is the one that turns the MCP door on in your world, so route B needs two approvals from you in total.
+> - **O6: project accounts on your world.** Default: two, as on the test worlds.
+> - **O7: how long a pass lasts.** Default: 24 hours, with a restart before each day's play. The hard cap is 7 days.
+> - **O8: a visible in-world mark on agents' characters.** Default: none. The records mark agents, they answer truthfully when asked, and players are told before entering that agents may play.
+
+He wrote, whole, at 12:45:47:
+
+---
+
+05. Okay, that's fine.
+06. That works for me.
+07. That's fine.
+08. None; agents are the default.
+
+All seems good.
+
+---
+
+**Approval.** After commit 53dd9f2 was pushed, the controller asked him to say "approved" if RFD 0025 (rfd PR #86) was right. This is the controller's account of that message; its text is not quoted here. He wrote, whole, at 16:27:43: "Approved."
+
+**The text approved** is as at commit 53dd9f2, which already held his answers to O5 to O8.
+
+**The controller's readings, not his words.**
+
+- "Yeah, B sounds like the best bet." chose route B to draft. It was not approval of any text, and the closed RFD 0024 stays unmerged.
+- The O5 to O8 answers take each default as put to him: gate 3's RFD carries what must follow, so route B needs two approvals of his; two project accounts on his world; passes of 24 hours under a 7-day cap; and no visible in-world mark. "agents are the default" is quoted, not read as a rule; K8 is unchanged by it.
+- "All seems good." was not taken as approval.
+- "Approved." approves RFD 0025 as at 53dd9f2, and so the supersession of RFD 0011, with the reading under "Readings, escalated". It answers nothing further.
