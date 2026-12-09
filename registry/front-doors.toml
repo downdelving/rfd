@@ -19,7 +19,8 @@
 #   setting = "..."            as the build prints it; compared for equality
 #   project_accounts = "..."   K7's setting, as the build prints it; compared
 #   added = "YYYY-MM-DD"       the date of the commit that adds the entry
-#   rfd = N                    the `gate` RFD that admits the door
+#   rfd = N                    the `gate` RFD that admits the door; its text
+#                              names the id in backticks (Q2, "by its `id`")
 #
 #   [[door.tool]]              one table a tool
 #   name = "..."

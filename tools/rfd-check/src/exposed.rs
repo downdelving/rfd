@@ -82,7 +82,8 @@
 //!
 //! RFD 0022, S1, for each printed `front` row: no entry in
 //! `front-doors.toml` has its `id` (a back door's entry does not do, Q3);
-//! the entry's `rfd` is not a `gate` RFD in `accepted` or `committed`; its
+//! the entry's `rfd` is not a `gate` RFD in `accepted` or `committed` whose
+//! text names the door's `id` in backticks (Q2); its
 //! `transport`, `authentication`, `setting` or `project_accounts` differs
 //! from the entry's (S1 names the first three; `project_accounts`, which S2
 //! prints and S3 holds, is compared like `setting`, a reading of S1 that
@@ -99,8 +100,8 @@
 //! and `use_log` are not compared.
 
 use crate::{
-    assess_back_doors, check_front_doors, load_all, load_back_doors, load_front_doors, BackDoor,
-    FindingClass, FrontDoor, Problem, Rfd, State, FRONT_REGISTRY_PATH, REGISTRY_PATH,
+    assess_back_doors, check_front_doors, load_all, load_back_doors, load_front_doors, names_door,
+    BackDoor, FindingClass, FrontDoor, Problem, Rfd, State, FRONT_REGISTRY_PATH, REGISTRY_PATH,
 };
 use serde::Deserialize;
 use std::fs;
@@ -500,6 +501,9 @@ fn check_front_row(
         None => here(format!("door {d:?}: its entry's RFD {n} does not exist")),
         Some(r) if r.meta.kind != "gate" => here(format!(
             "door {d:?}: its entry's RFD {n} is not a gate RFD (RFD 0022, S1)"
+        )),
+        Some(r) if !names_door(r, d) => here(format!(
+            "door {d:?}: its entry's RFD {n} does not name it (RFD 0022, Q2)"
         )),
         Some(r) if matches!(r.meta.state, State::Accepted | State::Committed) => {}
         Some(r) => here(format!(

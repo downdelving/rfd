@@ -457,6 +457,7 @@ fn an_internal_interface_needs_its_rfd_accepted_or_committed() {
 fn gate(number: u32, state: State) -> Rfd {
     let mut r = rfd(number, state);
     r.meta.kind = "gate".into();
+    r.body = "It admits `f`, `f2` and `d`.".into();
     r
 }
 
@@ -972,5 +973,27 @@ fn an_interface_may_print_its_setting_at_format_2() {
         check_2(FRONT, &text, State::Discussion).len(),
         2,
         "the interface and the front row both name RFD 22"
+    );
+}
+
+/// Q2, "admits by its `id`": an entry naming an accepted gate RFD whose text
+/// does not name the door does not admit it (review of #87, issue 1).
+#[test]
+fn an_entry_whose_rfd_does_not_name_its_id_fails() {
+    let front = FRONT.replace("rfd = 22", "rfd = 19");
+    let mut rfds = rfds_with_22(State::Accepted);
+    rfds[0].body = "The porter.".into();
+    let problems = check_full(REGISTRY, &front, EXPOSED_2, &rfds, TODAY);
+    assert!(
+        problems.iter().any(|p| p.contains(
+            "registry/front-doors.toml: front door \"f\": RFD 19's text does not name `f`"
+        )),
+        "{problems:?}"
+    );
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("door \"f\": its entry's RFD 19 does not name it")),
+        "{problems:?}"
     );
 }

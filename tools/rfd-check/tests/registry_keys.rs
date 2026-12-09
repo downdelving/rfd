@@ -470,7 +470,7 @@ fn gate_22() -> Vec<Rfd> {
             human_approval: None,
             reserve: None,
         },
-        body: String::new(),
+        body: "It admits `f`.".into(),
         text: String::new(),
     }]
 }
@@ -652,6 +652,25 @@ fn a_front_entry_is_checked_for_shape() {
             .contains("rfd 22 is a engine RFD, not a gate RFD"),
         "{problems:?}"
     );
+}
+
+/// Q2: the RFD admits the door "by its `id`", so its text names the id in
+/// backticks. A bare word, or the id inside a longer one, does not do.
+#[test]
+fn a_front_entry_is_named_in_its_rfd() {
+    let front = parse_front_doors(FRONT).unwrap();
+    for body in ["It admits f.", "It admits `f2`.", "It admits `ff`.", ""] {
+        let mut rfds = gate_22();
+        rfds[0].body = body.into();
+        let problems = check_front_doors(&front, &[], &rfds);
+        assert_eq!(problems.len(), 1, "{body}: {problems:?}");
+        assert!(
+            problems[0]
+                .message
+                .contains("front door \"f\": RFD 22's text does not name `f` (RFD 0022, Q2)"),
+            "{body}: {problems:?}"
+        );
+    }
 }
 
 #[test]

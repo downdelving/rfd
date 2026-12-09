@@ -21,7 +21,8 @@
 //! repeated `id`, or one that is also in `back-doors.toml` (Q3); an empty
 //! `what`, `setting` or `project_accounts`; `authentication` not `"pass"`; a
 //! transport off the closed list; `added` not a date; an `rfd` that does
-//! not exist or is not a `gate` RFD; a tool or argument Z4 would refuse.
+//! not exist, is not a `gate` RFD, or whose text does not name the `id` in
+//! backticks (Q2, "admits by its `id`"); a tool or argument Z4 would refuse.
 //!
 //! Not malformed: an entry whose RFD is not yet accepted. S3: "The entry is
 //! needed and not enough: S1 fails while its `rfd` is in any other state."
@@ -117,6 +118,13 @@ pub fn load_front_doors(path: &Path) -> Result<Vec<FrontDoor>, Problem> {
     parse_front_doors(&text).map_err(problem)
 }
 
+/// RFD 0022, Q2: an RFD admits a door "by its `id`", so its text names the
+/// id in backticks. Without this, an entry could name any accepted gate
+/// RFD, one about something else entirely.
+pub fn names_door(rfd: &Rfd, id: &str) -> bool {
+    rfd.body.contains(&format!("`{id}`"))
+}
+
 /// Every way the registry is malformed, against [`FRONT_REGISTRY_PATH`].
 /// `back` is the back-door registry, for Q3's "not in both".
 pub fn check_front_doors(doors: &[FrontDoor], back: &[BackDoor], rfds: &[Rfd]) -> Vec<Problem> {
@@ -176,6 +184,13 @@ pub fn check_front_doors(doors: &[FrontDoor], back: &[BackDoor], rfds: &[Rfd]) -
                 r.meta.kind
             )),
             Some(_) => {}
+        }
+        if let Some(r) = rfds.iter().find(|r| r.meta.number == n) {
+            if !names_door(r, id) {
+                add(format!(
+                    "RFD {n}'s text does not name `{id}` (RFD 0022, Q2)"
+                ));
+            }
         }
         let mut names = BTreeSet::new();
         for tool in &door.tool {
