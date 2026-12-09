@@ -28,19 +28,19 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 **In short, for the project owner:**
 
-1. *What this is.* The `gate` RFD that RFD 0025 says must follow it (its "What must come next"; your O5 answer took the default, gate 3's RFD for the MCP door on your world). Until it is accepted, no project pass exists on your world.
-2. *What it does.* It lets `server`'s `main` carry the MCP front door, off by default, and lets the door serve your world to the two project accounts of 0025, while 0025's K7 setting is on and only then. It replaces gate 3's fact (0008 I15) so that this is true of the gate, and supersedes RFD 0023 so its "never on a served world" gives way there.
+1. *What this is.* The `gate` RFD that RFD 0025's "What must come next" requires (its O5, answered as the default). Until it is accepted, no project pass exists on your world.
+2. *What it does.* It lets `server`'s `main` carry the MCP front door, off by default, and lets the door serve your world to the two project accounts of 0025, while 0025's K7 setting is on and only then. It replaces gate 3's fact (0008 I15) and supersedes RFD 0023.
 3. *What stays.* Your pass is yours alone (0019 O2). The door refuses every pass but a project account's, in code and tests (Q4, S7.1), not only because the porter's interface stays off there (0019 M11). No network, no outsider, no role. Off by default, on by your recorded word each time, off by any session at once (K7).
 4. *What it costs you.* While the door is on, no back door is bound and no DID passes it, so you cannot play your world while agents do; turning K7 off gives it back (S5). And S7's work, roughly $150 of model use (S7).
-5. *Not yet put to you.* G2 asks for a rehearsal on a test instance run as a served world, an adversarial review of it by fresh sessions, and a tested way back, all before you are asked (S7). The walks done so far are on scratch instances only.
+5. *Not yet put to you.* G2 first needs a rehearsal run as a served world, an adversarial review of it, and a tested way back (S7).
 6. *Not put to you while the milestone door's exception 5 stands* ("Exception 5"). This RFD cannot close it.
-7. *Asked before the rehearsal, on its own* (O3): whether reviewed test code may write a fake-DID account into a rehearsal ledger.
+7. *Answered* (O3): reviewed test code may write a fake-DID account into a rehearsal ledger, with no porter.
 8. *Left to you, not settled by approving this* (O2): whether the front door serving your world meets the milestone door's removal condition.
 9. *One review.* The `rfd-check` change and the new registry ride on this pull request, so your one review under RFD 0021 L1 covers them (S8).
 
 **Kind.** `gate`. It replaces fact 3 under G2 (I16 question 3 is yes), supersedes RFD 0023, a `gate` RFD, and replaces *(gate)* defaults by name. It changes no fixed rule of a founding RFD: 0025's K5 to K8 already allow what it turns on, so it is not `founding`.
 
-**Marking.** `reserve = true`, as every `gate` RFD (RFD 0017, T1), and it takes up the matter of RFDs 0008, 0012, 0019, 0023 and 0025, all marked (T3).
+**Marking.** `reserve = true`, as every `gate` RFD (RFD 0017, T1), and on the matter of RFDs 0008, 0012, 0019, 0023 and 0025 (T3).
 
 **The gates (I16).** Question 3 is yes: a session opens by a new means. Question 6 is yes: *(gate)* defaults change. Question 5 is, in effect, yes: accounts on his world gain `attach`, `detach` and `wait`; fact 5 stays true as worded only because this door is under the new fact 3, on terms he approves here. Questions 1, 2 and 4 are no: project sessions are not outsiders; a project account is fact 2's kind (0025, "Readings"); no role. So G2 applies whole.
 
@@ -55,17 +55,17 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 - *0012 W1's "Proposed, not in force" paragraph:* replaced by S1 to S5.
 - *0023 U2:* plain `serve` refuses project accounts unless K7's setting is on and they come from the pass file (S6).
 
-**Readings, escalated (RFD 0017, V2).** *A fake-DID account in a rehearsal ledger* (S7.2). Reviewed `server` test code, run by a project session, writes a binding and a pass record for a fake DID straight into a throwaway rehearsal ledger, with no porter, interface or allowlist. The reading: on a test instance, with a DID no owner-record entry states is his, that is not K5's served-world operator act (as 0023 read K5), not a Z1 interface call (none is made), and outside J6. It is put to him as O3, before the rehearsal; this RFD does not rely on it otherwise.
+**Readings, escalated (RFD 0017, V2).** *A fake-DID account in a rehearsal ledger* (S7.2). Reviewed `server` test code, run by a project session, writes a binding and a pass record for a fake DID straight into a throwaway rehearsal ledger, with no porter, interface or allowlist. The reading: on a test instance, with a DID not his, that is not K5's served-world operator act (as 0023 read K5), not a Z1 interface call, and outside J6. He answered yes (O3).
 
 **What it supersedes, and how.** RFD 0023, by reference: *RFD 0023's text as at commit `35e6f07` is part of this RFD. Its Proposal governs as written, except J1 and J5, narrowed in S6; its section "RFD 0022" is settled by S4. Its defaults keep their marks and its answers stay his.* While this RFD is in `discussion` it names 0023 in its text only. The pull request accepting it adds `supersedes = [23]`, sets 0023 `superseded` with `superseded_by = 22`, and adds his approvals lines for both (RFD 0017, T2.4).
 
-**Unchanged:** 0008 G1 to G6; 0012 F1 to F5 and W2 to W22; 0019 M5, M11, M15 and O2; 0025 K1 to K8 and Z17 to Z20; 0023 J2 to J4 and J6, and U1 to U8 as they bind scratch instances.
+**Unchanged:** 0008 G1 to G6; 0012 F1 to F5, W2 to W22; 0019 M5, M11, M15, O2; 0025 K1 to K8, Z17 to Z20; 0023 J2 to J4, J6, and U1 to U8 on scratch instances.
 
-Sources, read 2026-12-09: RFDs 0006, 0008, 0011, 0012, 0019, 0021, 0023, 0025; `AGENTS.md`; `CODEOWNERS`; `registry/back-doors.toml`; the owner record; `server` at `front-door/mcp` `0b61f5a`, issues 4 and 54 to 57, and the `doors` run 48196253898.
+Sources, read 2026-12-09: the RFDs cited; `AGENTS.md`; `CODEOWNERS`; the registries; the owner record; `server` at `0b61f5a`, issues 4 and 54 to 57, run 48196253898.
 
 ## Why
 
-Agents reach his world only through the milestone's back door, with `look` and `go`. He chose route B (0025, "Why"), and route B costs two of his approvals: 0025, given, and this. The MCP door has been walked and attacked on scratch instances (#54, #56, #57) and sits on a branch that `main`'s `doors` job cannot pass.
+Agents reach his world only through the milestone's back door, with `look` and `go`. He chose route B (0025, "Why"), and route B costs two of his approvals: 0025, given, and this. The MCP door has been walked and attacked on scratch instances and sits on a branch `main`'s `doors` job cannot pass.
 
 ## Gate 3
 
@@ -112,7 +112,7 @@ S1 to S8 govern provisionally once this RFD is accepted. 0008's rule for kinds a
 | `project_accounts` | `[project_accounts] on = true, in the configuration read at start` |
 | tools | `look`; `go` (`exit`, identifier); `attach` (`character`, identifier, optional); `detach`; `wait` (`timeout`, integer, optional), as `0b61f5a` prints them |
 
-**S4. Where it may be on** *(gate)*. In CI tests, with fake DIDs through the porter's interface only in directories holding no project account (as `interface/tests.rs`), and Q4's tests on fixture ledgers. On scratch instances, as 0023 has them: no porter's interface (J5). On a rehearsal instance (S7). On his world, under S5. Nowhere else. This settles 0023's section "RFD 0022": its reading stands, and this RFD's old draft's porter-admitted passes on scratch instances are dropped.
+**S4. Where it may be on** *(gate)*. In CI tests, with fake DIDs through the porter's interface only in directories holding no project account (as `interface/tests.rs`), and Q4's tests on fixture ledgers. On scratch instances, as 0023 has them: no porter's interface (J5). On a rehearsal instance (S7). On his world, under S5. Nowhere else. This settles 0023's section "RFD 0022": its reading stands.
 
 **S5. His world** *(gate)*. The door's setting is in his world's reviewed deployment files, next to K7's, and is on only while K7's is: one `server` pull request turns both on, quoting his recorded word as K7 says; removing either turns play off. The server binds no back door in a run whose configuration turns the front door on, as at `0b61f5a`; no separate setting does it. So no character has two sessions (W8) and Z10 holds, and he cannot reach his world by the milestone door until the setting is removed. The porter's interface stays off (M11, Q4).
 
@@ -123,7 +123,7 @@ S1 to S8 govern provisionally once this RFD is accepted. 0008's rule for kinds a
 - *J1, narrowed:* a project account and pass may also exist on a served world while K7's setting is on, as 0025 K6 to K8 allow, and on a rehearsal instance.
 - *J5, narrowed:* it binds neither a rehearsal instance, with fake DIDs only, nor his world while K7's setting is on; there the porter's interface stays off (Q4).
 
-**S7. Before it is put to him** *(process)*. In this order. `meter.py --check` runs before each step, which starts only on exit 0. *Cost, a guess:* about $150 of model use at API prices: $60 to $90 for step 1 with its reviews, $15 for step 2, $20 to $30 for each adversarial session, $10 for the re-reads.
+**S7. Before it is put to him** *(process)*. In this order. `meter.py --check` runs before each step, which starts only on exit 0. *Cost, a guess:* about $150 at API prices: $60 to $90 for step 1, $15 for step 2, $20 to $30 per adversarial session, $10 for re-reads.
 
 1. *Code.* On `front-door/mcp`, by reviewed pull requests naming gate 3, each item with a test that pins it:
    - S2's format, with `wait`'s `timeout` printed as `integer`;
@@ -133,7 +133,7 @@ S1 to S8 govern provisionally once this RFD is accepted. 0008's rule for kinds a
    - #55's false "A new pass comes only from a new sign-in", said to a project session;
    - second-device ledger tests that fail, not skip, when CI lacks the device;
    - an in-flight `wait` ended by K7's restart, as a later 0009 Y14 suspension must also end one.
-2. *Rehearsal,* a throwaway test instance with the second ledger copy on Lefford (0023 O3), in two phases. *Phase one,* only if he answered O3 yes: with the door off, the reviewed fixture of item 1 writes one fake-DID account and its live pass record; no porter, interface or allowlist. *Phase two,* which stands for his world: plain `serve`, the served-world profile, an unmarked ledger, the porter's interface off, K7's setting and the door on. Walks as `a` and `b`; the fake-DID pass presented and refused; plain `serve` refusing a scratch profile and `test-instance.toml`; the milestone door unbound; the way back run with a session in mid-`wait`. Reported in a `server` issue naming no DID or pass; deleted after. Unanswered O3: no phase one, and the gap is named.
+2. *Rehearsal,* a throwaway test instance with the second ledger copy on Lefford (0023 O3), in two phases. *Phase one,* as he answered O3: with the door off, the reviewed fixture of item 1 writes one fake-DID account and its live pass record; no porter, interface or allowlist. *Phase two,* which stands for his world: plain `serve`, the served-world profile, an unmarked ledger, the porter's interface off, K7's setting and the door on. Walks as `a` and `b`; the fake-DID pass presented and refused; plain `serve` refusing a scratch profile and `test-instance.toml`; the milestone door unbound; the way back run with a session in mid-`wait`. Reported in a `server` issue naming no DID or pass; deleted after.
 3. *Adversarial review* (I19 item 3). At least two fresh sessions that wrote neither this RFD nor the code, and are neither of its registry reviewers, given the code, the phase-two instance and "What is not proved". Told to break, at least:
    - the fake-DID account's own pass, at the door;
    - a chain-valid pass record, within 24 hours and beyond, for the fake-DID account and for a hand-declared local account, appended to both ledger copies with the porter off, then a restart;
@@ -144,7 +144,7 @@ S1 to S8 govern provisionally once this RFD is accepted. 0008's rule for kinds a
 
    The report names the model family; if he has started no other, it says so. Posted in full, unfixed findings included.
 4. The evidence section is filled from 2 and 3, naming the commit of item 1 for `0b61f5a`; both reviewers re-read what changed.
-5. His answer to O3, given before step 2, goes into the owner record by its own reviewed pull request (E3).
+5. His answer to O3 goes into the owner record by its own reviewed pull request (E3).
 
 **S8. Rollout** *(process)*. One review of his, by RFD 0021 L1:
 
@@ -159,7 +159,7 @@ On scratch instances, `front-door/mcp` at `0b61f5a`, as project accounts:
 
 - *A walk* (#54): the configuration route end to end; five tools; D19's hold and W8's takeover; no pass in any log, ledger, configuration or transcript searched.
 - *Two attacks by fresh sessions, nothing broken* (#56, 28 attempts; #57): rotated, withdrawn, foreign and over-long passes refused; a forged, chained DID binding and a 70-year pass record refused at replay; no account sees or acts for the other; malformed lines, oversize messages and rate limits handled; a pass in an argument caught.
-- *Rough edges* (#55): the false sign-in text, `isError: false` on an unknown tool, takeover not logged as its own event.
+- *Rough edges* (#55), the worst fixed by S7.1.
 
 What they say they do **not** prove, quoted:
 
@@ -169,13 +169,15 @@ What they say they do **not** prove, quoted:
 - "The session was never asked in-world what it was, so L2 was not exercised" (#54).
 - "About ten minutes of play" and "The meter was not checked by this session" (#54).
 
-Also from the door's build reviews, as they bear on going live: one request at a time per connection, and only `wait` is cancellable, so a stuck call holds its session until it ends; and the policy parser refuses Y4's `release` and `keep`, so the door offers less than the base set, a narrowing. S7 closes what it can; the rest stands in this list when he is asked (I19 item 8).
+From the door's build reviews: one request at a time per connection, only `wait` cancellable, so a stuck call holds its session; the policy parser refuses Y4's `release` and `keep`, a narrowing. What S7 does not close stays in this list when he is asked (I19 item 8).
 
 ## Exception 5
 
-0025 carries 0011's "The door that exists" as fixed ground: the milestone door's five standing exceptions close "before any further door or tool is put to him". This RFD puts a door to him. Exceptions 1 to 4 are closed. Exception 5: "'Durably' is not verified against power loss or a full disk (issue 4)." A full disk is tested (`server` #40). Power loss cannot be tested; it rests on 0006 P20 (b), on storage that honours a flush, which for his cluster is 0006 O1, unanswered.
+0025 carries 0011's "The door that exists" as fixed ground: the milestone door's five standing exceptions close "before any further door or tool is put to him". This RFD puts a door to him. Exceptions 1 to 4 are closed. Exception 5: "'Durably' is not verified against power loss or a full disk (issue 4)." A full disk is tested (`server` #40). Power loss is not verified; it rests on 0006 P20 (b), storage that honours a flush, which is 0006 O1.
 
-So exception 5 is not closed, and a `gate` RFD cannot close it. A "yes" from him here would not confirm a verification: it would read "verified" in founding text, or waive the condition, and changing founding fixed ground takes a superseding founding RFD (0025, "The fixed ground"). Nor would it answer 0006 O1, which asks what his cluster's storage is. This RFD therefore asks nothing about it, and is not put to him while exception 5 stands. Ways it could end, none decided here: a founding RFD superseding 0025 that says what closes it; or the milestone door removed first, a narrowing (O2).
+So exception 5 is not closed, and a `gate` RFD cannot close it: a "yes" from him here would read or waive founding text, which takes a superseding founding RFD (0025, "The fixed ground"), and would not answer 0006 O1. This RFD asks nothing about it, and is not put to him while exception 5 stands. Ways it could end, none decided here: a verification of power loss; a founding RFD superseding 0025 that says what closes it; or the milestone door removed first, a narrowing (O2).
+
+Asked which machine would serve his world, a power-off test on this Mac recommended, he replied (item 1 of his reply under O3, whole): "1. I assumed it would be on Goldentooth. Unless we're talking about just testing, in which case let's research possibilities - me holding my power button for a few seconds doesn't seem like an incredibly good test." That is not a ruling. It records only that 0006 O1's "which machine" is now his stated assumption, Goldentooth, and that a plan to verify power loss is being researched. Exception 5 stays open, as does 0006 O1's storage question.
 
 ## What this does not decide
 
@@ -185,15 +187,23 @@ So exception 5 is not closed, and a `gate` RFD cannot close it. A "yes" from him
 
 ## Alternatives
 
-- *0022's old draft,* front doors on `main` with none in service. It cost him an approval and left agents on the back door; 0025 put gate 3 here instead.
-- *A `tool` entry in `back-doors.toml`.* A front door is not a back door, and the job would check the wrong things.
+- *0022's old draft,* front doors on `main` with none in service: an approval of his, and agents left on the back door.
+- *A `tool` entry in `back-doors.toml`.* A front door is not a back door.
 - *A compile-time feature,* or printing the door only when on. Z5 forbids both.
-- *Two pull requests on `rfd`.* A second review of his for no gain (RFD 0021).
 
 ## Open questions
 
-**For the project owner.** None is decided here. A bare "Approved." answers none; each stands at its default. Exception 5 is not among them (see "Exception 5").
+**For the project owner.** O3 is answered in your words below; O1 and O2 are not. A bare "Approved." answers none; each stands at its default. Exception 5 is not among them (see "Exception 5").
 
 - **O1. Your review of `registry/front-doors.toml`** (0017 T5). *Unanswered:* it stays yours, since a wrong `rfd` there lets a door onto `main`.
 - **O2. The milestone door's removal.** Its entry says to remove it "when an authenticated front door exists". Does the front door serving your world meet that? *Unanswered:* the condition is read as not yet met; the milestone door and its entry stay. Once you answer yes, removing it is a narrowing and needs no further word of yours.
-- **O3. A fake-DID account in the rehearsal** (S7.2; "Readings"). Asked before the rehearsal, on its own. May reviewed `server` test code write a fake DID's binding and pass record straight into a throwaway rehearsal ledger, with no porter? *Unanswered:* no; the rehearsal runs without a DID-bound account, 0025's "beside a DID-bound account" is unmet, and this RFD stays in `discussion`.
+- **O3. A fake-DID account in the rehearsal** (S7.2; "Readings"). Asked before the rehearsal, on its own. May reviewed `server` test code write a fake DID's binding and pass record straight into a throwaway rehearsal ledger, with no porter? *Unanswered:* no. *Answered:* yes.
+
+  In the working session, at 16:43:26 UTC on 2026-12-09, the controller asked him, among other things, whole:
+
+  > **2. A fake account in the rehearsal (RFD 0022 O3).** May reviewed test code write a *fake* DID account straight into a throwaway rehearsal ledger, with no porter involved? That's how we'd prove the door refuses accounts like yours. **I recommend yes.** The DID is fake and the ledger is deleted afterwards. If you say no, the rehearsal can't test that refusal, and the RFD stays stuck in discussion.
+
+  He (`by = "ndouglas"`) replied, whole, at 17:36:40 UTC: "1. I assumed it would be on Goldentooth. Unless we're talking about just testing, in which case let's research possibilities - me holding my power button for a few seconds doesn't seem like an incredibly good test.
+  2. Yes, that sounds good."
+
+  Item 2 answers O3. Item 1 is taken up under "Exception 5". His words go into the owner record by their own reviewed pull request (S7 step 5). They are not approval of this RFD.
