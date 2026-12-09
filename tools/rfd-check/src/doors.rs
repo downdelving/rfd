@@ -275,6 +275,63 @@ fn days_between(from: &str, to: &str) -> i64 {
     day_number(to) - day_number(from)
 }
 
+/// What [`argument_problems`] reads of an argument, from either registry.
+pub(crate) struct ArgumentShape<'a> {
+    pub name: &'a str,
+    pub r#type: &'a str,
+    pub values: &'a [String],
+    pub justification: Option<&'a str>,
+}
+
+/// Z4's checks of one tool's arguments: names unique and not empty, the type
+/// on the closed list, `values` for `one-of` only, `justification` for
+/// `text` only. Shared by both registries (RFD 0022, S3: "in Z4's types").
+pub(crate) fn argument_problems<'a>(
+    t: &str,
+    arguments: impl Iterator<Item = ArgumentShape<'a>>,
+) -> Vec<String> {
+    let mut out = Vec::new();
+    let blank = |s: &str| s.trim().is_empty();
+    let mut arg_names = BTreeSet::new();
+    for arg in arguments {
+        let a = arg.name;
+        if blank(a) {
+            out.push(format!("tool {t:?}: an argument's name must not be empty"));
+        } else if !arg_names.insert(a) {
+            out.push(format!("tool {t:?}: argument {a:?}: duplicate name"));
+        }
+        let ty = arg.r#type;
+        if !ARGUMENT_TYPES.contains(&ty) {
+            out.push(format!(
+                "tool {t:?}: argument {a:?}: type {ty:?} is not on the closed list {ARGUMENT_TYPES:?} (RFD 0011, Z4)"
+            ));
+        }
+        if ty == "one-of" {
+            if arg.values.is_empty() || arg.values.iter().any(|v| blank(v)) {
+                out.push(format!(
+                    "tool {t:?}: argument {a:?}: a one-of argument states its values, none empty"
+                ));
+            }
+        } else if !arg.values.is_empty() {
+            out.push(format!(
+                "tool {t:?}: argument {a:?}: values belong only to a one-of argument"
+            ));
+        }
+        if ty == "text" {
+            if arg.justification.is_none_or(blank) {
+                out.push(format!(
+                    "tool {t:?}: argument {a:?}: a text argument needs a justification (RFD 0011, Z4)"
+                ));
+            }
+        } else if arg.justification.is_some() {
+            out.push(format!(
+                "tool {t:?}: argument {a:?}: justification belongs only to a text argument"
+            ));
+        }
+    }
+    out
+}
+
 /// Checks the keys RFD 0011 Z4 adds. Returns messages without the id prefix.
 fn z4_problems(door: &BackDoor) -> Vec<String> {
     let mut out = Vec::new();
@@ -365,43 +422,15 @@ fn z4_problems(door: &BackDoor) -> Vec<String> {
                 ));
             }
         }
-        let mut arg_names = BTreeSet::new();
-        for arg in &tool.arguments {
-            let a = &arg.name;
-            if blank(a) {
-                out.push(format!("tool {t:?}: an argument's name must not be empty"));
-            } else if !arg_names.insert(a.as_str()) {
-                out.push(format!("tool {t:?}: argument {a:?}: duplicate name"));
-            }
-            let ty = arg.r#type.as_str();
-            if !ARGUMENT_TYPES.contains(&ty) {
-                out.push(format!(
-                    "tool {t:?}: argument {a:?}: type {ty:?} is not on the closed list {ARGUMENT_TYPES:?} (RFD 0011, Z4)"
-                ));
-            }
-            if ty == "one-of" {
-                if arg.values.is_empty() || arg.values.iter().any(|v| blank(v)) {
-                    out.push(format!(
-                        "tool {t:?}: argument {a:?}: a one-of argument states its values, none empty"
-                    ));
-                }
-            } else if !arg.values.is_empty() {
-                out.push(format!(
-                    "tool {t:?}: argument {a:?}: values belong only to a one-of argument"
-                ));
-            }
-            if ty == "text" {
-                if arg.justification.as_deref().is_none_or(blank) {
-                    out.push(format!(
-                        "tool {t:?}: argument {a:?}: a text argument needs a justification (RFD 0011, Z4)"
-                    ));
-                }
-            } else if arg.justification.is_some() {
-                out.push(format!(
-                    "tool {t:?}: argument {a:?}: justification belongs only to a text argument"
-                ));
-            }
-        }
+        out.extend(argument_problems(
+            t,
+            tool.arguments.iter().map(|a| ArgumentShape {
+                name: &a.name,
+                r#type: &a.r#type,
+                values: &a.values,
+                justification: a.justification.as_deref(),
+            }),
+        ));
     }
 
     if let Some(e) = &door.expires {

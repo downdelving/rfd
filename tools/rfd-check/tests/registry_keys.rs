@@ -422,3 +422,301 @@ fn the_milestone_door_quotes_him_and_states_its_tools() {
         assert!(!text.contains("the user who owns the socket"), "{text}");
     }
 }
+
+// ---------------------------------------------------------------------------
+// registry/front-doors.toml: RFD 0022, S3.
+// ---------------------------------------------------------------------------
+
+/// A well-formed front-door entry, admitted by RFD 22.
+const FRONT: &str = r#"
+[[door]]
+id = "f"
+what = "A front door."
+transport = "unix-socket"
+authentication = "pass"
+setting = "[mcp] door = true"
+project_accounts = "[project_accounts] on = true"
+added = "2026-12-09"
+rfd = 22
+
+[[door.tool]]
+name = "look"
+arguments = []
+
+[[door.tool]]
+name = "attach"
+arguments = [{ name = "character", type = "identifier", required = false }]
+
+[[door.tool]]
+name = "say"
+arguments = [
+  { name = "mood", type = "one-of", values = ["calm"] },
+  { name = "words", type = "text", justification = "Because." },
+]
+"#;
+
+fn gate_22() -> Vec<Rfd> {
+    vec![Rfd {
+        dir: std::path::PathBuf::from("rfd/0022-x"),
+        meta: Meta {
+            number: 22,
+            title: "X".into(),
+            state: State::Discussion,
+            kind: "gate".into(),
+            authors: vec![],
+            supersedes: vec![],
+            superseded_by: None,
+            reviews: vec![],
+            human_approval: None,
+            reserve: None,
+        },
+        body: String::new(),
+        text: String::new(),
+    }]
+}
+
+fn front_problems(text: &str, back: &str) -> Vec<String> {
+    let front = parse_front_doors(text).unwrap_or_else(|e| panic!("{e}"));
+    let back = parse_back_doors(back).unwrap_or_else(|e| panic!("{e}"));
+    check_front_doors(&front, &back, &gate_22())
+        .into_iter()
+        .map(|p| format!("{}: {}", p.path.display(), p.message))
+        .collect()
+}
+
+fn front_one(text: &str, needle: &str) {
+    let problems = front_problems(text, "");
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(problems[0].contains(needle), "{problems:?}");
+}
+
+fn front_edit(from: &str, to: &str) -> String {
+    assert!(FRONT.contains(from), "fixture lacks {from:?}");
+    FRONT.replacen(from, to, 1)
+}
+
+#[test]
+fn a_full_front_entry_passes_whatever_its_rfds_state() {
+    // The state is S1's to check, at the build; the registry only needs the
+    // RFD to exist and be a gate RFD.
+    assert_eq!(front_problems(FRONT, ""), Vec::<String>::new());
+    let parsed = parse_front_doors(FRONT).unwrap();
+    assert!(!parsed[0].tool[1].arguments[0].required);
+    assert!(parsed[0].tool[2].arguments[0].required);
+}
+
+#[test]
+fn a_front_entry_takes_no_word_and_no_removal() {
+    for extra in [
+        "word = []",
+        "removal = { type = \"manual\", done = false }",
+        "review_by = \"2027-01-01\"",
+        "expires = { on = \"2027-01-01\", what = \"x\" }",
+        "kind = \"front\"",
+        "why = \"y\"",
+    ] {
+        let key = extra.split(' ').next().unwrap();
+        let e = parse_front_doors(&front_edit("rfd = 22", &format!("rfd = 22\n{extra}")))
+            .expect_err(extra);
+        assert!(e.contains(key), "{extra}: {e}");
+    }
+    let e = parse_front_doors(&format!(
+        "{FRONT}\n[[door.word]]\nquote = \"Yes.\"\nwhere = \"w\"\nwhen = \"2026-12-09\"\n"
+    ))
+    .expect_err("word table");
+    assert!(e.contains("word"), "{e}");
+    // A tool carries name and arguments only.
+    let e = parse_front_doors(&front_edit(
+        "name = \"look\"\narguments = []",
+        "name = \"look\"\narguments = []\nwho = \"w\"",
+    ))
+    .expect_err("who");
+    assert!(e.contains("who"), "{e}");
+}
+
+#[test]
+fn a_front_entry_states_every_key() {
+    for key in [
+        "id",
+        "what",
+        "transport",
+        "authentication",
+        "setting",
+        "project_accounts",
+        "added",
+        "rfd",
+    ] {
+        let line = FRONT
+            .lines()
+            .find(|l| l.starts_with(&format!("{key} = ")))
+            .unwrap();
+        let e = parse_front_doors(&FRONT.replacen(&format!("{line}\n"), "", 1)).expect_err(key);
+        assert!(e.contains(key), "{key}: {e}");
+    }
+    let e = parse_front_doors(&front_edit(
+        "name = \"look\"\narguments = []",
+        "name = \"look\"",
+    ))
+    .expect_err("arguments");
+    assert!(e.contains("arguments"), "{e}");
+}
+
+#[test]
+fn a_front_entry_is_checked_for_shape() {
+    for (from, to, needle) in [
+        (
+            "what = \"A front door.\"",
+            "what = \" \"",
+            "what must not be empty",
+        ),
+        (
+            "setting = \"[mcp] door = true\"",
+            "setting = \"\"",
+            "setting must not be empty",
+        ),
+        (
+            "project_accounts = \"[project_accounts] on = true\"",
+            "project_accounts = \"\"",
+            "project_accounts must not be empty",
+        ),
+        (
+            "authentication = \"pass\"",
+            "authentication = \"none\"",
+            "authentication must be \"pass\" (RFD 0022, Q3)",
+        ),
+        (
+            "transport = \"unix-socket\"",
+            "transport = \"tcp\"",
+            "transport \"tcp\" is not on the closed list",
+        ),
+        (
+            "added = \"2026-12-09\"",
+            "added = \"soon\"",
+            "added \"soon\" is not a date",
+        ),
+        ("rfd = 22", "rfd = 99", "rfd 99 does not exist"),
+        (
+            "name = \"look\"",
+            "name = \"attach\"",
+            "tool \"attach\": duplicate name",
+        ),
+        (
+            "name = \"look\"",
+            "name = \"\"",
+            "a tool's name must not be empty",
+        ),
+        (
+            "type = \"identifier\"",
+            "type = \"seconds\"",
+            "type \"seconds\" is not on the closed list",
+        ),
+        (
+            "values = [\"calm\"]",
+            "values = []",
+            "a one-of argument states its values",
+        ),
+        (
+            "type = \"identifier\", required",
+            "type = \"identifier\", values = [\"x\"], required",
+            "values belong only to a one-of argument",
+        ),
+        (
+            "justification = \"Because.\"",
+            "justification = \"\"",
+            "a text argument needs a justification",
+        ),
+        (
+            "{ name = \"mood\", type = \"one-of\", values = [\"calm\"] }",
+            "{ name = \"words\", type = \"one-of\", values = [\"calm\"] }",
+            "argument \"words\": duplicate name",
+        ),
+    ] {
+        front_one(&front_edit(from, to), needle);
+    }
+    let problems = front_problems(&format!("{FRONT}{FRONT}"), "");
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.contains("front door \"f\": duplicate id")),
+        "{problems:?}"
+    );
+    // Not a gate RFD.
+    let front = parse_front_doors(FRONT).unwrap();
+    let mut rfds = gate_22();
+    rfds[0].meta.kind = "engine".into();
+    let problems = check_front_doors(&front, &[], &rfds);
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(
+        problems[0]
+            .message
+            .contains("rfd 22 is a engine RFD, not a gate RFD"),
+        "{problems:?}"
+    );
+}
+
+#[test]
+fn a_front_entry_id_may_not_be_a_back_door_id() {
+    let back = "[[door]]\nid = \"f\"\nkind = \"process\"\nwhat = \"w\"\nwhy = \"y\"\n\
+                added_by = \"a\"\nadded = \"2026-12-04\"\nreview_by = \"2027-03-01\"\n\
+                removal = { type = \"manual\", done = false }\n";
+    let problems = front_problems(FRONT, back);
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(
+        problems[0].contains(
+            "registry/front-doors.toml: front door \"f\": its id is also in registry/back-doors.toml"
+        ),
+        "{problems:?}"
+    );
+}
+
+/// S3's entry, as F1 prints its tools, with no `word` (S3: "an RFD he
+/// approves admits a door").
+#[test]
+fn the_front_door_entry_is_s3s() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let front = load_front_doors(&root.join("registry/front-doors.toml")).unwrap();
+    assert_eq!(front.len(), 1);
+    let d = &front[0];
+    assert_eq!(d.id, "mcp-front-door");
+    assert_eq!(d.what, "The MCP front door (0012 W5, W6)");
+    assert_eq!(d.rfd, 22);
+    assert_eq!(d.added, "2026-12-09");
+    assert_eq!(d.transport, "unix-socket");
+    assert_eq!(d.authentication, "pass");
+    assert_eq!(
+        d.setting,
+        "[mcp] door = true, in the configuration read at start"
+    );
+    assert_eq!(
+        d.project_accounts,
+        "[project_accounts] on = true, in the configuration read at start"
+    );
+    type Shape<'a> = (&'a str, Vec<(&'a str, &'a str, bool)>);
+    let tools: Vec<Shape> = d
+        .tool
+        .iter()
+        .map(|t| {
+            (
+                t.name.as_str(),
+                t.arguments
+                    .iter()
+                    .map(|a| (a.name.as_str(), a.r#type.as_str(), a.required))
+                    .collect(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        tools,
+        [
+            ("look", vec![]),
+            ("go", vec![("exit", "identifier", true)]),
+            ("attach", vec![("character", "identifier", false)]),
+            ("detach", vec![]),
+            ("wait", vec![("timeout", "integer", false)]),
+        ]
+    );
+    let (rfds, _) = load_all(&root);
+    let back = load_back_doors(&root.join("registry/back-doors.toml")).unwrap();
+    let problems = check_front_doors(&front, &back, &rfds);
+    assert!(problems.is_empty(), "{problems:?}");
+}
