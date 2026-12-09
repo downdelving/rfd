@@ -1,7 +1,7 @@
 +++
 number = 23
 title = "Passes for project sessions"
-state = "accepted"
+state = "committed"
 kind = "gate"
 reserve = true
 authors = [
