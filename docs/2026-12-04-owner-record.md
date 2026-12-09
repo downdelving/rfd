@@ -1326,12 +1326,16 @@ c. Google the price of bare Pi 5's in my configuration at present and see whatch
 
 ---
 
-**Skipping the test.** He (`by = "ndouglas"`) wrote, whole, at 20:59:37: "Yeah, let's just skip the power-loss test for the time being."
+**Skipping the test.** Before this, the controller had put to him a hardware choice for step 3. This is the controller's account of it, not quoted, and not checked against the transcript for this entry: a smart plug of about $20 on payne; a separate test rig of about $250 to $300, which the controller recommended; or a full clone of about $540; and it asked for his word that agents could toggle a plug. The controller's message just before his reply, sent at 20:58:36 about other work, ended (this part only quoted):
+
+> The power-loss hardware choice is still the only thing waiting on you.
+
+He (`by = "ndouglas"`) wrote, whole, at 20:59:37: "Yeah, let's just skip the power-loss test for the time being."
 
 **The controller's readings, not his words.**
 
 - Item 2 of his 17:36:40 reply, "Yes, that sounds good.", answers RFD 0022's O3: reviewed `server` test code may write a fake DID's binding and pass record straight into a throwaway rehearsal ledger, with no porter.
 - Item 1 of that reply is not a ruling. It records only that the machine to serve his world is, by his stated assumption, Goldentooth, and that he asked for possibilities to be researched instead of a power-button test. It does not close exception 5 or answer RFD 0006's O1.
 - Neither item is approval of RFD 0022.
-- "a. Yes." is read as allowing a Pi 5 as his world's home and step 1's CI tests to go ahead. "b. Yes, IDK, pick one" allows step 2's read-only SSH look and leaves the choice of Pi 5 to the controller; the controller then picked payne. That pick is the controller's, not his. "c." asks for a price check of bare Pi 5s; it does not say whether he will buy and wire the plug, and is not a decision on hardware.
+- "a. Yes." is read as allowing a Pi 5 as his world's home and step 1's CI tests to go ahead. "b. Yes, IDK, pick one" allows step 2's read-only SSH look and leaves the choice of Pi 5 to the controller; the controller then picked payne. That pick is the controller's, not his. "c." asks for a price check of bare Pi 5s; it does not say whether he will buy and wire the plug, and is not a decision on hardware. This entry does not decide whether "a. Yes." answers RFD 0006's O1.
 - "for the time being" defers the power-loss test. It does not waive or close RFD 0022's exception 5, which stays open, and RFD 0022 is still not put to him while it stands. It answers nothing further.
