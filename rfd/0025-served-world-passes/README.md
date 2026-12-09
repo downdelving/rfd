@@ -118,7 +118,7 @@ RFD 0011's K1 to K4 stand as written. K5 is replaced; K6 to K8 are added. Changi
   4. *Never his.* No project session creates, writes or causes a pass or pass record for any DID the owner record states is his, or for an account bound to one or created for him, by any means but his own sign-in at the porter (0023 J6). A project account is never bound to a DID, never listed, never given his pass, and never his account (0019 M15).
   5. *No more than play.* A project account holds no role and no personal character, and does no account, pass, allowlist, binding or release operation.
 
-- **K7. Off by default, his to turn on, anyone's to turn off.** The server makes no project account or pass on a served world unless a setting in `server`'s reviewed deployment files turns it on (0008 I18), While it is off, the server starts and makes no project pass; at that start it revokes every live project pass, whatever the pass file declares. It is turned on only on his recorded word, each time it goes from off to on; his words go into the owner record by their own reviewed pull request before the pull request that sets it quotes them. He or any project session may turn it off at once, without asking, by removing the setting and restarting, even while others play (as 0012 W2's switch), and reports it in an issue. Turning it off releases no character and deletes nothing (0008 I20).
+- **K7. Off by default, his to turn on, anyone's to turn off.** The server makes no project account or pass on a served world unless a setting in `server`'s reviewed deployment files turns it on (0008 I18). While it is off, the server starts and makes no project pass; at that start it revokes every live project pass, whatever the pass file declares. It is turned on only on his recorded word, each time it goes from off to on; his words go into the owner record by their own reviewed pull request before the pull request that sets it quotes them. He or any project session may turn it off at once, without asking, by removing the setting and restarting, even while others play (as 0012 W2's switch), and reports it in an issue. Turning it off releases no character and deletes nothing (0008 I20).
 
 - **K8. Told apart, and telling truly.**
   1. *In the records.* Every ledger record of a project account carries `for = "project-sessions"`; a door's log names its label; reports and issues call it a project account, never his or "the owner".
@@ -177,9 +177,27 @@ What it costs him: this RFD's review and the `gate` RFD's; turning the setting o
 
 ## Open questions
 
-**For the project owner.** RFD 0011's O1 to O4 are carried over unchanged. A bare "Approved." answers none of these; each stands at its default, never as your ruling.
+**For the project owner.** RFD 0011's O1 to O4, and their defaults, still stand as 0011 left them; this RFD answers none of them. O5 to O8 are answered in your words below. Those answers are not approval of this RFD: "All seems good." is not recorded as approval.
 
-- **O5. Which `gate` RFD follows?** *Default:* gate 3's RFD for the MCP door on your world carries all of "What must come next", so route B needs two approvals of yours.
-- **O6. Project accounts on your world** (Z17). *Default:* two, as on test worlds.
-- **O7. A project pass's lifetime** (Z18). *Default:* 24 hours, so a restart before each day's play, under K6's 7-day cap.
-- **O8. A visible mark in the world** for agents' characters. *Default:* none (0012 F1); records mark them, they answer truly when asked, and outsiders are told before entering (K8).
+- **O5. Which `gate` RFD follows?** Gate 3's RFD for the MCP door on your world carries all of "What must come next", so route B needs two approvals of yours. *Answered:* as the default.
+- **O6. Project accounts on your world** (Z17). Two, as on test worlds. *Answered:* as the default.
+- **O7. A project pass's lifetime** (Z18). 24 hours, so a restart before each day's play, under K6's 7-day cap. *Answered:* as the default.
+- **O8. A visible mark in the world** for agents' characters. None (0012 F1); records mark them, they answer truly when asked, and outsiders are told before entering (K8). *Answered:* none.
+
+  In the working session, at 04:37:36 UTC on 2026-12-09, the controller asked him, among other things, whole:
+
+  > - **O5: how many approvals route B costs you.** A second RFD has to follow this one before any agent enters your world. Default: that second RFD is the one that turns the MCP door on in your world, so route B needs two approvals from you in total.
+  > - **O6: project accounts on your world.** Default: two, as on the test worlds.
+  > - **O7: how long a pass lasts.** Default: 24 hours, with a restart before each day's play. The hard cap is 7 days.
+  > - **O8: a visible in-world mark on agents' characters.** Default: none. The records mark agents, they answer truthfully when asked, and players are told before entering that agents may play.
+
+  He (`by = "ndouglas"`) replied, whole, at 12:45:47 UTC: "05. Okay, that's fine.
+  06. That works for me.
+  07. That's fine.
+  08. None; agents are the default.
+
+  All seems good."
+
+  His words go into the owner record with the acceptance commit (RFD 0021, L1 step 4).
+
+  *The author's reading, not his and not a rule:* "agents are the default" may mean he expects agents to be most of who plays. It changes nothing in K8: outsiders are still told before a session that agents may play (K8 item 3), and nothing here rests on that phrase.
