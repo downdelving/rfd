@@ -1310,7 +1310,13 @@ He (`by = "ndouglas"`) wrote, whole, at 17:36:40:
 
 ---
 
-**The power-loss plan.** Later the same day the controller put to him a three-part plan for verifying power loss. This is the controller's account of it; its text is not quoted here, and the source this entry was drawn from does not hold it. As the controller recorded it, the parts asked (a) whether a Raspberry Pi 5 may be his world's home and continuous-integration crash tests may go ahead, (b) whether the controller may have read-only SSH to a cluster node, and which node, and (c) what to do about hardware. He (`by = "ndouglas"`) wrote, whole, at a time the source does not give:
+**The power-loss plan.** At 17:41:31 the controller proposed three steps for verifying power loss. This is the controller's account of them, not quoted: (1) software crash tests in `server`'s GitHub CI on Linux runners (kill loops, LazyFS, dm-log-writes); (2) a read-only SSH look at one Pi 5's NVMe model and write-cache flag; (3) real power cuts on one Pi 5 behind a smart plug with a local API, about $20. The message's "For you:" section, whole:
+
+> - **a.** May a Pi 5 be the world's home, and may I run the CI tests (step 1)?
+> - **b.** May I SSH read-only into that Pi 5 (step 2)? If yes, which Pi 5?
+> - **c.** Are you willing to buy and wire the plug (step 3)? There's no rush on this one.
+
+He (`by = "ndouglas"`) wrote, whole, at 17:44:36:
 
 ---
 
@@ -1327,5 +1333,5 @@ c. Google the price of bare Pi 5's in my configuration at present and see whatch
 - Item 2 of his 17:36:40 reply, "Yes, that sounds good.", answers RFD 0022's O3: reviewed `server` test code may write a fake DID's binding and pass record straight into a throwaway rehearsal ledger, with no porter.
 - Item 1 of that reply is not a ruling. It records only that the machine to serve his world is, by his stated assumption, Goldentooth, and that he asked for possibilities to be researched instead of a power-button test. It does not close exception 5 or answer RFD 0006's O1.
 - Neither item is approval of RFD 0022.
-- "a. Yes." is read as allowing a Pi 5 as his world's home and the crash tests to go ahead. "b. Yes, IDK, pick one" allows read-only SSH and leaves the node to the controller; the controller then picked payne. That pick is the controller's, not his. "c." asks for a price check and is not a decision on hardware.
+- "a. Yes." is read as allowing a Pi 5 as his world's home and step 1's CI tests to go ahead. "b. Yes, IDK, pick one" allows step 2's read-only SSH look and leaves the choice of Pi 5 to the controller; the controller then picked payne. That pick is the controller's, not his. "c." asks for a price check of bare Pi 5s; it does not say whether he will buy and wire the plug, and is not a decision on hardware.
 - "for the time being" defers the power-loss test. It does not waive or close RFD 0022's exception 5, which stays open, and RFD 0022 is still not put to him while it stands. It answers nothing further.
