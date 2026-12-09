@@ -1326,7 +1326,7 @@ c. Google the price of bare Pi 5's in my configuration at present and see whatch
 
 ---
 
-**Skipping the test.** Before this, the controller had put to him a hardware choice for step 3. This is the controller's account of it, not quoted, and not checked against the transcript for this entry: a smart plug of about $20 on payne; a separate test rig of about $250 to $300, which the controller recommended; or a full clone of about $540; and it asked for his word that agents could toggle a plug. The controller's message just before his reply, sent at 20:58:36 about other work, ended (this part only quoted):
+**Skipping the test.** Before this, the controller had put to him a hardware choice for step 3, at 17:45:39 (with prices, and its report that it had read the Pi 5s and picked payne), and again at 20:57:53. This is the controller's account of those messages, not quoted: a smart plug of about $20 on payne; a separate test rig of about $250 to $300, which the controller recommended; or a full clone of about $540; and, for the plug or the rig, his word that agents may switch the plug off and on. The controller's message just before his reply, sent at 20:58:36 about other work, ended (this part only quoted):
 
 > The power-loss hardware choice is still the only thing waiting on you.
 
