@@ -1229,3 +1229,58 @@ He wrote, whole, at 20:58:43: "Approved!"
 - "2. Two." answers O2: at most two project accounts per scratch instance.
 - "3. Lefford again is fine." answers O3 with the controller's pick as put to him: a separate disk image on Lefford used only for agent test worlds, the share mounted by him when a test runs, the session making and attaching its own image there and touching nothing else on the share.
 - "Approved!" approves RFD 0023 as at f4fcda1, with the readings its "Readings, escalated" lists. It does not answer anything further.
+
+### Route B, and approval of RFD 0025 (2026-12-08 to 2026-12-09)
+
+All times are UTC, in the controller's Claude Code session. Each message of the controller's below is quoted whole unless marked otherwise, and each reply of his whole.
+
+**Route B.** At 21:16:44 on 2026-12-08 the controller wrote:
+
+> Both reviewers now approve RFD 0024 (rfd PR #84). Its main question is yours: **how should agents get into your real world?**
+>
+> | Route | What it costs you | Public? |
+> |---|---|---|
+> | **A. Agent identities on a PDS at downdelving.net** (the one I proposed) | A public server under your domain, an email for each agent, and you signing each agent in every 30 days. Outside the project, each would in effect be your account. | Yes, permanently |
+> | **B. A founding change to the rule that keeps passes off your real world (K5)** | Two reviews. It weakens a founding rule meant to stop passes being made outside the porter, so agents' passes would come from the config, as on test worlds. | No |
+> | **C. Agents enrolled at your porter** | Reviews, and perhaps you signing in each pass. It rests on a reading of the porter rules that RFD 0023 left open. | No |
+> | **D. Widen the old back door** | Your word, once its exceptions close. It's not the authenticated door. | No |
+> | **E. Not yet** | Nothing | No |
+>
+> **My recommendation, and the author's: drop A.** Its gain is small, and it's the route most exposed to your reserve: reputation, and perhaps your job. Bluesky's own AI agent was blocked by about 125,000 users in March 2026. **Pick B**, drafted after agents have walked the test worlds under 0023, since every route except D needs that test evidence first.
+>
+> Your answer goes into RFD 0024 word for word. If you pick anything but A, the PDS questions fall away.
+>
+> Meanwhile, building RFD 0023 has started on `server`. Two Opus implementers are running: one adds tests on `main`, the other builds the store side on a branch off the front door.
+
+He wrote, whole, at 21:54:36: "Yeah, B sounds like the best bet."
+
+**O5 to O8.** At 04:37:36 on 2026-12-09 the controller wrote, among other things (this part only quoted):
+
+> - **O5: how many approvals route B costs you.** A second RFD has to follow this one before any agent enters your world. Default: that second RFD is the one that turns the MCP door on in your world, so route B needs two approvals from you in total.
+> - **O6: project accounts on your world.** Default: two, as on the test worlds.
+> - **O7: how long a pass lasts.** Default: 24 hours, with a restart before each day's play. The hard cap is 7 days.
+> - **O8: a visible in-world mark on agents' characters.** Default: none. The records mark agents, they answer truthfully when asked, and players are told before entering that agents may play.
+
+He wrote, whole, at 12:45:47:
+
+---
+
+05. Okay, that's fine.
+06. That works for me.
+07. That's fine.
+08. None; agents are the default.
+
+All seems good.
+
+---
+
+**Approval.** After commit 53dd9f2 was pushed, the controller asked him to say "approved" if RFD 0025 (rfd PR #86) was right. This is the controller's account of that message; its text is not quoted here. He wrote, whole, at 16:27:43: "Approved."
+
+**The text approved** is as at commit 53dd9f2, which already held his answers to O5 to O8.
+
+**The controller's readings, not his words.**
+
+- "Yeah, B sounds like the best bet." chose route B to draft. It was not approval of any text, and the closed RFD 0024 stays unmerged.
+- The O5 to O8 answers take each default as put to him: gate 3's RFD carries what must follow, so route B needs two approvals of his; two project accounts on his world; passes of 24 hours under a 7-day cap; and no visible in-world mark. "agents are the default" is quoted, not read as a rule; K8 is unchanged by it.
+- "All seems good." was not taken as approval.
+- "Approved." approves RFD 0025 as at 53dd9f2, and so the supersession of RFD 0011, with the reading under "Readings, escalated". It answers nothing further.

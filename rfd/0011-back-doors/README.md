@@ -1,8 +1,9 @@
 +++
 number = 11
 title = "Back doors"
-state = "accepted"
+state = "superseded"
 kind = "founding"
+superseded_by = 25
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-06-back-doors-author" },

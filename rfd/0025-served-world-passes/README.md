@@ -1,9 +1,10 @@
 +++
 number = 25
 title = "Project-session passes on a served world"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 reserve = true
+supersedes = [11]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-routeb-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-09"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-routeb-dissenter-k7q" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-09 at 16:27:43Z, whole: 'Approved.' (owner record, 'Route B, and approval of RFD 0025 (2026-12-08 to 2026-12-09)'), on the text as at commit 53dd9f2, which already held his answers to O5 to O8. Recorded by the acceptance commit of pull request #86, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-09"
 +++
 
 # Project-session passes on a served world
