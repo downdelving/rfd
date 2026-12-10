@@ -12,22 +12,10 @@ authors = [
 ]
 
 [[reviews]]
-role = "generalist"
-verdict = "object"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-generalist-g4t9" }
-
-[[reviews]]
 role = "dissenter"
 verdict = "object"
 date = "2026-12-10"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-dissenter-v3n8" }
-
-[[reviews]]
-role = "generalist"
-verdict = "object"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-generalist-k7p2" }
 
 [[reviews]]
 role = "dissenter"
@@ -36,22 +24,10 @@ date = "2026-12-10"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-dissenter-k8w5" }
 
 [[reviews]]
-role = "generalist"
-verdict = "approve"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-generalist-q2h6" }
-
-[[reviews]]
 role = "dissenter"
 verdict = "object"
 date = "2026-12-10"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-dissenter-q2m7" }
-
-[[reviews]]
-role = "generalist"
-verdict = "approve"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-generalist-r5x3" }
 
 [[reviews]]
 role = "dissenter"
