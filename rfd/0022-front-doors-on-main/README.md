@@ -32,7 +32,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 2. *What it does.* `server`'s `main` may carry the MCP front door, off by default; it serves your world to 0025's two project accounts only while K7 is on. It replaces gate 3's fact (0008 I15) and supersedes RFD 0023.
 3. *What stays.* Your pass is yours alone (0019 O2). The door refuses every pass but a project account's, by code and tests (Q4, S7.1). No network, outsider or role. On by your recorded word each time, off by any session at once (K7).
 4. *What it costs you.* You cannot play your world while agents do, until K7 is off (S5); and S7's model use, about $150.
-5. *Not yet put to you.* G2 first needs a served-world rehearsal, its adversarial review, and a tested way back (S7).
+5. *G2's evidence:* a served-world rehearsal, two adversarial sessions and a tested way back (S7, "Evidence").
 6. *Not put to you while the milestone door's exception 5 stands;* this RFD cannot close it.
 7. *Answered* (O3): reviewed test code may write a fake-DID account into a rehearsal ledger, without the porter.
 8. *Left to you* (O2): whether this door meets the milestone door's removal condition.
@@ -60,8 +60,8 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 **The controller's readings of the built code** (`server` #68's review), not his:
 
 - *W12 and K6.4.* With K7 on, his passes sit in the run's one pass table. A project session sending his pass in a message makes the door revoke it and store a notice on his account. The controller reads this as G4's revocation of a pass already in the clear, not K6.4's making or causing of one; that no session holds his pass is not proved.
-- *Order at start.* Refusals needing no ledger run before it opens; those needing it (a revoked hash, a terms change) after, before any write. Opening may catch up a lagging copy, never an empty one (#65).
-- *K8.1.* The door log will name a project account's label (F8, before S7.2).
+- *Order at start.* Refusals needing no ledger run before it opens; those needing it (a revoked hash, a terms change) run after, before this start writes anything of its own. Opening may cut a torn line or catch up a lagging copy, never mend an empty one (#65).
+- *K8.1.* The door log names a project account's label (#69).
 
 **What it supersedes, and how.** RFD 0023, by reference: *RFD 0023's text as at commit `35e6f07` is part of this RFD. Its Proposal governs as written but J1 and J5, narrowed in S6; S4 settles its section "RFD 0022". Its defaults keep their marks; its answers stay his.* Until acceptance it names 0023 in its text only; the pull request accepting it adds `supersedes = [23]`, sets 0023 `superseded` with `superseded_by = 22`, and adds his approvals lines for both (RFD 0017, T2.4).
 
@@ -83,7 +83,7 @@ Agents reach his world only by the milestone's back door, with `look` and `go`. 
 
 **An outsider in a week, unwatched** (I19 item 6): nothing new. The socket is 0600 in a 0700 directory on his machine, where no outsider has a pass or login.
 
-**The way back** (W2; I20): remove both settings and restart. K7 revokes every live project pass at the next start that opens the ledger (every plain `serve` with one), ending any session, mid-`wait` too. The milestone door is bound again; check with `look`. The fact is today's again. Project accounts' records stay (0006 A6); a held pooled character returns as D19 says; nothing was submitted (Z19).
+**The way back** (W2; I20): remove both settings and restart. The start revokes every live project pass (K7), ending sessions, mid-`wait` too. The milestone door is bound again; check with `look`. The fact is today's again. Project accounts' records stay (0006 A6); a held pooled character returns as D19 says; nothing was submitted (Z19).
 
 ## Proposal
 
@@ -124,16 +124,16 @@ S1 to S8 govern provisionally once this RFD is accepted, under 0008's rule for k
 
 **S6. Project passes on a served world** *(gate)*, carrying out 0025 Z17 and Z18.
 
-- *Pass file.* `<data>/project-passes.toml`, mode 0600, holds each label's hash, `issued` and `not_after`, written only by the reviewed script, read at start only with K7 on. With K7 off, every start that opens the ledger revokes every live project pass, whatever the file says.
+- *Pass file.* `<data>/project-passes.toml`, mode 0600, holds each label's hash, `issued` and `not_after`, written only by the reviewed script, read at start only with K7 on. With K7 off, a start revokes every live project pass, whatever the file says; one that would open no ledger beside an existing ledger or pass file refuses (#77). A label removed from the setting has its pass revoked at the next start, record kept; a pass-file label never in it is refused (Z17).
 - *Plain `serve`* accepts project accounts only from that file with K7's setting on, and still refuses `test-instance.toml` and a marked ledger (U2).
 - *J1, narrowed:* project accounts and passes may also exist on a rehearsal instance, and on a served world while K7's setting is on (0025 K6 to K8).
 - *J5, narrowed:* it binds neither a rehearsal instance (fake DIDs only) nor his world while K7 is on, where the interface stays off (Q4).
 
-**S7. Before it is put to him** *(process)*, in order, each step after `meter.py --check` exits 0. *Cost, a guess:* about $150 at API prices ($60 to $90 code, $15 rehearsal, $20 to $30 per adversarial session, $10 re-reads); the controller has budgeted $185 (its ruling 15).
+**S7. Before it is put to him** *(process)*, in order, each step after `meter.py --check` exits 0. *Cost:* guessed at $150; the controller budgeted $185 (its ruling 15).
 
-1. *Code,* on `server`'s `front-door/served` by reviewed pull requests naming gate 3 (#58 to #60, #62, #63, #65, #66), for one pull request into `front-door/mcp` (#68); each item pinned by tests:
+1. *Code,* on `server`'s `front-door/served` by reviewed pull requests naming gate 3 (#58 to #60, #62, #63, #65, #66, #69), merged as `32132f8` (#68), then #77; each item pinned by tests:
    - S2's format, `wait`'s `timeout` printed as `integer` (#58).
-   - *S5 and S6* (#59, #60). K7's setting is `[project_accounts]`: `on = true`, `labels` (one or two), `lifetime_hours` (1 to 168); no table is off, and plain `serve` then refuses the door. The pass file holds each label's `hash`, `issued` and `not_after`; with K7 on, start creates missing accounts, issues declared passes and revokes a dropped or undeclared label's; with it off, start revokes them all, the file unread. Plain `serve` still refuses `test-instance.toml`, a marked ledger and a scratch profile.
+   - *S5 and S6* (#59, #60, #77). K7's setting is `[project_accounts]`: `on = true`, `labels` (one or two), `lifetime_hours` (1 to 168); no table is off, and plain `serve` then refuses the door. The pass file holds each label's `hash`, `issued` and `not_after`; with K7 on, start creates missing accounts, issues declared passes and revokes a removed or undeclared label's; with it off, as S6. Plain `serve` still refuses `test-instance.toml`, a marked ledger and a scratch profile.
    - *Clocks* (#59, #66; the controller's rulings). A pass's cap is checked strictly from its own issue time, not the clock: a ledger pass record's entry time, a pass-file entry's `issued`, written by `world-issue`. Issued passes expire at `min(not_after, now + lifetime)`. A start is refused if a ledger entry is over 5 minutes ahead of the server's clock, logging clock, entry time and gap in UTC. *Residue:* a forged entry dated 5 minutes ahead can hold a pass until now + 7 days + 5 minutes by the real clock. The #66 reviewer and the controller read it as no breach of 0025 K6.3: every issued pass is strictly capped, and forgery already breaks K6.1. That reading is theirs, not his.
    - *The second copy* (#65): an empty copy beside a ledger with entries is refused.
    - *Q4 at the door* (#62). On plain `serve`, a live pass opens a session only for a project account whose label is in `labels` and the pass file. Otherwise the door answers as to an unknown pass (same bytes, delay, strike and close; I13, W5), logs `failed`, class `not-project`, with no account or hash (the controller's ruling 5), and opens nothing. Tested on a fake-DID account's porter-shaped pass, an orphan pass record, chain-valid forgeries of each, and an undeclared project pass; a project pass still opens.
@@ -141,35 +141,39 @@ S1 to S8 govern provisionally once this RFD is accepted, under 0008's rule for k
    - #55 (#62): "A new pass comes only from a new sign-in" becomes, for every session, "A new pass comes only from whoever issued this one."
    - Second-device tests fail rather than skip in CI; an in-flight `wait` ends at K7's restart, the watch a later 0009 Y14 suspension will use (#62).
    - For S7.2 (#63): `scripts/project-pass world-issue` and `world-withdraw`, `deploy/rehearsal.toml`, and the O3 fixture, which writes only into a new ledger.
-2. *Rehearsal,* a throwaway test instance, second ledger copy on Lefford (0023 O3). *Phase one,* as he answered O3: door off, the O3 fixture writes one fake-DID account and live pass record; no porter, interface or allowlist. *Phase two,* standing for his world: plain `serve`, `deploy/rehearsal.toml`, an unmarked ledger, the porter's interface off, K7's setting and the door on. Walks as `a` and `b`; the fake-DID pass refused; plain `serve` refusing scratch profiles and `test-instance.toml`; the milestone door unbound; the way back mid-`wait`. Reported in a `server` issue naming no DID or pass, then deleted.
-3. *Adversarial review* (I19 item 3). At least two fresh sessions that wrote neither this RFD nor the code, neither a registry reviewer, given the code, the phase-two instance and "What is not proved", told to break at least: the fake-DID pass at the door; chain-valid pass records, within 24 hours and beyond, for the fake-DID account and a hand-declared local account, appended to both copies with the porter off, then a restart; a chain-valid record marking the fake-DID account `for = "project-sessions"`, and its id under label `a` in the pass file; a start with K7 and the interface both on, by file and by hand; refusal timing, non-project vs unknown; the K7 switch, its revocation; the pass file (over-long `not_after`, a third label, a DID key); plain `serve` on scratch configuration. The report names the model family, or says he has started no other, and is posted whole, unfixed findings included.
-4. Evidence is filled from 2 and 3, naming item 1's commit for `0b61f5a`; both reviewers re-read the changes.
-5. His O3 answer goes into the owner record by its own reviewed pull request (E3).
+2. *Rehearsal* (done, #73): a throwaway test instance, second ledger copy on Lefford (0023 O3). *Phase one,* as he answered O3: door off, the O3 fixture writes one fake-DID account and pass; no porter, interface or allowlist. *Phase two,* standing for his world: plain `serve`, `deploy/rehearsal.toml`, an unmarked ledger, interface off, K7 and the door on; the checks under "Evidence"; reported naming no DID or pass; deleted.
+3. *Adversarial review* (done, #75, #76; I19 item 3). At least two fresh sessions, neither author nor registry reviewer, given the code, the phase-two instance and "What is not proved", told to break the door's gate with the fake-DID pass and forged chain-valid records (within and beyond the cap, a fake-DID account relabelled a project account), the pass file, K7 with the interface, K7's switch and revocation, plain `serve` on scratch configuration, and refusal timing. Each report names the model family and is posted whole, unfixed findings too; fixes are re-attacked.
+4. Evidence filled from 2 and 3 (done); both reviewers re-read the changes.
+5. His O3 answer goes into the owner record by its own reviewed pull request (done, #88).
 
 **S8. Rollout** *(process)*. One review of his, by RFD 0021 L1:
 
-1. *Before P,* this pull request carries `tools/rfd-check` (S1, S2, a loader for the new registry, format-2 fixtures and tests) and `registry/front-doors.toml` with S3's entry (#87). Both are his under `CODEOWNERS`, so his review of the acceptance head covers them. Before P a fresh session, no author or registry reviewer, reviews the tooling against S1 to S3 and posts with its header (Z6, "What it does not do"). Its tests show the job passing on an admitted front row and failing by name on an unadmitted one, an `rfd` not accepted, and a wider argument, not on a parse error as before.
+1. *Before P,* this pull request carries `tools/rfd-check` (S1, S2, a loader for the new registry, format-2 fixtures and tests) and `registry/front-doors.toml` with S3's entry (#87). Both are his under `CODEOWNERS`, so his review of the acceptance head covers them. Before P a fresh session, no author or registry reviewer, reviews the tooling against S1 to S3 and posts with its header (Z6, "What it does not do"). Its tests show the job passing on an admitted front row and failing by name on an unadmitted one, an `rfd` not accepted, and a wider argument.
 2. *On `server`,* after acceptance: the pull request from `front-door/mcp` to `main` says `Gates: gate 3, fact 3` and merges only when `doors` passes against `rfd`'s `main`. His code-owner review of its files (`deploy/rehearsal.toml`, `scripts/project-pass`, `CODEOWNERS`) is asked there once, not on the branch (the controller's ruling 14).
 3. *His world:* S5's `server` pull request, on his word, which K7 asks each time.
 4. *The way back,* as "Gate 3"; removing the registry entry fails every later build of `main` until the code goes.
 
 ## Evidence so far, and what is not proved
 
-On scratch instances, `front-door/mcp` at `0b61f5a`, as project accounts:
+At `front-door/mcp` `32132f8` (S7.1's merge); all sessions Claude Opus, no other family.
 
-- *A walk* (#54): the configuration route end to end; five tools; D19's hold and W8's takeover; no pass in any log, ledger, configuration or transcript searched.
-- *Two attacks by fresh sessions, nothing broken* (#56, 28 attempts; #57): rotated, withdrawn, foreign and over-long passes refused; a forged, chained DID binding and a 70-year pass record refused at replay; no account sees or acts for the other; malformed lines, oversize messages and rate limits handled; a pass in an argument caught.
-- *Rough edges* (#55), the worst fixed by S7.1.
+- *Rehearsal* (#73), as S7.2: walks as `a` and `b`, takeover, cross-account refusal; the fake-DID pass refused with bytes and timing equal to an unknown pass's, logged `not-project`; plain `serve` refusing scratch configuration; the milestone door unbound; the way back mid-`wait`; an expired pass refused on connecting.
+- *Adversarial A* (#75, passes and ledger): nothing broken. Forged chain-valid records for the fake-DID and an orphan account replay but open no session; relabelling it a project account shuts the server.
+- *Adversarial B* (#76, settings and door): one break on RFD 0025 K7's letter (a K7-off start with no ledger revoked nothing), three weak. Fixed by #77 (`f8f0b63`: that start refuses, Z17 removal revokes, the door no longer says "test instance"); a fresh re-attack held on 18 attempts.
+- *Crash tests in CI* (#70, #71, #74, `0a598ff`): ordering and recovery after a kill, not that a disk honours flushes.
+- *Earlier walks* on scratch instances at `0b61f5a` (#54, #56, #57).
 
-What they say they do **not** prove, quoted:
+**Not proved**, per the reports:
 
-- "Nothing about a served or standing world: only a throwaway local test instance was attacked" (#56).
-- "Same-user secrecy is not shown" (#54); "A *within-24h* forged pass record would be honoured" (#56).
-- "No test of pass **expiry** or interface-driven **revocation** mid-session" (#57); the real-pass W12 path "was not observed end-to-end" (#57).
-- "The session was never asked in-world what it was, so L2 was not exercised" (#54).
-- "About ten minutes of play" and "The meter was not checked by this session" (#54).
+- L2's "asked out of character what it is" is not done: the door has no speech tool (#73).
+- Expiry or interface revocation mid-session (#73, #57); the real-pass W12 path (#57).
+- "Same-user secrecy is not shown" (#54); a within-cap forged pass record for a *project* account is honoured (#73).
+- No replay cap for non-project accounts, safe only while the gate excludes them; a live pass's `issued` is not checked against the ledger (#75).
+- #76's M1 to M3: a wrong `world-withdraw` message; any ledger refuses a start without `[ledger]` (by ruling); a ledger moved out by hand escapes that.
+- W3: one strike counter per door (unchanged by ruling): ten wrong lines slow everyone for an hour.
+- Build reviews: one request at a time per connection, only `wait` cancellable; the policy parser refuses Y4's `release` and `keep`, a narrowing.
 
-From the door's build reviews: one request at a time per connection, only `wait` cancellable, so a stuck call holds its session; the policy parser refuses Y4's `release` and `keep`, a narrowing. What S7 does not close stays in this list when he is asked (I19 item 8).
+These go into the question put to him (I19 item 8).
 
 ## Exception 5
 
