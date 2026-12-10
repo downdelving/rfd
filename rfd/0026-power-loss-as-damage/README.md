@@ -6,6 +6,7 @@ kind = "founding"
 reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-routea-author" },
+  { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-cite-update-author" },
 ]
 
 [[reviews]]
@@ -44,7 +45,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 **RFD 0006 is not superseded, and no P-rule changes.** P20 (b): "Where it does not, or nobody knows, a power loss is treated as a damaged store (P25)." P25 sets the damaged file aside and restores a snapshot, or "Otherwise it stays shut and raises the alarm." P23's snapshots and P25's restore are not built, so today P20 (b) means: after a known power loss the world stays shut, and what happens next is his word. PL2 says exactly that. 0006 O1 ("whether that storage honours a flush") stays open.
 
-Sources, read 2026-12-10: RFDs 0006, 0008 (I16), 0011, 0017, 0018, 0021, 0025; the draft RFD 0022 (`rfd` #82, "Exception 5"); the [owner record](../../docs/2026-12-04-owner-record.md), "RFD 0022's O3, and the power-loss test (2026-12-09)"; on `server`'s `main` at `0a598ff`: `crates/store/tests/crash.rs`, `scripts/lazyfs-crash-test.sh`, `.github/workflows/crash.yml`, `crates/store/src/ledger.rs`, `crates/store/src/lib.rs`, `crates/downdelving/src/uselog.rs`; `server` #40, #70, #71, #74, #78 and issue 4; the `crash` run 48473100930 on #78. Where this text relies on the controller's rulings on the reviews (2026-12-10), it says so; those are the controller's, not his.
+Sources, read 2026-12-10: RFDs 0006, 0008 (I16), 0011, 0017, 0018, 0021, 0025; the draft RFD 0022 (`rfd` #82, "Exception 5"); the [owner record](../../docs/2026-12-04-owner-record.md), "RFD 0022's O3, and the power-loss test (2026-12-09)"; on `server`'s `main` at `0a598ff`: `crates/store/tests/crash.rs`, `scripts/lazyfs-crash-test.sh`, `.github/workflows/crash.yml`, `crates/store/src/ledger.rs`, `crates/store/src/lib.rs`, `crates/downdelving/src/uselog.rs`; `server` #40, #70, #71, #74, #78 and issue 4; the `crash` run 48473100930 on #78. Read later, 2026-12-10, on `server`'s `front-door/mcp` at `6a38bae`: `server` #78 (merged as `8757bba`), #79 (`6a38bae`), #80 (`2a83c38`), #81 (`be9cb66`), issues #82 and #83; `crates/downdelving/tests/uselog_crash.rs`, `.github/workflows/ci.yml`; the `ci` run 48596296327 and the `crash` runs 48594048640, 48480336687 and 48481544602. Where this text relies on the controller's rulings on the reviews (2026-12-10), it says so; those are the controller's, not his.
 
 ## Why
 
@@ -58,14 +59,17 @@ Those words pick a route to draft and defer a test. They are not his approval of
 
 ## What the crash tests show, and do not
 
-`server` #70 and #71 added `crates/store/tests/crash.rs`; #74 (merged as `0a598ff`) added the `crash` workflow, which passed on that pull request. A short kill loop runs in `ci` with every `cargo test`; `crash` runs 300 kills and 200 more on LazyFS, weekly, by hand, and on pull requests touching the store.
+`server` #70 and #71 added `crates/store/tests/crash.rs`; #74 (merged as `0a598ff`) added the `crash` workflow, which passed on that pull request. A short kill loop runs in `ci` with every `cargo test`; `crash` runs 300 kills and 200 more on LazyFS, weekly, by hand, and on pull requests touching the store. On `front-door/mcp`, #78 merged them in (`8757bba`), #80 and #81 fixed the ledger's torn-line scan (`2a83c38`, `be9cb66`), and #79 (`6a38bae`) added the use log's kill test; minor findings are `server` issues #82 and #83.
 
 **Shown, for the store and the ledger only** (P20 a, and the ordering half of P20 b): after a process kill, and after LazyFS drops everything not synced, every answered command is still there, nothing is half applied, SQLite's `integrity_check` passes, the ledger replays to what was written, and its two copies agree or one is a valid prefix one entry short, which `ledger::open` catches up. The loop caught each of three planted ordering bugs in every one of 10 seeds.
 
+**Shown, for the use log** (#79, ordering and recovery only): `crates/downdelving/tests/uselog_crash.rs` kills the real server at points armed on its progress, and after each kill checks that no move is stored without its `call`, that the log is a prefix of `call`, commit, `outcome`, that a torn last line is named at the next start, and that the server reopens. Its short loop runs in `ci` with every `cargo test`; `crash` runs it on LazyFS. On LazyFS it caught a planted skipped sync (`crash` run 48480336687, failure) and passed after the revert (48481544602); the plain kill loop cannot catch that, as a process kill keeps the page cache.
+
+**On the door's code** (PL1; PL3 item 1). On `front-door/mcp` at `6a38bae`, the code RFD 0022 puts to him: `ci` run 48596296327 (push) passed, its `cargo test` running the short kill loops of the store and ledger (one loop over both) and of the use log. `crash` run 48594048640 passed on #79's final head `b17f4fc`, whose tree is identical to `6a38bae`'s (`fc2885f`) and which contains its base: a run on an identical tree, not on the merge commit, on which the App cannot dispatch `crash`. On #78 before its merge, `crash` had failed to compile (run 48473100930, 2026-12-10T04:35:28Z).
+
 **Not shown:**
 
-- *The use log, the subject of exception 5.* `crash.rs` never opens it, and `crates/downdelving/tests/uselog.rs` tests tampering and torn lines, not kills. Its record-before-act ordering is untested under any crash. A use-log kill test is to be added in `server` (a pull request to come, into `front-door/mcp`, its short loop running in `ci` on every pull request; the controller's ruling). Until it lands, the use log is untested.
-- *The door's code.* `front-door/mcp`, which 0022's door is built on, has moved on from `main`'s store. On #78, which merges `main`'s crash tests into it, `crash` failed to compile (run 48473100930, 2026-12-10T04:35:28Z).
+- *The use log beyond a kill.* Its test, like the store's, shows ordering and recovery after a process kill, and on LazyFS after unsynced data is dropped; nothing more. It runs on `front-door/mcp`; it is not on `server`'s `main`.
 - *Any real storage.* In the test's words: "That any real storage honours a flush. Nothing here cuts power to a device." Nor dm-log-writes, which the test names as the next step. Whether this Mac's disk honours `F_FULLFSYNC`, which the store, ledger and use log all ask for, is unknown. So 0006 O1 stays open.
 
 ## Proposal
@@ -127,7 +131,7 @@ If the loss goes unnoticed (PL2's last paragraph), only expiry and the table's o
 ## What this leaves open
 
 - 0006 O1, and the power-loss test, deferred by him "for the time being".
-- The use log's kill test (PL3), and `crash` passing on `front-door/mcp`.
+- The use log's kill test (PL3), and `crash` passing on `front-door/mcp`: both done (#79; "What the crash tests show, and do not"), and to be kept passing (PL3).
 - RFD 0022 must cite this RFD under "Exception 5", say exception 5 is closed by reading, not test, and cite PL3's runs (PL1).
 - P23 to P25, snapshots and unattended restore; a check the server itself runs after an unclean end, which would make PL2 enforced, not remembered.
 
