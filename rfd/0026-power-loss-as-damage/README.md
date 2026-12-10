@@ -7,6 +7,7 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-routea-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-cite-update-author" },
+  { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-r3-author" },
 ]
 
 [[reviews]]
@@ -41,17 +42,17 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 **In short, for the project owner:**
 
 1. *What this is.* Route (a), which you picked. The milestone door's exception 5 ("'Durably' is not verified against power loss or a full disk") must close before any further door is put to you. A full disk is tested; power loss is not, and you deferred the test. This RFD lets exception 5 count as closed for that one purpose, on fixed terms, without the test.
-2. *The terms.* After a known power cut on the machine serving your world, the world stays shut until you decide, as RFD 0006 P20 (b) and P25 already say; a project session gathers what it can for you first. The server itself checks only the ledger when it opens; nothing else is checked automatically (PL2). Crash tests must pass on the code that serves your world, including the door put to you, and must cover the use log, which today has no such test (PL3).
+2. *The terms.* After a known power cut on the machine serving your world, the world stays shut until you decide, as RFD 0006 P20 (b) and P25 already say; a project session gathers what it can for you first. The server itself checks only the ledger when it opens; nothing else is checked automatically (PL2). Crash tests must pass on the code that serves your world, including the door put to you, and must cover the use log, which they now do on the door's code (`server` #79), though not yet on `main` (PL3).
 3. *What it does not show.* That your disk keeps what it says it saved. A power cut could still silently lose the last things the server answered for, on both ledger copies at once, and a power cut nobody notices sets nothing off ("What is risked").
 4. *What ends it.* A real power-loss test; another machine or disk; any observed loss; a power cut after which the world served again without your word; quarantine or redaction records; outsiders playing (PL4).
 5. *Fixed.* PL1 to PL4 change only by a founding RFD you approve.
-6. *Cost.* Nothing bought; no hardware; one approval from you. RFD 0022 is still put to you separately.
+6. *Cost.* Nothing bought; no hardware; one approval from you. RFD 0022 is still put to you separately, and only after this RFD is accepted with your approval, citing it.
 
 **Kind.** `founding`. It supersedes RFD 0025, which is `founding` and carries RFD 0011's "The door that exists" as fixed ground (RFD 0018, proposal 8). So it needs two reviews and his approval (`registry/ratification.toml`; RFD 0017, T2.5).
 
 **Marking.** `reserve = true`, as every `founding` RFD (RFD 0017, T1). It takes up the matter of RFDs 0006, 0011 and 0025, all marked (T3).
 
-**Gates.** Under 0008 I16, questions 1 to 5 are no: no one new may enter, no account arises, no session opens another way, no role, nothing new may be done. Question 6 is yes: the exceptions' closing is a safeguard on a back door's tracking (K3's "durably") and on A6, and this RFD lets one count as closed without the verification it names. So, as I16 requires for "yes to 6 only", PL1 takes effect only through a `gate` RFD, escalated and approved by him: the one that puts the next door to him (today the draft RFD 0022), which must cite this RFD, state that exception 5 is closed by this reading, not verified, and cite PL3's passing runs.
+**Gates.** Under 0008 I16, questions 1 to 5 are no: no one new may enter, no account arises, no session opens another way, no role, nothing new may be done. Question 6 is yes: the exceptions' closing is a safeguard on a back door's tracking (K3's "durably") and on A6, and this RFD lets one count as closed without the verification it names. So, as I16 requires for "yes to 6 only", nothing opens without a `gate` RFD he approves. The order (the controller's ruling, 2026-12-10): PL1 takes effect when this RFD is accepted with his approval, and is *applied* to a door only by that door's own `gate` RFD, escalated and approved by him (today the draft RFD 0022), which cites this RFD, states that exception 5 is closed by this reading, not verified, and cites PL3's passing runs. No door goes to him on PL1 without its own such `gate` RFD. This RFD is accepted first; then PL1 is in force, and RFD 0022 is put to him citing it. This RFD's acceptance does not wait on 0022's, so neither waits on the other.
 
 **What it supersedes, and how.** RFD 0025, whole, by reference, as 0025 did 0011: *RFD 0025's text as at commit `8fb3233`, `rfd/0025-served-world-passes/README.md`, is part of this RFD, and with it RFD 0011's text as 0025 carries it. Both govern as written, except that in RFD 0011's "The door that exists" the sentence "All five close before it is served on any machine but the one where it runs today, and before any further door or tool is put to him." reads with PL1 to PL4 added after it.* Nothing else changes: K1 to K8, Z1 to Z20, 0025's readings, its "What must come next", its recorded answers and 0011's O1 to O4 stand. Exceptions 1 to 5 stay listed; exception 5 stays open for the milestone door being served elsewhere. This RFD's questions start at O9. From acceptance, a reference to RFD 0025, or through it to RFD 0011, in an accepted RFD or `AGENTS.md` reads as one to this RFD. Until then it names 0025 in its text only. The pull request accepting it adds `supersedes = [25]`, sets RFD 0025 `superseded` with `superseded_by = 26`, adds his approvals lines for both (RFD 0017, T2.4), and corrects `AGENTS.md`'s "Back doors", whose "close before it is served elsewhere or a further door is put to him" then differs from this RFD.
 
@@ -71,7 +72,7 @@ Those words pick a route to draft and defer a test. They are not his approval of
 
 ## What the crash tests show, and do not
 
-`server` #70 and #71 added `crates/store/tests/crash.rs`; #74 (merged as `0a598ff`) added the `crash` workflow, which passed on that pull request. A short kill loop runs in `ci` with every `cargo test`; `crash` runs 300 kills and 200 more on LazyFS, weekly, by hand, and on pull requests touching the store. On `front-door/mcp`, #78 merged them in (`8757bba`), #80 and #81 fixed the ledger's torn-line scan (`2a83c38`, `be9cb66`), and #79 (`6a38bae`) added the use log's kill test; minor findings are `server` issues #82 and #83.
+`server` #70 and #71 added `crates/store/tests/crash.rs`; #74 (merged as `0a598ff`) added the `crash` workflow, which passed on that pull request. A short kill loop runs in `ci` with every `cargo test`; `crash` runs 300 kills and 200 more on LazyFS, weekly on `main` only, by his dispatch, and on pull requests touching the store's paths. On `front-door/mcp`, #78 merged them in (`8757bba`), #80 and #81 fixed the ledger's torn-line scan (`2a83c38`, `be9cb66`), and #79 (`6a38bae`) added the use log's kill test; minor findings are `server` issues #82 and #83.
 
 **Shown, for the store and the ledger only** (P20 a, and the ordering half of P20 b): after a process kill, and after LazyFS drops everything not synced, every answered command is still there, nothing is half applied, SQLite's `integrity_check` passes, the ledger replays to what was written, and its two copies agree or one is a valid prefix one entry short, which `ledger::open` catches up. The loop caught each of three planted ordering bugs in every one of 10 seeds.
 
@@ -102,12 +103,12 @@ PL1 to PL4 are fixed. Changing any of them takes a superseding founding RFD, esc
 
 PL2 binds sessions by honesty; no code enforces it. A power loss that no one notices, and that leaves no unclean run (the server not running, say), sets PL2 off for no one, and PL1 goes on holding. That is the silent case of "What is risked", and PL4 item 3 cannot fire for it either.
 
-**PL3. Crash tests on the code put to him.** The store's and ledger's crash tests, and the use log's once it lands, run in `ci` on every pull request, and `crash` stays weekly and on store changes, on `server`'s `main` and on every branch that carries code put to him (today `front-door/mcp`, once #78 merges; the controller's ruling).
+**PL3. Crash tests on the code put to him.** What runs, as GitHub runs it today (the controller's ruling): `ci`, with the short kill loops of the store and ledger and of the use log, on every pull request and push; `crash`, the long loops and LazyFS, on pull requests touching the store's paths (`crates/store/**`, `Cargo.lock`, the script, the workflow), by his dispatch, and weekly on `server`'s `main` only, as GitHub makes scheduled runs only on the default branch. The code put to him is today on `front-door/mcp`, since #78 merged the store's tests into it (`8757bba`), a correction of "once #78 merges". `main` has no use-log test until RFD 0022's S8 item 2 merges that branch into it.
 
-1. PL1 holds for a door only if, on the commit its `gate` RFD puts to him, the short kill loops of the store, the ledger and the use log pass, and `crash` passes. That RFD cites the runs.
+1. PL1 holds for a door only if, on the commit its `gate` RFD puts to him, the short kill loops of the store, the ledger and the use log pass, and `crash` has passed on that commit's tree. "Failed" and "not run" both count as not passing. That RFD cites the runs.
 2. Until the use log's kill test exists and passes there, PL1 holds for no door.
-3. A `server` pull request that changes how the store, ledger or use log write or sync merges only with those tests passing on it.
-4. While any of them fails on `main` or on such a branch, PL1 does not hold for a door built there.
+3. A `server` pull request that changes how the store, ledger or use log write or sync merges only with those tests passing on it. One that changes the use log's write or sync path waits for a `crash` run on its tree, which, until his edit to `crash.yml` adding path triggers for the use log's and the door's paths (queued for him), only his dispatch can start.
+4. While any of them fails on `main` or on such a branch, or has not passed on the commit put to him, PL1 does not hold for a door built there.
 
 **PL4. What ends the reading.** PL1 stops holding, and exception 5 is open again for putting doors to him, when any of these happens; it is reported in an issue here:
 
@@ -143,7 +144,7 @@ If the loss goes unnoticed (PL2's last paragraph), only expiry and the table's o
 ## What this leaves open
 
 - 0006 O1, and the power-loss test, deferred by him "for the time being".
-- The use log's kill test (PL3), and `crash` passing on `front-door/mcp`: both done (#79; "What the crash tests show, and do not"), and to be kept passing (PL3).
+- The use log's kill test (PL3), and `crash` passing on `front-door/mcp`: both done (#79; "What the crash tests show, and do not"), and to be kept passing (PL3). Until `crash.yml`'s path triggers cover the use log's and the door's paths (his edit, queued), a pull request changing the use log's write or sync path waits for a `crash` run he dispatches (PL3 item 3).
 - RFD 0022 must cite this RFD under "Exception 5", say exception 5 is closed by reading, not test, and cite PL3's runs (PL1).
 - P23 to P25, snapshots and unattended restore; a check the server itself runs after an unclean end, which would make PL2 enforced, not remembered.
 
