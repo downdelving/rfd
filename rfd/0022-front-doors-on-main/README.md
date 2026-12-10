@@ -7,6 +7,7 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-front-door-gate-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-09-rfd0022-revive-author" },
+  { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-cite-update-author" },
 ]
 
 [[reviews]]
@@ -166,7 +167,7 @@ The mechanism is `front-door/mcp` at `f8f0b63`: #77 on the S7.1 merge `32132f8`.
 
 - *At `32132f8`.* Rehearsal (#73): walks as `a` and `b`, takeover, cross-account refusal; the fake-DID pass refused as an unknown pass is, in bytes and timing, logged `not-project`; scratch configuration refused; the milestone door unbound; the way back mid-`wait`; an expired pass refused. Adversarial A (#75, passes, ledger): nothing broken; forged records for the fake-DID and an orphan account open no session; relabelling the fake-DID account a project account shuts the server. Adversarial B (#76, settings, door): one break on 0025 K7's letter (a K7-off start with no ledger revoked nothing), three weak.
 - *#77, after the rehearsal,* changed the way-back path: that start now refuses, a removed label is revoked (Z17), and the door no longer says "test instance". Its review and re-attack, by a fresh session at `f0d5f6f` (same tree), posted whole on #77, held on 18 attempts: B1 exactly; starts without `[ledger]`, or with only a ledger or pass file; the door without K7; Z17 removal, expiry, third, swapped and re-added labels; reissue; off and on again; the script against the server; the door's text; a leak search. Not re-run: timing, concurrency, the full suite, a forged project account.
-- *Crash tests* (#70, #71, #74, `0a598ff`) are on `server`'s `main`; #78, merging them in, is open. They show ordering and recovery after a kill, not that a disk honours flushes.
+- *Crash tests* (#70, #71, #74, `0a598ff`) are on `server`'s `main`. On `front-door/mcp`, all merged since: #78 merged them in (`8757bba`); #80 (`2a83c38`) and #81 (`be9cb66`) fixed the ledger's torn-line scan and steadied the kill loop; #79 (`6a38bae`, the branch's head) added the use log's kill loop. Their runs on `6a38bae` are under "Exception 5"; minor findings are `server` issues #82 and #83. They show ordering and recovery after a kill, not that a disk honours flushes.
 - *Earlier,* scratch walks at `0b61f5a` (#54, #56, #57).
 
 **Not proved**, per the reports:
@@ -191,7 +192,13 @@ These go into his question (I19 item 8).
 
 So exception 5 is open, and a `gate` RFD cannot close it: his "yes" here would read or waive founding text, which takes a founding RFD (0025, "The fixed ground"), and would not answer 0006 O1. This RFD waits on it. It could end, undecided here, by a power-loss verification, a founding RFD superseding 0025, or the milestone door removed first (O2).
 
-Asked which machine would serve his world, with a power-off test on this Mac recommended, he replied (item 1 of his reply under O3, whole): "1. I assumed it would be on Goldentooth. Unless we're talking about just testing, in which case let's research possibilities - me holding my power button for a few seconds doesn't seem like an incredibly good test." Not a ruling: 0006 O1's "which machine" is now his stated assumption, Goldentooth (see "Gate 3"). Later he (`by = "ndouglas"`) wrote, whole, in session at 2026-12-09T20:59:37Z: "Yeah, let's just skip the power-loss test for the time being." At 2026-12-10T04:32:14Z he answered the controller's offer of a short founding RFD with "yes, route (a)"; that RFD is being drafted. Neither is approval of this RFD. Exception 5 stays open, and this RFD waits.
+That founding RFD is RFD 0026 (`rfd` #89), still in discussion. As its PL1 requires, this RFD says: once RFD 0026 is accepted with his approval, exception 5 is closed for putting this door to him by RFD 0026's reading, not verified; "durably" stays unverified against power loss. Neither RFD has his approval; until 0026 is accepted, exception 5 is open. PL3's runs, on the code this RFD puts to him (`front-door/mcp` at `6a38bae`), all passing:
+
+- `ci` run 48596296327 (push, on `6a38bae`): its `cargo test` runs the short kill loops of the store and ledger (one loop over both, `crates/store/tests/crash.rs`) and of the use log (`crates/downdelving/tests/uselog_crash.rs`).
+- `crash` run 48594048640, on #79's final head `b17f4fc`, whose tree is identical to `6a38bae`'s (`fc2885f`) and which contains its base: a run on an identical tree, not on the merge commit, on which the App cannot dispatch `crash`. The long store and ledger loop, and both on LazyFS, use log included.
+- The use log's LazyFS loop caught a planted skipped sync (`crash` run 48480336687, failure) and passed after its revert (48481544602), both on #79.
+
+Asked which machine would serve his world, with a power-off test on this Mac recommended, he replied (item 1 of his reply under O3, whole): "1. I assumed it would be on Goldentooth. Unless we're talking about just testing, in which case let's research possibilities - me holding my power button for a few seconds doesn't seem like an incredibly good test." Not a ruling: 0006 O1's "which machine" is now his stated assumption, Goldentooth (see "Gate 3"). Later he (`by = "ndouglas"`) wrote, whole, in session at 2026-12-09T20:59:37Z: "Yeah, let's just skip the power-loss test for the time being." At 2026-12-10T04:32:14Z he answered the controller's offer of a short founding RFD with "yes, route (a)"; that RFD is RFD 0026, above. Neither is approval of this RFD. Exception 5 stays open, and this RFD waits.
 
 ## What this does not decide
 
