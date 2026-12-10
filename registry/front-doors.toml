@@ -35,8 +35,8 @@
 
 # RFD 0022, S3's table. The socket is `<data>/mcp/mcp.sock`, 0600 in a 0700
 # directory; the pass is on the connection's first line (0012 W5). The tools
-# are as `server` at 0b61f5a has them, with `wait`'s `timeout` printed as
-# `integer` (S2; W16 bounds it).
+# are as `server`'s `front-door/mcp` at f8f0b63 has them, `wait`'s `timeout`
+# printed as `integer` (S2; W16 bounds it).
 [[door]]
 id = "mcp-front-door"
 what = "The MCP front door (0012 W5, W6)"
