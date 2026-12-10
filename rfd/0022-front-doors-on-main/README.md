@@ -39,6 +39,12 @@ role = "dissenter"
 verdict = "object"
 date = "2026-12-10"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0022-dissenter-k8w" }
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-10"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0022-generalist-k3v8" }
 +++
 
 # The MCP front door, on main and on his world
