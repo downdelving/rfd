@@ -1,9 +1,10 @@
 +++
 number = 26
 title = "Power loss as a damaged store: closing exception 5 for putting doors to him"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 reserve = true
+supersedes = [25]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-routea-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-cite-update-author" },
@@ -22,6 +23,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-10"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0026-dissenter-r6d2" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-10 at 23:33:35Z, whole, in two lines: 'Approved 0026 at ec8b6d7.' and 'Approved 0022 at 31ccd3e.', the first for this RFD (owner record, 'Route (a), and approval of RFD 0026 (2026-12-10)'), on the text as at commit ec8b6d7. Recorded by the acceptance commit of pull request #89, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-10"
 +++
 
 # Power loss as a damaged store: closing exception 5 for putting doors to him
