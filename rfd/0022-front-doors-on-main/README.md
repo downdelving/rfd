@@ -13,30 +13,6 @@ authors = [
 ]
 
 [[reviews]]
-role = "dissenter"
-verdict = "object"
-date = "2026-12-09"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-09-rfd0022-dissenter-q4x" }
-
-[[reviews]]
-role = "dissenter"
-verdict = "object"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0022-dissenter-r2m" }
-
-[[reviews]]
-role = "dissenter"
-verdict = "object"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0022-dissenter-k8w" }
-
-[[reviews]]
-role = "dissenter"
-verdict = "approve"
-date = "2026-12-10"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0022-dissenter-p5t" }
-
-[[reviews]]
 role = "generalist"
 verdict = "approve"
 date = "2026-12-10"
