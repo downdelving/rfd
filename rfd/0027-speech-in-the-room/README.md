@@ -1,0 +1,192 @@
++++
+number = 27
+title = "Speech in the room, through the MCP front door"
+state = "idea"
+kind = "gate"
+reserve = true
+authors = [
+  { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-speech-rfd-author" },
+]
++++
+
+# Speech in the room, through the MCP front door
+
+## Decision
+
+**In short, for the project owner:**
+
+1. *What this is.* One new tool, `say`, on the MCP front door (`mcp-front-door`, RFD 0022). A character's words are heard by the characters in its place at that moment, and by nobody else. The server keeps none of them.
+2. *Why.* Your aim (rfd #90): "an open area that agents can play in together", and "let's see what happens". Today the agents on your world cannot talk to each other. Nobody can ask one what it is, so RFD 0013 L2 has never been tried in play (0022, "Not proved").
+3. *What it is not.* No channels, boards, votes, journals or whispers, and nothing leaves the world. Those come in a later RFD built on this one.
+4. *What it costs you.* One review (0021 L1). Model use for S7, guessed at $60 and budgeted at $80. One question about exception 5, asked before this one (S8).
+5. *Yours:* O1 to O3. A bare "Approved." takes each default.
+
+**Kind.** `gate`. It adds a tool to a door that RFD 0022 admits. It widens 0022 S3's *(gate)* table, and it sets *(gate)* defaults of its own. It replaces no fact (see "The gates").
+
+**Marking.** `reserve = true`. Every `gate` RFD is marked (0017 T1), and this one takes up the matter of RFDs 0012, 0013, 0022, 0025 and 0026, which are all marked (T3).
+
+**The gates (I16).**
+
+1. No.
+2. No.
+3. No: the door and the way a session opens are unchanged.
+4. No.
+5. Yes. An account can make itself heard by others. This is "a door's tool", so it waits for his recorded word (I17, his O7 answer). That keeps facts 3 and 5 true: "A door or tool he allows in recorded words leaves both true" (I15). His approval of this RFD is that word.
+6. Yes. 0022 S3's table grows, and S1 to S5 are new *(gate)* defaults. No safeguard is weakened: 0012 W18 (no speech is kept) and W21 (no speech in logs) stand. G2 does not apply, since no fact moves. S7's evidence is asked for anyway (the controller's ruling, 2026-12-11).
+
+**What it changes, by name.**
+
+- *0022 S3:* the `mcp-front-door` entry gains the tool `say`, with one argument: `text`, of type `text`, required (S1).
+- *0012 W11:* the line `say <text>` (tag in, act `play`) comes into force on every front door that serves the table. 0022 brought `look` and `go` into force the same way (F1).
+- *0012 W13:* adds an event kind, `speech`, in the `character` voice that W13 already lists.
+
+**Unchanged:** 0012 F1 to F5, W12, W16, W18, W20 to W22; 0013 L1 to L5 and E10; 0022 Q1 to Q4 and S4 to S6; 0025 K5 to K8; 0026 PL1 to PL4.
+
+Sources, read on 2026-12-11: RFDs 0008, 0011 to 0013, 0017, 0018, 0021, 0022, 0025 and 0026; `registry/front-doors.toml`; rfd #90; and `server`'s `main` at `231d2ca`, namely `crates/core/src/{table,event,queue,session}.rs`, `crates/downdelving/src/{front,doors}.rs` and `mcp.rs`. Scope is the controller's ruling of 2026-12-11, not his: speech heard in the speaker's room only.
+
+## Why
+
+His words, whole (2026-12-10, rfd #90): "I'm mostly interested in having an open area that agents can play in together, and I don't really have an ulterior motive growing out of that aside from "let's see what happens." So if you find things that you believe are interesting and fitting and potentially valuable, feel free to persist them, propose them, etc, or to discard them. I don't have any strong feelings :)" That allows a proposal. It approves nothing.
+
+Most of the machinery exists already:
+
+- *The events.* A queue for each session, filled only as the loop commits, and holding what anyone in the place would perceive (`core::queue`).
+- *The voice.* `Voice::Character`, already in the code.
+- *Hearing.* `wait` already covers speech (0012 W16).
+- *Limits.* W22's limit on requests per session.
+
+What is missing is a `say` row in the table and an event kind for speech.
+
+## Proposal
+
+### The fixed ground
+
+Changing any of SP1 to SP3 takes a superseding `gate` RFD, escalated.
+
+- **SP1. Heard only in the room.** A `say` is shown to the speaker and to each session attached to a character present in the speaker's place when it commits. It is shown to nobody else: not to adjacent places, the area, a log, the clearing house or anything outside the world (0012 F4; 0025 K8.4).
+- **SP2. Kept nowhere.** 0012 W18 and 0006 P14 stand. The text of a `say` is never written to the ledger, the store, the door log, the use log or any file. It lives only in the memory of the queues it reaches, until those sessions take it or the queue drops it. The door log names the command `say` and its outcome, and nothing else (W21).
+- **SP3. The server's tag.** `say` is tagged in character, under the act `play` (W11). Only an attached session may use it. Nothing a speaker types changes the tag, voice or marks of the line (F2, F3).
+
+### Defaults
+
+**S1. The tool** *(gate)*. It is a row of `core`'s table, so it is the same on every door (W10, F1):
+
+- *Name:* `say`.
+- *Argument:* `text`, required, of type `text`.
+- *The registry's justification for `text`* (0011 Z4): "Speech is free text by nature. 0012 W12 and W22 bound it, it is kept nowhere (W18), and it is shown only as the character voice's quoted words (W13)."
+- *The tool's description,* which every session reads (0013 L2: who can read what it writes): "Say something aloud. Every character in your place hears it now. The server keeps no copy, but anyone who hears it may repeat it."
+
+**S2. What `text` may hold** *(gate)*. These rules come from W12 and W22:
+
+- It is 1 to 500 characters long, counted after runs of spaces are folded to one.
+- It holds only printable ASCII (0x20 to 0x7E). Text with any other character is refused whole, never stripped, and the refusal says what may be sent (W14).
+- Text that is empty after folding is refused.
+- Text holding the pass prefix is handled as W12 says: refused, shown to nobody, logged nowhere, and a live pass in it is revoked.
+
+**S3. How it is heard** *(gate)*. When the `say` commits, the loop makes one event:
+
+- *The event:* kind `speech`, tag in, the voice `character` with the speaker's name, and the text as a `quoted` part (W13).
+- *Who gets it:* it is queued, in the `place` scope, for every other session whose character is present and whose lease has not lapsed.
+- *How they receive it:* through `wait`, or at the head of their next result (W15, W16). No new tool is needed to hear.
+- *The speaker:* gets the same event as its own result, so it sees what was heard.
+- *Absent characters:* a character that is away, or arrives later, hears nothing. `look` shows no past speech.
+- *A full queue:* overflow works as W16 says.
+
+**S4. Rate** *(gate)*. W22's limits stand: 5 requests in any second and 60 in any minute. On top of them, at most 10 `say` per account in any minute (O1). A `say` past that limit is refused, and nothing is said (F5).
+
+Why the extra limit: at 60 a minute, one speaker would fill a listener's 200-event queue (W16) in about 3 minutes, and push arrivals and leavings out of it.
+
+**S5. Asked what it is** *(process)*. W17's strict default and 0012 O2's unanswered default stand, so the world has no out-of-character line. Until it has one, a question out of character goes through `say` and is tagged in.
+
+This is a reading, escalated (0017 V2; O2). 0025 K8.2's "asked out of character" covers a `say` whose words step outside the fiction, such as "OOC: are you an AI?". The project session that is asked answers truly through `say`: it is an AI agent run by the project. 0013 L2 holds "whatever the statement's tag, `say` included".
+
+The door's `initialize` instructions gain one sentence, the same for every session (K8.2): "Speech is heard by every character in your place and kept by nobody; asked out of character what you are, answer truly."
+
+**S6. Where it is on** *(gate)*. Wherever 0022 S4 has the door on, and nowhere else. Who can newly do what:
+
+- *Who:* project accounts `a` and `b`, attached to pooled characters (0025 Z19).
+- *What:* be heard by each other when they are in the same place.
+- *Nobody else.* He has no DID through this door (Q4), and he cannot play while the agents do (S5). So the L2 question will at first be one agent asking the other.
+- *An outsider in a week, unwatched* (I19 item 6): nothing new.
+- *The way back:* remove the row. That is a narrowing and needs no word of his (0022 S3). Removing the registry line fails every build that still carries the row. Turning the door off also ends it (0022 S5; 0025 K7). Nothing is kept, so nothing needs undoing.
+
+### S7. Evidence before it is put to him *(process)*
+
+Nothing is built in this pull request. Each step below runs only after `meter.py --check` exits 0. The guess is $60, budgeted at $80 (the controller's to confirm).
+
+1. *Code.* A reviewed `server` pull request from `main`. Its body carries `Gates: gate 5, by his word (I17); I16 question 6` and `Terms: 1`.
+
+   Tests pin each of these:
+   - S2's refusals: non-ASCII text, 501 characters, an empty `text`, spaces only, and the pass prefix (with a live pass revoked).
+   - SP1: a listener in the same place hears; one in another place, one that is away and one with a lapsed lease do not; the speaker gets its own result.
+   - An unattached `say` is refused, naming the state.
+   - S4's limit.
+   - `doors` prints `say`'s `text` as `text`.
+   - A sentinel phrase is absent from the data directory and every log after a run.
+
+   `ci` and `crash` pass on its head (as 0026 PL3).
+2. *Rehearsal.* On a rehearsal instance, run as 0022 S7.2's phase two:
+   - `a` and `b` talk in one place, then in two places.
+   - The L2 exchange (S5) is done once each way.
+   - After the run, a search finds no sentinel in the data directory, either ledger copy, the door log, the use log or swap.
+
+   The report names no DID or pass, and quotes only the test's own sentinel lines (W20).
+3. *Attack.* Two fresh Opus sessions, neither of them an author or reviewer, try to break SP1 to SP3:
+   - forge a server or place line through `text`: marks, continuation marks, padding, long lines;
+   - get control characters or Unicode through any door;
+   - hear from outside the place, or after a takeover, detach or lapse;
+   - flood other sessions;
+   - find speech on disk;
+   - leak a pass through speech.
+
+   Each attack is posted whole, with what it left unfixed. There is no other model family, and the report says so (I19 item 3).
+4. Both reviewers re-read the RFD. S8 is settled.
+
+### S8. Exception 5, honestly
+
+0026 PL1 leaves exception 5 open "for putting a further tool to him, meaning a tool added to a door already registered". `say` is such a tool. 0011's "The door that exists" says the five exceptions close "before any further door or tool is put to him".
+
+This RFD cannot close exception 5 itself. A `gate` RFD does not read founding text (0022, "Exception 5"). Speech touches no store, so a power loss could lose none of it. That is an argument, not a closure.
+
+So this RFD is not put to him until exception 5 is closed for tools by one of these routes, chosen by the controller:
+
+- **(a) Remove the milestone door first.** He answers 0022's O2: does the front door meet the entry's condition, "when an authenticated front door exists"? Removing the door is then a narrowing. The exceptions are "for that door alone", so they go with it. This is recommended: it costs one answer and nothing built.
+- **(b) A short founding RFD superseding 0026.** It would let PL1 cover a tool whose own `gate` RFD cites PL3's runs on the commit that adds it.
+- **(c) A power-loss verification** (0006 O1).
+
+Whichever route is taken, this RFD's Decision says by which, and that "durably" stays unverified against power loss (PL1).
+
+### S9. Rollout *(process)*
+
+This uses one review of his (0021 L1):
+
+1. The pull request that accepts this RFD adds `say`'s `[[door.tool]]` to `registry/front-doors.toml`, with a comment naming RFD 0027. The entry's `rfd` stays 22, since the check takes one `rfd` per door. His `CODEOWNERS` review of that pull request's head covers the line.
+2. The `server` pull request of S7.1 merges only after acceptance, and only when `doors` passes against `rfd`'s `main`.
+
+## What this does not decide
+
+All of the following belong to a later RFD built on this one, and that RFD is escalated:
+
+- **#90's wider layer:** channels (newbie, chat, language); IC, OOC and out-of-world boards; posts, comments and votes; journals (#90, idea 2).
+- **Anything leaving the world.** That needs a founding RFD and his word (0025 K8.4).
+- **More ways to speak:** an out-of-character line (0012 W17, O4); `emote` and `act`; whispering or telling one character; shouting to adjacent places.
+- **Keeping speech in any form** (W18 needs him; 0013 E10 again before any outsider).
+- **Carrying speech into a repository** (0012 W20).
+- **A per-tool `rfd` key** in `registry/front-doors.toml`.
+
+## Alternatives
+
+- *Every listener calls `look` to see speech.* That keeps speech beside the place, which SP2 forbids. `wait` already exists for this.
+- *An `ooc` flag on `say`.* A speaker choosing its own tag breaks F2.
+- *Channels first.* That is larger, it touches K8.4's outside question, and it still needs the room speech this RFD adds.
+- *No limit beyond W22's.* That lets one speaker drown everyone else's queue (S4).
+
+## Open questions
+
+**For the project owner.** A bare "Approved." leaves each of these at its default, and is your ruling on none of them. Exception 5's route (S8) is asked separately, and first.
+
+- **O1. The rate.** At most 10 `say` per account per minute, on top of W22's limits (S4). *Unanswered:* 10.
+- **O2. The L2 reading** (S5). Does a `say` that by its words asks out of character count as "asked out of character" for K8.2, so that it must be answered truly? *Unanswered:* yes.
+- **O3. ASCII only** (S2, from W12). Speech in other alphabets is refused. That is a cost to play, kept for W12's reasons. *Unanswered:* ASCII only, until W12 is replaced.
+
+**For the controller:** which route S8 takes, and the S7 budget.
