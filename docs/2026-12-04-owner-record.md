@@ -1368,3 +1368,28 @@ Approved 0022 at 31ccd3e.
 - The first line of his 23:33:35 message approves RFD 0026 as at ec8b6d7, and so the supersession of RFD 0025 it states. It is a bare approval: O9 and O10 stand at their defaults, never as his ruling, and it answers nothing further.
 - The second line concerns RFD 0022 (pull request #82) and is recorded with it, as is his "#82 approved." at 18:46:44 in the same session.
 - His GitHub review at 18:47:26 was on a0d0749, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
+
+### Approval of RFD 0022 (2026-12-10)
+
+All times are UTC, on 2026-12-10, in the controller's Claude Code session `aed90fb5-1c21-4c64-861f-bc389d23eb74`. Each reply of his below is quoted whole. His answer to O3 is recorded above ("RFD 0022's O3, and the power-loss test (2026-12-09)").
+
+**A first approval, on 0e64a95.** The controller put RFD 0022 (rfd pull request #82) to him in the same sitting as RFD 0026, as a separate question, with RFD 0026 to be accepted first. This is the controller's account; its text is not quoted here. At 18:46:33 the `ndouglas` account submitted a review with state "Approved" and no body on pull request #82, on commit 0e64a95. He wrote, whole, at 18:46:44: "#82 approved."
+
+**The stale review entries.** 0e64a95 still held `object` entries from earlier review rounds, which `rfd-check` counts against acceptance. The last-round reviewers, each a replacement in its own role, removed them (AGENTS.md, "Review"): commits 82e5702 (generalist) and 31ccd3e (dissenter). 31ccd3e's text is 0e64a95's with only those `[[reviews]]` entries removed; both remaining entries approve.
+
+**Approval.** He wrote, whole, at 23:33:35 (the same message is quoted under "Route (a), and approval of RFD 0026 (2026-12-10)", above):
+
+---
+
+Approved 0026 at ec8b6d7.
+Approved 0022 at 31ccd3e.
+
+---
+
+**The text approved** is as at commit 31ccd3e. He gave no answers beyond O3's, so P′ is 31ccd3e. RFD 0026 was accepted with his approval first (pull request #89, merged as a7471a0), as RFD 0022's "Exception 5" requires.
+
+**The controller's readings, not his words.**
+
+- "#82 approved." approved the text as at 0e64a95. It is kept as context; the approval recorded is the later one, on 31ccd3e.
+- The second line of his 23:33:35 message approves RFD 0022 as at 31ccd3e, and so the supersession of RFD 0023 it states, with the readings under its "Readings, escalated". It is a bare approval: O1, O2, O4 and O5 stand at their defaults, as the RFD states, never as his ruling, and it answers nothing further. The first line concerns RFD 0026 and is recorded with it.
+- His GitHub review at 18:46:33 was on 0e64a95, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.

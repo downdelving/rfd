@@ -48,3 +48,11 @@ commit = "ec8b6d7"
 [[approval]]
 rfd = 25
 commit = "ec8b6d7"
+
+[[approval]]
+rfd = 22
+commit = "31ccd3e"
+
+[[approval]]
+rfd = 23
+commit = "31ccd3e"

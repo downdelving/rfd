@@ -1,9 +1,10 @@
 +++
 number = 22
 title = "The MCP front door, on main and on his world"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
+supersedes = [23]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-front-door-gate-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-09-rfd0022-revive-author" },
@@ -23,6 +24,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-10"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-rfd0022-dissenter-w6r" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-10 at 23:33:35Z, whole, in two lines: 'Approved 0026 at ec8b6d7.' and 'Approved 0022 at 31ccd3e.', the second for this RFD (owner record, 'Approval of RFD 0022 (2026-12-10)'), on the text as at commit 31ccd3e. RFD 0026 was accepted with his approval first, by pull request #89, merged as a7471a0. Recorded by the acceptance commit of pull request #82, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-10"
 +++
 
 # The MCP front door, on main and on his world
