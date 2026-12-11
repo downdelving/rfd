@@ -1339,3 +1339,32 @@ He (`by = "ndouglas"`) wrote, whole, at 20:59:37: "Yeah, let's just skip the pow
 - Neither item is approval of RFD 0022.
 - "a. Yes." is read as allowing a Pi 5 as his world's home and step 1's CI tests to go ahead. "b. Yes, IDK, pick one" allows step 2's read-only SSH look and leaves the choice of Pi 5 to the controller; the controller then picked payne. That pick is the controller's, not his. "c." asks for a price check of bare Pi 5s; it does not say whether he will buy and wire the plug, and is not a decision on hardware. This entry does not decide whether "a. Yes." answers RFD 0006's O1.
 - "for the time being" defers the power-loss test. It does not waive or close RFD 0022's exception 5, which stays open, and RFD 0022 is still not put to him while it stands. It answers nothing further.
+
+### Route (a), and approval of RFD 0026 (2026-12-10)
+
+All times are UTC, on 2026-12-10, in Claude Code sessions. Each reply of his below is quoted whole.
+
+**Route (a).** After he skipped the power-loss test ("RFD 0022's O3, and the power-loss test (2026-12-09)", above), the controller offered routes for exception 5, among them route (a), as RFD 0026's "Why" quotes it in part. At 04:06:45 it put route (a) to him again. This is the controller's account of that message, not quoted: a founding RFD saying that RFD 0006 P20 (b)'s rule, that a power loss is treated as a damaged store, together with the CI crash tests, closes the power-loss exception. He wrote, whole, at 04:32:14, in session `8c258dc6-7b6f-474d-a510-3273956e32b0`: "yes, route (a)"
+
+**A first approval, on a0d0749.** In session `aed90fb5-1c21-4c64-861f-bc389d23eb74`, the controller put RFD 0026 (rfd pull request #89) to him: what it does, its head, a0d0749, and the order, RFD 0026 to be accepted before RFD 0022. This is the controller's account of that message; its text is not quoted here. At 18:47:26 the `ndouglas` account submitted a review with state "Approved" and no body on pull request #89, on commit a0d0749. He wrote, whole, at 18:47:48, in reply to the controller asking him to approve #89: "#89 approved."
+
+**The stale review entries.** a0d0749 still held `object` entries from earlier review rounds, which `rfd-check` counts against acceptance. The round-6 reviewers, each a replacement in its own role, removed them (AGENTS.md, "Review"): commits 1e3d1ce (generalist) and ec8b6d7 (dissenter). ec8b6d7's text is a0d0749's with only those `[[reviews]]` entries removed; both remaining entries approve.
+
+**Approval.** He wrote, whole, at 23:33:35, in session `aed90fb5-1c21-4c64-861f-bc389d23eb74`:
+
+---
+
+Approved 0026 at ec8b6d7.
+Approved 0022 at 31ccd3e.
+
+---
+
+**The text approved** is as at commit ec8b6d7. He gave no answers to O9 or O10, so P′ is ec8b6d7.
+
+**The controller's readings, not his words.**
+
+- "yes, route (a)" chose route (a) to draft. It was not approval of any text, which did not yet exist, nor an answer to any question.
+- "#89 approved." approved the text as at a0d0749. It is kept as context; the approval recorded is the later one, on ec8b6d7.
+- The first line of his 23:33:35 message approves RFD 0026 as at ec8b6d7, and so the supersession of RFD 0025 it states. It is a bare approval: O9 and O10 stand at their defaults, never as his ruling, and it answers nothing further.
+- The second line concerns RFD 0022 (pull request #82) and is recorded with it, as is his "#82 approved." at 18:46:44 in the same session.
+- His GitHub review at 18:47:26 was on a0d0749, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
