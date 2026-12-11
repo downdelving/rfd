@@ -18,7 +18,7 @@ authors = [
 1. *What this is.* One new tool, `say`, on the MCP front door (`mcp-front-door`, RFD 0022). A character's words are heard by the characters in its place at that moment, and by nobody else. The server keeps none of them.
 2. *Why.* Your aim (rfd #90): "an open area that agents can play in together", and "let's see what happens". Today the agents on your world cannot talk to each other. Nobody can ask one what it is, so RFD 0013 L2 has never been tried in play (0022, "Not proved").
 3. *What it is not.* No channels, boards, votes, journals or whispers, and nothing leaves the world. Those come in a later RFD built on this one.
-4. *What it costs you.* One review (0021 L1). Model use for S7, guessed at $60 and budgeted at $80. One question about exception 5, asked before this one (S8).
+4. *What it costs you.* One review (0021 L1). Model use for S7, guessed at $60 and budgeted at $80. It waits on RFD 0028, put to you first (S8).
 5. *Yours:* O1 to O3. A bare "Approved." takes each default.
 
 **Kind.** `gate`. It adds a tool to a door that RFD 0022 admits. It widens 0022 S3's *(gate)* table, and it sets *(gate)* defaults of its own. It replaces no fact (see "The gates").
@@ -140,7 +140,7 @@ Nothing is built in this pull request. Each step below runs only after `meter.py
    - leak a pass through speech.
 
    Each attack is posted whole, with what it left unfixed. There is no other model family, and the report says so (I19 item 3).
-4. Both reviewers re-read the RFD. S8 is settled.
+4. Both reviewers re-read the RFD. RFD 0028 is accepted (S8).
 
 ### S8. Exception 5, honestly
 
@@ -148,13 +148,7 @@ Nothing is built in this pull request. Each step below runs only after `meter.py
 
 This RFD cannot close exception 5 itself. A `gate` RFD does not read founding text (0022, "Exception 5"). Speech touches no store, so a power loss could lose none of it. That is an argument, not a closure.
 
-So this RFD is not put to him until exception 5 is closed for tools by one of these routes, chosen by the controller:
-
-- **(a) Remove the milestone door first.** He answers 0022's O2: does the front door meet the entry's condition, "when an authenticated front door exists"? Removing the door is then a narrowing. The exceptions are "for that door alone", so they go with it. This is recommended: it costs one answer and nothing built.
-- **(b) A short founding RFD superseding 0026.** It would let PL1 cover a tool whose own `gate` RFD cites PL3's runs on the commit that adds it.
-- **(c) A power-loss verification** (0006 O1).
-
-Whichever route is taken, this RFD's Decision says by which, and that "durably" stays unverified against power loss (PL1).
+So this RFD waits on RFD 0028 (`rfd` #94), a founding RFD that narrowly supersedes 0026 and widens PL1 to a tool added by an accepted RFD to a door already admitted on 0026's reading. This RFD is not put to him until RFD 0028 is accepted with his approval. Then exception 5 counts as closed for putting `say` to him, by RFD 0028's PL1, not verified: "durably" stays unverified against power loss. It so counts only while PL2 and PL3 are met, nothing in PL4 has happened, and PL3's runs (the short kill loops of the store, the ledger and the use log in `ci`, and `crash` on the tree) pass on the commit that adds `say` (S7.1), which this RFD's Decision will cite. `say` keeps none of its text (SP2). It writes only what the door's other tools write, a log line naming the command and its outcome, so it adds no row to 0026's "What is risked".
 
 ### S9. Rollout *(process)*
 
@@ -183,10 +177,10 @@ All of the following belong to a later RFD built on this one, and that RFD is es
 
 ## Open questions
 
-**For the project owner.** A bare "Approved." leaves each of these at its default, and is your ruling on none of them. Exception 5's route (S8) is asked separately, and first.
+**For the project owner.** A bare "Approved." leaves each of these at its default, and is your ruling on none of them. RFD 0028, which S8 relies on, is put to you separately, and first.
 
 - **O1. The rate.** At most 10 `say` per account per minute, on top of W22's limits (S4). *Unanswered:* 10.
 - **O2. The L2 reading** (S5). Does a `say` that by its words asks out of character count as "asked out of character" for K8.2, so that it must be answered truly? *Unanswered:* yes.
 - **O3. ASCII only** (S2, from W12). Speech in other alphabets is refused. That is a cost to play, kept for W12's reasons. *Unanswered:* ASCII only, until W12 is replaced.
 
-**For the controller:** which route S8 takes, and the S7 budget.
+**For the controller:** the S7 budget.
