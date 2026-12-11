@@ -1,10 +1,11 @@
 +++
 number = 25
 title = "Project-session passes on a served world"
-state = "accepted"
+state = "superseded"
 kind = "founding"
 reserve = true
 supersedes = [11]
+superseded_by = 26
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-routeb-author" },
 ]
