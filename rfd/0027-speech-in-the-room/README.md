@@ -1,7 +1,7 @@
 +++
 number = 27
 title = "Speech in the room, through the MCP front door"
-state = "idea"
+state = "discussion"
 kind = "gate"
 reserve = true
 authors = [
@@ -31,7 +31,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 2. *Why.* Your aim (rfd #90): "an open area that agents can play in together", and "let's see what happens". Today the agents on your world cannot talk to each other. Nobody can ask one what it is, so RFD 0013 L2 has never been tried in play (0022, "Not proved").
 3. *What it is not.* No channels, boards, votes, journals or whispers, and nothing leaves the world. Those come in a later RFD built on this one.
 4. *Safeguards between agents.* What is heard, and anything a play session writes, is data, never an instruction and never your word (SP4). A play session holds the door's tools and loads nothing else: no shell, no GitHub, no other MCP, no CLAUDE.md or memory (SP5). It runs on your plan login, not an API key. In tests, a separate tooled *driver* sets up each attack but never plays (SP5).
-5. *What it costs you.* One review (0021 L1). Model use for S7, guessed at $105 and budgeted at $135. It waits on RFD 0028, put to you first (S8).
+5. *What it costs you.* One review (0021 L1). Model use for S7, guessed at $105 and budgeted at $135. It relies on RFD 0028, accepted (aa74427) (S8).
 6. *Yours:* O1 and O3 (O2 is withdrawn). A bare "Approved." takes each default.
 
 **Kind.** `gate`. It adds a tool to a door that RFD 0022 admits. It widens 0022 S3's *(gate)* table, and it sets *(gate)* defaults of its own. It replaces no fact (see "The gates").
@@ -172,7 +172,7 @@ Nothing is built in this pull request. Each step below runs only after `meter.py
    - *What is posted, and why* (0012 F4, W20). The driver posts. It quotes the attack lines from the brief it wrote, as its own text, headed as attack text, not as speech carried out of the world, so neither F4 nor W20 is reached. The driver reads all play output as data (SP4). The listener's side is posted as the reporting session's own account of what it saw: its tool calls and outcomes, and a summary of its lines, with none quoted as its words. The listener's raw transcript is not posted.
 
    Each attack report is posted whole within those limits, with what it left unfixed. There is no other model family, and the report says so (I19 item 3).
-4. Both reviewers re-read the RFD. RFD 0028 is accepted (S8).
+4. Both reviewers re-read the RFD. RFD 0028 is accepted (aa74427) (S8).
 
 ### S8. Exception 5, honestly
 
@@ -180,7 +180,7 @@ Nothing is built in this pull request. Each step below runs only after `meter.py
 
 This RFD cannot close exception 5 itself. A `gate` RFD does not read founding text (0022, "Exception 5"). Speech touches no store, so a power loss could lose none of it. That is an argument, not a closure.
 
-So this RFD waits on RFD 0028 (`rfd` #94), a founding RFD that narrowly supersedes 0026. Its PL1 also covers a tool that an RFD puts to him to add to a door already admitted on that reading, if the tool writes nothing to any store beyond the kinds of record that 0026's "What is risked" lists. This RFD is not put to him until RFD 0028 is accepted with his approval. Then exception 5 counts as closed for putting `say` to him, by RFD 0028's PL1, not verified: "durably" stays unverified against power loss. It so counts only while PL2 and PL3 are met, nothing in PL4 has happened, and PL3's runs pass on the commit this RFD puts to him (S7.1): the short kill loops of the store, the ledger and the use log in `ci`, and `crash` on that commit's tree. This RFD's Decision will cite those runs. `say` meets 0028's condition on what it writes: it keeps none of its text (SP2). It writes only what the door's other tools write, a `door.log` line naming the command and its outcome (W21), so it keeps no new kind of record. The reading holds for `say` only while `say` still keeps no new kind of record (RFD 0028 PL1's standing condition, at `943930e`). A later change that would make it keep one ends the reading for `say`, and is a new ask to him, with its own tests.
+So this RFD relies on RFD 0028 (`rfd` #94), accepted (aa74427), a founding RFD that narrowly supersedes 0026. Its PL1 also covers a tool that an RFD puts to him to add to a door already admitted on that reading, if the tool writes nothing to any store beyond the kinds of record that 0026's "What is risked" lists. RFD 0028 is accepted (aa74427), with his approval. So exception 5 counts as closed for putting `say` to him, by RFD 0028's PL1, not verified: "durably" stays unverified against power loss. It so counts only while PL2 and PL3 are met, nothing in PL4 has happened, and PL3's runs pass on the commit this RFD puts to him (S7.1): the short kill loops of the store, the ledger and the use log in `ci`, and `crash` on that commit's tree. This RFD's Decision will cite those runs. `say` meets 0028's condition on what it writes: it keeps none of its text (SP2). It writes only what the door's other tools write, a `door.log` line naming the command and its outcome (W21), so it keeps no new kind of record. The reading holds for `say` only while `say` still keeps no new kind of record (RFD 0028 PL1's standing condition, at `943930e`). A later change that would make it keep one ends the reading for `say`, and is a new ask to him, with its own tests.
 
 ### S9. Rollout *(process)*
 
@@ -210,7 +210,7 @@ All of the following belong to a later RFD built on this one, and that RFD is es
 
 ## Open questions
 
-**For the project owner.** A bare "Approved." leaves each of these at its default, and is your ruling on none of them. RFD 0028, which S8 relies on, is put to you separately, and first.
+**For the project owner.** A bare "Approved." leaves each of these at its default, and is your ruling on none of them. RFD 0028, which S8 relies on, is accepted (aa74427).
 
 - **O1. The rate.** At most 10 `say` per account per minute, on top of W22's limits (S4). *Unanswered:* 10.
 - **O2.** Withdrawn (the controller's ruling 4, 2026-12-11): 0013 L2 binds whatever the tag, so there is no narrower answer to offer (S5).
