@@ -1,9 +1,10 @@
 +++
 number = 23
 title = "Passes for project sessions"
-state = "committed"
+state = "superseded"
 kind = "gate"
 reserve = true
+superseded_by = 22
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-08-agent-passes-author" },
 ]

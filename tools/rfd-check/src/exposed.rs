@@ -1,5 +1,6 @@
 //! `rfd-check doors --exposed <file> --today <date>`: RFD 0011, Z6 steps 4
-//! and 5. `<file>` is what `downdelving doors` prints, at format 1.
+//! and 5, and RFD 0022, S1 and S2. `<file>` is what `downdelving doors`
+//! prints, at format 1 or format 2.
 //!
 //! # Format 1
 //!
@@ -52,24 +53,55 @@
 //!
 //! `tests/data/doors-format-1.toml` is the milestone's door in this format.
 //!
+//! # Format 2 (RFD 0022, S2)
+//!
+//! `format = 2`, and format 1 with three additions, which format 1 refuses:
+//!
+//! - A row may say `kind = "front"`. A front row requires `setting`,
+//!   `authentication` and `project_accounts` (K7's setting, 0025), may print
+//!   `log` (W21), and does not print `use_log`. A `tool` row prints neither
+//!   `log` nor `project_accounts`.
+//! - An argument may print `required = false` (absent means `true`).
+//! - An `[[interface]]` may print its `setting` (0019 M11). It is not
+//!   compared.
+//!
+//! `tests/data/doors-format-2.toml` is `server`'s F1 output, byte for byte.
+//!
 //! # What fails
 //!
-//! Z6 step 4, and nothing else: the registry is malformed (any entry, printed
-//! or not); the file is not format 1; for each printed door, no `tool` entry
-//! has its `id`, that entry's removal condition is met, its `transport`
-//! differs, a method is none of the protocol's fixed methods (`initialize`,
-//! `ping`, `tools/list`, the token `notifications/*`) or `tools/call` (Z5), a tool
-//! is not in the entry, or an argument is not in the entry, is of another
-//! type, or has a value the entry does not list; an internal interface whose
-//! RFD is not accepted or committed.
+//! Z6 step 4: either registry is malformed (any entry, printed or not, and
+//! an `id` in both); the file is neither format; for each printed `tool`
+//! row, no `tool` entry in `back-doors.toml` has its `id`, that entry's
+//! removal condition is met, its `transport` differs, a method is none of
+//! the protocol's fixed methods (`initialize`, `ping`, `tools/list`, the
+//! token `notifications/*`) or `tools/call` (Z5), a tool is not in the
+//! entry, or an argument is not in the entry, is of another type, has a
+//! value the entry does not list, or is optional (a back-door entry
+//! requires every argument it lists); an internal interface whose RFD is
+//! not accepted or committed.
 //!
-//! Not failures (step 5, and Z7): a build narrower than its entry; an entry
+//! RFD 0022, S1, for each printed `front` row: no entry in
+//! `front-doors.toml` has its `id` (a back door's entry does not do, Q3);
+//! the entry's `rfd` is not a `gate` RFD in `accepted` or `committed` whose
+//! text names the door's `id` in backticks (Q2); its
+//! `transport`, `authentication`, `setting` or `project_accounts` differs
+//! from the entry's (S1 names the first three; `project_accounts`, which S2
+//! prints and S3 holds, is compared like `setting`, a reading of S1 that
+//! RFD 0022's pull request states); a method, tool, argument, type or value
+//! as for a `tool` row; or an argument is optional where the entry requires
+//! it. S1's "the same ... `required`" is read with its "a build may be
+//! narrower": only a wider build fails, so a build may require an argument
+//! the entry leaves optional.
+//!
+//! Not failures (step 5, and Z7): a build narrower than its entry, a build
+//! that requires an argument the entry leaves optional among them; an entry
 //! with no door in the build, even a due one; a review-by date thirty days
-//! past, or an `expires` date near (those fail `rfd-check` on `rfd`).
+//! past, or an `expires` date near (those fail `rfd-check` on `rfd`). `log`
+//! and `use_log` are not compared.
 
 use crate::{
-    assess_back_doors, load_all, load_back_doors, BackDoor, FindingClass, Problem, Rfd, State,
-    REGISTRY_PATH,
+    assess_back_doors, check_front_doors, load_all, load_back_doors, load_front_doors, names_door,
+    BackDoor, FindingClass, FrontDoor, Problem, Rfd, State, FRONT_REGISTRY_PATH, REGISTRY_PATH,
 };
 use serde::Deserialize;
 use std::fs;
@@ -99,7 +131,7 @@ pub const ALLOWED_METHODS: &[&str] = &[
 /// The members of Z1's closed class of internal interfaces.
 pub const INTERFACES: &[&str] = &["porter", "courier"];
 
-/// A build's `doors` output at format 1.
+/// A build's `doors` output at format 1 or 2.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Exposed {
@@ -134,6 +166,13 @@ pub struct ExposedDoor {
     pub authentication: Option<String>,
     #[serde(default)]
     pub use_log: Option<String>,
+    /// Format 2, front rows only: the door's log (W21). Not compared.
+    #[serde(default)]
+    pub log: Option<String>,
+    /// Format 2, front rows only, and required there: K7's setting (RFD
+    /// 0022, S2).
+    #[serde(default)]
+    pub project_accounts: Option<String>,
 }
 
 /// One tool of an exposed door.
@@ -152,6 +191,17 @@ pub struct ExposedArgument {
     pub r#type: String,
     #[serde(default)]
     pub values: Vec<String>,
+    /// Format 2: `false` for an argument a call may leave out. Absent is
+    /// `true`.
+    #[serde(default)]
+    pub required: Option<bool>,
+}
+
+impl ExposedArgument {
+    /// Whether a call must give it.
+    pub fn is_required(&self) -> bool {
+        self.required != Some(false)
+    }
 }
 
 /// One internal interface (RFD 0011, Z1).
@@ -160,64 +210,109 @@ pub struct ExposedArgument {
 pub struct ExposedInterface {
     pub name: String,
     pub rfd: u32,
+    /// Format 2: the setting that turns it on (0019 M11). Not compared.
+    #[serde(default)]
+    pub setting: Option<String>,
 }
 
-/// Parses `doors` output. Fails unless it is format 1, exactly.
+/// Parses `doors` output. Fails unless it is format 1 or format 2, exactly.
 pub fn parse_exposed(text: &str) -> Result<Exposed, String> {
     let value: toml::Table = text
         .parse()
         .map_err(|e| format!("doors output is not TOML: {e}"))?;
-    match value.get("format") {
-        Some(toml::Value::Integer(1)) => {}
+    let format = match value.get("format") {
+        Some(toml::Value::Integer(n @ (1 | 2))) => *n,
         Some(other) => {
             return Err(format!(
-                "doors output has unknown format {other}; this check reads format 1"
+                "doors output has unknown format {other}; this check reads formats 1 and 2"
             ))
         }
-        None => return Err("doors output has no format; this check reads format 1".into()),
-    }
-    let exposed: Exposed =
-        toml::from_str(text).map_err(|e| format!("doors output is not format 1: {e}"))?;
+        None => return Err("doors output has no format; this check reads formats 1 and 2".into()),
+    };
+    let not = |message: String| format!("doors output is not format {format}: {message}");
+    let exposed: Exposed = toml::from_str(text).map_err(|e| not(e.to_string()))?;
     let mut ids = std::collections::BTreeSet::new();
     for door in &exposed.door {
-        if !ids.insert(door.id.as_str()) {
-            return Err(format!(
-                "doors output is not format 1: door {:?} is printed more than once",
-                door.id
-            ));
+        let d = &door.id;
+        if !ids.insert(d.as_str()) {
+            return Err(not(format!("door {d:?} is printed more than once")));
         }
         let mut names = std::collections::BTreeSet::new();
         for tool in &door.tool {
             if !names.insert(tool.name.as_str()) {
-                return Err(format!(
-                    "doors output is not format 1: door {:?}: tool {:?} is printed more than once",
-                    door.id, tool.name
-                ));
+                return Err(not(format!(
+                    "door {d:?}: tool {:?} is printed more than once",
+                    tool.name
+                )));
             }
         }
-        if door.kind != "tool" {
-            return Err(format!(
-                "doors output is not format 1: door {:?} has kind {:?}, not \"tool\"",
-                door.id, door.kind
-            ));
+        match (format, door.kind.as_str()) {
+            (_, "tool") => {
+                for (key, present) in [
+                    ("log", door.log.is_some()),
+                    ("project_accounts", door.project_accounts.is_some()),
+                ] {
+                    if present {
+                        return Err(not(format!(
+                            "door {d:?}: {key} belongs only to a front row, at format 2"
+                        )));
+                    }
+                }
+            }
+            (2, "front") => {
+                for (key, present) in [
+                    ("setting", door.setting.is_some()),
+                    ("authentication", door.authentication.is_some()),
+                    ("project_accounts", door.project_accounts.is_some()),
+                ] {
+                    if !present {
+                        return Err(not(format!(
+                            "door {d:?}: a front row needs {key} (RFD 0022, S2)"
+                        )));
+                    }
+                }
+                if door.use_log.is_some() {
+                    return Err(not(format!(
+                        "door {d:?}: use_log belongs only to a tool row; a front row prints log"
+                    )));
+                }
+            }
+            (1, kind) => return Err(not(format!("door {d:?} has kind {kind:?}, not \"tool\""))),
+            (_, kind) => {
+                return Err(not(format!(
+                    "door {d:?} has kind {kind:?}, not \"tool\" or \"front\""
+                )))
+            }
         }
         for tool in &door.tool {
             for arg in &tool.arguments {
                 if (arg.r#type == "one-of") == arg.values.is_empty() {
-                    return Err(format!(
-                        "doors output is not format 1: door {:?}, tool {:?}, argument {:?}: values are given for a one-of argument, and only for one",
-                        door.id, tool.name, arg.name
-                    ));
+                    return Err(not(format!(
+                        "door {d:?}, tool {:?}, argument {:?}: values are given for a one-of argument, and only for one",
+                        tool.name, arg.name
+                    )));
+                }
+                if format == 1 && arg.required.is_some() {
+                    return Err(not(format!(
+                        "door {d:?}, tool {:?}, argument {:?}: required is format 2's",
+                        tool.name, arg.name
+                    )));
                 }
             }
         }
     }
     for i in &exposed.interface {
         if !INTERFACES.contains(&i.name.as_str()) {
-            return Err(format!(
-                "doors output is not format 1: interface {:?} is not one of {INTERFACES:?} (RFD 0011, Z1)",
+            return Err(not(format!(
+                "interface {:?} is not one of {INTERFACES:?} (RFD 0011, Z1)",
                 i.name
-            ));
+            )));
+        }
+        if format == 1 && i.setting.is_some() {
+            return Err(not(format!(
+                "interface {:?}: setting is format 2's",
+                i.name
+            )));
         }
     }
     Ok(exposed)
@@ -227,12 +322,80 @@ fn method_allowed(m: &str) -> bool {
     ALLOWED_METHODS.contains(&m)
 }
 
-/// Compares a build's doors with the registry. Problems about the registry
-/// carry [`REGISTRY_PATH`]; the rest carry `exposed_path`.
+/// One argument of an entry, from either registry: a back-door entry
+/// requires every argument it lists.
+struct EntryArgument<'a> {
+    name: &'a str,
+    r#type: &'a str,
+    values: &'a [String],
+    required: bool,
+}
+
+/// One tool of an entry, from either registry.
+struct EntryTool<'a> {
+    name: &'a str,
+    arguments: Vec<EntryArgument<'a>>,
+}
+
+/// Z5's methods, and each tool and argument against the entry's: the same
+/// for a `tool` row and a `front` row.
+fn check_reach(door: &ExposedDoor, entry: &[EntryTool<'_>], here: &mut impl FnMut(String)) {
+    let d = &door.id;
+    for m in &door.methods {
+        if !method_allowed(m) {
+            here(format!(
+                "door {d:?}: method {m:?} is none of the protocol's fixed methods or tools/call (RFD 0011, Z5)"
+            ));
+        }
+    }
+    for tool in &door.tool {
+        let t = &tool.name;
+        let Some(registered) = entry.iter().find(|r| r.name == t) else {
+            here(format!("door {d:?}: tool {t:?} is not in the entry"));
+            continue;
+        };
+        for arg in &tool.arguments {
+            let a = &arg.name;
+            let Some(reg) = registered.arguments.iter().find(|r| r.name == a) else {
+                here(format!(
+                    "door {d:?}: tool {t:?}: argument {a:?} is not in the entry"
+                ));
+                continue;
+            };
+            if reg.r#type != arg.r#type {
+                here(format!(
+                    "door {d:?}: tool {t:?}: argument {a:?} is of type {:?}; the entry has {:?}",
+                    arg.r#type, reg.r#type
+                ));
+                continue;
+            }
+            for v in &arg.values {
+                if !reg.values.contains(v) {
+                    here(format!(
+                        "door {d:?}: tool {t:?}: argument {a:?}: value {v:?} is not listed in the entry"
+                    ));
+                }
+            }
+            if reg.required && !arg.is_required() {
+                here(format!(
+                    "door {d:?}: tool {t:?}: argument {a:?} is optional; the entry requires it"
+                ));
+            }
+        }
+    }
+}
+
+fn state_name(state: State) -> String {
+    format!("{state:?}").to_lowercase()
+}
+
+/// Compares a build's doors with both registries. Problems about a
+/// registry carry its path; the rest carry `exposed_path`.
 pub fn check_exposed(
     exposed: &Exposed,
     exposed_path: &Path,
     doors: &[BackDoor],
+    front: &[FrontDoor],
     rfds: &[Rfd],
     today: &str,
 ) -> Vec<Problem> {
@@ -253,9 +416,14 @@ pub fn check_exposed(
             message: f.message.clone(),
         })
         .collect();
+    registry_problems.extend(check_front_doors(front, doors, rfds));
 
     for door in &exposed.door {
         let d = &door.id;
+        if door.kind == "front" {
+            check_front_row(door, front, rfds, &mut here);
+            continue;
+        }
         let Some(entry) = doors.iter().find(|e| &e.id == d && e.kind == "tool") else {
             here(format!(
                 "door {d:?}: no tool entry in {REGISTRY_PATH} has this id"
@@ -278,43 +446,24 @@ pub fn check_exposed(
                 entry.transport.as_deref().unwrap_or("")
             ));
         }
-        for m in &door.methods {
-            if !method_allowed(m) {
-                here(format!(
-                    "door {d:?}: method {m:?} is none of the protocol's fixed methods or tools/call (RFD 0011, Z5)"
-                ));
-            }
-        }
-        for tool in &door.tool {
-            let t = &tool.name;
-            let Some(registered) = entry.tool.iter().find(|r| &r.name == t) else {
-                here(format!("door {d:?}: tool {t:?} is not in the entry"));
-                continue;
-            };
-            for arg in &tool.arguments {
-                let a = &arg.name;
-                let Some(reg) = registered.arguments.iter().find(|r| &r.name == a) else {
-                    here(format!(
-                        "door {d:?}: tool {t:?}: argument {a:?} is not in the entry"
-                    ));
-                    continue;
-                };
-                if reg.r#type != arg.r#type {
-                    here(format!(
-                        "door {d:?}: tool {t:?}: argument {a:?} is of type {:?}; the entry has {:?}",
-                        arg.r#type, reg.r#type
-                    ));
-                    continue;
-                }
-                for v in &arg.values {
-                    if !reg.values.contains(v) {
-                        here(format!(
-                            "door {d:?}: tool {t:?}: argument {a:?}: value {v:?} is not listed in the entry"
-                        ));
-                    }
-                }
-            }
-        }
+        let tools: Vec<EntryTool> = entry
+            .tool
+            .iter()
+            .map(|t| EntryTool {
+                name: &t.name,
+                arguments: t
+                    .arguments
+                    .iter()
+                    .map(|a| EntryArgument {
+                        name: &a.name,
+                        r#type: &a.r#type,
+                        values: &a.values,
+                        required: true,
+                    })
+                    .collect(),
+            })
+            .collect();
+        check_reach(door, &tools, &mut here);
     }
 
     for i in &exposed.interface {
@@ -324,7 +473,7 @@ pub fn check_exposed(
             Some(r) if matches!(r.meta.state, State::Accepted | State::Committed) => {}
             Some(r) => here(format!(
                 "interface {name:?}: RFD {n} is {}, not accepted or committed (RFD 0011, Z6)",
-                format!("{:?}", r.meta.state).to_lowercase()
+                state_name(r.meta.state)
             )),
         }
     }
@@ -333,19 +482,94 @@ pub fn check_exposed(
     registry_problems
 }
 
-/// Reads the registry and the RFDs under `root` and the file at `exposed`,
-/// and checks them. `Err` only when `exposed` cannot be read; everything
-/// else, an unreadable registry and a file that is not format 1 included, is
-/// a problem.
+/// RFD 0022, S1, for one `front` row.
+fn check_front_row(
+    door: &ExposedDoor,
+    front: &[FrontDoor],
+    rfds: &[Rfd],
+    here: &mut impl FnMut(String),
+) {
+    let d = &door.id;
+    let Some(entry) = front.iter().find(|e| &e.id == d) else {
+        here(format!(
+            "door {d:?}: no entry in {FRONT_REGISTRY_PATH} has this id (RFD 0022, Q2)"
+        ));
+        return;
+    };
+    let n = entry.rfd;
+    match rfds.iter().find(|r| r.meta.number == n) {
+        None => here(format!("door {d:?}: its entry's RFD {n} does not exist")),
+        Some(r) if r.meta.kind != "gate" => here(format!(
+            "door {d:?}: its entry's RFD {n} is not a gate RFD (RFD 0022, S1)"
+        )),
+        Some(r) if !names_door(r, d) => here(format!(
+            "door {d:?}: its entry's RFD {n} does not name it (RFD 0022, Q2)"
+        )),
+        Some(r) if matches!(r.meta.state, State::Accepted | State::Committed) => {}
+        Some(r) => here(format!(
+            "door {d:?}: its entry's RFD {n} is {}, not accepted or committed (RFD 0022, S1)",
+            state_name(r.meta.state)
+        )),
+    }
+    for (key, build, registered) in [
+        ("transport", Some(door.transport.as_str()), &entry.transport),
+        (
+            "authentication",
+            door.authentication.as_deref(),
+            &entry.authentication,
+        ),
+        ("setting", door.setting.as_deref(), &entry.setting),
+        (
+            "project_accounts",
+            door.project_accounts.as_deref(),
+            &entry.project_accounts,
+        ),
+    ] {
+        if build != Some(registered.as_str()) {
+            here(format!(
+                "door {d:?}: {key} {:?} differs from the entry's {registered:?}",
+                build.unwrap_or("")
+            ));
+        }
+    }
+    let tools: Vec<EntryTool> = entry
+        .tool
+        .iter()
+        .map(|t| EntryTool {
+            name: &t.name,
+            arguments: t
+                .arguments
+                .iter()
+                .map(|a| EntryArgument {
+                    name: &a.name,
+                    r#type: &a.r#type,
+                    values: &a.values,
+                    required: a.required,
+                })
+                .collect(),
+        })
+        .collect();
+    check_reach(door, &tools, here);
+}
+
+/// Reads both registries and the RFDs under `root` and the file at
+/// `exposed`, and checks them. `Err` only when `exposed` cannot be read;
+/// everything else, an unreadable registry and a file that is neither format
+/// included, is a problem.
 pub fn run_doors(root: &Path, exposed: &Path, today: &str) -> Result<Vec<Problem>, String> {
     let text = fs::read_to_string(exposed)
         .map_err(|e| format!("cannot read {}: {e}", exposed.display()))?;
-    let doors = match load_back_doors(&root.join(REGISTRY_PATH)) {
-        Ok(doors) => doors,
-        Err(mut p) => {
-            p.path = PathBuf::from(REGISTRY_PATH);
-            return Ok(vec![p]);
-        }
+    let doors = load_back_doors(&root.join(REGISTRY_PATH)).map_err(|mut p| {
+        p.path = PathBuf::from(REGISTRY_PATH);
+        p
+    });
+    let front = load_front_doors(&root.join(FRONT_REGISTRY_PATH)).map_err(|mut p| {
+        p.path = PathBuf::from(FRONT_REGISTRY_PATH);
+        p
+    });
+    let (doors, front) = match (doors, front) {
+        (Ok(doors), Ok(front)) => (doors, front),
+        (doors, front) => return Ok(doors.err().into_iter().chain(front.err()).collect()),
     };
     let parsed = match parse_exposed(&text) {
         Ok(parsed) => parsed,
@@ -356,8 +580,10 @@ pub fn run_doors(root: &Path, exposed: &Path, today: &str) -> Result<Vec<Problem
             }])
         }
     };
-    // Only the RFDs' states are needed here; problems with the RFDs
-    // themselves are the repository check's.
+    // Only the RFDs' states and kinds are needed here; problems with the
+    // RFDs themselves are the repository check's.
     let (rfds, _) = load_all(root);
-    Ok(check_exposed(&parsed, exposed, &doors, &rfds, today))
+    Ok(check_exposed(
+        &parsed, exposed, &doors, &front, &rfds, today,
+    ))
 }

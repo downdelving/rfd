@@ -1,0 +1,68 @@
+# Front doors: the doors a build of `server`'s `main` may carry for good, each
+# admitted by name by an accepted or committed `gate` RFD (RFD 0022, Q2, S3).
+# A front door is not a shortcut, so an entry has no `word` and no removal
+# condition: an RFD he approves admits a door, and removing the entry fails
+# every later build of `main` until the door's code is gone (S8.4). The entry
+# is needed and not enough: `rfd-check doors` fails a front row while the
+# entry's RFD is in any state but `accepted` or `committed` (S1). A tool or
+# argument joins an entry only by an accepted RFD naming it (0012 W11);
+# narrowing needs no word of his.
+#
+# The shape (`tools/rfd-check/src/front_doors.rs` checks it and says the
+# same). Every key is required and no other is allowed:
+#
+#   [[door]]
+#   id = "..."                 not also an id in registry/back-doors.toml (Q3)
+#   what = "..."
+#   transport = "unix-socket"  from RFD 0011 Z4's closed list
+#   authentication = "pass"    the only value (Q3)
+#   setting = "..."            as the build prints it; compared for equality
+#   project_accounts = "..."   K7's setting, as the build prints it; compared
+#   added = "YYYY-MM-DD"       the date of the commit that adds the entry
+#   rfd = N                    the `gate` RFD that admits the door; its text
+#                              names the id in backticks (Q2, "by its `id`")
+#
+#   [[door.tool]]              one table a tool
+#   name = "..."
+#   arguments = [ { name = "...", type = "..." }, ... ]    [] for none
+#       type in RFD 0011 Z4's types, with values for "one-of" and
+#       justification for "text", as in registry/back-doors.toml; and
+#       required = false for an argument a call may leave out (default true).
+#       A build may require what the entry leaves optional, not the reverse.
+#
+# `rfd-check doors --exposed <file>` compares a build's `doors` output, at
+# format 2, with the entries here (format in tools/rfd-check/src/exposed.rs).
+
+# RFD 0022, S3's table. The socket is `<data>/mcp/mcp.sock`, 0600 in a 0700
+# directory; the pass is on the connection's first line (0012 W5). The tools
+# are as `server`'s `front-door/mcp` at f8f0b63 has them, `wait`'s `timeout`
+# printed as `integer` (S2; W16 bounds it).
+[[door]]
+id = "mcp-front-door"
+what = "The MCP front door (0012 W5, W6)"
+transport = "unix-socket"
+authentication = "pass"
+setting = "[mcp] door = true, in the configuration read at start"
+project_accounts = "[project_accounts] on = true, in the configuration read at start"
+added = "2026-12-09"
+rfd = 22
+
+[[door.tool]]
+name = "look"
+arguments = []
+
+[[door.tool]]
+name = "go"
+arguments = [{ name = "exit", type = "identifier" }]
+
+[[door.tool]]
+name = "attach"
+arguments = [{ name = "character", type = "identifier", required = false }]
+
+[[door.tool]]
+name = "detach"
+arguments = []
+
+[[door.tool]]
+name = "wait"
+arguments = [{ name = "timeout", type = "integer", required = false }]

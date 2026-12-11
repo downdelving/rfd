@@ -12,6 +12,8 @@ pub mod history;
 pub use history::*;
 pub mod doors;
 pub use doors::*;
+pub mod front_doors;
+pub use front_doors::*;
 pub mod exposed;
 pub use exposed::*;
 pub mod approvals;

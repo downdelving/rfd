@@ -38,11 +38,13 @@ fn write(root: &Path, rel: &str, text: &str) {
     fs::write(path, text).unwrap();
 }
 
-/// A tree with valid registries and no RFDs.
+/// A tree with valid registries and no RFDs. The front-door registry is
+/// empty.
 fn tree(name: &str, doors: &str) -> Tmp {
     let tmp = Tmp::new(name);
     write(tmp.path(), "registry/ratification.toml", RULES);
     write(tmp.path(), "registry/back-doors.toml", doors);
+    write(tmp.path(), "registry/front-doors.toml", "");
     tmp
 }
 
@@ -206,6 +208,7 @@ fn base_works_when_root_is_a_subdirectory() {
     git_repo(&tmp);
     write(tmp.path(), "sub/registry/ratification.toml", RULES);
     write(tmp.path(), "sub/registry/back-doors.toml", "");
+    write(tmp.path(), "sub/registry/front-doors.toml", "");
     write(tmp.path(), "sub/rfd/0001-x/README.md", &readme("committed"));
     commit_all(&tmp);
     write(
@@ -394,6 +397,80 @@ fn doors_subcommand_bad_arguments_exit_two() {
         "2026-12-06",
     ]);
     assert_eq!(out.status.code(), Some(0), "{}", text(&out.stdout));
+}
+
+/// RFD 0022, S3: the front-door registry is checked on every run, as
+/// `back-doors.toml` is: missing, malformed, or naming an RFD that is not a
+/// gate, it fails.
+#[test]
+fn the_front_door_registry_is_checked_on_every_run() {
+    let tmp = tree("front-missing", "");
+    fs::remove_file(tmp.path().join("registry/front-doors.toml")).unwrap();
+    let out = run_in(tmp.path(), &["--today", "2026-12-09"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(
+        text(&out.stdout).starts_with("registry/front-doors.toml: cannot read front doors"),
+        "{}",
+        text(&out.stdout)
+    );
+
+    let entry = "[[door]]\nid = \"f\"\nwhat = \"w\"\ntransport = \"unix-socket\"\n\
+                 authentication = \"pass\"\nsetting = \"s\"\nproject_accounts = \"p\"\n\
+                 added = \"2026-12-09\"\nrfd = 1\n";
+    for (text_of, needle) in [
+        (format!("{entry}word = []\n"), "unknown field `word`"),
+        (
+            entry.replace("\"pass\"", "\"none\""),
+            "front door \"f\": authentication must be \"pass\"",
+        ),
+        (
+            entry.to_string(),
+            "front door \"f\": rfd 1 is a process RFD, not a gate RFD",
+        ),
+    ] {
+        let tmp = tree("front-bad", "");
+        write(tmp.path(), "rfd/0001-x/README.md", &readme("discussion"));
+        write(tmp.path(), "registry/front-doors.toml", &text_of);
+        let out = run_in(tmp.path(), &["--today", "2026-12-09"]);
+        assert_eq!(out.status.code(), Some(1), "{needle}");
+        let stdout = text(&out.stdout);
+        assert!(
+            stdout.starts_with("registry/front-doors.toml: ") && stdout.contains(needle),
+            "{needle}: {stdout}"
+        );
+    }
+}
+
+/// RFD 0022, S8.1: the `doors` job on the format-2 fixture against this
+/// tree passes once RFD 22 is accepted, and until then fails on that alone.
+#[test]
+fn doors_subcommand_reads_format_2() {
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let root = manifest.join("../..");
+    let fixture = manifest.join("tests/data/doors-format-2.toml");
+    let out = run(&[
+        "doors",
+        "--root",
+        root.to_str().unwrap(),
+        "--exposed",
+        fixture.to_str().unwrap(),
+        "--today",
+        "2026-12-09",
+    ]);
+    let stdout = text(&out.stdout);
+    assert!(!stdout.contains("parse error"), "{stdout}");
+    assert!(!stdout.contains("not format"), "{stdout}");
+    match out.status.code() {
+        Some(0) => assert_eq!(stdout, ""),
+        Some(1) => {
+            assert_eq!(stdout.lines().count(), 1, "{stdout}");
+            assert!(
+                stdout.contains("door \"mcp-front-door\": its entry's RFD 22 is "),
+                "{stdout}"
+            );
+        }
+        other => panic!("exit {other:?}: {stdout}"),
+    }
 }
 
 #[test]
