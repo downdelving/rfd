@@ -13,6 +13,12 @@ role = "generalist"
 verdict = "object"
 date = "2026-12-11"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-rfd0028-generalist-k3v8" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-11"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-rfd0028-dissenter-k4q8" }
 +++
 
 # Exception 5 for a tool added to an admitted door: RFD 0026 PL1 widened
