@@ -1,9 +1,10 @@
 +++
 number = 28
 title = "Exception 5 for a tool added to an admitted door: RFD 0026 PL1 widened"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 reserve = true
+supersedes = [26]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-pl1-tools-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-11"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-rfd0028-dissenter-r3x5" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-11 at 19:12:51Z, whole: 'Approved.' (owner record, 'A small founding RFD, and approval of RFD 0028 (2026-12-11)'), on the text as at commit 7fbf743. Recorded by the acceptance commit of pull request #94, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-11"
 +++
 
 # Exception 5 for a tool added to an admitted door: RFD 0026 PL1 widened

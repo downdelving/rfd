@@ -1393,3 +1393,29 @@ Approved 0022 at 31ccd3e.
 - "#82 approved." approved the text as at 0e64a95. It is kept as context; the approval recorded is the later one, on 31ccd3e.
 - The second line of his 23:33:35 message approves RFD 0022 as at 31ccd3e, and so the supersession of RFD 0023 it states, with the readings under its "Readings, escalated". It is a bare approval: O1, O2, O4 and O5 stand at their defaults, as the RFD states, never as his ruling, and it answers nothing further. The first line concerns RFD 0026 and is recorded with it.
 - His GitHub review at 18:46:33 was on 0e64a95, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
+
+### A small founding RFD, and approval of RFD 0028 (2026-12-11)
+
+All times are UTC, on 2026-12-11, in the controller's Claude Code session `cf9414df-3485-4c57-aeeb-ff2346113c99`. His reply below is quoted whole.
+
+**The route he picked.** At 18:42:12 he picked an option in a question. The option was a label that the controller wrote: "Small founding RFD (Recommended)". Its text, whole, read: "A short founding RFD amends 0026 PL1, so a tool later added to an admitted door counts once PL3's crash runs pass on that tool's own commit. You approve it once. Nothing else changes." These are the controller's words, which he picked, as RFD 0028's "Why" quotes them. They are not his own words. He did not pick the other two options: retiring the milestone door (RFD 0022 O2), and a power-loss test.
+
+**Put to him.** At 18:55:46 the controller put RFD 0028 (rfd pull request #94) to him: what it does, and its one question, O11, with its default (yes), and that a bare "Approved." takes that default. Its head was then 7fbf743. At 19:01:28 the controller gave him the order, 0028 before RFD 0027, and the command to approve #94. This is the controller's account of those messages; their text is not quoted here.
+
+**His review.** At 19:12:36 the `ndouglas` account submitted a review with state "Approved" on pull request #94, on commit 7fbf743, body "Approved.": https://github.com/downdelving/rfd/pull/94#pullrequestreview-6304891796
+
+**Approval.** He wrote, whole, at 19:12:51:
+
+---
+
+Approved.
+
+---
+
+**The text approved** is as at commit 7fbf743. He gave no answer to O11, so P′ is 7fbf743.
+
+**The controller's readings, not his words.**
+
+- The 18:42:12 pick was a go-ahead to draft. It was not approval of any text, which did not yet exist, nor an answer to any question.
+- "Approved." at 19:12:51, fifteen seconds after his review on #94, approves RFD 0028 as at 7fbf743, and so the supersession of RFD 0026 it states. It is a bare approval: O11 stands at its default (yes), never as his ruling, and it answers nothing further. It does not approve RFD 0027, whose questions the 19:01:28 message also listed.
+- His GitHub review at 19:12:36 was on 7fbf743, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
