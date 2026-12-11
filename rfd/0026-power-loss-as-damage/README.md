@@ -1,10 +1,11 @@
 +++
 number = 26
 title = "Power loss as a damaged store: closing exception 5 for putting doors to him"
-state = "accepted"
+state = "superseded"
 kind = "founding"
 reserve = true
 supersedes = [25]
+superseded_by = 28
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-routea-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-10-cite-update-author" },
