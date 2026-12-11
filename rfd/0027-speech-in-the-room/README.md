@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-speech-rfd-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-11"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-rfd0027-dissenter-k4v" }
 +++
 
 # Speech in the room, through the MCP front door
