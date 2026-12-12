@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-12-codeowners-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-12"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-12-rfd0029-dissenter-k7w2" }
 +++
 
 # What stays his under CODEOWNERS, and one approval per RFD
