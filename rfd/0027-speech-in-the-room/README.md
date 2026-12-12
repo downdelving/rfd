@@ -1,7 +1,7 @@
 +++
 number = 27
 title = "Speech in the room, through the MCP front door"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-11"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-rfd0027-dissenter-r4-q7k" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-12 at 00:50:20Z, whole: 'Approved. Are we reaching more-or-less a steady state rate of approvals for me, or can you become more autonomous?' (owner record, 'Approval of RFD 0027 (2026-12-12)'), on the text as at commit 270ebd5. Recorded by the acceptance commit of pull request #93, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-12"
 +++
 
 # Speech in the room, through the MCP front door
