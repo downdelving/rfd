@@ -12,7 +12,7 @@ authors = [
 role = "generalist"
 verdict = "object"
 date = "2026-12-12"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-12-rfd0029-generalist-7q2k" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-12-rfd0029-generalist-r2-m4x8" }
 
 [[reviews]]
 role = "dissenter"
