@@ -18,7 +18,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 role = "dissenter"
 verdict = "object"
 date = "2026-12-12"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-12-rfd0029-dissenter-k7w2" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-12-rfd0029-dissenter-r2m8" }
 +++
 
 # What stays his under CODEOWNERS: a principle for RFD 0017's T5
