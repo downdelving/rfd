@@ -1419,3 +1419,27 @@ Approved.
 - The 18:42:12 pick was a go-ahead to draft. It was not approval of any text, which did not yet exist, nor an answer to any question.
 - "Approved." at 19:12:51, fifteen seconds after his review on #94, approves RFD 0028 as at 7fbf743, and so the supersession of RFD 0026 it states. It is a bare approval: O11 stands at its default (yes), never as his ruling, and it answers nothing further. It does not approve RFD 0027, whose questions the 19:01:28 message also listed.
 - His GitHub review at 19:12:36 was on 7fbf743, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
+
+### Approval of RFD 0027 (2026-12-12)
+
+All times are UTC, in the controller's Claude Code session `cf9414df-3485-4c57-aeeb-ff2346113c99`. His words below are quoted whole.
+
+**Put to him.** At 19:21:48 on 2026-12-11 the controller put RFD 0027 (rfd pull request #93) to him: what it does, what it costs, and its two open questions with their defaults, O1 (at most 10 `say` per account per minute) and O3 (ASCII only, until W12 is replaced), and that a bare "Approved." takes both defaults. Its head was then 270ebd5. This is the controller's account of that message; its text is not quoted here.
+
+**His reviews.** The `ndouglas` account submitted three reviews with state "Approved" on pull request #93, each on commit 270ebd5 with body "Approved.": at 19:24:48 and 23:57:52 on 2026-12-11, and at 00:49:47 on 2026-12-12, the last of them https://github.com/downdelving/rfd/pull/93#pullrequestreview-6309039718
+
+**Approval.** He wrote, whole, at 00:50:20 on 2026-12-12:
+
+---
+
+Approved. Are we reaching more-or-less a steady state rate of approvals for me, or can you become more autonomous?
+
+---
+
+**The text approved** is as at commit 270ebd5. He gave no answer to O1 or O3, so P′ is 270ebd5.
+
+**The controller's readings, not his words.**
+
+- "Approved." at 00:50:20, thirty-three seconds after his last review on #93, approves RFD 0027 as at 270ebd5. It is a bare approval: O1 (10) and O3 (ASCII only) stand at their defaults, never as his ruling, and it answers nothing further. O2 is withdrawn and was not put to him.
+- His question that follows is a question, not a decision or an instruction. It approves, vetoes and changes nothing, and is recorded here only because his words are quoted whole.
+- The two earlier reviews are the same act as the last, repeated on the same commit. All three were on 270ebd5, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
