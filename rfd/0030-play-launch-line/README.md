@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-13-rfd0030-sp5-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-13"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-13-rfd0027-0030-dissenter-w5n8" }
 +++
 
 # Play sessions' launch line, as checked: RFD 0027 SP5 superseded narrowly
