@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-14-rfd0032-channels-boards-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-14"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-14-rfd0032-dissenter-q7m4" }
 +++
 
 # Channels, boards and votes through the MCP front door
