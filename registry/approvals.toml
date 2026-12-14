@@ -70,6 +70,10 @@ rfd = 27
 commit = "270ebd5"
 
 [[approval]]
+rfd = 27
+commit = "15389fd"
+
+[[approval]]
 rfd = 30
 commit = "7ec0a70"
 
