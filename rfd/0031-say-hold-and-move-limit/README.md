@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-14-rfd0031-limits-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-14"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-14-rfd0031-dissenter-q7m4" }
 +++
 
 # Two limits: S4 held across a restart, and moves per account
