@@ -30,7 +30,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 1. *What this is.* RFD 0030 left two gaps in `say`'s rate limit (RFD 0027 S4, 10 per account a minute) to "a later RFD if S4 should cover them". This is that RFD. Both gaps came out of the S7.3 attack on `say` (`server` #94, W-1 and W-2). Neither was a breach. Each is a sharp edge.
 2. *A restart.* The count of `say`s lives only in memory, so a restart wipes it. One account said 11 lines in 6 s across a kill and restart (`server` #94 W-1, #97). A restart also empties every listener's queue, which is what S4 protects, so nothing S4 protects is lost. This RFD does not add a hold. It restates S4 truly: the limit counts within one run of the server, and a restart resets it.
 3. *Movement.* Moving churns a listener's 200-event queue, and S4 does not count moves. One account rotated 4 sessions and moved 214 times in under a minute, pushing 10 unheard lines out of a listener's queue. From now on an account may move its characters at most 20 times in any minute, across all its sessions. `go` counts, and so does an `attach` that puts a character into a place. Taking over one's own character, `detach` and `quit` are never counted or refused. A refused `attach` still lists the characters one may attach.
-4. *The code.* `server` #104 at `879f48b`, the move limit. It keeps no new kind of record and widens nothing. No code is needed for S4's new wording.
+4. *The code.* `server` #104 at `235bcc0`, the move limit. It keeps no new kind of record and widens nothing. No code is needed for S4's new wording.
 5. *Cost.* No money. Your approval, since this is a `gate` RFD and adds to founding RFD 0013's limits per account. Several play sessions run at once under one project account share its 20 moves.
 6. *Yours:* O-a, the number 20. A bare "Approved." takes its default.
 
@@ -97,14 +97,16 @@ The bound rests on E2's 4 sessions per account, W8's one character per session, 
 
 ### The code
 
-`server` #104 (`server` #98), head `879f48b` ("Move limit: 20 a minute, takeovers uncounted, W8's list kept"), with `server` `main` at `f39e5e8` merged in. It sets `MOVES_PER_MINUTE` to 20; checks only `go` in `request`, and an `attach` in `attach`'s own part only when it is not a takeover, so `detach`, `quit` and a lapsed session's return are never refused; sends a refused `attach` through `refuse_attach`, which names W8's targets; and counts a move only after it commits. It keeps ticks in memory beside S4's, and a refusal writes the same `door.log` `refused` line as any refusal (W21). So it keeps no new kind of record and widens nothing, and RFD 0028 PL1's reading for `say` (RFD 0027 S8) holds. Both reviews of round 1 read its diff against M2 and found that it matches.
+`server` #104 (`server` #98), head `235bcc0` (`879f48b`, "Move limit: 20 a minute, takeovers uncounted, W8's list kept", plus one commit adding the `quit` test and fixing the `MOVES_PER_MINUTE` comment), with `server` `main` at `f39e5e8` merged in. It sets `MOVES_PER_MINUTE` to 20; checks only `go` in `request`, and an `attach` in `attach`'s own part only when it is not a takeover, so `detach`, `quit` and a lapsed session's return are never refused; sends a refused `attach` through `refuse_attach`, which names W8's targets; and counts a move only after it commits. It keeps ticks in memory beside S4's, and a refusal writes the same `door.log` `refused` line as any refusal (W21). So it keeps no new kind of record and widens nothing, and RFD 0028 PL1's reading for `say` (RFD 0027 S8) holds. Both reviews of round 1 read its diff against M2 and found that it matches.
 
 Its tests at that head:
 
 - `moves_cannot_push_unheard_speech_out_of_a_queue`, the #94 W-2 scenario. 4 sessions take the character over in turn for 214 `go`s within the minute. Exactly 19 `go`s are done (the first `attach` counted too), the takeovers are not refused, and the listener takes all 10 lines in order with no drop notice. *Control:* with no move limit, all 214 are done, one drop notice is given, and no speech is left, as #94 found.
 - `an_account_may_move_twenty_times_a_minute`: a `go` to no exit is refused and not counted; a `go` past the limit is refused, tagged in, and the character stays put; another account is not held back; another session's takeover is done though its `go` is limited; `detach` is done; a re-`attach` past the limit is refused, tagged out, and still names W8's targets; a minute after the first move, one more is free.
 
-The pull request that accepts this RFD names #104's merged head, and shows these tests passing on it. Before the RFD is put to him, a test also shows that `quit` past the limit is done.
+The pull request that accepts this RFD names #104's merged head, and shows these tests passing on it. - `quit_past_the_move_limit_still_closes` (added at `235bcc0`, before the RFD was put to him): `quit` past the limit is done.
+
+At `235bcc0` the workspace passed: 27 suites, 717 tests, 0 failed; fmt and clippy clean.
 
 S4's new wording needs no code: it describes what `main` already does. `server` #102 (the hold) is closed unmerged, and #97 is closed by this wording.
 
