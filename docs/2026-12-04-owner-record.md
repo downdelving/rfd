@@ -1466,3 +1466,27 @@ Approved.
 
 - "Approved." answers the one message that put both pull requests to him, and approves both: the corrections to RFD 0027 as at 15389fd (RFD 0017, T2.4), and RFD 0030 as at 7ec0a70, and so the supersession of RFD 0027 it states, which incorporates 0027's text as at 15389fd with SP5 replaced. It is a bare approval: O4 (no), O5 (yes) and O6 (no) stand at their defaults, never as his ruling, and it answers nothing further.
 - rfd #97's approvals line names 15389fd. rfd #98's acceptance commit carries the lines for RFD 0030 and RFD 0027, each naming 7ec0a70 (RFD 0021, L1; RFD 0017, T2.4). #97 merges first. Each merges only with an approving review from the `ndouglas` account on its head, confirmed by him in a session.
+
+### Approval of RFD 0031 (rfd #99) (2026-12-14)
+
+All times are UTC, in the controller's Claude Code session `1d0a153b-57d8-49a8-b6b6-771a404b3aa7`. His words below are quoted whole.
+
+**Put to him.** At 01:25:50 on 2026-12-14 the controller put RFD 0031 (rfd pull request #99) to him at head 025ff7a: S4 restated to count within one run of the server, and a new limit of 20 moves per account a minute; that it needs his approval; that both reviews approve; and its one open question with its default, O-a (20), and that a bare "Approved." takes it. The same message said `server` #104 waits on RFD 0031 at head 235bcc0. This is the controller's account of that message; its text is not quoted here.
+
+**His reviews.** None yet on pull request #99.
+
+**Approval.** He wrote, whole, at 21:48:59 on 2026-12-14:
+
+---
+
+Approved.
+
+---
+
+**The text approved** is as at commit 025ff7a. He gave no answer to O-a, so P′ is 025ff7a.
+
+**The controller's readings, not his words.**
+
+- "Approved." approves RFD 0031 as at 025ff7a: S4's new text, replacing RFD 0027's S4 as RFD 0030 incorporates it (RFD 0008, "One rule for kinds"), and M2 beside RFD 0013's E2, whose text is unchanged. It is a bare approval: O-a stands at its default (20), never as his ruling, and it answers nothing further.
+- RFD 0031 supersedes no RFD. It replaces one *(gate)* default by naming it, as RFD 0021's L2 replaced part of RFD 0017's T5, so RFD 0030 and RFD 0013 stay accepted and unchanged.
+- It is not a review of `server` #104. RFD 0031 names #104 at head 235bcc0, and its accepting pull request names #104's merged head and the tests passing on it.

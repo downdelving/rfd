@@ -1,7 +1,7 @@
 +++
 number = 31
 title = "Two limits: S4 within one server run, and moves per account"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-14"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-14-rfd0031-dissenter-r2k8" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-14 at 21:48:59Z, whole: 'Approved.' (owner record, 'Approval of RFD 0031 (rfd #99) (2026-12-14)'), on the text as at commit 025ff7a. Recorded by the acceptance commit of pull request #99, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-14"
 +++
 
 # Two limits: S4 within one server run, and moves per account
