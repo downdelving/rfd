@@ -1,9 +1,10 @@
 +++
 number = 30
 title = "Play sessions' launch line, as checked: RFD 0027 SP5 superseded narrowly"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
+supersedes = [27]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-13-rfd0030-sp5-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-13"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-13-rfd0027-0030-dissenter-r3d9" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-14 at 00:25:54Z, whole: 'Approved.' (owner record, 'Approval of the corrections to RFD 0027 (rfd #97) and of RFD 0030 (rfd #98) (2026-12-14)'), on the text as at commit 7ec0a70. Recorded by the acceptance commit of pull request #98, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-14"
 +++
 
 # Play sessions' launch line, as checked: RFD 0027 SP5 superseded narrowly

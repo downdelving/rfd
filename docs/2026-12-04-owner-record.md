@@ -1443,3 +1443,26 @@ Approved. Are we reaching more-or-less a steady state rate of approvals for me, 
 - "Approved." at 00:50:20, thirty-three seconds after his last review on #93, approves RFD 0027 as at 270ebd5. It is a bare approval: O1 (10) and O3 (ASCII only) stand at their defaults, never as his ruling, and it answers nothing further. O2 is withdrawn and was not put to him.
 - His question that follows is a question, not a decision or an instruction. It approves, vetoes and changes nothing, and is recorded here only because his words are quoted whole.
 - The two earlier reviews are the same act as the last, repeated on the same commit. All three were on 270ebd5, not the head; the acceptance commit dismisses any review on the branch (RFD 0021, L1 step 3). He approves the new head and confirms that in a session.
+
+### Approval of the corrections to RFD 0027 (rfd #97) and of RFD 0030 (rfd #98) (2026-12-14)
+
+All times are UTC, in the controller's Claude Code session `c31366f1-66fe-49c0-bc21-fd9d3fff1a5b`. His words below are quoted whole. This section is added, identically, by rfd #97 and by the acceptance commit of rfd #98, so that each carries his words in its own diff.
+
+**Put to him.** At 20:40:05 on 2026-12-13 the controller put both pull requests to him in one message: rfd #97, corrections to accepted RFD 0027 that change no rule, at head 15389fd; and rfd #98, RFD 0030, which supersedes RFD 0027 narrowly by replacing its SP5, at head 7ec0a70, with its three open questions and their defaults, O4 (no), O5 (yes) and O6 (no), and that a bare "Approved." takes all the defaults. This is the controller's account of that message; its text is not quoted here.
+
+**His reviews.** None yet, on either pull request.
+
+**Approval.** He wrote, whole, at 00:25:54 on 2026-12-14:
+
+---
+
+Approved.
+
+---
+
+**The text approved.** For rfd #97, RFD 0027 as corrected at commit 15389fd. For rfd #98, RFD 0030 as at commit 7ec0a70; he gave no answer to O4, O5 or O6, so P′ is 7ec0a70.
+
+**The controller's readings, not his words.**
+
+- "Approved." answers the one message that put both pull requests to him, and approves both: the corrections to RFD 0027 as at 15389fd (RFD 0017, T2.4), and RFD 0030 as at 7ec0a70, and so the supersession of RFD 0027 it states, which incorporates 0027's text as at 15389fd with SP5 replaced. It is a bare approval: O4 (no), O5 (yes) and O6 (no) stand at their defaults, never as his ruling, and it answers nothing further.
+- rfd #97's approvals line names 15389fd. rfd #98's acceptance commit carries the lines for RFD 0030 and RFD 0027, each naming 7ec0a70 (RFD 0021, L1; RFD 0017, T2.4). #97 merges first. Each merges only with an approving review from the `ndouglas` account on its head, confirmed by him in a session.
