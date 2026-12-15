@@ -50,7 +50,7 @@ Round 1 of `rfd` #100 found, in both reviews, that reading P12's "speech" as spe
 
 **E-B2. P14, replaced by name** *(engine)*. Its last sentence reads: "Speech, except board items kept in the store as RFD 0036 BD5 says, and ordinary movement are not stored. Board items are not in the chronicle or the ledger."
 
-Both take effect only with RFDs 0035 and 0036, on one acceptance pull request. If he answers RFD 0035's O4 with (b), no votes, E-B1 drops "their up-votes," before acceptance. If either of those is vetoed, this RFD is not accepted.
+Both take effect only with RFDs 0035 and 0036, on one acceptance pull request. If he answers RFD 0035's O4 with (b), no votes, E-B1 drops "their up-votes," before acceptance. If RFD 0035 or 0036 is vetoed, this RFD is not accepted.
 
 ## What this leaves open
 
