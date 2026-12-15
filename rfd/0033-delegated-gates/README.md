@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-delegation-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-15"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0033-generalist-q4n8" }
 +++
 
 # Fewer touches: gates the controller accepts, one review for the rest, and CI by the App
