@@ -1519,3 +1519,27 @@ Can you give me an ELI5 on the project status?
 - RFD 0032 supersedes no RFD. It replaces *(gate)* defaults by naming them (RFD 0008, "One rule for kinds"), so RFDs 0009, 0012 and 0022 stay accepted and unchanged.
 - "Dispatched." says he started the `crash` run he was asked for: run 49427284701 on `feat/chat` at 15f93fd, started at 00:15:05. The note on the budget and the question that follow are not a decision or an instruction, approve nothing and change nothing, and are recorded here only because his words are quoted whole.
 - It is not a review of `server` #105.
+
+### Approval of RFDs 0033 and 0034 (rfd #101, #102; accepted by rfd #103) (2026-12-15)
+
+All times are UTC, in the controller's Claude Code session `1d0a153b-57d8-49a8-b6b6-771a404b3aa7`. His words below are quoted whole.
+
+**Put to him.** At 01:07:18 on 2026-12-15 the controller put RFD 0033 (rfd #101) at head 09ba186 and RFD 0034 (rfd #102) at head baab0ad to him together, in one message: that both reviewer roles approve both after round 3, with nothing blocking; what the pair hands to the controller and what stays his; one GitHub review in place of three steps for what stays his; the App running CI under a daily cap; what rests on honesty only; that under the current rules the pair takes his word, then one review on the acceptance commit and a confirmation; and two settings for him to change afterwards, the GitHub organisation's Actions spending limit of $0 with "stop usage" ticked, and the Actions permission for the App. It asked for "Approved." to accept both. This is the controller's account of that message; its text is not quoted here.
+
+**His reviews.** None yet on pull requests #101, #102 or #103.
+
+**Approval.** He wrote, whole, at 01:10:46 on 2026-12-15:
+
+---
+
+Approved. Both updated.
+
+---
+
+**The text approved.** RFD 0033 as at commit 09ba186, and RFD 0034 as at commit baab0ad. Neither has an open question, so P′ is 09ba186 for RFD 0033 and baab0ad for RFD 0034.
+
+**The controller's readings, not his words.**
+
+- "Approved." answers the one message that put both RFDs to him, and approves both: RFD 0033 as at 09ba186, with its narrow supersession of RFDs 0018 (as at c403c6f) and 0028 (as at fcb3a7f); and RFD 0034 as at baab0ad, with its narrow supersession of RFDs 0008 (as at 23c10f3) and 0021 (as at 1a74bca), and the defaults it replaces by name in RFDs 0014, 0017 and 0022. It is a bare approval. Neither RFD leaves a question open, and it answers nothing further.
+- "Both updated." is read as saying he has changed the two settings the message named (the Actions spending limit and the App's Actions permission, RFD 0034 A3 steps 1 to 3). It is recorded here as his words only. No session has checked those settings, and this record does not say they are done.
+- Pull request #103 merges both RFD branches and carries an acceptance commit for each (RFD 0033, "Together only"), under RFD 0021 L1, not R1. Its first acceptance commit carries this section and the lines for RFDs 33, 18 and 28, each naming 09ba186; its second, the lines for RFDs 34, 8 and 21, each naming baab0ad (RFD 0017, T2.4). It merges only with an approving review from the `ndouglas` account on its head, confirmed by him in a session.
