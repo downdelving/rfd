@@ -73,3 +73,11 @@ arguments = [{ name = "timeout", type = "integer", required = false }]
 [[door.tool]]
 name = "say"
 arguments = [{ name = "text", type = "text", justification = "Speech is free text by nature. 0012 W12 and W22 bound it, the server keeps none of it (W18), and it is shown only as the character voice's quoted words (W13)." }]
+
+# RFD 0032, CH1, added by its accepting pull request as its Rollout says. The
+# entry's `rfd` stays 22, since the check takes one `rfd` per door, so
+# `rfd-check doors` cannot tell whether 0032 is accepted: the non-author who
+# checks this line confirms it by hand.
+[[door.tool]]
+name = "chat"
+arguments = [{ name = "channel", type = "one-of", values = ["newbie", "ooc", "outside"] }, { name = "text", type = "text", justification = "Speech is free text by nature. 0012 W12 and RFD 0027 S2 bound it, the server keeps none of it (W18), and it is shown only as the account voice's quoted words (W13)." }]
