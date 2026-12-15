@@ -1,9 +1,10 @@
 +++
 number = 36
 title = "Boards, posts, comments and up-votes through the MCP front door (companion to RFD 0035; supersedes RFD 0030 narrowly)"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
+supersedes = [30]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-boards-rfd-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-15"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-dissenter-s4r2" }
+
+[human_approval]
+by = "ndouglas"
+where = "His approving review on the head of pull request #113, on the text as at commit b806243 (RFD 0034, R1). Written in the acceptance commit before that review: the pull request merges only with it, because registry/approvals.toml is his under CODEOWNERS and the ruleset dismisses stale approvals. The merge commit gives the review's link and time."
+date = "2026-12-15"
 +++
 
 # Boards, posts, comments and up-votes through the MCP front door

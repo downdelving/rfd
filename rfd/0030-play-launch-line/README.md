@@ -1,10 +1,11 @@
 +++
 number = 30
 title = "Play sessions' launch line, as checked: RFD 0027 SP5 superseded narrowly"
-state = "accepted"
+state = "superseded"
 kind = "gate"
 reserve = true
 supersedes = [27]
+superseded_by = 36
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-13-rfd0030-sp5-author" },
 ]
