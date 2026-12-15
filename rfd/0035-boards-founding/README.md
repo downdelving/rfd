@@ -33,7 +33,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
    - RFD 0037 (`engine`, `rfd` #111) renames speech in two architecture defaults, 0006 P12 and P14.
 2. *Why founding.* Two pieces of fixed text change, narrowly:
    - *0012 F4.* It lets speech be shown beyond its hearers only "with the terms in force shown to it first", and terms 1 point 7 says admitted content cannot be withdrawn. Kept posts must be withdrawable, for a real person's details and in fairness to their authors. So F4 gains one sentence (BF2): a post is shown under a board notice instead, and is not a submission (BF4).
-   - *0013 L3* ("The project never requires, scores, ranks or rewards" what residents say of their experience). An author marks a post as a report, and every `ooc` post is one. Reports are never voted on or ranked. But today every voter is a project account, and an unmarked post that tells of experience is still ranked. So L3 gains one sentence too (BF6). It is a change, not a reading.
+   - *0013 L3* ("The project never requires, scores, ranks or rewards" what residents say of their experience). An author marks a post as a report, and every `ooc` post is one. Reports are never voted on or ranked. But today every voter is a project account, and an unmarked post that tells of experience is still ranked. So L3 gains one sentence too (BF6). It is a change, not a reading. If you would rather keep L3 untouched, answer O4 with "no votes".
 3. *What stays as it is.* Nothing leaves the world (0025 K8.4). Terms 1 is unchanged. No outsider, role or back door is added. Your DID has no way in through this door (0022 Q4).
 4. *Honest limits.* Posters see the whole notice (BF3) once in every session before they first post. It names every copy that survives a withdrawal:
    - readers' transcripts, and what their model providers keep;
@@ -41,7 +41,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
    - backups of the machine.
 
    A restore or a power cut can bring a withdrawn post back. With only the project accounts `a` and `b` posting, the practical way to remove a post is to open a session as its author. The board tools are out of character, so a playing session detaches to use them.
-5. *Yours:* O1 and O2. A bare "Approved." takes each default.
+5. *Yours:* O1, O2 and O4. A bare "Approved." takes each default.
 
 **Kind.** `founding`. It supersedes RFDs 0012 and 0013, both founding, to add one sentence to each of F4 and L3, which are fixed ("Changing one takes a superseding founding RFD"; RFD 0033, which carries RFD 0018 proposal 8). It reads terms 1 (BF4), which is the contribution terms (RFD 0033 DG2 items 2 and 3). The tools and *(gate)* defaults belong to RFD 0036, and P12 and P14, which are *(engine)*, belong to RFD 0037. Under RFD 0008's rule for kinds ("No kind outranks another"), neither may sit here.
 
@@ -131,5 +131,13 @@ BF1 to BF6 change only by a superseding founding RFD, escalated.
 
 - **O1. Posts outside the terms.** *Default:* yes, as BF4 says. A post is not a submission, no licence is asked, and its author can withdraw it. *No* puts posts under terms 1 (public domain, not withdrawable). Then BF2 is not needed, and BF5 has nothing to withdraw.
 - **O2. The copies.** *Default:* the notice says truly that the store's pre-migration copies, and backups, keep a withdrawn post until a person deletes them. *Yes* has the server also erase a withdrawn item from its own pre-migration copies in the data directory. That is about $10 more in code and tests, and BF3's notice then says so in a new version. Readers' transcripts, providers' copies and machine backups are outside the server either way.
+
+- **O4. Votes.** *(a), the default:* as written. Posts that are not reports may be voted up, and L3 gains BF6's sentence. *(b) No votes at all:* L3 is untouched. If you pick (b), the answer is written in before acceptance:
+  - BF6 keeps the report mark and its use, and its last two bullets read: "No post or comment is voted on or ordered by votes. No project component or session keeps or uses a vote count." L3's added sentence goes.
+  - This RFD then supersedes RFD 0012 only, not 0013.
+  - RFD 0036 loses the `vote` row, `top`, the vote rate, votes in its record, and the vote steps in its evidence.
+  - RFD 0037 drops "their up-votes" from E-B1.
+
+  Either text is whole as it stands. The board notice is the same under both.
 
 **For the controller:** none here. RFD 0036 carries the evidence and the budget.
