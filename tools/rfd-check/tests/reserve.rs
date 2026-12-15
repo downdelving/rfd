@@ -1017,7 +1017,10 @@ fn d6_case_3_a_line_never_stands_for_a_correction_of_an_rfd_he_approved() {
         &[],
         &delegating(),
     );
-    assert_has(&p, "it changes more than its state and superseded_by");
+    assert_has(
+        &p,
+        "its file changes in more than its state and superseded_by lines",
+    );
 }
 
 #[test]
@@ -1090,5 +1093,105 @@ fn every_record_has_its_line_and_every_line_its_record() {
     assert_eq!(
         check_delegated_records(&[gone, by], &[dline(35), dline(30)]),
         vec![]
+    );
+}
+
+#[test]
+fn d3_3_bookkeeping_never_supersedes_his_line_his_numbers_or_founding() {
+    let draft = |supersedes: u32| {
+        edited(rfd(35, "gate", State::Discussion, Some(true)), |m| {
+            m.supersedes = vec![supersedes]
+        })
+    };
+    let moved = |t: &Rfd| {
+        edited(t.clone(), |m| {
+            m.state = State::Superseded;
+            m.superseded_by = Some(35);
+        })
+    };
+    // A gate RFD with a line of his in approvals.toml.
+    let target = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    let d = draft(30);
+    let mut old = dbase(&[&target, &d]);
+    old.approvals = Some(vec![line(30)]);
+    let head = [moved(&target), accepted_by_controller(d.clone())];
+    let p = d_problems(&head, &old, &[], &[30, 35], &[], &delegating());
+    assert_has(&p, "it has a line of his in registry/approvals.toml");
+    assert_has(&p, "registry/approvals.toml naming RFD 30");
+    // An unreadable base approvals file refuses it too.
+    old.approvals = None;
+    let p = d_problems(&head, &old, &[], &[30, 35], &[], &delegating());
+    assert_has(&p, "registry/approvals.toml at the base cannot be read");
+
+    // RFDs 0033 and 0034 by number, whatever their kind; and founding.
+    for (n, kind) in [(34, "gate"), (33, "gate"), (18, "founding")] {
+        let target = rfd(n, kind, State::Accepted, Some(true));
+        let d = draft(n);
+        let old = dbase(&[&target, &d]);
+        let head = [moved(&target), accepted_by_controller(d)];
+        let p = d_problems(&head, &old, &[], &[n, 35], &[], &delegating());
+        let why = if kind == "founding" {
+            format!("it supersedes RFD {n:04}, which is founding")
+        } else {
+            format!("it supersedes RFD {n:04}, which is his by number (RFD 0033 DG2 item 6)")
+        };
+        assert_has(&p, &why);
+        assert_has(&p, &format!("a line added for RFD {n} cannot stand"));
+        assert_has(&p, &format!("registry/approvals.toml naming RFD {n} "));
+    }
+    // A record on 0034 itself is refused by number.
+    let own = accepted_by_controller(rfd(34, "gate", State::Discussion, Some(true)));
+    let p = check_ratification(&[own], &delegating());
+    assert!(
+        p.iter()
+            .any(|p| p.message.contains("RFD 0034 is his by number")),
+        "{p:?}"
+    );
+}
+
+#[test]
+fn d3_3_bookkeeping_changes_no_other_byte() {
+    let old = "+++\nnumber = 30\nstate = \"accepted\"\nkind = \"gate\"\n+++\nBody\n";
+    let ok = "+++\nnumber = 30\nstate = \"superseded\"\nsuperseded_by = 35\nkind = \"gate\"\n+++\nBody\n";
+    assert!(only_state_moved(old, ok, 35));
+    for bad in [
+        // A comment in the front matter (the reviewer's probe).
+        "+++\nnumber = 30\nstate = \"superseded\"\nsuperseded_by = 35\n# Decision amended: anything goes\nkind = \"gate\"\n+++\nBody\n",
+        // Another line changed, the body changed, the wrong m, spacing.
+        "+++\nnumber = 30\nstate = \"superseded\"\nsuperseded_by = 35\nkind = \"gate\" \n+++\nBody\n",
+        "+++\nnumber = 30\nstate = \"superseded\"\nsuperseded_by = 35\nkind = \"gate\"\n+++\nBody!\n",
+        "+++\nnumber = 30\nstate = \"superseded\"\nsuperseded_by = 36\nkind = \"gate\"\n+++\nBody\n",
+        "+++\nnumber = 30\nstate =  \"superseded\"\nsuperseded_by = 35\nkind = \"gate\"\n+++\nBody\n",
+        // No trailing newline, or the state not moved.
+        "+++\nnumber = 30\nstate = \"superseded\"\nsuperseded_by = 35\nkind = \"gate\"\n+++\nBody",
+        "+++\nnumber = 30\nstate = \"accepted\"\nsuperseded_by = 35\nkind = \"gate\"\n+++\nBody\n",
+    ] {
+        assert!(!only_state_moved(old, bad, 35), "{bad:?}");
+    }
+
+    // Through the check: a comment added to the superseded RFD's front matter.
+    let target = rfd(30, "gate", State::Accepted, Some(true));
+    let d = edited(rfd(35, "gate", State::Discussion, Some(true)), |m| {
+        m.supersedes = vec![30]
+    });
+    let mut gone = edited(target.clone(), |m| {
+        m.state = State::Superseded;
+        m.superseded_by = Some(35);
+    });
+    gone.text = gone
+        .text
+        .replacen("+++\n", "+++\n# Decision amended: anything goes\n", 1);
+    let head = [gone, accepted_by_controller(d.clone())];
+    let p = d_problems(
+        &head,
+        &dbase(&[&target, &d]),
+        &[],
+        &[30, 35],
+        &[],
+        &delegating(),
+    );
+    assert_has(
+        &p,
+        "its file changes in more than its state and superseded_by lines",
     );
 }

@@ -13,8 +13,12 @@
 //! D3.5), or for D3.3's supersession bookkeeping: a `gate` RFD whose only
 //! change is `state = "superseded"` and `superseded_by = m`, where `m` adds
 //! its `[controller_acceptance]`, with a line that stands, in the same pull
-//! request and names it in `supersedes`. Never for a correction or leaving
-//! of an RFD he approved: only his line covers that.
+//! request and names it in `supersedes`. That change must touch no other
+//! byte of the superseded RFD's file, comments included, and the superseded
+//! RFD may not have a line of his in `registry/approvals.toml`, be
+//! `founding`, or be RFD 0033 or 0034 (RFD 0033 DG2 item 6, by number; no
+//! delegated RFD is one of them or supersedes one). Never for a correction or
+//! leaving of an RFD he approved: only his line covers that.
 //!
 //! **The key.** `registry/ratification.toml`'s `[kinds.gate]`
 //! `controller_may_accept = true` is needed, at head and at base (RFD 0033
@@ -44,7 +48,7 @@
 //!
 //! Every other key is an error. An absent file reads as empty.
 
-use crate::{is_commit, parse_rfd, Base, Meta, Problem, Rfd, Rules, State};
+use crate::{is_commit, Base, Meta, Problem, Rfd, Rules, State};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::fs;
@@ -52,6 +56,10 @@ use std::path::Path;
 
 /// The only kind the controller may accept (RFD 0033 DG2, RFD 0034 D1).
 pub const DELEGABLE_KIND: &str = "gate";
+
+/// RFD 0033 DG2 item 6 keeps "RFDs 0033 and 0034" his by number: no
+/// delegated RFD is one of them or supersedes one, at head or base.
+pub const HIS_BY_NUMBER: [u32; 2] = [33, 34];
 
 /// The only `by` a controller's record or line may give (RFD 0034 D3.3).
 pub const CONTROLLER: &str = "controller";
@@ -163,8 +171,15 @@ pub fn not_delegable(meta: &Meta, head: &[Rfd], base: &Base, rules: &Rules) -> O
 /// Why `meta`'s form does not allow the controller's acceptance, whatever
 /// the key, or `None`: it must be `gate` at head and at base, and its
 /// `supersedes` names no `founding` RFD at either. A number it supersedes
-/// that is in neither tree counts as founding (fails closed).
+/// that is in neither tree counts as founding (fails closed). Neither it nor
+/// any RFD it supersedes may be one of `HIS_BY_NUMBER`.
 pub fn form_refusal(meta: &Meta, head: &[Rfd], base: &Base) -> Option<String> {
+    if HIS_BY_NUMBER.contains(&meta.number) {
+        return Some(format!(
+            "RFD {:04} is his by number (RFD 0033 DG2 item 6)",
+            meta.number
+        ));
+    }
     if meta.kind != DELEGABLE_KIND {
         return Some(format!(
             "it is of kind {:?}, not {DELEGABLE_KIND:?}",
@@ -180,6 +195,11 @@ pub fn form_refusal(meta: &Meta, head: &[Rfd], base: &Base) -> Option<String> {
         }
     }
     for t in superseded(meta, base) {
+        if HIS_BY_NUMBER.contains(&t) {
+            return Some(format!(
+                "it supersedes RFD {t:04}, which is his by number (RFD 0033 DG2 item 6)"
+            ));
+        }
         let kinds = kinds_of(t, head, base);
         if kinds.is_empty() {
             return Some(format!(
@@ -270,14 +290,17 @@ pub fn line_refusal(
             .superseded_by
             .filter(|_| meta.state == State::Superseded && old.meta.state != State::Superseded);
         let m = m.ok_or("it is not moved to superseded here")?;
-        let mut restated = meta.clone();
-        restated.state = old.meta.state;
-        restated.superseded_by = old.meta.superseded_by;
-        let old_body = parse_rfd(std::path::Path::new(""), &old.text)
-            .map(|(_, body)| body)
-            .map_err(|_| "its base copy cannot be read")?;
-        if restated != old.meta || rfd.body != old_body {
-            return Err("it changes more than its state and superseded_by".into());
+        // Never an RFD he approved by line, founding (form_refusal above), or
+        // his by number (HIS_BY_NUMBER, also in form_refusal).
+        match &base.approvals {
+            None => return Err("registry/approvals.toml at the base cannot be read".into()),
+            Some(lines) if lines.iter().any(|l| l.rfd == meta.number) => {
+                return Err("it has a line of his in registry/approvals.toml".into())
+            }
+            Some(_) => {}
+        }
+        if !only_state_moved(&old.text, &rfd.text, m) {
+            return Err("its file changes in more than its state and superseded_by lines".into());
         }
         let by = head
             .iter()
@@ -347,4 +370,30 @@ pub fn check_delegated_records(rfds: &[Rfd], lines: &[DelegatedLine]) -> Vec<Pro
         }
     }
     problems
+}
+
+/// Whether `new` is `old` with exactly the bookkeeping of D3.3 and no other
+/// byte: one `state = ...` line of `old` reads `state = "superseded"`, and
+/// one line `superseded_by = m` is added. `old` may have no `superseded_by`
+/// line, and nothing else may differ, comments and blank lines included.
+pub fn only_state_moved(old: &str, new: &str, m: u32) -> bool {
+    let added = format!("superseded_by = {m}");
+    let old: Vec<&str> = old.split('\n').collect();
+    let new: Vec<&str> = new.split('\n').collect();
+    if old.iter().any(|l| l.starts_with("superseded_by")) {
+        return false;
+    }
+    let Some(at) = new.iter().position(|l| *l == added) else {
+        return false;
+    };
+    let mut new = new;
+    new.remove(at);
+    if new.len() != old.len() {
+        return false;
+    }
+    let differ: Vec<usize> = (0..old.len()).filter(|&i| old[i] != new[i]).collect();
+    match differ.as_slice() {
+        [i] => old[*i].starts_with("state = ") && new[*i] == "state = \"superseded\"",
+        _ => false,
+    }
 }

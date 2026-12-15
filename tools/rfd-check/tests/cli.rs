@@ -666,3 +666,80 @@ fn a_delegated_acceptance_is_read_from_the_diff() {
         );
     }
 }
+
+/// Copies `from` into `to`, recursively.
+fn copy_tree(from: &Path, to: &Path) {
+    fs::create_dir_all(to).unwrap();
+    for entry in fs::read_dir(from).unwrap() {
+        let entry = entry.unwrap();
+        let target = to.join(entry.file_name());
+        if entry.file_type().unwrap().is_dir() {
+            copy_tree(&entry.path(), &target);
+        } else {
+            fs::copy(entry.path(), &target).unwrap();
+        }
+    }
+}
+
+#[test]
+fn a_delegated_rfd_cannot_supersede_rfd_0034_on_the_real_tree() {
+    // The round-2 reviewer's probe of rfd #104, on a copy of this repository's
+    // rfd/ and registry/: RFD 0035 (gate, supersedes = [34], with the
+    // controller's record), RFD 0034 set superseded by it, and lines for 35
+    // and 34 in registry/delegated.toml.
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let tmp = Tmp::new("real-0034");
+    for dir in ["rfd", "registry"] {
+        copy_tree(&repo.join(dir), &tmp.path().join(dir));
+    }
+    git_repo(&tmp);
+    commit_all(&tmp);
+    let args = ["--base", "HEAD", "--today", "2026-12-15"];
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    let path = tmp
+        .path()
+        .join("rfd/0034-delegated-gates-companion/README.md");
+    let old = fs::read_to_string(&path).unwrap();
+    assert!(old.contains("\nstate = \"accepted\"\n"));
+    let moved = old.replacen(
+        "\nstate = \"accepted\"\n",
+        "\nstate = \"superseded\"\nsuperseded_by = 35\n",
+        1,
+    );
+    fs::write(&path, moved).unwrap();
+    let review = |role: &str, session: &str| {
+        format!(
+            "\n[[reviews]]\nrole = \"{role}\"\nverdict = \"approve\"\ndate = \"2026-12-15\"\n\
+             reviewer = {{ harness = \"h\", model = \"m\", session = \"{session}\" }}\n"
+        )
+    };
+    let rfd35 = format!(
+        "+++\nnumber = 35\ntitle = \"Probe\"\nstate = \"accepted\"\nkind = \"gate\"\nreserve = true\n\
+         supersedes = [34]\nauthors = [{{ harness = \"h\", model = \"m\", session = \"a\" }}]\n{}{}\n\
+         [controller_acceptance]\nby = \"controller\"\nsession = \"c\"\n\
+         where = \"w, on the text as at commit 0123abc\"\ndate = \"2026-12-15\"\n+++\nBody\n",
+        review("generalist", "g"),
+        review("dissenter", "d")
+    );
+    write(tmp.path(), "rfd/0035-probe/README.md", &rfd35);
+    let delegated = tmp.path().join("registry/delegated.toml");
+    let mut lines = fs::read_to_string(&delegated).unwrap();
+    for n in [35, 34] {
+        lines +=
+            &format!("\n[[acceptance]]\nrfd = {n}\ncommit = \"0123abc\"\nby = \"controller\"\n");
+    }
+    fs::write(&delegated, lines).unwrap();
+
+    let out = run_in(tmp.path(), &args);
+    let stdout = text(&out.stdout);
+    assert_eq!(out.status.code(), Some(1), "stdout: {stdout}");
+    for needle in [
+        "it supersedes RFD 0034, which is his by number (RFD 0033 DG2 item 6)",
+        "a line added for RFD 34 cannot stand",
+        "registry/approvals.toml naming RFD 34 ",
+    ] {
+        assert!(stdout.contains(needle), "no {needle:?} in {stdout:?}");
+    }
+}
