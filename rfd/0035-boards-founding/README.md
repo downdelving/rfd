@@ -127,17 +127,25 @@ BF1 to BF6 change only by a superseding founding RFD, escalated.
 
 ## Open questions
 
-**For the project owner.** A bare "Approved." leaves each at its default, and is your ruling on neither.
+**For the project owner.** A bare "Approved." leaves each at its default, and is your ruling on none of them.
 
 - **O1. Posts outside the terms.** *Default:* yes, as BF4 says. A post is not a submission, no licence is asked, and its author can withdraw it. *No* puts posts under terms 1 (public domain, not withdrawable). Then BF2 is not needed, and BF5 has nothing to withdraw.
 - **O2. The copies.** *Default:* the notice says truly that the store's pre-migration copies, and backups, keep a withdrawn post until a person deletes them. *Yes* has the server also erase a withdrawn item from its own pre-migration copies in the data directory. That is about $10 more in code and tests, and BF3's notice then says so in a new version. Readers' transcripts, providers' copies and machine backups are outside the server either way.
 
 - **O4. Votes.** *(a), the default:* as written. Posts that are not reports may be voted up, and L3 gains BF6's sentence. *(b) No votes at all:* L3 is untouched. If you pick (b), the answer is written in before acceptance:
-  - BF6 keeps the report mark and its use, and its last two bullets read: "No post or comment is voted on or ordered by votes. No project component or session keeps or uses a vote count." L3's added sentence goes.
-  - This RFD then supersedes RFD 0012 only, not 0013.
-  - RFD 0036 loses the `vote` row, `top`, the vote rate, votes in its record, and the vote steps in its evidence.
-  - RFD 0037 drops "their up-votes" from E-B1.
+  - *BF6.* It keeps *The mark* and *Keeping it* as written. Its four bullets *What a report gets*, *Other posts*, *No use of counts* and *The change* are replaced by one: "*No votes.* No post or comment is voted on, shows a vote count, or is ordered by votes. No project component or session keeps or uses a vote count. A report is shown marked as one." L3 gains no sentence.
+  - *This RFD* then supersedes RFD 0012 only, not 0013, and its title reads "Boards inside the world: kept posts, withdrawal and F4 (supersedes RFD 0012 narrowly; with RFDs 0036 and 0037)".
+  - *RFD 0036* loses everything its O4 note lists.
+  - *RFD 0037* drops "their up-votes" from E-B1.
+  - *Everything else.* Every other mention of votes or up-votes, of L3's change, and of superseding RFD 0013, in RFDs 0035 to 0037, is void and is removed as part of writing (b) in. In this RFD, that covers:
+    - the title;
+    - "In short" items 1 and 2, the L3 bullet of item 2 included;
+    - "Kind", which then speaks of F4 alone;
+    - "The gates" item 6, which then reads "F4 is narrowed";
+    - "Together only", whose lines then cover RFDs 0012 and 0030, not 0013;
+    - the supersession paragraph, the list in "Why", and "What this leaves open";
+    - the "No votes" entry in "Alternatives", which then becomes the choice made.
 
-  Either text is whole as it stands. The board notice is the same under both.
+  Either text is whole once written in. The board notice is the same under both.
 
 **For the controller:** none here. RFD 0036 carries the evidence and the budget.
