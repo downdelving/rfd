@@ -15,12 +15,12 @@ authors = [
 
 **In short, for the project owner:**
 
-1. *Gates the controller accepts (D1 to D6).* A `gate` RFD that moves no gate fact, reaches nothing outside the world, keeps no new kind of record, spends within your budget and touches nothing on the list in item 4 no longer waits for you. Once both reviewers approve and its evidence shows nothing broken, the controller accepts it. A second session checks the acceptance independently, and after a 48-hour window (O1) merges it. You get one comment per acceptance and a line in the daily batch. In the window, your word stops it. After the window, your veto stands as it does today. Nothing the controller does is recorded as yours.
+1. *Gates the controller accepts (D1 to D6).* A `gate` RFD that moves no gate fact, reaches nothing outside the world, keeps no new kind of record, spends within your budget and touches nothing on the list in item 4 no longer waits for you. Once both reviewers approve and its evidence shows nothing broken, the controller accepts it. A second session checks the acceptance independently, and merges it after a window. A delegated gate waits up to 48 hours (O1) unless you say "go" earlier. Your "go" or your "no", in a session or on GitHub, ends the window: "go" lets it merge, and "no" stops it, so it then needs you. You get one comment per acceptance and a line in the daily batch. After the window, your veto stands as it does today. Nothing the controller does is recorded as yours.
 2. *One review for what stays yours (R1, R2).* For an RFD that still needs you, your one approving GitHub review on the acceptance commit is your approval. No session words first, and no confirmation in a session afterwards. If you answer a question, the answer is written in and you review once more.
 3. *The App runs CI (A1 to A3).* You may give the App permission to start, re-run and cancel workflows. It still cannot edit them: `.github/` stays yours. It also stays without checks, statuses and administration. The grant is your act in GitHub's settings, with steps under A3. Sessions can then run `crash` on a commit themselves (RFD 0028, O11).
 4. *What stays yours (DG2):* founding RFDs; a gate RFD that moves a gate fact (RFD 0008 G2), opens a front door, or touches a back door; anything inside your reserve, or doubted: money, the budget, anything outside the project's repositories and your machines, your identity, keys and porter, licensing and the terms, and the rules that guard all of this, this RFD and `.github/` included; any RFD that reduces review or your oversight; any default that records an answer of yours; and anything any reviewer, the controller or the merging session marks "needs him".
 5. *What it costs, honestly.* Four acts of yours, once: approving this RFD, approving its companion (item 6), reviewing one follow-up pull request (F1), and the App settings (A3). Measured against 10 to 14 December: you approved four `gate` RFDs (0022, 0027, 0030, 0031). Under D1, three of them (0027, 0030, 0031) would not have come to you. 0022 opened a front door, so it would have. 0027 added a tool, so its registry entry would still have taken one review of yours unless you answer O3 (b) "yes". Each RFD that still comes to you saves your session words and your confirmation.
-6. *Two RFDs, not one.* Parts of this change rules that only a `gate` RFD may replace (RFD 0008, "One rule for kinds"). Other parts change RFD 0018, which only a `founding` RFD may supersede (its proposal 8). No single RFD can do both. So a companion `gate` RFD replaces the gate-marked rules by name, as this RFD states them. Each is accepted only with the other. See "Kind".
+6. *Two RFDs, not one.* Parts of this change rules that only a `gate` RFD may replace (RFD 0008, "One rule for kinds"). Other parts change RFD 0018, which only a `founding` RFD may supersede (its proposal 8). No single RFD can do both. So the companion `gate` RFD 0034 (`rfd` #102) replaces the gate-marked rules by name, as this RFD states them. Each is accepted only with the other. See "Kind".
 7. *Yours:* O1 to O3. A bare "Approved." leaves each at its default.
 
 **Kind.** `founding`. It supersedes RFD 0018, which is `founding` (0018 proposal 8). RFD 0021 also says that "the review alone as his approval, with the record written before he speaks" needs "a founding RFD superseding" 0018 ("What this leaves open"). The rest of this change replaces *(gate)* defaults and fixed rules of `gate` RFDs:
@@ -30,7 +30,7 @@ authors = [
 - RFD 0014 N1 and N5 (both *(gate)*);
 - RFD 0008 I17 *(gate)*.
 
-RFD 0008's rule for kinds says "No kind outranks another", and RFD 0025 found that a `founding` RFD could not replace RFD 0023's *(gate)* U2. So those replacements are made by a **companion `gate` RFD**, the next free number when it is opened (expected 0034). That RFD supersedes RFD 0021 narrowly, as below. It replaces the rest by name, as RFD 0017 replaced RFD 0014's N5 and N6, and says nothing of its own. Its text is the list under "The companion `gate` RFD". This RFD is accepted only together with it, and it only together with this RFD. If either is vetoed or abandoned, so is the other. The controller ruled that this should be one founding RFD (2026-12-15). This section explains why one is not enough. Whether to accept that is for the controller and reviewers.
+RFD 0008's rule for kinds says "No kind outranks another", and RFD 0025 found that a `founding` RFD could not replace RFD 0023's *(gate)* U2. So those replacements are made by the **companion `gate` RFD, RFD 0034** (`rfd` #102). It supersedes RFD 0021 narrowly, as below. It replaces the rest by name, as RFD 0017 replaced RFD 0014's N5 and N6, and says nothing of its own. Its text is the list under "The companion `gate` RFD". This RFD is accepted only together with it, and it only together with this RFD. If either is vetoed or abandoned, so is the other. The controller first ruled for one founding RFD, then ruled for this pair (both rulings 2026-12-15).
 
 **Marking.** `reserve = true`. Every `founding` RFD is marked (RFD 0017 T1). It also changes the approval rule and the escalation list, which are in the guard (V1.6).
 
@@ -143,12 +143,12 @@ Only these six are fixed. Changing one takes a superseding `founding` RFD, with 
    - for supersession, the superseded RFD's `state` and `superseded_by`, with a line for it in the same file. That is allowed only if it is a `gate` RFD and DG2.1 and DG2.6 allow it.
 
    A delegated RFD touches no owned path. If its acceptance needs one, such as `registry/front-doors.toml` while O3 stands at no, that change goes in its own pull request, which he reviews as now.
-4. *The merging session* is fresh. It is not an author, a reviewer or the controller. It checks D1 against the pull request for itself, not from the comment. It also checks that A changes only what step 3 lists and that P is an ancestor of the head, and it posts its result with its session header. Once D5's window has ended with no word of his against the RFD, and no point under DG2.7 or DG3 stands, it merges with a merge commit. The commit's message cites both comments.
+4. *The merging session* is fresh. It is not an author, a reviewer or the controller. It checks D1 against the pull request for itself, not from the comment. It also checks that A changes only what step 3 lists and that P is an ancestor of the head, and it posts its result with its session header. Once D5's window has ended (at 48 hours, or on his "go") with no word of his against the RFD, and no point under DG2.7 or DG3 stands, it merges with a merge commit. The commit's message cites both comments.
 5. *Correction and leaving* of a delegated RFD follow RFD 0017 T2.4, with a line in `registry/delegated.toml` in place of his line. That holds only while the move is not DG2's. Otherwise it is his.
 
 **D4. Telling him** *(process)*. When A is pushed, the controller posts on the pull request a comment addressed to him (`ndouglas`). It says, in at most five lines, what the RFD does, every WEAK point, and when the window ends. The same goes in the next daily batch, as one line.
 
-**D5. The window** *(gate)*. 48 hours from D4's comment (O1). Until it ends the pull request does not merge, and nothing anywhere relies on the RFD. If he says anything against it in that time, on the pull request or in a session, nothing merges, and the RFD then needs him as any `gate` RFD does. Quoting his word starts that; the veto holds meanwhile (`AGENTS.md`, "How he gives it"). A delegated RFD's acceptance rests on D3 and on his approval of this RFD, not on his silence in the window.
+**D5. The window** *(gate)*. A delegated gate waits up to 48 hours from D4's comment (O1), unless he says "go" earlier. His "go" or his "no", in a session or on GitHub, ends the window. His "go" is quoted on the pull request with where and when, and it lets the merging session merge at once. It is his word to end the wait, not his approval of the RFD. Until the window ends the pull request does not merge, and nothing anywhere relies on the RFD. If he says "no", or anything else against it, in that time, on the pull request or in a session, nothing merges, and the RFD then needs him as any `gate` RFD does. Quoting his word starts that; the veto holds meanwhile (`AGENTS.md`, "How he gives it"). A delegated RFD's acceptance rests on D3 and on his approval of this RFD, not on his silence in the window.
 
 **D6. The check** *(gate)*, in F1. For a `gate` RFD whose `supersedes`, at base or head, names no `founding` RFD, `rfd-check` accepts `[controller_acceptance]` with a line added to `registry/delegated.toml` in the pull request's own diff in place of `[human_approval]` and a line in `approvals.toml`. It fails on any of these:
 
@@ -230,7 +230,7 @@ To undo: set Actions back to No access. On public repositories, GitHub-hosted ru
 
 Delegation starts when F1 merges (DG5). R1 starts at acceptance: `rfd-check` needs no change for it, since L1's record shape already passes. A1 starts when A3 is done.
 
-### The companion `gate` RFD
+### The companion `gate` RFD: RFD 0034 (`rfd` #102)
 
 Its whole proposal is the following, each by name:
 
@@ -252,12 +252,12 @@ Its kind is `gate`, its marking `reserve = true`, and I16 question 6 is yes. It 
 - *Whether delegation reaches anything in DG2.* Only a founding RFD with his approval can do that.
 - *Who checks the controller over time.* D3.4's merging session checks each acceptance. A periodic look back over delegated RFDs, by a fresh dissenter, is left to a later `process` RFD.
 - *What 0029 tried:* `CODEOWNERS` narrowing beyond `registry/delegated.toml` and O3. Not reopened.
-- *RFD 0032,* in review on `rfd` #100. It would be a delegated RFD only if accepted after F1 and if D1 holds. Its CH6 states three WEAK points and nothing broken.
+- *RFD 0032,* accepted with his approval (`rfd` #100). It was not a delegated RFD.
 
 ## Alternatives
 
 - **One founding RFD, as ruled.** Not allowed: see "Kind". A `gate` RFD alone cannot supersede RFD 0018, and a `founding` RFD alone cannot replace *(gate)* defaults.
-- **Merging first and reverting on his veto,** as the ruling put it. A merged acceptance cannot simply be undone: `accepted` returns only to `abandoned` or `superseded`, and a superseded RFD cannot return to `accepted`. So the window runs before merge, as RFD 0018's proposal 5 already has a wait run before merge. Nothing relies on the RFD in the window either way, so the delay is the same.
+- **Merging first and reverting on his veto,** as the controller first put it. The controller has since ruled for the window before merge (2026-12-15). A merged acceptance cannot simply be undone: `accepted` returns only to `abandoned` or `superseded`, and a superseded RFD cannot return to `accepted`. So the window runs before merge, as RFD 0018's proposal 5 already has a wait run before merge. Nothing relies on the RFD in the window either way, so the delay is the same.
 - **A new kind, `bounded-gate`, needing no approval.** The (gate) defaults it would replace can be replaced only by a `gate` RFD naming them.
 - **Delegating `gate` RFDs that move a fact.** G2 is RFD 0008's fixed ground ("does not merge until he approves it in his own recorded words"). That would take a `gate` RFD superseding RFD 0008, and it would hand over who gets in.
 - **The App sets statuses itself,** to report crash runs. A status could then stand in for a required check. DG6 keeps that off.
