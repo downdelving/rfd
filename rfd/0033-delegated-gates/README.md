@@ -44,30 +44,42 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
    - a fresh session that is not an author checks everything and merges.
 
    There is no waiting period and nothing you must read. Each acceptance gets one line in the handoff and the daily line. Your "no" at any time stops one that has not merged. One that has merged is reversed by a later RFD.
-3. *What stays yours (DG2): the safeguards you named,* "so that I can't be driven into the poorhouse by GitHub Actions, sued into oblivion, use all my token credits, etc.", made concrete:
-   - **Cost:**
-     - model spend and token credits: the meter, with a hard stop at the pot;
-     - GitHub Actions: the App cannot raise spending limits, add paid runners or touch billing, and has a daily cap on starting runs. You also set the organisation's Actions spending limit to $0 (A3);
-     - any other spending, and any change to the budget.
-   - **Legal and public:**
-     - anything that leaves the world (outside accounts, network reach, publishing, export);
-     - licensing and the contribution terms;
-     - real persons' details;
-     - impersonating anyone;
-     - anything that could expose you publicly, letting outsiders in included.
-   - **And:**
-     - founding RFDs, back doors among them;
-     - your identity, keys and porter;
-     - the files `CODEOWNERS` keeps yours, `.github/` and `Cargo.toml` among them;
-     - grant files;
-     - the approval and escalation rules themselves;
-     - anything inside your reserve (RFD 0017 V1), which these RFDs do not change;
-     - anything any reviewer marks "needs him".
+3. *What stays yours (DG2): the safeguards you named,* "so that I can't be driven into the poorhouse by GitHub Actions, sued into oblivion, use all my token credits, etc.". What stays yours:
+   - founding RFDs, back doors among them;
+   - anything that leaves the world: outside accounts, network reach, publishing, export;
+   - licensing and the contribution terms;
+   - real persons' details;
+   - impersonating anyone;
+   - anything that could expose you publicly, letting outsiders in included;
+   - your identity, keys and porter;
+   - the files `CODEOWNERS` keeps yours;
+   - grant files;
+   - the approval and escalation rules;
+   - the budget and any spending;
+   - anything inside your reserve (RFD 0017 V1), which these RFDs do not change;
+   - anything any reviewer marks "needs him".
+
+   **What holds it, honestly.** Only some of this is enforced by a machine.
+
+   | Enforced by GitHub | Enforced on this machine, once F3 (RFD 0034) lands | Honesty only, not enforced |
+   |---|---|---|
+   | The App's permission ceiling: no workflow edits, checks, statuses, billing or organisation permissions | A Claude Code hook in this project runs `meter.py --check` before every agent or workflow is started, and refuses at the pot (exit 2) | `budget.toml` is your file, and no session may edit it, but none is stopped from doing so |
+   | `CODEOWNERS`: `.github/`, grant files and `server`'s `deploy/` need your review | | The daily CI cap: only the `gh-downdelving` wrapper counts it |
+   | Public repositories: GitHub's standard runners cost nothing | | A2's forbidden uses of the Actions permission |
+   | The Actions spending limit, once you set it (A3) | | Every legal and reserve judgement, which reviewers make |
+   | | | That the controller never accepts what it wrote: the merging session reads the controller's transcript to check it |
+   | | | Your "no" in a session: the controller must post it on the pull request at once |
+   | | | Until RFD 0014's switch, that a review from your account is yours |
+
+   The honesty items are honest, not enforced.
 4. *One review for what stays yours (R1).* Your one approving GitHub review on the acceptance commit is your approval. No session words come first, and no confirmation comes afterwards. **The trade:** until RFD 0014's switch, your GitHub login is readable on your machine. So the fact that a review is yours rests on sessions' honesty alone.
 5. *The App runs CI (A1 to A3).* The App may start, re-run and cancel workflows. Every run on a cited commit counts, failures included. It cannot edit workflows, delete runs or logs, set checks or statuses, or touch billing.
 6. *Cost and saving.*
    - *Once:* your words, one review and a confirmation for the pair (L1); one review of F1; the App settings and the spending limit (A3); one review of F2.
-   - *Then:* RFDs 0022, 0027, 0030, 0031 and 0032 could each have been accepted without you, saving three acts on each. Turning 0022's door on still took your review of `server`'s deployment files. Every RFD you still keep saves two acts under R1.
+   - *Then,* on the record of 10 to 15 December: 0027, 0031 and 0032 could likely have been accepted without you, saving three acts each.
+     - 0030 would likely still have come to you. Its carve-out leaves play sessions' plugins and hooks unobserved, so a reviewer would doubt it under your reserve (RFD 0017 V1.4, V2).
+     - 0022 would have come to you. It relied on founding readings (RFD 0026 PL1), and turning its door on took your review of `server`'s deployment files.
+     - Every RFD you still keep saves two acts under R1.
 7. *Questions:* none left open. Your pick answers O2: yes to tools. Your later words dropped the 48-hour wait, which was O1.
 
 **Kind.** `founding`. It supersedes two founding RFDs, 0018 and 0028 (RFD 0018, proposal 8). RFD 0021 says that the review alone as his approval needs "a founding RFD superseding" 0018. RFD 0028 says its PL1 changes only by "a superseding founding RFD". What only a `gate` RFD may change is in RFD 0034, because RFD 0008's rule for kinds says "No kind outranks another". That covers:
@@ -120,7 +132,12 @@ Each quotation of him is exact. Nothing else here is his.
 
 - In the controller's Claude Code session `1d0a153b-57d8-49a8-b6b6-771a404b3aa7`, at 2026-12-15T00:23:59.776Z, he wrote, whole: "Both approved. Can we accelerate this development loop? I'm still getting asked for reviews quite often - I think I would like to turn more of the development process over to you."
 - In the same session, at 2026-12-15T00:26:32.442Z, he picked three options whose labels the controller wrote: "Delegate bounded gates (Recommended)", "One touch per RFD you keep" and "Let the App run CI". He added: "Yeah, let's reduce the gate RFDs as far as possible."
-- **The scope, his answer.** At 2026-12-15T00:51:53.252Z, in the same session, the controller asked: "The safe version of the delegation pair (RFDs 0033/0034) would have delegated almost none of the recent gates. 0022, 0027, 0030 and 0032 would all still have come to you, because they add tools or loosen a safeguard. How far should it go?" That question is the controller's own text. The options were the controller's too: "Add tools too (Recommended)", "Safe version only", and "Everything but founding", which read: "Also delegate gates that loosen a safeguard (like 0030), with both reviewers approving and your 48 h veto. Biggest saving; it sets aside RFD 0008's rule that weakening a safeguard needs you, so the reviewers will flag it against your reserve." He picked "Everything but founding".
+- **The scope, his answer.** At 2026-12-15T00:51:53.252Z, in the same session, the controller asked: "The safe version of the delegation pair (RFDs 0033/0034) would have delegated almost none of the recent gates. 0022, 0027, 0030 and 0032 would all still have come to you, because they add tools or loosen a safeguard. How far should it go?" That question is the controller's own text. The options were the controller's too: "Add tools too (Recommended)", "Safe version only" and "Everything but founding". Their texts, whole, are below. He picked "Everything but founding".
+  - "Add tools too (Recommended)": "I may also accept new tools on an existing door (like say, chat) when both reviewers approve, rehearsal and attacks show 0 broken, nothing is kept, and nothing leaves the world. Safeguard-loosening gates (like 0030's sandbox carve-out) stay yours. Would have delegated 0027/0031/0032. Reverses your earlier O7 answer, on your word."
+  - "Safe version only": "Delegate only gates that weaken no safeguard and add no tool. Little is delegated; the saving is mostly one GitHub review per RFD instead of three acts, plus the App running CI."
+  - "Everything but founding": "Also delegate gates that loosen a safeguard (like 0030), with both reviewers approving and your 48 h veto. Biggest saving; it sets aside RFD 0008's rule that weakening a safeguard needs you, so the reviewers will flag it against your reserve."
+
+  The option he picked begins "Also", so it includes what "Add tools too" offered: new tools, which reverse his O7 answer. These RFDs read his pick that way (RFD 0034, O2).
 - **The safeguards, his words.** At 2026-12-15T00:54:40.370Z, in the same session, he wrote, whole: "Yeah, ideally I would only get involved when I actually *need* to be involved. Honestly, you can drop the 48-hour thing, I'm not going to wander through and read PRs. I'd just rather you all did whatever you felt made sense, and we retain some safeguards so that I can't be driven into the poorhouse by GitHub Actions, sued into oblivion, use all my token credits, etc."
 - "What he meant on RFD 0014's O4", 2026-12-06: "04: Yes, my approval should be needed only for things inside my reserve. And I can approve those on GitHub; having a record there is less ambiguous."
 - "Approval of RFD 0008, and two answers", O7: "My word is fine." It is recorded as "each further door or tool takes his recorded word each time".
@@ -148,7 +165,7 @@ Only these six are fixed. Changing one takes a superseding `founding` RFD, with 
 - **DG1. Never his.** The controller's acceptance is never recorded, cited or read as his approval, word, answer or silence. Its record says `by = "controller"`. Only a review or comment from the `ndouglas` account, or his words in a session, is his.
 - **DG2. What stays his.** None of these is a delegated RFD, and each needs his approval as before.
   1. *Cost.*
-     - Model spend and token credits: no delegated acceptance, and no new work, while `meter.py --check` exits 2, the hard stop at the pot. Exit 1 is reported in the daily line.
+     - Model spend and token credits: no delegated acceptance, and no new work, while `meter.py --check` exits 2 at the pot. Exit 1 is reported in the daily line. Once F3 lands, a hook enforces this before every agent or workflow is started. The acceptance itself rests on the controller and the merging session running the check (RFD 0034 D1.5). `budget.toml` is his: no session edits it.
      - GitHub Actions: any change to spending limits, billing, paid or larger runners, or the App's permissions, and any workflow that would cost money (A2, A3).
      - Any other spending, and any change to the budget (RFD 0017 V1.1).
   2. *Legal and public exposure.*
