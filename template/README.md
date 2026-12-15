@@ -18,12 +18,22 @@ authors = [
 # date = "2026-12-04"
 # reviewer = { harness = "your-tool", model = "your-model", session = "a-different-session-id" }
 #
-# Only fill this in after the project owner has stated approval in their own words;
-# `where` says where they said it. To accept on this RFD's own pull request with one
-# review of his, follow RFD 0021's L1 (AGENTS.md, "Approval").
+# Only fill this in after the project owner has stated approval in their own words,
+# or, on RFD 0034's R1 route, in the acceptance commit before his one review, stating
+# only R2's condition; `where` says where. To accept on this RFD's own pull request,
+# follow RFD 0021's L1 or RFD 0034's R1 (AGENTS.md, "Approval").
 # [human_approval]
 # by = "PLACEHOLDER: who approved"
 # where = "PLACEHOLDER: link to the comment, or the session and its date"
+# date = "YYYY-MM-DD"
+#
+# A gate RFD the controller accepts under RFD 0034's D1 to D6 has this in place of
+# [human_approval], never beside it, with a line in registry/delegated.toml
+# (AGENTS.md, "Delegated gate RFDs"):
+# [controller_acceptance]
+# by = "controller"
+# session = "PLACEHOLDER: the controller's session id"
+# where = "PLACEHOLDER: link to the acceptance comment, on the text as at commit P"
 # date = "YYYY-MM-DD"
 +++
 

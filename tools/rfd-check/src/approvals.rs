@@ -48,11 +48,7 @@ pub fn parse_approvals(path: &Path, text: &str) -> Result<Vec<ApprovalLine>, Pro
             return Err(problem("an approval line names RFD 0000".to_string()));
         }
         let c = &line.commit;
-        if !(7..=40).contains(&c.len())
-            || !c
-                .bytes()
-                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-        {
+        if !is_commit(c) {
             return Err(problem(format!(
                 "approval line for RFD {:04}: commit {c:?} must be 7 to 40 lowercase hex digits",
                 line.rfd
@@ -60,6 +56,14 @@ pub fn parse_approvals(path: &Path, text: &str) -> Result<Vec<ApprovalLine>, Pro
         }
     }
     Ok(file.approval)
+}
+
+/// Whether `c` names a commit as a line must: 7 to 40 lowercase hex digits.
+/// Shared with `registry/delegated.toml`.
+pub fn is_commit(c: &str) -> bool {
+    (7..=40).contains(&c.len())
+        && c.bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
 /// Reads the approvals file at `path`; an absent file is empty.

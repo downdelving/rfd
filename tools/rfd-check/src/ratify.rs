@@ -1,9 +1,13 @@
 //! Ratification check. The rules live only in `registry/ratification.toml`;
 //! this module enforces whatever that file says and names no role or count.
 //! Which RFDs need the owner's approval also follows RFD 0017's marking
-//! (`reserve.rs`).
+//! (`reserve.rs`). RFD 0034 D6's `[controller_acceptance]` stands in place
+//! of `[human_approval]` only where `delegated.rs` allows it.
 
-use crate::{needs_approval, Base, Problem, Rfd, State, Verdict};
+use crate::{
+    form_refusal, key_refusal, needs_approval, record_is_new, Base, Problem, Rfd, State, Verdict,
+    CONTROLLER,
+};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -19,6 +23,11 @@ pub struct KindRule {
     pub min_reviewers: u32,
     /// Whether `human_approval` must be recorded in the front matter.
     pub human_approval: bool,
+    /// RFD 0034 D6 (RFD 0033, change 6 to RFD 0018): whether the controller
+    /// may accept an RFD of this kind in place of the owner. Read only for
+    /// `gate`; absent reads as false.
+    #[serde(default)]
+    pub controller_may_accept: bool,
 }
 
 /// A reviewer role, defined by the registry.
@@ -60,6 +69,11 @@ pub fn parse_rules(path: &Path, text: &str) -> Result<Rules, Problem> {
     let rules: Rules =
         toml::from_str(text).map_err(|e| problem(format!("invalid ratification rules: {e}")))?;
     for (kind, rule) in &rules.kinds {
+        if rule.controller_may_accept && kind != "gate" {
+            return Err(problem(format!(
+                "kind {kind:?} sets controller_may_accept; only gate may (RFD 0034 D6)"
+            )));
+        }
         if rule.reviewer_roles.is_empty() {
             return Err(problem(format!(
                 "kind {kind:?} names no reviewer roles; every kind must require review"
@@ -162,6 +176,47 @@ pub fn check_ratification_at(rfds: &[Rfd], rules: &Rules, base: &Base) -> Vec<Pr
             }
         }
 
+        // RFD 0034 D6: the controller's record, in any state. Its first two
+        // cases (another kind, or beside `[human_approval]`; `by` other than
+        // the controller) fail here, as does a record the key or the
+        // superseded RFDs do not allow.
+        if let Some(c) = &meta.controller_acceptance {
+            if meta.human_approval.is_some() {
+                report(
+                    "[controller_acceptance] may not stand beside [human_approval] (RFD 0034 D6)"
+                        .to_string(),
+                );
+            }
+            if c.by != CONTROLLER {
+                report(format!(
+                    "[controller_acceptance] by must be {CONTROLLER:?}, not {:?} (RFD 0034 D6)",
+                    c.by
+                ));
+            }
+            for (name, value) in [
+                ("by", &c.by),
+                ("session", &c.session),
+                ("where", &c.r#where),
+                ("date", &c.date),
+            ] {
+                if value.trim().is_empty() {
+                    report(format!("controller acceptance has an empty {name:?} field"));
+                }
+            }
+            // The key binds only a record this pull request adds or
+            // changes; a merged one is checked for its form (RFD 0033 DG4).
+            let refusal = form_refusal(meta, rfds, base).or_else(|| {
+                record_is_new(meta, base)
+                    .then(|| key_refusal(rules, base))
+                    .flatten()
+            });
+            if let Some(why) = refusal {
+                report(format!(
+                    "[controller_acceptance] is not allowed here, because {why} (RFD 0034 D6)"
+                ));
+            }
+        }
+
         let Some(kind) = kind else { continue };
         if !matches!(meta.state, State::Accepted | State::Committed) {
             continue;
@@ -199,6 +254,9 @@ pub fn check_ratification_at(rfds: &[Rfd], rules: &Rules, base: &Base) -> Vec<Pr
         // accepted only with `[human_approval]` recorded.
         if let Some(reason) = needs.get(&meta.number) {
             match &meta.human_approval {
+                // RFD 0034 D6: in its place, the controller's record, whose
+                // faults are reported above.
+                None if meta.controller_acceptance.is_some() => {}
                 None if kind.human_approval => report(format!(
                     "kind {:?} requires human approval, but none is recorded",
                     meta.kind

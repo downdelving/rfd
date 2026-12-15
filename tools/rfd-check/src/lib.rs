@@ -18,6 +18,8 @@ pub mod exposed;
 pub use exposed::*;
 pub mod approvals;
 pub use approvals::*;
+pub mod delegated;
+pub use delegated::*;
 pub mod reserve;
 pub use reserve::*;
 pub mod base;

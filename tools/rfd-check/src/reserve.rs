@@ -2,8 +2,11 @@
 //! kind or marking), with RFD 0014's N6, which T2 widens: the changes that
 //! need a line in `registry/approvals.toml`.
 
-use crate::{ApprovalLine, Base, BaseRfd, Meta, Problem, Rfd, Rules, State};
-use std::collections::BTreeMap;
+use crate::{
+    line_refusal, ApprovalLine, Base, BaseRfd, DelegatedLine, Meta, Problem, Rfd, Rules, State,
+};
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
 
 /// RFD 0017 T1: kinds that always count as marked. Written into the checker,
 /// never read from `registry/ratification.toml`, so that no registry edit can
@@ -154,6 +157,11 @@ fn line_reasons(
         }) {
             why.push("its [human_approval] is added or changed (RFD 0014 N6)".to_string());
         }
+        if base.map_or(meta.controller_acceptance.is_some(), |b| {
+            b.meta.controller_acceptance != meta.controller_acceptance
+        }) {
+            why.push("its [controller_acceptance] is added or changed (RFD 0034 D6)".to_string());
+        }
     }
     let Some(base) = base else { return why };
 
@@ -198,47 +206,128 @@ fn line_reasons(
 /// RFD 0014 N6 and RFD 0017 T2.3, T2.4: a pull request that makes one of the
 /// changes `line_reasons` lists must add, in its own diff, a line to
 /// `registry/approvals.toml` naming the RFD. Added means present at the head
-/// more times than at the base.
+/// more times than at the base. As `check_lines` with no delegated line.
 pub fn check_approval_lines(
     rfds: &[Rfd],
     base: &Base,
     head_lines: &[ApprovalLine],
     rules: &Rules,
 ) -> Vec<Problem> {
-    let mut count: BTreeMap<&ApprovalLine, i64> = BTreeMap::new();
-    for line in head_lines {
+    check_lines(rfds, base, head_lines, &[], &[], rules)
+}
+
+/// Counts, by RFD number, the lines present at the head more times than at
+/// the base. An unreadable base file is treated as holding every head line.
+fn added_lines<L: Ord>(head: &[L], base: Option<&[L]>, rfd: impl Fn(&L) -> u32) -> BTreeSet<u32> {
+    let mut count: BTreeMap<&L, i64> = BTreeMap::new();
+    for line in head {
         *count.entry(line).or_default() += 1;
     }
-    // An unreadable base file is treated as holding every head line.
-    for line in base.approvals.as_deref().unwrap_or(head_lines) {
+    for line in base.unwrap_or(head) {
         *count.entry(line).or_default() -= 1;
     }
-    let added = |n: u32| count.iter().any(|(l, &c)| l.rfd == n && c > 0);
+    count
+        .into_iter()
+        .filter(|&(_, c)| c > 0)
+        .map(|(l, _)| rfd(l))
+        .collect()
+}
+
+/// `check_approval_lines`, with RFD 0034 D6. A line added to
+/// `registry/delegated.toml` (`head_delegated` against the base's) stands in
+/// place of his line for an RFD that `not_delegable` and `his_reason` both
+/// allow. The pull request fails on each of D6's cases that the diff shows:
+/// a delegated line for an RFD that needs a line of his for any reason other
+/// than its being a `gate` RFD, or that the key or its kind does not allow;
+/// `[controller_acceptance]` added or changed with no delegated line; and a
+/// delegated line beside a change to any other file under `registry/`, whose
+/// paths are given in `registry_changes`.
+pub fn check_lines(
+    rfds: &[Rfd],
+    base: &Base,
+    head_lines: &[ApprovalLine],
+    head_delegated: &[DelegatedLine],
+    registry_changes: &[String],
+    rules: &Rules,
+) -> Vec<Problem> {
+    let his = added_lines(head_lines, base.approvals.as_deref(), |l| l.rfd);
+    let delegated = added_lines(head_delegated, base.delegated.as_deref(), |l| l.rfd);
 
     let needs = needs_approval(rfds, base, rules);
-    let rules = &registries(rules, base);
+    let registries = &registries(rules, base);
     let mut problems = Vec::new();
+    let delegated_path = PathBuf::from("registry/delegated.toml");
     for rfd in rfds {
-        let n = rfd.meta.number;
-        let mut why = line_reasons(rfd, base.rfds.get(&n), needs.contains_key(&n), rules);
+        let meta = &rfd.meta;
+        let n = meta.number;
+        let readme = rfd.dir.join("README.md");
+        let old = base.rfds.get(&n);
+        let mut why = line_reasons(rfd, old, needs.contains_key(&n), registries);
         // Fails closed: with no readable base copy, nothing can show what
         // this pull request changes, so it needs his review.
-        if base.unreadable.contains(&n) && !base.rfds.contains_key(&n) {
+        if base.unreadable.contains(&n) && old.is_none() {
             why.push(
                 "its README.md at the base could not be read, so the change cannot be judged"
                     .to_string(),
             );
         }
-        if why.is_empty() || added(n) {
+        let refusal = delegated
+            .contains(&n)
+            .then(|| line_refusal(rfd, rfds, base, rules, &needs, &delegated))
+            .flatten();
+        if delegated.contains(&n) {
+            if let Some(reason) = &refusal {
+                // D6's third case, and the key and kind.
+                problems.push(Problem {
+                    path: delegated_path.clone(),
+                    message: format!(
+                        "a line added for RFD {n} cannot stand in place of his line, because {reason} (RFD 0034 D6)"
+                    ),
+                });
+            }
+        }
+        // D6: the controller's record needs its own line in this diff.
+        let accepted_by_controller = meta.controller_acceptance.is_some()
+            && old.is_none_or(|b| b.meta.controller_acceptance != meta.controller_acceptance);
+        if accepted_by_controller && !delegated.contains(&n) {
+            problems.push(Problem {
+                path: readme.clone(),
+                message: format!(
+                    "this pull request adds or changes [controller_acceptance], so it must add a line to registry/delegated.toml naming RFD {n} (RFD 0034 D6)"
+                ),
+            });
+        }
+        let stands = delegated.contains(&n) && refusal.is_none();
+        if why.is_empty() || his.contains(&n) || stands {
             continue;
         }
         problems.push(Problem {
-            path: rfd.dir.join("README.md"),
+            path: readme,
             message: format!(
                 "this pull request must add a line to registry/approvals.toml naming RFD {n} and the commit approved, because {}",
                 why.join("; ")
             ),
         });
+    }
+    // A delegated line for an RFD that is not here at all.
+    for n in &delegated {
+        if !rfds.iter().any(|r| r.meta.number == *n) {
+            problems.push(Problem {
+                path: delegated_path.clone(),
+                message: format!("a line is added for RFD {n}, which does not exist"),
+            });
+        }
+    }
+    // D6's fourth case (and RFD 0034 D1.6).
+    if !delegated.is_empty() {
+        for path in registry_changes {
+            problems.push(Problem {
+                path: delegated_path.clone(),
+                message: format!(
+                    "this pull request adds a line here, so it may change no other file under registry/, but it changes {path} (RFD 0034 D6)"
+                ),
+            });
+        }
     }
     problems
 }

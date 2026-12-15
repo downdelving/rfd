@@ -28,6 +28,7 @@ fn rfd(number: u32, state: State, supersedes: Vec<u32>, superseded_by: Option<u3
             superseded_by,
             reviews: vec![],
             human_approval: None,
+            controller_acceptance: None,
             reserve: None,
         },
         body: String::new(),

@@ -593,3 +593,173 @@ fn an_unreadable_base_registry_fails_closed() {
         text(&out.stdout)
     );
 }
+
+#[test]
+fn a_delegated_acceptance_is_read_from_the_diff() {
+    // RFD 0034 D6, end to end: the key on at base and head, a gate RFD
+    // accepted by the controller with a line added to registry/delegated.toml.
+    let tmp = tree("delegated", "");
+    git_repo(&tmp);
+    let rules = format!(
+        "{RULES}[kinds.gate]\nreviewer_roles = [\"reader\"]\nmin_reviewers = 1\n\
+         human_approval = true\ncontroller_may_accept = true\n"
+    );
+    write(tmp.path(), "registry/ratification.toml", &rules);
+    let gate = |state: &str, record: &str| {
+        readme(state)
+            .replace("kind = \"process\"\nreserve = false", "kind = \"gate\"\nreserve = true")
+            .replace(
+                "+++\nBody",
+                &format!(
+                    "\n[[reviews]]\nrole = \"reader\"\nverdict = \"approve\"\ndate = \"2026-12-01\"\n\
+                     reviewer = {{ harness = \"h\", model = \"m\", session = \"r\" }}\n{record}+++\nBody"
+                ),
+            )
+    };
+    write(tmp.path(), "rfd/0001-x/README.md", &gate("discussion", ""));
+    commit_all(&tmp);
+    let record = "\n[controller_acceptance]\nby = \"controller\"\nsession = \"c\"\n\
+                  where = \"w, on the text as at commit 0123abc\"\ndate = \"2026-12-15\"\n";
+    write(
+        tmp.path(),
+        "rfd/0001-x/README.md",
+        &gate("accepted", record),
+    );
+    let args = ["--base", "HEAD", "--today", "2026-12-15"];
+
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stderr: {}", text(&out.stderr));
+    assert!(
+        text(&out.stdout).contains("registry/delegated.toml naming RFD 1"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+
+    let line = "[[acceptance]]\nrfd = 1\ncommit = \"0123abc\"\nby = \"controller\"\n";
+    write(tmp.path(), "registry/delegated.toml", line);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    // D6's fourth case, a mode-only change included.
+    let doors = tmp.path().join("registry/front-doors.toml");
+    let mut perms = fs::metadata(&doors).unwrap().permissions();
+    std::os::unix::fs::PermissionsExt::set_mode(&mut perms, 0o755);
+    fs::set_permissions(&doors, perms).unwrap();
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    assert!(
+        text(&out.stdout).contains("but it changes registry/front-doors.toml (RFD 0034 D6)"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+
+    // Any other registry file changed, a new one included.
+    write(tmp.path(), "registry/front-doors.toml", "# changed\n");
+    write(tmp.path(), "registry/roles.toml", "");
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    for file in ["registry/front-doors.toml", "registry/roles.toml"] {
+        assert!(
+            text(&out.stdout).contains(&format!("but it changes {file} (RFD 0034 D6)")),
+            "stdout was {:?}",
+            text(&out.stdout)
+        );
+    }
+}
+
+/// Copies `from` into `to`, recursively.
+fn copy_tree(from: &Path, to: &Path) {
+    fs::create_dir_all(to).unwrap();
+    for entry in fs::read_dir(from).unwrap() {
+        let entry = entry.unwrap();
+        let target = to.join(entry.file_name());
+        if entry.file_type().unwrap().is_dir() {
+            copy_tree(&entry.path(), &target);
+        } else {
+            fs::copy(entry.path(), &target).unwrap();
+        }
+    }
+}
+
+#[test]
+fn a_delegated_rfd_cannot_supersede_rfd_0034_on_the_real_tree() {
+    real_tree_probe(
+        34,
+        "rfd/0034-delegated-gates-companion/README.md",
+        &[
+            "it supersedes RFD 0034, which is his by number (RFD 0033 DG2 item 6)",
+            "a line added for RFD 34 cannot stand",
+            "registry/approvals.toml naming RFD 34 ",
+        ],
+    );
+}
+
+#[test]
+fn a_delegated_rfd_cannot_supersede_rfd_0017_on_the_real_tree() {
+    // The round-3 probe: RFD 0017 has [human_approval] and no approvals line.
+    real_tree_probe(
+        17,
+        "rfd/0017-the-owners-reserve/README.md",
+        &[
+            "a line added for RFD 17 cannot stand",
+            "it carries [human_approval], so he approved it",
+            "registry/approvals.toml naming RFD 17 ",
+        ],
+    );
+}
+
+/// The reviewer's probe on a copy of this repository's rfd/ and registry/:
+/// RFD 0035 (gate, supersedes = [n], the controller's record), RFD n set
+/// superseded by it touching no other byte, and lines for 35 and n in
+/// registry/delegated.toml. It must fail with each of `needles`.
+fn real_tree_probe(n: u32, file: &str, needles: &[&str]) {
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let tmp = Tmp::new(&format!("real-{n:04}"));
+    for dir in ["rfd", "registry"] {
+        copy_tree(&repo.join(dir), &tmp.path().join(dir));
+    }
+    git_repo(&tmp);
+    commit_all(&tmp);
+    let args = ["--base", "HEAD", "--today", "2026-12-15"];
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    let path = tmp.path().join(file);
+    let old = fs::read_to_string(&path).unwrap();
+    assert!(old.contains("\nstate = \"accepted\"\n"));
+    let moved = old.replacen(
+        "\nstate = \"accepted\"\n",
+        "\nstate = \"superseded\"\nsuperseded_by = 35\n",
+        1,
+    );
+    fs::write(&path, moved).unwrap();
+    let review = |role: &str, session: &str| {
+        format!(
+            "\n[[reviews]]\nrole = \"{role}\"\nverdict = \"approve\"\ndate = \"2026-12-15\"\n\
+             reviewer = {{ harness = \"h\", model = \"m\", session = \"{session}\" }}\n"
+        )
+    };
+    let rfd35 = format!(
+        "+++\nnumber = 35\ntitle = \"Probe\"\nstate = \"accepted\"\nkind = \"gate\"\nreserve = true\n\
+         supersedes = [{n}]\nauthors = [{{ harness = \"h\", model = \"m\", session = \"a\" }}]\n{}{}\n\
+         [controller_acceptance]\nby = \"controller\"\nsession = \"c\"\n\
+         where = \"w, on the text as at commit 0123abc\"\ndate = \"2026-12-15\"\n+++\nBody\n",
+        review("generalist", "g"),
+        review("dissenter", "d")
+    );
+    write(tmp.path(), "rfd/0035-probe/README.md", &rfd35);
+    let delegated = tmp.path().join("registry/delegated.toml");
+    let mut lines = fs::read_to_string(&delegated).unwrap();
+    for k in [35, n] {
+        lines +=
+            &format!("\n[[acceptance]]\nrfd = {k}\ncommit = \"0123abc\"\nby = \"controller\"\n");
+    }
+    fs::write(&delegated, lines).unwrap();
+
+    let out = run_in(tmp.path(), &args);
+    let stdout = text(&out.stdout);
+    assert_eq!(out.status.code(), Some(1), "stdout: {stdout}");
+    for needle in needles {
+        assert!(stdout.contains(needle), "no {needle:?} in {stdout:?}");
+    }
+}

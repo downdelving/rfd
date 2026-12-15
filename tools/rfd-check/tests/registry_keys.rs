@@ -461,18 +461,27 @@ fn gate_22() -> Vec<Rfd> {
         meta: Meta {
             number: 22,
             title: "X".into(),
-            state: State::Discussion,
+            state: State::Accepted,
             kind: "gate".into(),
             authors: vec![],
             supersedes: vec![],
             superseded_by: None,
             reviews: vec![],
             human_approval: None,
+            controller_acceptance: None,
             reserve: None,
         },
-        body: "It admits `f`.".into(),
+        body: "It admits `f`, with `look`, `attach` and `say`.".into(),
         text: String::new(),
     }]
+}
+
+/// Leaves out rfd #105's problems (tools and state), tested on their own.
+fn without_105(problems: Vec<Problem>) -> Vec<Problem> {
+    problems
+        .into_iter()
+        .filter(|p| !p.message.contains("(rfd #105)"))
+        .collect()
 }
 
 fn front_problems(text: &str, back: &str) -> Vec<String> {
@@ -496,9 +505,8 @@ fn front_edit(from: &str, to: &str) -> String {
 }
 
 #[test]
-fn a_full_front_entry_passes_whatever_its_rfds_state() {
-    // The state is S1's to check, at the build; the registry only needs the
-    // RFD to exist and be a gate RFD.
+fn a_full_front_entry_passes() {
+    // Its RFD is an accepted gate RFD naming the door and every tool.
     assert_eq!(front_problems(FRONT, ""), Vec::<String>::new());
     let parsed = parse_front_doors(FRONT).unwrap();
     assert!(!parsed[0].tool[1].arguments[0].required);
@@ -644,7 +652,7 @@ fn a_front_entry_is_checked_for_shape() {
     let front = parse_front_doors(FRONT).unwrap();
     let mut rfds = gate_22();
     rfds[0].meta.kind = "engine".into();
-    let problems = check_front_doors(&front, &[], &rfds);
+    let problems = without_105(check_front_doors(&front, &[], &rfds));
     assert_eq!(problems.len(), 1, "{problems:?}");
     assert!(
         problems[0]
@@ -662,7 +670,7 @@ fn a_front_entry_is_named_in_its_rfd() {
     for body in ["It admits f.", "It admits `f2`.", "It admits `ff`.", ""] {
         let mut rfds = gate_22();
         rfds[0].body = body.into();
-        let problems = check_front_doors(&front, &[], &rfds);
+        let problems = without_105(check_front_doors(&front, &[], &rfds));
         assert_eq!(problems.len(), 1, "{body}: {problems:?}");
         assert!(
             problems[0]
@@ -743,4 +751,99 @@ fn the_front_door_entry_is_s3s() {
     let back = load_back_doors(&root.join("registry/back-doors.toml")).unwrap();
     let problems = check_front_doors(&front, &back, &rfds);
     assert!(problems.is_empty(), "{problems:?}");
+}
+
+/// rfd #105: a door's rfd must be in force, and every tool named, with the
+/// door's id, by an accepted or committed gate RFD.
+#[test]
+fn a_front_tool_needs_an_rfd_in_force_naming_it() {
+    // The reviewer's probe: a `shell` tool added to the entry.
+    let shell = format!("{FRONT}\n[[door.tool]]\nname = \"shell\"\narguments = []\n");
+    let problems = front_problems(&shell, "");
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(
+        problems[0].contains("tool \"shell\": no accepted or committed gate RFD names `f` and `shell` in its text (rfd #105)"),
+        "{problems:?}"
+    );
+    let front = parse_front_doors(&shell).unwrap();
+    // Named by another accepted gate RFD that also names the door: admitted.
+    let mut rfds = gate_22();
+    let mut other = rfds[0].clone();
+    other.meta.number = 40;
+    other.body = "It adds `shell` to `f`.".into();
+    rfds.push(other.clone());
+    assert_eq!(check_front_doors(&front, &[], &rfds), vec![]);
+    // Not if that RFD does not name the door, is not yet accepted, is
+    // superseded, or is not a gate RFD.
+    for change in 0..4 {
+        let mut o = other.clone();
+        match change {
+            0 => o.body = "It adds `shell`.".into(),
+            1 => o.meta.state = State::Discussion,
+            2 => o.meta.state = State::Superseded,
+            _ => o.meta.kind = "process".into(),
+        }
+        let rfds = vec![gate_22().remove(0), o];
+        let problems = check_front_doors(&front, &[], &rfds);
+        assert_eq!(problems.len(), 1, "{change}: {problems:?}");
+        assert!(
+            problems[0].message.contains("tool \"shell\""),
+            "{problems:?}"
+        );
+    }
+    // A bare word does not name it.
+    let mut rfds = gate_22();
+    rfds[0].body = "It admits `f`, with `look`, `attach`, `say` and shell.".into();
+    assert_eq!(check_front_doors(&front, &[], &rfds).len(), 1);
+
+    // The door's own rfd must be accepted or committed.
+    for state in [
+        State::Idea,
+        State::Discussion,
+        State::Abandoned,
+        State::Superseded,
+    ] {
+        let mut rfds = gate_22();
+        rfds[0].meta.state = state;
+        let problems = front_problems_with(FRONT, &rfds);
+        assert!(
+            problems
+                .iter()
+                .any(|p| p.contains("rfd 22 is") && p.contains("not accepted or committed")),
+            "{state:?}: {problems:?}"
+        );
+    }
+    let mut rfds = gate_22();
+    rfds[0].meta.state = State::Committed;
+    assert_eq!(front_problems_with(FRONT, &rfds), Vec::<String>::new());
+}
+
+/// rfd #105 on the real tree: today's registry passes, and the `shell` probe
+/// on `mcp-front-door` fails.
+#[test]
+fn the_real_front_registry_passes_and_a_shell_probe_fails() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let text = std::fs::read_to_string(root.join("registry/front-doors.toml")).unwrap();
+    let (rfds, _) = load_all(&root);
+    let back = load_back_doors(&root.join("registry/back-doors.toml")).unwrap();
+    let front = parse_front_doors(&text).unwrap();
+    assert_eq!(check_front_doors(&front, &back, &rfds), vec![]);
+    let probe = format!("{text}\n[[door.tool]]\nname = \"shell\"\narguments = []\n");
+    let front = parse_front_doors(&probe).unwrap();
+    let problems = check_front_doors(&front, &back, &rfds);
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(
+        problems[0].message.contains(
+            "tool \"shell\": no accepted or committed gate RFD names `mcp-front-door` and `shell`"
+        ),
+        "{problems:?}"
+    );
+}
+
+fn front_problems_with(text: &str, rfds: &[Rfd]) -> Vec<String> {
+    let front = parse_front_doors(text).unwrap_or_else(|e| panic!("{e}"));
+    check_front_doors(&front, &[], rfds)
+        .into_iter()
+        .map(|p| p.message)
+        .collect()
 }

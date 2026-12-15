@@ -24,12 +24,17 @@
 //! not exist, is not a `gate` RFD, or whose text does not name the `id` in
 //! backticks (Q2, "admits by its `id`"); a tool or argument Z4 would refuse.
 //!
-//! Not malformed: an entry whose RFD is not yet accepted. S3: "The entry is
-//! needed and not enough: S1 fails while its `rfd` is in any other state."
-//! That is the build check's, in [`crate::check_exposed`], since the entry
-//! lands on the RFD's own pull request before acceptance (S8.1).
+//! Also malformed, since rfd #105 (a narrowing, so that `front-doors.toml`
+//! can leave his review under RFD 0034 T5 without a tool entering on an
+//! unowned edit): an entry whose `rfd` is not `accepted` or `committed`; and
+//! a `[[door.tool]]` whose name no `accepted` or `committed` `gate` RFD
+//! admits. An RFD admits a tool when its text names, in backticks, both the
+//! door's `id` and the tool's name (`say`, `chat`: RFDs 0022 and 0032 do).
+//! An RFD accepted in the same pull request counts, since the check reads
+//! the head. So an entry may land on its RFD's own pull request only with,
+//! or after, the acceptance commit; S1 still checks the state at the build.
 
-use crate::{argument_problems, is_date, ArgumentShape, BackDoor, Problem, Rfd, TRANSPORTS};
+use crate::{argument_problems, is_date, ArgumentShape, BackDoor, Problem, Rfd, State, TRANSPORTS};
 use serde::Deserialize;
 use std::collections::BTreeSet;
 use std::fs;
@@ -125,6 +130,19 @@ pub fn names_door(rfd: &Rfd, id: &str) -> bool {
     rfd.body.contains(&format!("`{id}`"))
 }
 
+/// Whether `rfd` can admit a door or tool now: a `gate` RFD that is
+/// `accepted` or `committed`.
+fn in_force(rfd: &Rfd) -> bool {
+    rfd.meta.kind == "gate" && matches!(rfd.meta.state, State::Accepted | State::Committed)
+}
+
+/// rfd #105: whether an RFD in force names both the door's `id` and the
+/// tool's name in backticks.
+pub fn admits_tool(rfds: &[Rfd], id: &str, tool: &str) -> bool {
+    rfds.iter()
+        .any(|r| in_force(r) && names_door(r, id) && r.body.contains(&format!("`{tool}`")))
+}
+
 /// Every way the registry is malformed, against [`FRONT_REGISTRY_PATH`].
 /// `back` is the back-door registry, for Q3's "not in both".
 pub fn check_front_doors(doors: &[FrontDoor], back: &[BackDoor], rfds: &[Rfd]) -> Vec<Problem> {
@@ -183,6 +201,10 @@ pub fn check_front_doors(doors: &[FrontDoor], back: &[BackDoor], rfds: &[Rfd]) -
                 "rfd {n} is a {} RFD, not a gate RFD (RFD 0022, S3)",
                 r.meta.kind
             )),
+            Some(r) if !in_force(r) => add(format!(
+                "rfd {n} is {:?}, not accepted or committed, so it admits nothing yet (rfd #105)",
+                format!("{:?}", r.meta.state).to_lowercase()
+            )),
             Some(_) => {}
         }
         if let Some(r) = rfds.iter().find(|r| r.meta.number == n) {
@@ -199,6 +221,10 @@ pub fn check_front_doors(doors: &[FrontDoor], back: &[BackDoor], rfds: &[Rfd]) -
                 add("a tool's name must not be empty".into());
             } else if !names.insert(t.as_str()) {
                 add(format!("tool {t:?}: duplicate name"));
+            } else if !admits_tool(rfds, id, t) {
+                add(format!(
+                    "tool {t:?}: no accepted or committed gate RFD names `{id}` and `{t}` in its text (rfd #105)"
+                ));
             }
             for message in argument_problems(
                 t,

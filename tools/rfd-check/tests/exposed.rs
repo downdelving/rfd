@@ -93,6 +93,7 @@ fn rfd(number: u32, state: State) -> Rfd {
             superseded_by: None,
             reviews: vec![],
             human_approval: None,
+            controller_acceptance: None,
             reserve: None,
         },
         body: String::new(),
@@ -457,7 +458,7 @@ fn an_internal_interface_needs_its_rfd_accepted_or_committed() {
 fn gate(number: u32, state: State) -> Rfd {
     let mut r = rfd(number, state);
     r.meta.kind = "gate".into();
-    r.body = "It admits `f`, `f2` and `d`.".into();
+    r.body = "It admits `f`, `f2` and `d`, with `look`, `attach`, `go`, `ask` and `say`.".into();
     r
 }
 
@@ -671,10 +672,18 @@ fn a_front_row_fails_while_its_rfd_is_not_accepted_or_committed() {
         (State::Abandoned, "abandoned"),
         (State::Superseded, "superseded"),
     ] {
+        // Since rfd #105 the registry is malformed too: its rfd admits
+        // nothing yet.
         let problems = check_2(FRONT, EXPOSED_2, state);
-        assert_eq!(problems.len(), 1, "{problems:?}");
+        assert_eq!(problems.len(), 2, "{problems:?}");
         assert!(
             problems[0].contains(&format!(
+                "registry/front-doors.toml: front door \"f\": rfd 22 is \"{word}\", not accepted or committed"
+            )),
+            "{problems:?}"
+        );
+        assert!(
+            problems[1].contains(&format!(
                 "doors.toml: door \"f\": its entry's RFD 22 is {word}, not accepted or committed (RFD 0022, S1)"
             )),
             "{problems:?}"
@@ -971,8 +980,8 @@ fn an_interface_may_print_its_setting_at_format_2() {
     let text = edit(EXPOSED_2, "rfd = 19", "rfd = 22");
     assert_eq!(
         check_2(FRONT, &text, State::Discussion).len(),
-        2,
-        "the interface and the front row both name RFD 22"
+        3,
+        "the interface and the front row both name RFD 22, and the registry entry's rfd is not in force (rfd #105)"
     );
 }
 

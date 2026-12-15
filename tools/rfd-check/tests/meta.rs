@@ -70,3 +70,20 @@ fn empty_body_is_fine_and_reviews_parse() {
     assert_eq!(m.reviews[0].verdict, Verdict::Object);
     assert_eq!(m.human_approval.unwrap().r#where, "w");
 }
+
+#[test]
+fn controller_acceptance_parses_and_takes_no_other_key() {
+    // RFD 0034 D3.3's table.
+    let table = "[controller_acceptance]\nby = \"controller\"\nsession = \"c1\"\n\
+                 where = \"link, on the text as at commit abc1234\"\ndate = \"2026-12-15\"\n";
+    let (m, _) = parse_rfd(Path::new("x"), &doc("accepted", table)).unwrap();
+    let c = m.controller_acceptance.unwrap();
+    assert_eq!(c.by, "controller");
+    assert_eq!(c.session, "c1");
+    assert_eq!(m.human_approval, None);
+
+    let extra = table.to_string() + "commit = \"abc1234\"\n";
+    assert!(parse_rfd(Path::new("x"), &doc("accepted", &extra)).is_err());
+    let missing = table.replace("session = \"c1\"\n", "");
+    assert!(parse_rfd(Path::new("x"), &doc("accepted", &missing)).is_err());
+}
