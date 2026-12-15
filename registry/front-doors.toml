@@ -6,7 +6,12 @@
 # is needed and not enough: `rfd-check doors` fails a front row while the
 # entry's RFD is in any state but `accepted` or `committed` (S1). A tool or
 # argument joins an entry only by an accepted RFD naming it (0012 W11);
-# narrowing needs no word of his.
+# narrowing needs no word of his. Since rfd #105, `rfd-check` enforces that
+# for doors and tools on every run: an entry's `rfd` must be `accepted` or
+# `committed`, and each `[[door.tool]]` name must be named in backticks,
+# together with the door's `id`, in the text of an `accepted` or `committed`
+# `gate` RFD (one accepted in the same pull request counts). Arguments are
+# still compared by hand against the naming RFD.
 #
 # The shape (`tools/rfd-check/src/front_doors.rs` checks it and says the
 # same). Every key is required and no other is allowed:
@@ -70,6 +75,8 @@ arguments = [{ name = "timeout", type = "integer", required = false }]
 # RFD 0027, S1, added as its S9.1 says. The entry's `rfd` stays 22, since the
 # check takes one `rfd` per door, so `rfd-check doors` cannot tell whether
 # 0027 is accepted: the non-author who checks this line confirms it by hand.
+# (Since rfd #105 the check finds `say` named with `mcp-front-door` by RFD
+# 0032; 0027 itself is superseded.)
 [[door.tool]]
 name = "say"
 arguments = [{ name = "text", type = "text", justification = "Speech is free text by nature. 0012 W12 and W22 bound it, the server keeps none of it (W18), and it is shown only as the character voice's quoted words (W13)." }]
@@ -77,7 +84,8 @@ arguments = [{ name = "text", type = "text", justification = "Speech is free tex
 # RFD 0032, CH1, added by its accepting pull request as its Rollout says. The
 # entry's `rfd` stays 22, since the check takes one `rfd` per door, so
 # `rfd-check doors` cannot tell whether 0032 is accepted: the non-author who
-# checks this line confirms it by hand.
+# checks this line confirmed it by hand. Since rfd #105 the check requires an
+# accepted or committed gate RFD naming `chat` with `mcp-front-door` (0032).
 [[door.tool]]
 name = "chat"
 arguments = [{ name = "channel", type = "one-of", values = ["newbie", "ooc", "outside"] }, { name = "text", type = "text", justification = "Speech is free text by nature. 0012 W12 and RFD 0027 S2 bound it, the server keeps none of it (W18), and it is shown only as the account voice's quoted words (W13)." }]
