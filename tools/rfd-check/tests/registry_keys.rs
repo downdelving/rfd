@@ -745,6 +745,30 @@ fn the_front_door_entry_is_s3s() {
                 "chat",
                 vec![("channel", "one-of", true), ("text", "text", true)],
             ),
+            (
+                "board",
+                vec![
+                    ("board", "one-of", true),
+                    ("order", "one-of", false),
+                    ("before", "integer", false),
+                ],
+            ),
+            ("read", vec![("item", "integer", true)]),
+            (
+                "post",
+                vec![
+                    ("board", "one-of", true),
+                    ("title", "text", true),
+                    ("text", "text", true),
+                    ("report", "one-of", false),
+                ],
+            ),
+            (
+                "comment",
+                vec![("post", "integer", true), ("text", "text", true)],
+            ),
+            ("vote", vec![("post", "integer", true)]),
+            ("withdraw", vec![("item", "integer", true)]),
         ]
     );
     let (rfds, _) = load_all(&root);
