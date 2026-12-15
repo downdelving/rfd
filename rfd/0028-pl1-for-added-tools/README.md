@@ -1,10 +1,11 @@
 +++
 number = 28
 title = "Exception 5 for a tool added to an admitted door: RFD 0026 PL1 widened"
-state = "accepted"
+state = "superseded"
 kind = "founding"
 reserve = true
 supersedes = [26]
+superseded_by = 33
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-11-pl1-tools-author" },
 ]

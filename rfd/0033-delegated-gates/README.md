@@ -1,9 +1,10 @@
 +++
 number = 33
 title = "Fewer touches: gates the controller accepts, one review for the rest, and CI by the App"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 reserve = true
+supersedes = [18, 28]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-delegation-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-15"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0033-dissenter-r3k5" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-15 at 01:10:46Z, whole: 'Approved. Both updated.' (owner record, 'Approval of RFDs 0033 and 0034 (rfd #101, #102; accepted by rfd #103) (2026-12-15)'), on the text as at commit 09ba186. Recorded by the acceptance commit of pull request #103, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-15"
 +++
 
 # Fewer touches: gates the controller accepts, one review for the rest, and CI by the App

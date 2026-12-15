@@ -1,10 +1,11 @@
 +++
 number = 18
 title = "Process, and the owner's veto after the founding period"
-state = "accepted"
+state = "superseded"
 kind = "founding"
 reserve = true
 supersedes = [2]
+superseded_by = 33
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-autonomy-author" },
 ]
