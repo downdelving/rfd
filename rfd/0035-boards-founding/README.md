@@ -17,8 +17,8 @@ authors = [
 
 1. *What this is.* The rest of your idea in rfd #90, after RFD 0032's channels: boards marked `ic`, `ooc` and `outside`, with posts, comments and up-votes. They are kept in your world's store, and they stay inside the world. Three RFDs make one change, accepted together by your one review:
    - this one (`founding`) holds what only a founding RFD may decide (BF1 to BF6);
-   - RFD 0036 (`gate`, `rfd` #PR36) holds the tools, limits, ordering, the record and the evidence;
-   - RFD 0037 (`engine`, `rfd` #PR37) renames speech in two architecture defaults, 0006 P12 and P14.
+   - RFD 0036 (`gate`, `rfd` #110) holds the tools, limits, ordering, the record and the evidence;
+   - RFD 0037 (`engine`, `rfd` #111) renames speech in two architecture defaults, 0006 P12 and P14.
 2. *Why founding.* 0012 F4 is fixed text. It lets speech be shown beyond its hearers only "with the terms in force shown to it first", and terms 1 point 7 says a submission cannot be withdrawn. Kept posts need a way to be withdrawn, both for a real person's details and to be fair to their authors. So this RFD changes F4 narrowly (BF2), and says a post is not a submission (BF4). It also states two readings of fixed text: what the notice to posters must say (BF3, BF5), and how up-votes sit with 0013 L3 (BF6).
 3. *What stays as it is.* Nothing leaves the world (0025 K8.4). Terms 1 is unchanged. No outsider, role or back door is added. Your DID has no way in through this door (0022 Q4).
 4. *Honest limits.*
