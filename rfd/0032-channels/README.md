@@ -1,7 +1,7 @@
 +++
 number = 32
 title = "Out-of-character channels through the MCP front door"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-14"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-14-rfd0032-dissenter-s4r2q" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-15 at 00:16:06Z, whole: 'Dispatched. Note that a week has passed since we set the budget, and the usage limit has reset, so I think we're doing fine.\n\nApproved!\n\nCan you give me an ELI5 on the project status?' (owner record, 'Approval of RFD 0032 (rfd #100) (2026-12-15)'), on the text as at commit 51f06f4. Recorded by the acceptance commit of pull request #100, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-15"
 +++
 
 # Out-of-character channels through the MCP front door

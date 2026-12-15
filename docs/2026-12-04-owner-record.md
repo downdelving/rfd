@@ -1490,3 +1490,32 @@ Approved.
 - "Approved." approves RFD 0031 as at 025ff7a: S4's new text, replacing RFD 0027's S4 as RFD 0030 incorporates it (RFD 0008, "One rule for kinds"), and M2 beside RFD 0013's E2, whose text is unchanged. It is a bare approval: O-a stands at its default (20), never as his ruling, and it answers nothing further.
 - RFD 0031 supersedes no RFD. It replaces one *(gate)* default by naming it, as RFD 0021's L2 replaced part of RFD 0017's T5, so RFD 0030 and RFD 0013 stay accepted and unchanged.
 - It is not a review of `server` #104. RFD 0031 names #104 at head 235bcc0, and its accepting pull request names #104's merged head and the tests passing on it.
+
+### Approval of RFD 0032 (rfd #100) (2026-12-15)
+
+All times are UTC, in the controller's Claude Code session `1d0a153b-57d8-49a8-b6b6-771a404b3aa7`. His words below are quoted whole.
+
+**Put to him.** At 23:39:54 on 2026-12-14 the controller put RFD 0032 (rfd pull request #100) to him at head 51f06f4: one tool, `chat`, on three world-wide channels, `ooc`, `outside` and `newbie`, nothing kept, 5 lines per account a minute; that both reviews approve; the results of `server` #106, #107 and #108; what waits for a later RFD; and its two open questions with their defaults, O-a (strict) and O-b (5 `chat` per account a minute, 500 characters), and that a bare "Approved." takes both. The same message asked him to dispatch the `crash` run on `server`'s `feat/chat`. This is the controller's account of that message; its text is not quoted here.
+
+**His reviews.** None yet on pull request #100.
+
+**Approval.** He wrote, whole, at 00:16:06 on 2026-12-15:
+
+---
+
+Dispatched. Note that a week has passed since we set the budget, and the usage limit has reset, so I think we're doing fine.
+
+Approved!
+
+Can you give me an ELI5 on the project status?
+
+---
+
+**The text approved** is as at commit 51f06f4. He gave no answer to O-a or O-b, so P′ is 51f06f4.
+
+**The controller's readings, not his words.**
+
+- "Approved!" approves RFD 0032 as at 51f06f4: CH1 to CH6, the *(gate)* defaults it replaces by name (0012 W11, W13, W16; 0009 Y4; 0022 S3), and `chat`'s line in `registry/front-doors.toml` that its Rollout puts in the accepting pull request. It is a bare approval: O-a (strict) and O-b (5 a minute, 500 characters) stand at their defaults, never as his ruling, and it answers nothing further. It is his recorded word for the tool under gate 5 (RFD 0008, I17).
+- RFD 0032 supersedes no RFD. It replaces *(gate)* defaults by naming them (RFD 0008, "One rule for kinds"), so RFDs 0009, 0012 and 0022 stay accepted and unchanged.
+- "Dispatched." says he started the `crash` run he was asked for: run 49427284701 on `feat/chat` at 15f93fd, started at 00:15:05. The note on the budget and the question that follow are not a decision or an instruction, approve nothing and change nothing, and are recorded here only because his words are quoted whole.
+- It is not a review of `server` #105.

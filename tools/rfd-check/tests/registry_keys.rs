@@ -733,6 +733,10 @@ fn the_front_door_entry_is_s3s() {
             ("detach", vec![]),
             ("wait", vec![("timeout", "integer", false)]),
             ("say", vec![("text", "text", true)]),
+            (
+                "chat",
+                vec![("channel", "one-of", true), ("text", "text", true)],
+            ),
         ]
     );
     let (rfds, _) = load_all(&root);
