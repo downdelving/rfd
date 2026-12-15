@@ -683,12 +683,38 @@ fn copy_tree(from: &Path, to: &Path) {
 
 #[test]
 fn a_delegated_rfd_cannot_supersede_rfd_0034_on_the_real_tree() {
-    // The round-2 reviewer's probe of rfd #104, on a copy of this repository's
-    // rfd/ and registry/: RFD 0035 (gate, supersedes = [34], with the
-    // controller's record), RFD 0034 set superseded by it, and lines for 35
-    // and 34 in registry/delegated.toml.
+    real_tree_probe(
+        34,
+        "rfd/0034-delegated-gates-companion/README.md",
+        &[
+            "it supersedes RFD 0034, which is his by number (RFD 0033 DG2 item 6)",
+            "a line added for RFD 34 cannot stand",
+            "registry/approvals.toml naming RFD 34 ",
+        ],
+    );
+}
+
+#[test]
+fn a_delegated_rfd_cannot_supersede_rfd_0017_on_the_real_tree() {
+    // The round-3 probe: RFD 0017 has [human_approval] and no approvals line.
+    real_tree_probe(
+        17,
+        "rfd/0017-the-owners-reserve/README.md",
+        &[
+            "a line added for RFD 17 cannot stand",
+            "it carries [human_approval], so he approved it",
+            "registry/approvals.toml naming RFD 17 ",
+        ],
+    );
+}
+
+/// The reviewer's probe on a copy of this repository's rfd/ and registry/:
+/// RFD 0035 (gate, supersedes = [n], the controller's record), RFD n set
+/// superseded by it touching no other byte, and lines for 35 and n in
+/// registry/delegated.toml. It must fail with each of `needles`.
+fn real_tree_probe(n: u32, file: &str, needles: &[&str]) {
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let tmp = Tmp::new("real-0034");
+    let tmp = Tmp::new(&format!("real-{n:04}"));
     for dir in ["rfd", "registry"] {
         copy_tree(&repo.join(dir), &tmp.path().join(dir));
     }
@@ -698,9 +724,7 @@ fn a_delegated_rfd_cannot_supersede_rfd_0034_on_the_real_tree() {
     let out = run_in(tmp.path(), &args);
     assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
 
-    let path = tmp
-        .path()
-        .join("rfd/0034-delegated-gates-companion/README.md");
+    let path = tmp.path().join(file);
     let old = fs::read_to_string(&path).unwrap();
     assert!(old.contains("\nstate = \"accepted\"\n"));
     let moved = old.replacen(
@@ -717,7 +741,7 @@ fn a_delegated_rfd_cannot_supersede_rfd_0034_on_the_real_tree() {
     };
     let rfd35 = format!(
         "+++\nnumber = 35\ntitle = \"Probe\"\nstate = \"accepted\"\nkind = \"gate\"\nreserve = true\n\
-         supersedes = [34]\nauthors = [{{ harness = \"h\", model = \"m\", session = \"a\" }}]\n{}{}\n\
+         supersedes = [{n}]\nauthors = [{{ harness = \"h\", model = \"m\", session = \"a\" }}]\n{}{}\n\
          [controller_acceptance]\nby = \"controller\"\nsession = \"c\"\n\
          where = \"w, on the text as at commit 0123abc\"\ndate = \"2026-12-15\"\n+++\nBody\n",
         review("generalist", "g"),
@@ -726,20 +750,16 @@ fn a_delegated_rfd_cannot_supersede_rfd_0034_on_the_real_tree() {
     write(tmp.path(), "rfd/0035-probe/README.md", &rfd35);
     let delegated = tmp.path().join("registry/delegated.toml");
     let mut lines = fs::read_to_string(&delegated).unwrap();
-    for n in [35, 34] {
+    for k in [35, n] {
         lines +=
-            &format!("\n[[acceptance]]\nrfd = {n}\ncommit = \"0123abc\"\nby = \"controller\"\n");
+            &format!("\n[[acceptance]]\nrfd = {k}\ncommit = \"0123abc\"\nby = \"controller\"\n");
     }
     fs::write(&delegated, lines).unwrap();
 
     let out = run_in(tmp.path(), &args);
     let stdout = text(&out.stdout);
     assert_eq!(out.status.code(), Some(1), "stdout: {stdout}");
-    for needle in [
-        "it supersedes RFD 0034, which is his by number (RFD 0033 DG2 item 6)",
-        "a line added for RFD 34 cannot stand",
-        "registry/approvals.toml naming RFD 34 ",
-    ] {
+    for needle in needles {
         assert!(stdout.contains(needle), "no {needle:?} in {stdout:?}");
     }
 }

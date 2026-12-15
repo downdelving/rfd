@@ -687,8 +687,9 @@ fn delegated_gate_accepted_by_the_controller_with_its_line_passes() {
 
 #[test]
 fn delegated_supersession_of_a_gate_rfd_passes() {
-    // D3.3: superseding a gate RFD, with its state, superseded_by and a line.
-    let target = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    // D3.3: superseding a delegated gate RFD, with its state, superseded_by
+    // and a line.
+    let target = accepted_by_controller(rfd(30, "gate", State::Discussion, Some(true)));
     let draft = rfd(35, "gate", State::Discussion, Some(true));
     let new = accepted_by_controller(edited(draft.clone(), |m| m.supersedes = vec![30]));
     let gone = edited(target.clone(), |m| {
@@ -967,7 +968,9 @@ fn d6_case_3_a_line_never_stands_for_a_correction_of_an_rfd_he_approved() {
     );
 
     // Superseded by an RFD that is not delegated in this pull request: one he
-    // approves here, or a delegated one already merged.
+    // approves here, or a delegated one already merged. Refused first for his
+    // record; a bare target (no approval at all) is refused for the superseder.
+    let bare = rfd(30, "gate", State::Accepted, Some(true));
     let gone = edited(his.clone(), |m| {
         m.state = State::Superseded;
         m.superseded_by = Some(36);
@@ -976,6 +979,21 @@ fn d6_case_3_a_line_never_stands_for_a_correction_of_an_rfd_he_approved() {
         m.supersedes = vec![30]
     });
     let by_him = approved(edited(draft.clone(), |m| m.state = State::Accepted));
+    let old = dbase(&[&his, &draft]);
+    let p = d_problems(
+        &[gone.clone(), by_him.clone()],
+        &old,
+        &[36],
+        &[30],
+        &[],
+        &delegating(),
+    );
+    assert_has(&p, "it carries [human_approval], so he approved it");
+    let his = bare;
+    let gone = edited(his.clone(), |m| {
+        m.state = State::Superseded;
+        m.superseded_by = Some(36);
+    });
     let old = dbase(&[&his, &draft]);
     let p = d_problems(
         &[gone.clone(), by_him],
@@ -999,7 +1017,7 @@ fn d6_case_3_a_line_never_stands_for_a_correction_of_an_rfd_he_approved() {
     );
 
     // Bookkeeping that changes anything else is not bookkeeping.
-    let target = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    let target = rfd(30, "gate", State::Accepted, Some(true));
     let draft = edited(rfd(35, "gate", State::Discussion, Some(true)), |m| {
         m.supersedes = vec![30]
     });
@@ -1109,8 +1127,9 @@ fn d3_3_bookkeeping_never_supersedes_his_line_his_numbers_or_founding() {
             m.superseded_by = Some(35);
         })
     };
-    // A gate RFD with a line of his in approvals.toml.
-    let target = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    // A gate RFD with a line of his in approvals.toml (and, so that the line
+    // alone is tested, no [human_approval]).
+    let target = rfd(30, "gate", State::Accepted, Some(true));
     let d = draft(30);
     let mut old = dbase(&[&target, &d]);
     old.approvals = Some(vec![line(30)]);
@@ -1194,4 +1213,103 @@ fn d3_3_bookkeeping_changes_no_other_byte() {
         &p,
         "its file changes in more than its state and superseded_by lines",
     );
+}
+
+#[test]
+fn d3_3_bookkeeping_refuses_an_rfd_he_approved_without_a_line() {
+    // RFD 0017's shape: gate, accepted, [human_approval], no approvals line.
+    let target = approved(rfd(17, "gate", State::Accepted, Some(true)));
+    let d = edited(rfd(35, "gate", State::Discussion, Some(true)), |m| {
+        m.supersedes = vec![17]
+    });
+    let gone = edited(target.clone(), |m| {
+        m.state = State::Superseded;
+        m.superseded_by = Some(35);
+    });
+    let old = dbase(&[&target, &d]);
+    let head = [gone, accepted_by_controller(d.clone())];
+    let p = d_problems(&head, &old, &[], &[17, 35], &[], &delegating());
+    assert_has(&p, "it carries [human_approval], so he approved it");
+    assert_has(&p, "registry/approvals.toml naming RFD 17 ");
+}
+
+#[test]
+fn delegated_supersession_of_every_accepted_rfd_on_the_real_tree_is_refused() {
+    // The sweep: for each accepted or committed RFD in this repository, a
+    // delegated RFD 0099 (gate, the controller's record) supersedes it, it is
+    // moved to superseded by the bookkeeping alone, and lines are added for
+    // both. Each must be refused unless it is itself delegated.
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let (rfds, problems) = load_all(&repo);
+    assert_eq!(problems, vec![]);
+    let rules = load_rules(&repo.join("registry/ratification.toml")).unwrap();
+    let approvals = load_approvals(&repo.join("registry/approvals.toml")).unwrap();
+    let delegated = load_delegated(&repo.join("registry/delegated.toml")).unwrap();
+    let old = Base {
+        rfds: rfds
+            .iter()
+            .map(|r| {
+                (
+                    r.meta.number,
+                    BaseRfd {
+                        meta: r.meta.clone(),
+                        text: r.text.clone(),
+                    },
+                )
+            })
+            .collect(),
+        approvals: Some(approvals.clone()),
+        delegated: Some(delegated.clone()),
+        rules: Some(rules.clone()),
+        given: true,
+        ..Base::default()
+    };
+    let mut swept = 0;
+    for target in rfds
+        .iter()
+        .filter(|r| matches!(r.meta.state, State::Accepted | State::Committed))
+    {
+        let n = target.meta.number;
+        let state = format!("{:?}", target.meta.state).to_lowercase();
+        let from = format!("\nstate = \"{state}\"\n");
+        assert!(target.text.contains(&from), "RFD {n}");
+        let text = target
+            .text
+            .replacen(&from, "\nstate = \"superseded\"\nsuperseded_by = 99\n", 1);
+        let (meta, body) = parse_rfd(Path::new("x"), &text).unwrap();
+        let gone = Rfd {
+            dir: target.dir.clone(),
+            meta,
+            body,
+            text,
+        };
+        let mut new = rfd(99, "gate", State::Discussion, Some(true));
+        new.meta.supersedes = vec![n];
+        let new = accepted_by_controller(new);
+        let head: Vec<Rfd> = rfds
+            .iter()
+            .map(|r| {
+                if r.meta.number == n {
+                    gone.clone()
+                } else {
+                    r.clone()
+                }
+            })
+            .chain([new])
+            .collect();
+        let mut lines = delegated.clone();
+        lines.extend([dline(n), dline(99)]);
+        let p = check_lines(&head, &old, &approvals, &lines, &[], &rules);
+        if target.meta.controller_acceptance.is_some() {
+            continue;
+        }
+        assert!(
+            p.iter().any(|p| p
+                .message
+                .contains(&format!("a line added for RFD {n} cannot stand"))),
+            "RFD {n}: {p:?}"
+        );
+        swept += 1;
+    }
+    assert!(swept >= 20, "only {swept} RFDs swept");
 }

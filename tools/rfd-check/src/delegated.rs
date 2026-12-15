@@ -13,7 +13,8 @@
 //! D3.5), or for D3.3's supersession bookkeeping: a `gate` RFD whose only
 //! change is `state = "superseded"` and `superseded_by = m`, where `m` adds
 //! its `[controller_acceptance]`, with a line that stands, in the same pull
-//! request and names it in `supersedes`. That change must touch no other
+//! request and names it in `supersedes`, and the superseded RFD carries no
+//! approval of his (no `[human_approval]` at base or head). That change must touch no other
 //! byte of the superseded RFD's file, comments included, and the superseded
 //! RFD may not have a line of his in `registry/approvals.toml`, be
 //! `founding`, or be RFD 0033 or 0034 (RFD 0033 DG2 item 6, by number; no
@@ -290,8 +291,15 @@ pub fn line_refusal(
             .superseded_by
             .filter(|_| meta.state == State::Superseded && old.meta.state != State::Superseded);
         let m = m.ok_or("it is not moved to superseded here")?;
-        // Never an RFD he approved by line, founding (form_refusal above), or
-        // his by number (HIS_BY_NUMBER, also in form_refusal).
+        // A whitelist: only an RFD that carries no approval of his at all.
+        // A delegated RFD (with [controller_acceptance]) never reaches here;
+        // its leaving is D3.5's. So refused: [human_approval] at base or
+        // head (approved before approvals.toml lines existed, as RFD 0017),
+        // a line of his, founding (form_refusal above), and his by number
+        // (HIS_BY_NUMBER, also in form_refusal).
+        if old.meta.human_approval.is_some() || meta.human_approval.is_some() {
+            return Err("it carries [human_approval], so he approved it".into());
+        }
         match &base.approvals {
             None => return Err("registry/approvals.toml at the base cannot be read".into()),
             Some(lines) if lines.iter().any(|l| l.rfd == meta.number) => {
