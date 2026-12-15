@@ -18,7 +18,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 role = "dissenter"
 verdict = "object"
 date = "2026-12-15"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0033-dissenter-v8n3" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0033-dissenter-r2m6" }
 +++
 
 # Fewer touches: gates the controller accepts, one review for the rest, and CI by the App
