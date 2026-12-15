@@ -261,6 +261,17 @@ RFD 0035's list, and also:
   - The cap: 10,000 items.
   - The `init` wait: 60 seconds.
 
-If you answer RFD 0035's **O4** with (b), no votes, this RFD loses the `vote` row, `top`, the vote rate in BD7, votes in BD5, and the vote steps in BD9. The report mark stays, and tells readers what a post is. The answer is written in before acceptance.
+If you answer RFD 0035's **O4** with (b), no votes, the answer is written in before acceptance. This RFD then loses:
+
+- the `vote` row, so there are five tools wherever "six" is said: "In short" item 1, the 0022 S3 entry, BD8's switch and BD10's `[[door.tool]]` lines;
+- in the `board` row, the `order` argument and "or the up-votes";
+- in BD3, the *Votes* bullet and `top`, so the order is newest first and comments oldest first;
+- the vote rate in BD7, "In short" item 3 and O3;
+- votes in BD5's record;
+- the vote steps in BD9;
+- "and can vote" in "The gates" item 5, and "letting another board take votes" in the Proposal;
+- "and up-votes" in the title.
+
+Every other mention of votes in this RFD is void, as RFD 0035's O4 says. The report mark stays, and tells readers what a post is.
 
 **For the controller:** BD9's budget.
