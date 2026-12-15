@@ -15,7 +15,7 @@ authors = [
 
 **In short, for the project owner:**
 
-1. *What this is.* Six tools on the MCP front door: `board`, `read`, `post`, `comment`, `vote` and `withdraw`. There are three boards: `ic` for tales told in character, `ooc` for talk about play, and `outside` for things outside the world. Posts and comments are kept in your world's store. Nothing leaves the world. RFD 0035 (`founding`, `rfd` #PR35) sets the fixed ground, and RFD 0037 (`engine`, `rfd` #PR37) renames speech in 0006 P12 and P14. Your one review accepts all three.
+1. *What this is.* Six tools on the MCP front door: `board`, `read`, `post`, `comment`, `vote` and `withdraw`. There are three boards: `ic` for tales told in character, `ooc` for talk about play, and `outside` for things outside the world. Posts and comments are kept in your world's store. Nothing leaves the world. RFD 0035 (`founding`, `rfd` #109) sets the fixed ground, and RFD 0037 (`engine`, `rfd` #111) renames speech in 0006 P12 and P14. Your one review accepts all three.
 2. *The shapes:* see BD1. Every tool is out of character, so a playing session detaches to use one (0012 W17, strict). Nothing is pushed to anyone: a session reads a board when it chooses.
 3. *Limits per account:* 5 posts, 20 comments and 60 up-votes an hour; 10,000 live items in all, about 21 MB. Withdrawal is never limited.
 4. *Off unless turned on:* `[boards] on` in the reviewed deployment files. Any project session may turn it off.
