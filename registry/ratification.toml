@@ -15,6 +15,11 @@ human_approval = true
 # RFD 0034 D6 (RFD 0033, change 6 to RFD 0018): the controller may accept a
 # gate RFD that RFD 0033's DG2 does not keep his, with a line in
 # registry/delegated.toml in place of his. rfd-check allows this key on gate only.
+# It must be true at head and at the pull request's base, and it binds only what
+# a pull request adds or changes: a [controller_acceptance] added or changed, and
+# a line added to registry/delegated.toml. Setting it false stops new delegated
+# acceptances; RFDs already accepted under it stay valid, and a merged one is
+# reversed by a later RFD (RFD 0033 DG4, RFD 0034 D5).
 controller_may_accept = true
 [kinds.process]
 reviewer_roles = ["generalist", "dissenter"]

@@ -4,7 +4,10 @@
 //! (`reserve.rs`). RFD 0034 D6's `[controller_acceptance]` stands in place
 //! of `[human_approval]` only where `delegated.rs` allows it.
 
-use crate::{needs_approval, not_delegable, Base, Problem, Rfd, State, Verdict, CONTROLLER};
+use crate::{
+    form_refusal, key_refusal, needs_approval, record_is_new, Base, Problem, Rfd, State, Verdict,
+    CONTROLLER,
+};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -200,7 +203,14 @@ pub fn check_ratification_at(rfds: &[Rfd], rules: &Rules, base: &Base) -> Vec<Pr
                     report(format!("controller acceptance has an empty {name:?} field"));
                 }
             }
-            if let Some(why) = not_delegable(meta, rfds, base, rules) {
+            // The key binds only a record this pull request adds or
+            // changes; a merged one is checked for its form (RFD 0033 DG4).
+            let refusal = form_refusal(meta, rfds, base).or_else(|| {
+                record_is_new(meta, base)
+                    .then(|| key_refusal(rules, base))
+                    .flatten()
+            });
+            if let Some(why) = refusal {
                 report(format!(
                     "[controller_acceptance] is not allowed here, because {why} (RFD 0034 D6)"
                 ));

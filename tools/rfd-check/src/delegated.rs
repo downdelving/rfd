@@ -6,11 +6,28 @@
 //! A `gate` RFD whose `supersedes`, at base and at head, names no `founding`
 //! RFD may carry `[controller_acceptance]` (`by = "controller"`) in place of
 //! `[human_approval]`, and a line added here in the pull request's own diff
-//! stands in place of his line in `registry/approvals.toml`. That holds only
-//! while `registry/ratification.toml` gives `[kinds.gate]`
-//! `controller_may_accept = true`, at head and, with a base, at the base too
-//! (RFD 0033 DG5: the check on `main` first). `ratify.rs` checks the table;
-//! `reserve.rs` checks the lines, and fails on each of D6's four cases.
+//! stands in place of his line in `registry/approvals.toml`.
+//!
+//! A line stands only for an RFD carrying a `[controller_acceptance]` that D6
+//! allows (its acceptance, or the correction and leaving of a delegated RFD,
+//! D3.5), or for D3.3's supersession bookkeeping: a `gate` RFD whose only
+//! change is `state = "superseded"` and `superseded_by = m`, where `m` adds
+//! its `[controller_acceptance]`, with a line that stands, in the same pull
+//! request and names it in `supersedes`. Never for a correction or leaving
+//! of an RFD he approved: only his line covers that.
+//!
+//! **The key.** `registry/ratification.toml`'s `[kinds.gate]`
+//! `controller_may_accept = true` is needed, at head and at base (RFD 0033
+//! DG5: the check on `main` first), for what a pull request adds or changes:
+//! a `[controller_acceptance]` added or changed since the base, and every
+//! line added here. A record already merged, or any record on a run with no
+//! base, is checked for its form only, so turning the key off stops new
+//! delegated acceptances and leaves merged ones valid: a merged delegated RFD
+//! is reversed by a later RFD (RFD 0033 DG4, RFD 0034 D5).
+//!
+//! `ratify.rs` checks the table; `reserve.rs` checks the lines in the diff,
+//! and fails on each of D6's four cases; `check_delegated_records` checks
+//! the whole tree, records against lines.
 //!
 //! # Format
 //!
@@ -27,7 +44,7 @@
 //!
 //! Every other key is an error. An absent file reads as empty.
 
-use crate::{is_commit, Base, Meta, Problem, Rfd, Rules};
+use crate::{is_commit, parse_rfd, Base, Meta, Problem, Rfd, Rules, State};
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::fs;
@@ -129,16 +146,25 @@ fn superseded(meta: &Meta, base: &Base) -> Vec<u32> {
     all
 }
 
+/// Why the key does not allow a new delegated record or line, or `None`.
+pub fn key_refusal(rules: &Rules, base: &Base) -> Option<String> {
+    (!controller_may_accept(rules, base)).then(|| format!(
+        "registry/ratification.toml does not give [kinds.{DELEGABLE_KIND}] controller_may_accept = true, at head and base"
+    ))
+}
+
 /// Why `meta` may not be accepted by the controller, judged at head and
-/// base, or `None` if it may: the key is on, it is `gate` at head and at
-/// base, and its `supersedes` names no `founding` RFD at either. A number it
-/// supersedes that is in neither tree counts as founding (fails closed).
+/// base, or `None` if it may: the key is on (`key_refusal`), and its form
+/// allows it (`form_refusal`).
 pub fn not_delegable(meta: &Meta, head: &[Rfd], base: &Base, rules: &Rules) -> Option<String> {
-    if !controller_may_accept(rules, base) {
-        return Some(format!(
-            "registry/ratification.toml does not give [kinds.{DELEGABLE_KIND}] controller_may_accept = true, at head and base"
-        ));
-    }
+    key_refusal(rules, base).or_else(|| form_refusal(meta, head, base))
+}
+
+/// Why `meta`'s form does not allow the controller's acceptance, whatever
+/// the key, or `None`: it must be `gate` at head and at base, and its
+/// `supersedes` names no `founding` RFD at either. A number it supersedes
+/// that is in neither tree counts as founding (fails closed).
+pub fn form_refusal(meta: &Meta, head: &[Rfd], base: &Base) -> Option<String> {
     if meta.kind != DELEGABLE_KIND {
         return Some(format!(
             "it is of kind {:?}, not {DELEGABLE_KIND:?}",
@@ -195,4 +221,130 @@ pub fn his_reason(
         }
     }
     None
+}
+
+/// Whether `meta` adds or changes `[controller_acceptance]` against the base.
+/// On a run with no base, never: there is nothing to compare.
+pub fn record_is_new(meta: &Meta, base: &Base) -> bool {
+    base.given
+        && meta.controller_acceptance.is_some()
+        && base
+            .rfds
+            .get(&meta.number)
+            .is_none_or(|b| b.meta.controller_acceptance != meta.controller_acceptance)
+}
+
+/// Why a line added to `registry/delegated.toml` for `rfd` cannot stand in
+/// place of his line, or `None` if it can (see the module's documentation).
+/// `added` holds the numbers of every RFD with a line added in this diff.
+pub fn line_refusal(
+    rfd: &Rfd,
+    head: &[Rfd],
+    base: &Base,
+    rules: &Rules,
+    needs: &BTreeMap<u32, String>,
+    added: &std::collections::BTreeSet<u32>,
+) -> Option<String> {
+    if let Some(why) = key_refusal(rules, base) {
+        return Some(why);
+    }
+    let meta = &rfd.meta;
+    if meta.controller_acceptance.is_some() {
+        return form_refusal(meta, head, base).or_else(|| his_reason(meta, head, base, needs));
+    }
+    let no_record = "it carries no [controller_acceptance]".to_string();
+    if base
+        .rfds
+        .get(&meta.number)
+        .is_some_and(|b| b.meta.controller_acceptance.is_some())
+    {
+        return Some(format!("{no_record}, which it had at the base"));
+    }
+    if let Some(why) = form_refusal(meta, head, base) {
+        return Some(why);
+    }
+    // D3.3: the supersession bookkeeping of a delegated acceptance.
+    let bookkeeping = || -> Result<(), String> {
+        let old = base.rfds.get(&meta.number).ok_or("it is not on the base")?;
+        let m = meta
+            .superseded_by
+            .filter(|_| meta.state == State::Superseded && old.meta.state != State::Superseded);
+        let m = m.ok_or("it is not moved to superseded here")?;
+        let mut restated = meta.clone();
+        restated.state = old.meta.state;
+        restated.superseded_by = old.meta.superseded_by;
+        let old_body = parse_rfd(std::path::Path::new(""), &old.text)
+            .map(|(_, body)| body)
+            .map_err(|_| "its base copy cannot be read")?;
+        if restated != old.meta || rfd.body != old_body {
+            return Err("it changes more than its state and superseded_by".into());
+        }
+        let by = head
+            .iter()
+            .find(|r| r.meta.number == m)
+            .ok_or(format!("RFD {m:04}, which supersedes it, is not here"))?;
+        if !by.meta.supersedes.contains(&meta.number) {
+            return Err(format!("RFD {m:04} does not name it in supersedes"));
+        }
+        if !record_is_new(&by.meta, base) {
+            return Err(format!(
+                "RFD {m:04} does not add its [controller_acceptance] in this pull request"
+            ));
+        }
+        if !added.contains(&m) || line_refusal(by, head, base, rules, needs, added).is_some() {
+            return Err(format!("RFD {m:04} has no line added here that stands"));
+        }
+        Ok(())
+    };
+    bookkeeping().err().map(|why| {
+        format!(
+            "{no_record}, and it is not RFD 0034 D3.3's supersession bookkeeping by a delegated RFD accepted in this pull request: {why}"
+        )
+    })
+}
+
+/// The whole tree, records against lines (no base needed): every RFD with
+/// `[controller_acceptance]` has a line in `registry/delegated.toml`, and
+/// every line names an RFD that has one, or one superseded by an RFD that
+/// has one and names it in `supersedes` (D3.3).
+pub fn check_delegated_records(rfds: &[Rfd], lines: &[DelegatedLine]) -> Vec<Problem> {
+    let mut problems = Vec::new();
+    let has_record = |n: u32| {
+        rfds.iter()
+            .find(|r| r.meta.number == n)
+            .filter(|r| r.meta.controller_acceptance.is_some())
+    };
+    for rfd in rfds {
+        let n = rfd.meta.number;
+        if rfd.meta.controller_acceptance.is_some() && !lines.iter().any(|l| l.rfd == n) {
+            problems.push(Problem {
+                path: rfd.dir.join("README.md"),
+                message: format!(
+                    "it carries [controller_acceptance], but registry/delegated.toml has no line for RFD {n} (RFD 0034 D6)"
+                ),
+            });
+        }
+    }
+    let mut named: Vec<u32> = lines.iter().map(|l| l.rfd).collect();
+    named.sort_unstable();
+    named.dedup();
+    for n in named {
+        let target = rfds.iter().find(|r| r.meta.number == n);
+        let fits = target.is_some_and(|t| {
+            t.meta.controller_acceptance.is_some()
+                || t.meta
+                    .superseded_by
+                    .and_then(has_record)
+                    .is_some_and(|by| by.meta.supersedes.contains(&n))
+        });
+        if !fits {
+            problems.push(Problem {
+                path: std::path::PathBuf::from("registry/delegated.toml"),
+                message: format!(
+                    "a line names RFD {n}, which carries no [controller_acceptance] and is not superseded by an RFD that does (RFD 0034 D3.3, D6)"
+                ),
+            });
+        }
+    }
+    problems
 }

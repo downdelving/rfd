@@ -1,9 +1,10 @@
 //! Runs every check against a repository tree.
 
 use crate::{
-    check_back_doors, check_front_doors, check_lines, check_marking, check_numbering,
-    check_ratification_at, check_supersession, check_transitions, load_all, load_approvals,
-    load_back_doors, load_delegated, load_front_doors, load_rules, Base, Problem, Rules,
+    check_back_doors, check_delegated_records, check_front_doors, check_lines, check_marking,
+    check_numbering, check_ratification_at, check_supersession, check_transitions, load_all,
+    load_approvals, load_back_doors, load_delegated, load_front_doors, load_rules, Base, Problem,
+    Rules,
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -50,6 +51,7 @@ pub fn run_checks(root: &Path, old: Option<&Base>, today: &str) -> (Vec<Problem>
         }
     };
 
+    problems.extend(check_delegated_records(&rfds, &delegated));
     problems.extend(check_supersession(&rfds));
     if let Some(old) = old {
         problems.extend(check_transitions(&old.states(), &rfds));
@@ -90,7 +92,8 @@ pub fn run_checks(root: &Path, old: Option<&Base>, today: &str) -> (Vec<Problem>
 
 /// The files under `registry/`, other than `registry/delegated.toml`, that
 /// differ between `base` and the tree at `root`: added, removed or changed
-/// (RFD 0034 D6, fourth case). A file that cannot be read counts as changed.
+/// (RFD 0034 D6, fourth case), in content or in git's mode, so a mode-only
+/// change counts. A file that cannot be read counts as changed.
 pub fn registry_changes(root: &Path, base: &Base) -> Vec<String> {
     let mut head = BTreeMap::new();
     let mut unreadable = Vec::new();
@@ -106,21 +109,36 @@ pub fn registry_changes(root: &Path, base: &Base) -> Vec<String> {
             let path = entry.path();
             let rel = path.strip_prefix(root).unwrap_or(&path);
             let rel = rel.to_string_lossy().replace('\\', "/");
-            if path.is_dir() {
+            // Not followed: a link is compared as git stores it, by target.
+            let Ok(meta) = std::fs::symlink_metadata(&path) else {
+                unreadable.push(rel);
+                continue;
+            };
+            if meta.is_dir() {
                 dirs.push(path);
+                continue;
+            }
+            let read = if meta.file_type().is_symlink() {
+                std::fs::read_link(&path).map(|t| {
+                    (
+                        "120000".to_string(),
+                        t.to_string_lossy().into_owned().into_bytes(),
+                    )
+                })
             } else {
-                match std::fs::read(&path) {
-                    Ok(bytes) => {
-                        head.insert(rel, bytes);
-                    }
-                    Err(_) => unreadable.push(rel),
+                std::fs::read(&path).map(|bytes| (git_mode(&meta), bytes))
+            };
+            match read {
+                Ok(file) => {
+                    head.insert(rel, file);
                 }
+                Err(_) => unreadable.push(rel),
             }
         }
     }
     let mut changed: BTreeSet<String> = unreadable.into_iter().collect();
-    for (path, bytes) in &head {
-        if base.registry.get(path) != Some(bytes) {
+    for (path, file) in &head {
+        if base.registry.get(path) != Some(file) {
             changed.insert(path.clone());
         }
     }
@@ -131,4 +149,21 @@ pub fn registry_changes(root: &Path, base: &Base) -> Vec<String> {
     }
     changed.remove("registry/delegated.toml");
     changed.into_iter().collect()
+}
+
+/// The mode git would record for a regular file: executable or not.
+#[cfg(unix)]
+fn git_mode(meta: &std::fs::Metadata) -> String {
+    use std::os::unix::fs::PermissionsExt;
+    if meta.permissions().mode() & 0o100 != 0 {
+        "100755"
+    } else {
+        "100644"
+    }
+    .to_string()
+}
+
+#[cfg(not(unix))]
+fn git_mode(_: &std::fs::Metadata) -> String {
+    "100644".to_string()
 }

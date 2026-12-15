@@ -3,8 +3,7 @@
 //! need a line in `registry/approvals.toml`.
 
 use crate::{
-    his_reason, not_delegable, ApprovalLine, Base, BaseRfd, DelegatedLine, Meta, Problem, Rfd,
-    Rules, State,
+    line_refusal, ApprovalLine, Base, BaseRfd, DelegatedLine, Meta, Problem, Rfd, Rules, State,
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
@@ -255,10 +254,6 @@ pub fn check_lines(
     let delegated = added_lines(head_delegated, base.delegated.as_deref(), |l| l.rfd);
 
     let needs = needs_approval(rfds, base, rules);
-    // Why a delegated line cannot stand for RFD `meta.number`, if it cannot.
-    let refused = |meta: &Meta| {
-        not_delegable(meta, rfds, base, rules).or_else(|| his_reason(meta, rfds, base, &needs))
-    };
     let registries = &registries(rules, base);
     let mut problems = Vec::new();
     let delegated_path = PathBuf::from("registry/delegated.toml");
@@ -276,7 +271,10 @@ pub fn check_lines(
                     .to_string(),
             );
         }
-        let refusal = delegated.contains(&n).then(|| refused(meta)).flatten();
+        let refusal = delegated
+            .contains(&n)
+            .then(|| line_refusal(rfd, rfds, base, rules, &needs, &delegated))
+            .flatten();
         if delegated.contains(&n) {
             if let Some(reason) = &refusal {
                 // D6's third case, and the key and kind.

@@ -3,10 +3,14 @@
 # gate RFD under RFD 0034's D1 to D6 adds a line here, in its own diff, in
 # place of his line in registry/approvals.toml; so do the moves T2.3 to T2.5
 # ask a line for, for such an RFD, while the move is not RFD 0033 DG2's.
-# rfd-check accepts a line only while registry/ratification.toml gives
-# [kinds.gate] controller_may_accept = true, for a gate RFD whose supersedes
-# names no founding RFD, and fails a pull request that adds one and changes
-# any other file under registry/. This file is not his (CODEOWNERS); the
+# rfd-check accepts a line added only while registry/ratification.toml gives
+# [kinds.gate] controller_may_accept = true, and only for a gate RFD whose
+# supersedes names no founding RFD and that carries [controller_acceptance], or
+# for RFD 0034 D3.3's supersession bookkeeping by one accepted in the same pull
+# request; never in place of his line for an RFD he approved. It fails a pull
+# request that adds one and changes any other file under registry/, and any
+# record without its line here or line without its record. Lines already
+# merged stay valid if the key is later turned off. This file is not his (CODEOWNERS); the
 # check sees only the form (RFD 0034 R3).
 #
 # [[acceptance]]

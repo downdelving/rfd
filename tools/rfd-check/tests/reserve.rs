@@ -135,6 +135,7 @@ fn base(rfds: &[&Rfd]) -> Base {
             })
             .collect(),
         approvals: Some(vec![]),
+        given: true,
         ..Base::default()
     }
 }
@@ -786,7 +787,7 @@ fn d6_case_3_a_line_for_an_rfd_needing_his_line_for_another_reason_fails() {
     let p = d_problems(&[his], &dbase(&[&draft]), &[], &[35], &[], &delegating());
     assert_has(
         &p,
-        "cannot stand in place of his line, because its [human_approval]",
+        "a line added for RFD 35 cannot stand in place of his line",
     );
     assert_has(&p, "registry/approvals.toml naming RFD 35");
 
@@ -876,7 +877,8 @@ fn d6_key_false_refuses_the_record_and_the_line() {
         "does not give [kinds.gate] controller_may_accept = true",
     );
     assert_has(&p, "registry/approvals.toml naming RFD 35");
-    assert_eq!(check_ratification(head, &rules()).len(), 1);
+    // With no base nothing is new: the record is checked for its form only.
+    assert_eq!(check_ratification(head, &rules()), vec![]);
     // Off at the base, on at head: the pull request that turns it on cannot
     // use it (RFD 0033 DG5).
     let mut old = dbase(&[&draft]);
@@ -938,4 +940,155 @@ fn delegated_file_parses_like_approvals() {
         assert!(parse_delegated(path, bad).is_err(), "{bad:?} should fail");
     }
     assert_eq!(load_delegated(Path::new("no/such/file")).unwrap(), vec![]);
+}
+
+#[test]
+fn d6_case_3_a_line_never_stands_for_a_correction_of_an_rfd_he_approved() {
+    // The reviewer's probe: RFD 30, gate, accepted with his record unchanged,
+    // its body rewritten (RFD 0017 T2.4), and only a delegated line.
+    let his = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    let mut fixed = his.clone();
+    fixed.body = "Corrected\n".into();
+    fixed.text = his.text.replace("Body\n", "Corrected\n");
+    let old = dbase(&[&his]);
+    let p = d_problems(
+        std::slice::from_ref(&fixed),
+        &old,
+        &[],
+        &[30],
+        &[],
+        &delegating(),
+    );
+    assert_has(&p, "a line added for RFD 30 cannot stand in place of his line, because it carries no [controller_acceptance]");
+    assert_has(&p, "registry/approvals.toml naming RFD 30");
+    assert_eq!(
+        d_problems(&[fixed], &old, &[30], &[], &[], &delegating()),
+        Vec::<String>::new()
+    );
+
+    // Superseded by an RFD that is not delegated in this pull request: one he
+    // approves here, or a delegated one already merged.
+    let gone = edited(his.clone(), |m| {
+        m.state = State::Superseded;
+        m.superseded_by = Some(36);
+    });
+    let draft = edited(rfd(36, "gate", State::Discussion, Some(true)), |m| {
+        m.supersedes = vec![30]
+    });
+    let by_him = approved(edited(draft.clone(), |m| m.state = State::Accepted));
+    let old = dbase(&[&his, &draft]);
+    let p = d_problems(
+        &[gone.clone(), by_him],
+        &old,
+        &[36],
+        &[30],
+        &[],
+        &delegating(),
+    );
+    assert_has(&p, "a line added for RFD 30 cannot stand");
+    assert_has(
+        &p,
+        "RFD 0036 does not add its [controller_acceptance] in this pull request",
+    );
+    let merged = accepted_by_controller(edited(draft, |m| m.state = State::Discussion));
+    let old = dbase(&[&his, &merged]);
+    let p = d_problems(&[gone, merged], &old, &[], &[30], &[], &delegating());
+    assert_has(
+        &p,
+        "RFD 0036 does not add its [controller_acceptance] in this pull request",
+    );
+
+    // Bookkeeping that changes anything else is not bookkeeping.
+    let target = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    let draft = edited(rfd(35, "gate", State::Discussion, Some(true)), |m| {
+        m.supersedes = vec![30]
+    });
+    let new = accepted_by_controller(draft.clone());
+    let gone = edited(target.clone(), |m| {
+        m.state = State::Superseded;
+        m.superseded_by = Some(35);
+        m.title = "Changed".into();
+    });
+    let p = d_problems(
+        &[gone, new],
+        &dbase(&[&target, &draft]),
+        &[],
+        &[30, 35],
+        &[],
+        &delegating(),
+    );
+    assert_has(&p, "it changes more than its state and superseded_by");
+}
+
+#[test]
+fn d6_key_false_leaves_merged_delegated_rfds_valid_and_refuses_new_ones() {
+    // A delegated RFD merged while the key was on; the key is now off at base
+    // and head (RFD 0033 DG4: a merged one is reversed by a later RFD).
+    let merged = accepted_by_controller(rfd(35, "gate", State::Discussion, Some(true)));
+    let mut old = dbase(&[&merged]);
+    old.rules = Some(rules());
+    old.delegated = Some(vec![dline(35)]);
+    let head = std::slice::from_ref(&merged);
+    assert_eq!(
+        d_problems(head, &old, &[], &[35], &[], &rules()),
+        Vec::<String>::new()
+    );
+    assert_eq!(check_ratification(head, &rules()), vec![]);
+    assert_eq!(check_delegated_records(head, &[dline(35)]), vec![]);
+    // Its form is still checked.
+    let bad = edited(merged.clone(), |m| m.kind = "process".into());
+    let p = check_ratification(&[bad], &rules());
+    assert!(
+        p.iter().any(|p| p.message.contains("not \"gate\"")),
+        "{p:?}"
+    );
+
+    // A correction of it needs a new line, which the key refuses; so does a
+    // changed record.
+    let mut fixed = merged.clone();
+    fixed.body = "Corrected\n".into();
+    fixed.text = merged.text.replace("Body\n", "Corrected\n");
+    let p = d_problems(&[fixed], &old, &[], &[35, 35], &[], &rules());
+    assert_has(
+        &p,
+        "cannot stand in place of his line, because registry/ratification.toml does not give",
+    );
+    let changed = edited(merged.clone(), |m| {
+        m.controller_acceptance.as_mut().unwrap().date = "2026-12-16".into()
+    });
+    let p = d_problems(&[changed], &old, &[], &[35, 35], &[], &rules());
+    assert_has(&p, "[controller_acceptance] is not allowed here, because registry/ratification.toml does not give");
+}
+
+#[test]
+fn every_record_has_its_line_and_every_line_its_record() {
+    let delegated = accepted_by_controller(rfd(35, "gate", State::Discussion, Some(true)));
+    let p = check_delegated_records(std::slice::from_ref(&delegated), &[]);
+    assert_eq!(p.len(), 1, "{p:?}");
+    assert!(p[0].message.contains("has no line for RFD 35"), "{p:?}");
+
+    let his = approved(rfd(30, "gate", State::Accepted, Some(true)));
+    let p = check_delegated_records(
+        &[delegated.clone(), his.clone()],
+        &[dline(35), dline(30), dline(99)],
+    );
+    assert_eq!(p.len(), 2, "{p:?}");
+    assert!(
+        p.iter()
+            .all(|p| p.path == Path::new("registry/delegated.toml")),
+        "{p:?}"
+    );
+    assert!(p[0].message.contains("names RFD 30,"), "{p:?}");
+    assert!(p[1].message.contains("names RFD 99,"), "{p:?}");
+
+    // D3.3: a line for a gate RFD superseded by a delegated one stands.
+    let gone = edited(his, |m| {
+        m.state = State::Superseded;
+        m.superseded_by = Some(35);
+    });
+    let by = edited(delegated, |m| m.supersedes = vec![30]);
+    assert_eq!(
+        check_delegated_records(&[gone, by], &[dline(35), dline(30)]),
+        vec![]
+    );
 }

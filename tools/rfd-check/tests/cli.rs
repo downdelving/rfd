@@ -640,7 +640,20 @@ fn a_delegated_acceptance_is_read_from_the_diff() {
     let out = run_in(tmp.path(), &args);
     assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
 
-    // D6's fourth case: any other registry file changed, a new one included.
+    // D6's fourth case, a mode-only change included.
+    let doors = tmp.path().join("registry/front-doors.toml");
+    let mut perms = fs::metadata(&doors).unwrap().permissions();
+    std::os::unix::fs::PermissionsExt::set_mode(&mut perms, 0o755);
+    fs::set_permissions(&doors, perms).unwrap();
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    assert!(
+        text(&out.stdout).contains("but it changes registry/front-doors.toml (RFD 0034 D6)"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+
+    // Any other registry file changed, a new one included.
     write(tmp.path(), "registry/front-doors.toml", "# changed\n");
     write(tmp.path(), "registry/roles.toml", "");
     let out = run_in(tmp.path(), &args);
