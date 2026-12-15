@@ -48,13 +48,13 @@ Round 1 of `rfd` #100 found, in both reviews, that reading P12's "speech" as spe
 - *Durable,* examples: add "board items, their up-votes, and which board notice each account was shown (RFD 0036 BD5)".
 - *Passing,* examples: "speech" reads "speech, except board items".
 
-**E-B2. P14, replaced by name** *(engine)*. Its last sentence reads: "Speech, except board items kept in the store as RFD 0036 BD5 says, and ordinary movement are not stored. Board items are not in the chronicle."
+**E-B2. P14, replaced by name** *(engine)*. Its last sentence reads: "Speech, except board items kept in the store as RFD 0036 BD5 says, and ordinary movement are not stored. Board items are not in the chronicle or the ledger."
 
 Both take effect only with RFDs 0035 and 0036, on one acceptance pull request. If either of those is vetoed, this RFD is not accepted.
 
 ## What this leaves open
 
-P20 (f)'s copy before a migration is unchanged. What it means for a withdrawn item is told truly (RFD 0035 BF3 item 4), and erasing it there is RFD 0035's O2. P23's backups are not built. When they are, the RFD that builds them says what happens to withdrawn items, and RFD 0036 BD4's notice still has to be true.
+P20 (f)'s copy before a migration is unchanged. Board items are Durable, and P12's restore column for Durable state reads "as at the snapshot". So restoring the store from a pre-migration copy, or later from a P23 snapshot, shows again any item withdrawn after that copy was made. Its author can withdraw it again. RFD 0035 BF3's notice says so, and erasing withdrawn items from the copies is RFD 0035's O2. P23's backups are not built. When they are, the RFD that builds them says what happens to withdrawn items, and RFD 0036 BD4's notice still has to be true.
 
 ## Alternatives
 
