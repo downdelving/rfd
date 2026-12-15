@@ -1,4 +1,5 @@
-# Who must review what on `rfd`: RFD 0017 T5, which replaces RFD 0014 N5's list.
+# Who must review what on `rfd`: RFD 0017 T5, which replaces RFD 0014 N5's list,
+# as RFD 0034 section 4 replaces T5's list.
 # GitHub reads this file from the base branch. The last matching line wins, and
 # a line with no owner leaves its paths without one. So everything is his by
 # default, a new path included, and only the paths below leave his review.
@@ -20,9 +21,16 @@
 /court/
 /registry/back-doors.toml
 
-# T5 also releases registry/roles.toml and registry/gates.toml "once they
-# exist". They stay his until then, so the pull request that creates each is
-# his to review; it adds its line here (RFD 0017 V2: doubt means inside).
+# Released by RFD 0034 section 4 (T5's list): the controller's lines for
+# delegated gate RFDs (D6), and the front-door registry, whose rows follow a
+# delegated RFD in their own pull request (D3.3).
+/registry/delegated.toml
+/registry/front-doors.toml
+
+# RFD 0034 section 4 withdraws T5's release of registry/roles.toml and
+# registry/gates.toml "once they exist": they, registry/allowlist.toml and any
+# future file that records a grant, a role, a gate's facts or an allowlist
+# entry stay his, as do approvals.toml, ratification.toml and identity.toml.
 
 # Released by RFD 0021 L2 (L7 step 3): entries of his words that he does not
 # review. The owner record and everything else under /docs/ stay his.

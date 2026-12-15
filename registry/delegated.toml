@@ -1,0 +1,15 @@
+# The controller's acceptances of delegated gate RFDs (RFD 0034 D3.3, D6; RFD
+# 0017 T2 as RFD 0034 section 4 replaces it). A pull request that accepts a
+# gate RFD under RFD 0034's D1 to D6 adds a line here, in its own diff, in
+# place of his line in registry/approvals.toml; so do the moves T2.3 to T2.5
+# ask a line for, for such an RFD, while the move is not RFD 0033 DG2's.
+# rfd-check accepts a line only while registry/ratification.toml gives
+# [kinds.gate] controller_may_accept = true, for a gate RFD whose supersedes
+# names no founding RFD, and fails a pull request that adds one and changes
+# any other file under registry/. This file is not his (CODEOWNERS); the
+# check sees only the form (RFD 0034 R3).
+#
+# [[acceptance]]
+# rfd = 35               # the RFD's number
+# commit = "6690bdf"     # the commit P accepted, 7 to 40 lowercase hex
+# by = "controller"      # always this; no other keys

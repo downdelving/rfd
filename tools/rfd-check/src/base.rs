@@ -1,7 +1,10 @@
-//! Reads RFDs and the approvals file from a base git revision, for the
+//! Reads RFDs, the approvals and delegated files and the registry from a base git revision, for the
 //! checks that compare base and head.
 
-use crate::{parse_approvals, parse_rfd, parse_rules, ApprovalLine, Meta, Problem, Rules, State};
+use crate::{
+    parse_approvals, parse_delegated, parse_rfd, parse_rules, ApprovalLine, DelegatedLine, Meta,
+    Problem, Rules, State,
+};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -58,6 +61,12 @@ pub struct Base {
     /// is absent, `None` if it could not be read, in which case no line in
     /// the head counts as added.
     pub approvals: Option<Vec<ApprovalLine>>,
+    /// The lines of `registry/delegated.toml` at the base (RFD 0034 D6), as
+    /// `approvals`: empty if absent, `None` if unreadable.
+    pub delegated: Option<Vec<DelegatedLine>>,
+    /// Every file under `registry/` at the base, by path from `root`, with
+    /// its bytes: what D6's fourth case compares the head against.
+    pub registry: BTreeMap<String, Vec<u8>>,
     /// `registry/ratification.toml` at the base, if present and readable. A
     /// kind needs approval if the base's or the head's registry says so
     /// (RFD 0002 proposal 4: a registry change is judged under the rule on
@@ -152,6 +161,31 @@ pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String
         &mut warnings,
     )?
     .unwrap_or(Some(Vec::new()));
+    let delegated = read_registry(
+        root,
+        base,
+        "delegated.toml",
+        parse_delegated,
+        "no line counts as added",
+        &mut warnings,
+    )?
+    .unwrap_or(Some(Vec::new()));
+    let mut registry = BTreeMap::new();
+    let listing = git(
+        root,
+        &format!("cannot list registry/ at {base:?}"),
+        &["ls-tree", "-r", "-z", base, "registry/"],
+    )?;
+    for (kind, path) in tree_entries(&listing) {
+        if kind == "blob" {
+            let bytes = git(
+                root,
+                &format!("cannot read {path} at {base:?}"),
+                &["show", &format!("{base}:./{path}")],
+            )?;
+            registry.insert(path, bytes);
+        }
+    }
     let rules = read_registry(
         root,
         base,
@@ -165,6 +199,8 @@ pub fn read_base(root: &Path, base: &str) -> Result<(Base, Vec<Problem>), String
         Base {
             rfds,
             approvals,
+            delegated,
+            registry,
             rules: rules.flatten(),
             rules_unreadable,
             unreadable,

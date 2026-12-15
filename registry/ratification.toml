@@ -12,6 +12,10 @@ human_approval = true
 reviewer_roles = ["generalist", "dissenter"]
 min_reviewers = 2
 human_approval = true
+# RFD 0034 D6 (RFD 0033, change 6 to RFD 0018): the controller may accept a
+# gate RFD that RFD 0033's DG2 does not keep his, with a line in
+# registry/delegated.toml in place of his. rfd-check allows this key on gate only.
+controller_may_accept = true
 [kinds.process]
 reviewer_roles = ["generalist", "dissenter"]
 min_reviewers = 2

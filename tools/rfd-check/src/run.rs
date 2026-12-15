@@ -1,11 +1,11 @@
 //! Runs every check against a repository tree.
 
 use crate::{
-    check_approval_lines, check_back_doors, check_front_doors, check_marking, check_numbering,
+    check_back_doors, check_front_doors, check_lines, check_marking, check_numbering,
     check_ratification_at, check_supersession, check_transitions, load_all, load_approvals,
-    load_back_doors, load_front_doors, load_rules, Base, Problem, Rules,
+    load_back_doors, load_delegated, load_front_doors, load_rules, Base, Problem, Rules,
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 /// Runs all checks and returns `(problems, warnings)`. Nothing stops early:
@@ -42,10 +42,21 @@ pub fn run_checks(root: &Path, old: Option<&Base>, today: &str) -> (Vec<Problem>
         }
     };
 
+    let delegated = match load_delegated(&root.join("registry/delegated.toml")) {
+        Ok(lines) => lines,
+        Err(p) => {
+            problems.push(p);
+            Vec::new()
+        }
+    };
+
     problems.extend(check_supersession(&rfds));
     if let Some(old) = old {
         problems.extend(check_transitions(&old.states(), &rfds));
-        problems.extend(check_approval_lines(&rfds, old, &lines, &rules));
+        let changes = registry_changes(root, old);
+        problems.extend(check_lines(
+            &rfds, old, &lines, &delegated, &changes, &rules,
+        ));
     }
 
     let mut warnings = Vec::new();
@@ -75,4 +86,49 @@ pub fn run_checks(root: &Path, old: Option<&Base>, today: &str) -> (Vec<Problem>
         }
     }
     (problems, warnings)
+}
+
+/// The files under `registry/`, other than `registry/delegated.toml`, that
+/// differ between `base` and the tree at `root`: added, removed or changed
+/// (RFD 0034 D6, fourth case). A file that cannot be read counts as changed.
+pub fn registry_changes(root: &Path, base: &Base) -> Vec<String> {
+    let mut head = BTreeMap::new();
+    let mut unreadable = Vec::new();
+    let mut dirs = vec![root.join("registry")];
+    while let Some(dir) = dirs.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            if dir.exists() {
+                unreadable.push(dir.strip_prefix(root).unwrap_or(&dir).display().to_string());
+            }
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let rel = path.strip_prefix(root).unwrap_or(&path);
+            let rel = rel.to_string_lossy().replace('\\', "/");
+            if path.is_dir() {
+                dirs.push(path);
+            } else {
+                match std::fs::read(&path) {
+                    Ok(bytes) => {
+                        head.insert(rel, bytes);
+                    }
+                    Err(_) => unreadable.push(rel),
+                }
+            }
+        }
+    }
+    let mut changed: BTreeSet<String> = unreadable.into_iter().collect();
+    for (path, bytes) in &head {
+        if base.registry.get(path) != Some(bytes) {
+            changed.insert(path.clone());
+        }
+    }
+    for path in base.registry.keys() {
+        if !head.contains_key(path) {
+            changed.insert(path.clone());
+        }
+    }
+    changed.remove("registry/delegated.toml");
+    changed.into_iter().collect()
 }

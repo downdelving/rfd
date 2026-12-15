@@ -468,6 +468,7 @@ fn gate_22() -> Vec<Rfd> {
             superseded_by: None,
             reviews: vec![],
             human_approval: None,
+            controller_acceptance: None,
             reserve: None,
         },
         body: "It admits `f`.".into(),

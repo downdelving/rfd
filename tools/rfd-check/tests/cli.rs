@@ -593,3 +593,63 @@ fn an_unreadable_base_registry_fails_closed() {
         text(&out.stdout)
     );
 }
+
+#[test]
+fn a_delegated_acceptance_is_read_from_the_diff() {
+    // RFD 0034 D6, end to end: the key on at base and head, a gate RFD
+    // accepted by the controller with a line added to registry/delegated.toml.
+    let tmp = tree("delegated", "");
+    git_repo(&tmp);
+    let rules = format!(
+        "{RULES}[kinds.gate]\nreviewer_roles = [\"reader\"]\nmin_reviewers = 1\n\
+         human_approval = true\ncontroller_may_accept = true\n"
+    );
+    write(tmp.path(), "registry/ratification.toml", &rules);
+    let gate = |state: &str, record: &str| {
+        readme(state)
+            .replace("kind = \"process\"\nreserve = false", "kind = \"gate\"\nreserve = true")
+            .replace(
+                "+++\nBody",
+                &format!(
+                    "\n[[reviews]]\nrole = \"reader\"\nverdict = \"approve\"\ndate = \"2026-12-01\"\n\
+                     reviewer = {{ harness = \"h\", model = \"m\", session = \"r\" }}\n{record}+++\nBody"
+                ),
+            )
+    };
+    write(tmp.path(), "rfd/0001-x/README.md", &gate("discussion", ""));
+    commit_all(&tmp);
+    let record = "\n[controller_acceptance]\nby = \"controller\"\nsession = \"c\"\n\
+                  where = \"w, on the text as at commit 0123abc\"\ndate = \"2026-12-15\"\n";
+    write(
+        tmp.path(),
+        "rfd/0001-x/README.md",
+        &gate("accepted", record),
+    );
+    let args = ["--base", "HEAD", "--today", "2026-12-15"];
+
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stderr: {}", text(&out.stderr));
+    assert!(
+        text(&out.stdout).contains("registry/delegated.toml naming RFD 1"),
+        "stdout was {:?}",
+        text(&out.stdout)
+    );
+
+    let line = "[[acceptance]]\nrfd = 1\ncommit = \"0123abc\"\nby = \"controller\"\n";
+    write(tmp.path(), "registry/delegated.toml", line);
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
+
+    // D6's fourth case: any other registry file changed, a new one included.
+    write(tmp.path(), "registry/front-doors.toml", "# changed\n");
+    write(tmp.path(), "registry/roles.toml", "");
+    let out = run_in(tmp.path(), &args);
+    assert_eq!(out.status.code(), Some(1), "stdout: {}", text(&out.stdout));
+    for file in ["registry/front-doors.toml", "registry/roles.toml"] {
+        assert!(
+            text(&out.stdout).contains(&format!("but it changes {file} (RFD 0034 D6)")),
+            "stdout was {:?}",
+            text(&out.stdout)
+        );
+    }
+}

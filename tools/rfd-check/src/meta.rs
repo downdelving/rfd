@@ -52,6 +52,18 @@ pub struct HumanApproval {
     pub date: String,
 }
 
+/// RFD 0034 D3.3: the controller's acceptance of a delegated `gate` RFD,
+/// written in place of `[human_approval]`. `rfd-check` sees only its form
+/// (RFD 0034 D6, R3); `ratify.rs` and `delegated.rs` say when it stands.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ControllerAcceptance {
+    pub by: String,
+    pub session: String,
+    pub r#where: String,
+    pub date: String,
+}
+
 /// The TOML front matter of an RFD.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -67,6 +79,9 @@ pub struct Meta {
     #[serde(default)]
     pub reviews: Vec<Review>,
     pub human_approval: Option<HumanApproval>,
+    /// RFD 0034 D6: allowed only on a delegated `gate` RFD, never beside
+    /// `human_approval`.
+    pub controller_acceptance: Option<ControllerAcceptance>,
     /// RFD 0017 T1: whether the RFD touches the owner's reserve. Absent on
     /// an existing RFD reads as unmarked; see `reserve.rs` for the rules.
     pub reserve: Option<bool>,

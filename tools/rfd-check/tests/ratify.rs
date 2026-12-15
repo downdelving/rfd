@@ -40,6 +40,7 @@ fn rfd(state: State, kind: &str, reviews: Vec<Review>, human: Option<HumanApprov
             superseded_by: None,
             reviews,
             human_approval: human,
+            controller_acceptance: None,
             reserve: None,
         },
         body: String::new(),
@@ -52,6 +53,7 @@ fn kind_rule(roles: &[&str], min: u32, human: bool) -> KindRule {
         reviewer_roles: roles.iter().map(|r| r.to_string()).collect(),
         min_reviewers: min,
         human_approval: human,
+        controller_may_accept: false,
     }
 }
 
@@ -277,6 +279,28 @@ fn shipped_registry_loads() {
     let rules = load_rules(&path).expect("shipped registry should load");
     assert!(rules.kinds["founding"].human_approval);
     assert!(rules.kinds["gate"].human_approval);
+    // RFD 0034 F1: the key is on for gate, and for nothing else.
+    assert!(rules.kinds["gate"].controller_may_accept);
+    for (kind, rule) in &rules.kinds {
+        assert_eq!(rule.controller_may_accept, kind == "gate", "{kind}");
+    }
+}
+
+#[test]
+fn controller_may_accept_is_for_gate_alone() {
+    let text = |kind: &str| {
+        format!(
+            "[roles.a]\ndescription = \"x\"\n[kinds.{kind}]\nreviewer_roles = [\"a\"]\n\
+             min_reviewers = 1\nhuman_approval = true\ncontroller_may_accept = true\n"
+        )
+    };
+    let path = Path::new("registry/ratification.toml");
+    assert!(parse_rules(path, &text("gate")).unwrap().kinds["gate"].controller_may_accept);
+    let e = parse_rules(path, &text("founding")).unwrap_err();
+    assert!(e.message.contains("only gate may"), "{e:?}");
+    // Absent reads as false.
+    let off = text("gate").replace("controller_may_accept = true\n", "");
+    assert!(!parse_rules(path, &off).unwrap().kinds["gate"].controller_may_accept);
 }
 
 #[test]
