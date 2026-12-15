@@ -13,6 +13,12 @@ role = "generalist"
 verdict = "object"
 date = "2026-12-15"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-generalist-g7q2" }
+
+[[reviews]]
+role = "dissenter"
+verdict = "object"
+date = "2026-12-15"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-dissenter-q7m4" }
 +++
 
 # Boards inside the world: kept posts, withdrawal and F4
