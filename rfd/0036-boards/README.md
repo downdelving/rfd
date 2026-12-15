@@ -18,7 +18,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 role = "dissenter"
 verdict = "approve"
 date = "2026-12-15"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-dissenter-r3q4" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-dissenter-r4d2" }
 +++
 
 # Boards, posts, comments and up-votes through the MCP front door
