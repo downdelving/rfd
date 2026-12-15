@@ -18,7 +18,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 role = "dissenter"
 verdict = "approve"
 date = "2026-12-15"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-dissenter-bd9x7" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-dissenter-s4r2" }
 +++
 
 # Boards inside the world: kept posts, withdrawal, F4 and L3
