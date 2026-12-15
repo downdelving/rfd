@@ -10,9 +10,9 @@ authors = [
 
 [[reviews]]
 role = "generalist"
-verdict = "approve"
+verdict = "object"
 date = "2026-12-15"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-generalist-r2h5" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0035-37-generalist-r3g7" }
 
 [[reviews]]
 role = "dissenter"
