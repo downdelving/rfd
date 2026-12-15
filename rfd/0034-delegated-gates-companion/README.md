@@ -1,9 +1,10 @@
 +++
 number = 34
 title = "Companion to RFD 0033: delegated gates, one review, and CI by the App (supersedes RFDs 0008 and 0021 narrowly)"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
+supersedes = [8, 21]
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-delegation-author" },
 ]
@@ -19,6 +20,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-15"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-15-rfd0034-dissenter-r3k5" }
+
+[human_approval]
+by = "ndouglas"
+where = "His words in the working session on 2026-12-15 at 01:10:46Z, whole: 'Approved. Both updated.' (owner record, 'Approval of RFDs 0033 and 0034 (rfd #101, #102; accepted by rfd #103) (2026-12-15)'), on the text as at commit baab0ad. Recorded by the acceptance commit of pull request #103, which merges only with an approving review from the ndouglas account on its head, confirmed by him in a session; the merge commit records both (RFD 0021, L1)."
+date = "2026-12-15"
 +++
 
 # Companion to RFD 0033: delegated gates, one review, and CI by the App

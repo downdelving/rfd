@@ -1,8 +1,9 @@
 +++
 number = 8
 title = "Identity and the gates"
-state = "accepted"
+state = "superseded"
 kind = "gate"
+superseded_by = 34
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-05-identity-gates-author" },

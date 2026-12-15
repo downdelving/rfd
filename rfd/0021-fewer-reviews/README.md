@@ -1,9 +1,10 @@
 +++
 number = 21
 title = "Fewer reviews for the owner"
-state = "accepted"
+state = "superseded"
 kind = "gate"
 reserve = true
+superseded_by = 34
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-fewer-reviews-author" },
 ]
