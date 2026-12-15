@@ -34,9 +34,21 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
    - **new front doors** on your machines. These need G2's full evidence, and G2's "until he approves it" becomes the controller's acceptance.
 3. *Together only.* Both RFDs are accepted by one acceptance pull request, so neither is in force alone.
 4. *No wait.* A delegated gate merges once D1 holds and a fresh, non-author session has checked it. Your "no", at any time, stops one that has not merged. A merged one is reversed by a later RFD.
-5. *The safeguards you named* are enforced here:
-   - *Cost.* The meter's hard stop applies (D1.5). Actions are capped and cannot touch billing (A1, A2), and the organisation's Actions spending limit is $0 (A3).
-   - *Legal.* RFD 0033's DG2 lists what stays yours.
+5. *The safeguards you named,* and what holds each (R3 has the full split, which matches RFD 0033's Decision item 3):
+   - *Enforced by GitHub:*
+     - the App's permission ceiling;
+     - your `CODEOWNERS` files (`.github/`, grant files, `server`'s `deploy/`);
+     - free runners on public repositories;
+     - the Actions spending limit, once you set it (A3).
+   - *Enforced on this machine, once F3 lands:* a hook runs `meter.py --check` before any agent or workflow starts, and refuses at the pot.
+   - *Honesty only, not enforced:*
+     - that `budget.toml` is not edited;
+     - the daily CI cap;
+     - A2's forbidden list;
+     - every legal and reserve judgement;
+     - that the controller never accepts what it wrote;
+     - that your "no" said in a session is posted;
+     - until the switch, that a review from your account is yours.
 6. *Questions:* none open. O2 (tools) is answered by your pick. O1 (the wait) is withdrawn by your words.
 
 **Kind.** `gate`. It changes rules that RFD 0008's rule for kinds ("No kind outranks another") gives to a `gate` RFD alone:
@@ -93,15 +105,15 @@ RFD 0033's "Why".
 
 1. *Reviewed.* Every reviewer role the registry names for `gate` has approved. Each review is posted in full, and no blocking point stands.
 2. *Needs him: no.* Each reviewer states on the pull request, in its own words, "needs him: no". Each also says whether the RFD opens or widens a gate or weakens a safeguard, and how. That goes into the acceptance comment (D3.2).
-3. *Evidence.* Every evidence step that the RFD, G2, or an accepted RFD it relies on requires has run. Examples are a rehearsal, crash runs, attacks such as RFD 0027's S7 or RFD 0032's CH6, and for a moved fact, G2's exercise, adversarial review and tested way back. Every finding is posted. None is BROKEN, or the equivalent ("breach", "failed"). Every WEAK point is stated in the RFD's Decision. For CI, A1's counting rule applies.
+3. *Evidence.* Every evidence step that the RFD, G2, or an accepted RFD it relies on requires has run. Examples are a rehearsal, crash runs, attacks such as RFD 0027's S7 or RFD 0032's CH6, and for a moved fact, G2's exercise, adversarial review and tested way back. Every finding is posted. None is BROKEN, or the equivalent ("breach", "failed"). Every WEAK point is stated in the RFD's Decision. For CI, A1's counting rule applies. An RFD that loosens a safeguard has at least one attack on the loosened safeguard itself among its evidence, run by sessions that wrote neither the RFD nor its code, with the report posted in full.
 4. *Tools and doors* meet RFD 0028 PL1 as RFD 0033 widens it, as if put to him. A tool that keeps a new kind of record has its own kill and LazyFS tests passing.
-5. *Money, a hard stop.* The controller accepts only while `meter.py --check` exits 0 or 1, never at 2, the pot. It cites the output in the acceptance comment, and the merging session runs the check again before it merges. The RFD's stated spend fits what is left of the pot. It commits no money to anything but model usage, and no Actions spend (A2).
+5. *Money.* The controller accepts only while `meter.py --check` exits 0 or 1, never at 2, the pot. It cites the output in the acceptance comment, and the merging session runs the check again before it merges. Once F3 lands, a hook refuses any agent or workflow at the pot. The acceptance and the merge themselves rest on the two sessions running the check. No session edits `budget.toml`, which is his. The RFD's stated spend fits what is left of the pot. It commits no money to anything but model usage, and no Actions spend (A2).
 6. *No registry file but one.* Its acceptance commit changes no file under `registry/` except `registry/delegated.toml`, and no path that `CODEOWNERS` keeps his.
 7. *DG2 answered.* Each item of RFD 0033's DG2 is answered in the acceptance comment.
 
 **D2. The controller, the briefs and the reviewers** *(process)*.
 
-- The controller does not accept an RFD it authored or reviewed. Its part is to brief authors, reviewers and the merging session.
+- The controller does not accept an RFD it authored or reviewed. Its part is to brief authors, reviewers and the merging session. The merging session checks this. It reads the controller's main transcript, by the session id in `[controller_acceptance]`, only for whether that session wrote or committed the RFD's text or posted a review of it. It quotes nothing from the transcript.
 - Every brief it gives a reviewer or the merging session is posted whole on the pull request before that session's work. So is every ruling it makes on the RFD's scope or content.
 - The merging session always judges whether a ruling of the controller decided anything that DG2 keeps his. If it doubts, the RFD goes to him.
 
@@ -148,7 +160,7 @@ RFD 0033's "Why".
 - his own review or comment from the `ndouglas` account, cited by its id;
 - his words in a session, quoted whole with their time and session id, and checked against the main transcript as RFD 0021 L3 checks session words, by a session that is not the controller.
 
-A veto holds while that check is made (`AGENTS.md`, "How he gives it"). After merge, his "no" is carried out by a later RFD that reverses the merged one. Nothing rests on his silence: the acceptance rests on D3 and on his approval of RFDs 0033 and 0034.
+The controller, or any session he says it to, posts a "no" given in a session on the pull request at once, quoted whole with its time and session id. That rests on honesty (R3). A veto holds while the check is made (`AGENTS.md`, "How he gives it"). After merge, his "no" is carried out by a later RFD that reverses the merged one. Nothing rests on his silence: the acceptance rests on D3 and on his approval of RFDs 0033 and 0034.
 
 **D6. The check** *(gate)*, in F1. For a `gate` RFD whose `supersedes`, at base or head, names no `founding` RFD, `rfd-check` accepts `[controller_acceptance]`, with a line added to `registry/delegated.toml` in the pull request's own diff, in place of `[human_approval]` and his line. That holds only while `registry/ratification.toml` gives `[kinds.gate]` `controller_may_accept = true`. It fails on any of these:
 
@@ -185,13 +197,25 @@ where = "His approving review on the head of pull request #<N>, on the text as a
 date = "<the date A is written>"
 ```
 
-**R3. What rests on honesty** *(process)*. Until RFD 0014's switch (N7), his credentials stay readable on his machine, and three things rest on sessions' honesty:
+**R3. What holds, and what rests on honesty** *(process)*. Only some of what these RFDs promise is enforced by a machine.
 
-- *Under R1,* that a review from `ndouglas` is his. Sessions use `gh-downdelving`, never his login (H1).
-- *Under D1 to D6,* that a delegated RFD's text is what D1 says it is, and that its reviewers judged it fairly. The check sees only the record's form, and `registry/delegated.toml` is not his. What still stops anything by machine is his code-owner review of the files that stay his.
-- *Under A2,* the forbidden uses of the Actions permission.
+- **Enforced by GitHub:**
+  - the App's permission ceiling (DG6, A1): no workflow edits, checks, statuses, billing or organisation permissions;
+  - `CODEOWNERS`: `.github/`, the grant files, the approval registries, and `server`'s `deploy/` need his review (T5 below);
+  - public repositories, where GitHub's standard runners cost nothing;
+  - the Actions spending limit, once he sets it (A3).
+- **Enforced on this machine, once F3 lands:** a Claude Code `PreToolUse` hook in the masp project runs `meter.py --check` before every Agent or Workflow call, and refuses at the pot (exit 2).
+- **Honesty only, not enforced:**
+  - that no session edits `budget.toml`, which is his;
+  - the daily CI cap, which only the `gh-downdelving` wrapper counts;
+  - A2's forbidden uses of the Actions permission;
+  - every legal and reserve judgement, which reviewers and the merging session make;
+  - that the controller never accepts what it wrote, which the merging session checks from the transcript (D2);
+  - that his "no" given in a session reaches the pull request (D5);
+  - that a delegated RFD's text is what D1 says it is, and that its reviewers judged it fairly, since the check sees only the record's form and `registry/delegated.toml` is not his;
+  - until RFD 0014's switch (N7), that a review from `ndouglas` is his, since his credentials stay readable on his machine and sessions use `gh-downdelving`, never his login (H1).
 
-His approving these RFDs accepts all three.
+These honesty items are honest, not enforced. His approving these RFDs accepts them.
 
 ### 3. The App runs CI
 
@@ -223,7 +247,7 @@ The token service cannot scope below `actions: write`, so A2 rests on honesty (R
 
 1. Organisation `downdelving` → Settings → Developer settings → GitHub Apps → Downdelving → Permissions & events. Under Repository permissions, set **Actions** to **Read and write**. Leave Workflows, Checks, Commit statuses and Administration at No access. Save.
 2. Organisation settings → GitHub Apps → Downdelving → accept the new permission request.
-3. Organisation settings → Billing and plans → Spending limits: set **Actions** to **$0**. Public repositories' standard runners stay free. Anything that would cost money then stops instead of billing you. Raising that limit is yours alone.
+3. Organisation settings → Billing and plans: set a budget or spending limit for **Actions** of **$0**. In GitHub's newer billing pages, a budget stops usage only if **"Stop usage when budget limit is reached"** is ticked, so tick it. Public repositories' standard runners stay free. Anything that would cost money then stops instead of billing you. Raising that limit is yours alone.
 4. Review F2.
 
 To undo: set Actions back to No access.
@@ -253,6 +277,8 @@ To undo: set Actions back to No access.
 - **F2.** A pull request on `goldentooth/github-app-token`, which he reviews. It does two things:
   - it adds `"actions": "write"` to the ceiling, with a comment there quoting A2's forbidden list, since the service cannot enforce it;
   - it makes `gh-downdelving` count `workflow run` and `run rerun` per repository per UTC day, and refuse past A1's cap.
+- **F3.** The controller's Claude Code `PreToolUse` hook in the masp project. It runs `meter.py --check` before every Agent or Workflow call, and refuses at exit 2. It is configuration on his machine, not a repository change. It is cited here once it is in place.
+- **F4, his act, suggested.** `server` and `world` keep `LICENSE-CC0`, `UNLICENSE` and the licence statement in their `README.md` without an owner. Adding them to those repositories' `CODEOWNERS`, which are his, would make licensing machine-held there too.
 
 ## What this leaves open
 
