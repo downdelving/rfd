@@ -1,8 +1,9 @@
 +++
 number = 12
 title = "Front doors: telnet, SSH and MCP; in-character and out-of-character modes"
-state = "accepted"
+state = "superseded"
 kind = "founding"
+superseded_by = 35
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-fable-5-2", session = "2026-12-06-front-doors-author" },

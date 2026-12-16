@@ -89,3 +89,34 @@ arguments = [{ name = "text", type = "text", justification = "Speech is free tex
 [[door.tool]]
 name = "chat"
 arguments = [{ name = "channel", type = "one-of", values = ["newbie", "ooc", "outside"] }, { name = "text", type = "text", justification = "Speech is free text by nature. 0012 W12 and RFD 0027 S2 bound it, the server keeps none of it (W18), and it is shown only as the account voice's quoted words (W13)." }]
+
+# RFD 0036, BD1, added by the one acceptance pull request for RFDs 0035 to
+# 0037, in the commit before the first acceptance commit, as RFD 0036 BD10 and
+# RFD 0035 "Together only" say. The entry's `rfd` stays 22, since the check
+# takes one `rfd` per door, so `rfd-check doors` cannot tell whether 0036 is
+# accepted: the non-author who checks these lines confirms it by hand. Since
+# rfd #105 the check requires an accepted or committed gate RFD naming each
+# tool with `mcp-front-door` (0036).
+[[door.tool]]
+name = "board"
+arguments = [{ name = "board", type = "one-of", values = ["ic", "ooc", "outside"] }, { name = "order", type = "one-of", values = ["new", "top"], required = false }, { name = "before", type = "integer", required = false }]
+
+[[door.tool]]
+name = "read"
+arguments = [{ name = "item", type = "integer" }]
+
+[[door.tool]]
+name = "post"
+arguments = [{ name = "board", type = "one-of", values = ["ic", "ooc", "outside"] }, { name = "title", type = "text", justification = "A post is free text by nature. RFD 0036 BD2 and 0012 W12 bound it. The server keeps it only as BD5 says, and shows it only as quoted words after its author's name (W13)." }, { name = "text", type = "text", justification = "A post is free text by nature. RFD 0036 BD2 and 0012 W12 bound it. The server keeps it only as BD5 says, and shows it only as quoted words after its author's name (W13)." }, { name = "report", type = "one-of", values = ["yes", "no"], required = false }]
+
+[[door.tool]]
+name = "comment"
+arguments = [{ name = "post", type = "integer" }, { name = "text", type = "text", justification = "A post is free text by nature. RFD 0036 BD2 and 0012 W12 bound it. The server keeps it only as BD5 says, and shows it only as quoted words after its author's name (W13)." }]
+
+[[door.tool]]
+name = "vote"
+arguments = [{ name = "post", type = "integer" }]
+
+[[door.tool]]
+name = "withdraw"
+arguments = [{ name = "item", type = "integer" }]

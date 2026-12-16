@@ -709,9 +709,11 @@ fn a_delegated_rfd_cannot_supersede_rfd_0017_on_the_real_tree() {
 }
 
 /// The reviewer's probe on a copy of this repository's rfd/ and registry/:
-/// RFD 0035 (gate, supersedes = [n], the controller's record), RFD n set
-/// superseded by it touching no other byte, and lines for 35 and n in
-/// registry/delegated.toml. It must fail with each of `needles`.
+/// RFD p (gate, supersedes = [n], the controller's record), where p is one
+/// past the largest number among the rfd/NNNN-* directories, so that it never
+/// collides with a real RFD; RFD n set superseded by it touching no other
+/// byte; and lines for p and n in registry/delegated.toml. It must fail with
+/// each of `needles`.
 fn real_tree_probe(n: u32, file: &str, needles: &[&str]) {
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let tmp = Tmp::new(&format!("real-{n:04}"));
@@ -724,12 +726,21 @@ fn real_tree_probe(n: u32, file: &str, needles: &[&str]) {
     let out = run_in(tmp.path(), &args);
     assert_eq!(out.status.code(), Some(0), "stdout: {}", text(&out.stdout));
 
+    let p = 1 + fs::read_dir(repo.join("rfd"))
+        .unwrap()
+        .filter_map(|e| {
+            let name = e.unwrap().file_name().into_string().ok()?;
+            let (num, _) = name.split_once('-')?;
+            (num.len() == 4).then(|| num.parse::<u32>().ok())?
+        })
+        .max()
+        .unwrap();
     let path = tmp.path().join(file);
     let old = fs::read_to_string(&path).unwrap();
     assert!(old.contains("\nstate = \"accepted\"\n"));
     let moved = old.replacen(
         "\nstate = \"accepted\"\n",
-        "\nstate = \"superseded\"\nsuperseded_by = 35\n",
+        &format!("\nstate = \"superseded\"\nsuperseded_by = {p}\n"),
         1,
     );
     fs::write(&path, moved).unwrap();
@@ -739,18 +750,18 @@ fn real_tree_probe(n: u32, file: &str, needles: &[&str]) {
              reviewer = {{ harness = \"h\", model = \"m\", session = \"{session}\" }}\n"
         )
     };
-    let rfd35 = format!(
-        "+++\nnumber = 35\ntitle = \"Probe\"\nstate = \"accepted\"\nkind = \"gate\"\nreserve = true\n\
+    let probe = format!(
+        "+++\nnumber = {p}\ntitle = \"Probe\"\nstate = \"accepted\"\nkind = \"gate\"\nreserve = true\n\
          supersedes = [{n}]\nauthors = [{{ harness = \"h\", model = \"m\", session = \"a\" }}]\n{}{}\n\
          [controller_acceptance]\nby = \"controller\"\nsession = \"c\"\n\
          where = \"w, on the text as at commit 0123abc\"\ndate = \"2026-12-15\"\n+++\nBody\n",
         review("generalist", "g"),
         review("dissenter", "d")
     );
-    write(tmp.path(), "rfd/0035-probe/README.md", &rfd35);
+    write(tmp.path(), &format!("rfd/{p:04}-probe/README.md"), &probe);
     let delegated = tmp.path().join("registry/delegated.toml");
     let mut lines = fs::read_to_string(&delegated).unwrap();
-    for k in [35, n] {
+    for k in [p, n] {
         lines +=
             &format!("\n[[acceptance]]\nrfd = {k}\ncommit = \"0123abc\"\nby = \"controller\"\n");
     }

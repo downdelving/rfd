@@ -1,8 +1,9 @@
 +++
 number = 13
 title = "Residents"
-state = "accepted"
+state = "superseded"
 kind = "founding"
+superseded_by = 35
 authors = [
   { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-04-founding-drafts-author" },
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-07-residents-author" },

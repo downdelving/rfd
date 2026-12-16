@@ -112,3 +112,27 @@ commit = "baab0ad"
 [[approval]]
 rfd = 21
 commit = "baab0ad"
+
+[[approval]]
+rfd = 35
+commit = "d2bb874"
+
+[[approval]]
+rfd = 12
+commit = "d2bb874"
+
+[[approval]]
+rfd = 13
+commit = "d2bb874"
+
+[[approval]]
+rfd = 36
+commit = "b806243"
+
+[[approval]]
+rfd = 30
+commit = "b806243"
+
+[[approval]]
+rfd = 37
+commit = "d7b1a93"
