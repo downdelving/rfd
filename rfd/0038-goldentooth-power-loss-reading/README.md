@@ -18,17 +18,18 @@ authors = [
 1. *What this is.* The "new reading" you picked. Moving your world to Goldentooth ends the power-loss reading that covered this Mac (RFD 0026 PL4 item 2, as RFD 0033 carries it: "The new home needs its own test or a new reading"). This RFD is that new reading, for one Pi 5 (`oakheart` by default) with the data on its NVMe and the ledger's second copy on its boot SD card. RFD 0039 (`gate`) does the move itself. Both are accepted by one acceptance pull request and your one review.
 2. *What it does not show.* That either disk keeps what it says it saved. The SD card is the weaker of the two. Both copies sit behind one power supply, so one cut can lose the same tail of both, silently.
 3. *What it adds over the Mac's reading.* The server must refuse to start after an unclean end until your word (RL3). On the Mac, a session had to remember not to restart it. On Kubernetes, the cluster restarts it by itself, so memory is not enough.
-4. *What ends it.* Everything in PL4, plus: reflashing, replacing or reformatting the SD card or the NVMe; moving to another node (RL5).
-5. *Cost.* Nothing bought. CI on free runners. Model use for the evidence (RL4), shared with RFD 0039: about $200, a guess.
-6. *Yours:* O1 and O2, each with a default.
+4. *The off-switch here* is scaling the world to 0, not a restart, because a restart with agent play off would serve your milestone door on the Pi (RL6). A reading of K7, so it is here.
+5. *What ends it.* Everything in PL4, plus: reflashing, replacing or reformatting the SD card or the NVMe; moving to another node (RL5).
+6. *Cost.* Nothing bought. CI on free runners. Model use for the evidence (RL4), shared with RFD 0039: about $200, a guess.
+7. *Yours:* O1 and O2, each with a default.
 
 **Kind.** `founding`. PL1 to PL4 are fixed ground, changed only by a superseding founding RFD (RFD 0026, carried by 0028 and 0033); a reading of founding text that lets exception 5 count as closed is founding matter too (0022, "Exception 5": "A `gate` RFD cannot close it itself"). RFD 0039 replaces gate 3's fact, which only a `gate` RFD may do (0008 G2). Under 0008's rule for kinds ("No kind outranks another") neither may hold the other's matter, so there are two RFDs, as 0033 and 0034 were.
 
-**Marking.** `reserve = true`, as every founding RFD (0017 T1). It takes up the matter of RFDs 0006, 0011, 0025, 0026, 0028 and 0033, all marked (T3).
+**Marking.** `reserve = true`, as every founding RFD (0017 T1). It takes up the matter of RFDs 0006, 0011, 0025 (K7, read by RL6), 0026, 0028 and 0033, all marked (T3).
 
 **Not delegable.** Founding (0033 DG2 item 3). It needs your approval (`registry/ratification.toml`; 0017 T2).
 
-**Beside RFD 0033, not superseding it** (the author's choice; reviewers should test it). PL4 item 2 names "a new reading" as the way back, so supplying one carries out PL4; it does not change PL1 to PL4. This RFD restates none of them. It says where they apply and adds RL1 to RL5, each of which only narrows. Superseding 0033 instead, as 0028 and 0033 did, would incorporate DG1 to DG6 and make this RFD the home of the delegation rules. If a reviewer holds that RL2 or RL5 changes PL text, the fallback is a narrow supersession of RFD 0033 on the 0033-for-0028 pattern, with nothing changed but those items.
+**Beside RFD 0033, not superseding it** (the author's choice; reviewers should test it). PL4 item 2 names "a new reading" as the way back, so supplying one carries out PL4; it does not change PL1 to PL4. This RFD restates none of them. It says where they apply and adds RL1 to RL6. RL1 to RL5 only narrow; RL6 reads K7 for a host where a restart cannot be used. Superseding 0033 instead, as 0028 and 0033 did, would incorporate DG1 to DG6 and make this RFD the home of the delegation rules. If a reviewer holds that RL2, RL5 or RL6 changes fixed text, the fallback is a narrow supersession of RFD 0033 on the 0033-for-0028 pattern, with nothing changed but those items.
 
 **The gates (0008 I16, as 0034 reads it).** 1 No. 2 No. 3 No: RFD 0039 moves fact 3; this RFD moves nothing. 4 No. 5 No. 6 Yes: it lets exception 5 count as closed for his world on new hardware without the verification it names, as 0026 did on the Mac. Nothing opens here: the reading is *applied* only by RFD 0039, accepted together with this RFD.
 
@@ -55,7 +56,7 @@ These pick the host, the route (a reading, not plug-pulls) and the second device
 
 ## Proposal
 
-PL1 to PL4, as RFD 0033 carries them, apply to his world served on the node RL1 names exactly as they applied on the Mac, read with RL1 to RL5. Where PL1 speaks of the machine where the milestone runs, it reads as that node for the front door only. Exception 5 stays open for the milestone door served on any other machine: the milestone door is never served on Goldentooth (RFD 0039 GT5).
+PL1 to PL4, as RFD 0033 carries them, apply to his world served on the node RL1 names exactly as they applied on the Mac, read with RL1 to RL6. Exception 5 stays open for the milestone door served on any other machine: the milestone door is never served on Goldentooth (RFD 0039 GT5).
 
 **RL1. Where the reading holds** *(fixed)*. One named Pi 5 (default `oakheart`, O2). The data directory on that node's NVMe, by a local hostPath or `local-path-nvme` volume, never Longhorn, SeaweedFS or any network or replicated volume (0006 P22). The ledger's second copy on the same node's boot SD card, by hostPath outside `/var/lib/longhorn`. The server refuses to start unless the data directory and the second copy are on different devices (by `st_dev`), and the deploy session records `findmnt` output for both, read through the running pod, in the deployment pull request.
 
@@ -73,6 +74,8 @@ PL1 to PL4, as RFD 0033 carries them, apply to his world served on the node RL1 
 Each is cited in RFD 0039's acceptance. "Failed" and "not run" count as not passing.
 
 **RL5. What else ends it** *(fixed)*. Beside PL4: the SD card or NVMe is reflashed, replaced, reformatted or moved; the world, its data or the second copy moves to another node; the node's OS is reinstalled (the netboot notes recommend reflashing the Pi 5s, and Talos on them is a stated plan, clog 091). A move needs its own test or new reading, as PL4 item 2 says. Before any planned reflash, the world is stopped cleanly and the reading reported spent.
+
+**RL6. K7's off-switch on this node** *(fixed)*, a reading of 0025 K7, which says it is turned off "by removing the setting and restarting". On this node a start with K7 off would bind the milestone door, which exception 5 bars here. So the switch reads: any project session scales the world to 0 at once (no session can open), reports it in an issue, and a `server` pull request removes K7's setting. The world is not started again with K7 off. Live project passes are not revoked by a start; they stay on the volume and expire within 24 hours (Z18), and the next start, on his recorded word, revokes or reissues them. Nothing is released or deleted (K7).
 
 ## What is risked
 
