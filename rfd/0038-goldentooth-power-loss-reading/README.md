@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-16-goldentooth-rfd-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-16"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-16-rfd0038-generalist-g7k2" }
 +++
 
 # Power loss on Goldentooth: a new reading for his world on one Pi 5
