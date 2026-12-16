@@ -16,7 +16,7 @@ authors = [
 **In short, for the project owner:**
 
 1. *What this is.* The `gate` RFD that RFD 0022 asks for to serve your world on Goldentooth ("Gate 3"; Decision item 3). Your world runs as one pod on one Pi 5 (`oakheart` by default), data on its NVMe, the ledger's second copy on its SD card. Agent sessions on this Mac reach the front door through `kubectl exec`; the door stays a Unix socket inside the pod, and passes never leave it.
-2. *With RFD 0038* (`founding`), the power-loss reading for that node. One acceptance pull request, your one review.
+2. *With RFD 0038* (`founding`, `rfd` #114), the power-loss reading for that node. One acceptance pull request, your one review.
 3. *Agents only there.* The milestone door is never served on Goldentooth (exception 5 stays open for it). With agent play (K7) off, the world is not running at all. You cannot play it yourself there until a later RFD.
 4. *Why it is yours, not the controller's.* It uses credentials in your cluster (0033 DG2.4), lets a session on another machine reach the door (DG2.2, DG3), and its deployment and workflows are your `CODEOWNERS` paths (DG2.5). The controller's message of 18:33:03Z said it could accept this itself; it cannot.
 5. *Cost.* Nothing bought. Evidence with RFD 0038, about $200 of model use (a guess). Then your review of one `server` pull request and one gitops `!` line.
