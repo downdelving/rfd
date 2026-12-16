@@ -15,7 +15,7 @@ authors = [
 
 **In short, for the project owner:**
 
-1. *What this is.* The "new reading" you picked. Moving your world to Goldentooth ends the power-loss reading that covered this Mac (RFD 0026 PL4 item 2, as RFD 0033 carries it: "The new home needs its own test or a new reading"). This RFD is that new reading, for one Pi 5 (`oakheart` by default) with the data on its NVMe and the ledger's second copy on its boot SD card. RFD 0039 (`gate`) does the move itself. Both are accepted by one acceptance pull request and your one review.
+1. *What this is.* The "new reading" you picked. Moving your world to Goldentooth ends the power-loss reading that covered this Mac (RFD 0026 PL4 item 2, as RFD 0033 carries it: "The new home needs its own test or a new reading"). This RFD is that new reading, for one Pi 5 (`oakheart` by default) with the data on its NVMe and the ledger's second copy on its boot SD card. RFD 0039 (`gate`, `rfd` #115) does the move itself. Both are accepted by one acceptance pull request and your one review.
 2. *What it does not show.* That either disk keeps what it says it saved. The SD card is the weaker of the two. Both copies sit behind one power supply, so one cut can lose the same tail of both, silently.
 3. *What it adds over the Mac's reading.* The server must refuse to start after an unclean end until your word (RL3). On the Mac, a session had to remember not to restart it. On Kubernetes, the cluster restarts it by itself, so memory is not enough.
 4. *The off-switch here* is scaling the world to 0, not a restart, because a restart with agent play off would serve your milestone door on the Pi (RL6). A reading of K7, so it is here.
