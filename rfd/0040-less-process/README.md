@@ -9,10 +9,16 @@ authors = [
 ]
 
 [[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-17"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-17-rfd0040-generalist-697e7b" }
+
+[[reviews]]
 role = "dissenter"
 verdict = "object"
 date = "2026-12-17"
-reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-16-rfd0040-dissenter-r1" }
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-17-rfd0040-dissenter-d40e1c" }
 +++
 
 # Less process: his word is enough, one reviewer, his world on his machines
