@@ -1,6 +1,7 @@
 # Who must review what on `rfd`: RFD 0040 C4, which replaces RFD 0017 T5 and T6
 # as RFD 0034 section 4 read them. His review is kept only on what guards his
-# reserve (RFD 0040, Keep): this directory, the check and its build, the approval
+# reserve (RFD 0040, Keep): this directory, the check and its build (cargo
+# config and toolchain included), the approval
 # and identity registries, the grant and allowlist files, and licence and terms.
 # GitHub reads this file from the base branch; the last matching line wins.
 # There is no `*` line: every other path, a new one included, has no owner.
@@ -15,6 +16,9 @@
 /tools/                                  @ndouglas
 /Cargo.toml                              @ndouglas
 /Cargo.lock                              @ndouglas
+/.cargo/                                 @ndouglas
+/rust-toolchain                          @ndouglas
+/rust-toolchain.toml                     @ndouglas
 
 # Approval, ratification and identity.
 /registry/approvals.toml                 @ndouglas
