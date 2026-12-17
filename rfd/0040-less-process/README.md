@@ -25,7 +25,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 ## Decision
 
-**In short, for the project owner.** You said, in the controller's session `81e4d9af-f97d-4b34-8f95-2053e65ad359`, at 2026-12-16T23:52:54.221Z: "This is the dumbest project I've ever had, lol. We've managed to create some nightmarish bureaucratic dystopia." Offered play now or simpler rules, you answered at 23:57:04.423Z: "No, let's cut the bureaucracy." Turning boards on had grown into two RFDs, two review rounds, about $700 to $900 and eight to ten acts of yours. This RFD keeps what protects you (Keep) and cuts the rest (C1 to C5). One "Approved." takes every default.
+**In short, for the project owner.** You said, in the controller's session `81e4d9af-f97d-4b34-8f95-2053e65ad359`, at 2026-12-16T23:52:54.221Z: "This is the dumbest project I've ever had, lol. We've managed to create some nightmarish bureaucratic dystopia." Offered play now or simpler rules, you answered at 23:57:04.423Z: "No, let's cut the bureaucracy." Turning boards on had grown into two RFDs, about $700 to $900 and eight to ten acts of yours. This RFD keeps what protects you (Keep) and cuts the rest (C1 to C5). One "Approved." takes every default.
 
 **Kind.** `founding`, `reserve = true`: it changes founding text (RFDs 0033 and 0025, which carry 0018, 0028, 0026 and 0011), the approval and escalation rules, and his code-owner review (RFD 0017 V1.6, V5).
 
@@ -33,7 +33,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 ## Why
 
-The process now costs more than the harms it guards against. Most of it is ceremony around acts that cannot hurt him: turning on a game on his own machine, merging code nobody outside sees, recording words he already said. His aim is agents playing together, "let's see what happens" (rfd #90).
+The process now costs more than the harms it guards against. Most of it is ceremony around acts that cannot hurt him. His aim is agents playing together, "let's see what happens" (rfd #90).
 
 ## Proposal
 
@@ -60,17 +60,17 @@ His words in a session, quoted whole with the session id and UTC time in the pul
 
 ### C2. His world on his machines, on his word
 
-The controller may deploy his world on any machine of his (this Mac or Goldentooth), and turn on RFD 0025 K7's setting and the front door's setting on his plain word (C1), by a `server` pull request with one reviewer. No `gate` RFD per host, no power-loss reading per move, and no review of his on deployment files.
+The controller may deploy his world on any machine of his (this Mac or Goldentooth) and turn on RFD 0025 K7's and the front door's settings on his plain word (C1), by a `server` pull request with one reviewer. No `gate` RFD per host, no power-loss reading per move, and no review of his on deployment files.
 
-*Supersedes, by name:* RFD 0022 "Gate 3": "in the world the milestone serves on the development machine where it runs today (2026-12-10)" reads "in his world, on a machine of his"; "Another served world, or his on another machine (Goldentooth included), takes its own `gate` RFD" is struck. RFD 0022 S4 and S5 read the same way. RFD 0011's "The door that exists": "before it is served on any machine but the one where it runs today" is struck. RFD 0026 PL1 to PL4 (as carried by RFDs 0028 and 0033) are replaced by this: after an unclean end, a session checks that the ledger opens, runs `integrity_check` on a copy, rotates project passes, reopens the world and files an issue; it does not wait for him. Exception 5 counts as closed on his machines. A door reached from his Mac into his cluster (say, by `kubectl exec`) is not "leaving the world"; anything reachable from beyond his machines stays his.
+*Supersedes, by name:* RFD 0022 "Gate 3": "in the world the milestone serves on the development machine where it runs today (2026-12-10)" reads "in his world, on a machine of his"; "Another served world, or his on another machine (Goldentooth included), takes its own `gate` RFD" is struck. RFD 0022 S4 and S5 read the same way. RFD 0011's "The door that exists", as carried by RFD 0026: "before it is served on any machine but the one where it runs today" is struck. RFD 0026 PL1 to PL4 (as carried by RFDs 0028 and 0033) are replaced by this: after an unclean end, a session checks that the ledger opens, runs `integrity_check` on a copy, rotates project passes, reopens the world and files an issue; it does not wait for him. Exception 5 counts as closed on his machines. A door reached from his Mac into his cluster (say, by `kubectl exec`) is not "leaving the world"; anything reachable from beyond his machines stays his. The reviewer of any deployment change, gitops included, checks that nothing becomes reachable from outside his machines.
 
-*Risk, plainly:* a world can be lost or silently lose recent entries after a power cut, and nobody may notice. It is a game. Before outsiders or real persons' details are in a world, this reading ends and he decides (Keep 4 and 8; PL4 items 5 and 6 survive as that rule).
+*Risk, plainly:* a power cut can lose a world, or silently lose recent entries. It is a game. Before outsiders or real persons' details are in a world, this reading ends and he decides (Keep 4 and 8; PL4 items 5 and 6 survive as that rule).
 
 ### C3. One reviewer; the controller accepts and merges
 
-Every kind needs one fresh reviewer, never the author, who reads the RFD cold and argues against it. `founding` RFDs also need his approval; nothing else does, unless it touches Keep. The controller accepts and merges `gate`, `engine`, `process` and `canon` RFDs, and `server` and `world` code, once the reviewer approves and states "needs him: no". No separate merging session, posted briefs, or attack sessions and evidence runs unless the reviewer asks.
+Every kind needs one fresh reviewer, never the author, who argues against it. `founding` RFDs also need his approval; nothing else does, unless it touches Keep. The controller accepts and merges `gate`, `engine`, `process` and `canon` RFDs, and `server` and `world` code, once the reviewer approves and states "needs him: no". No separate merging session or posted briefs; attack sessions and evidence runs only if the reviewer asks.
 
-*Supersedes, by name:* `registry/ratification.toml`'s two roles and `min_reviewers = 2` (one role, `reviewer`, `min_reviewers = 1`); RFD 0034 D1 to D3 (kept: the reviewer's "needs him: no", the `[controller_acceptance]` record and its line, so the check still holds the form); RFD 0033 DG2 items 3 and 8 read only "founding RFDs" and "anything a reviewer marks 'needs him'"; RFD 0008 G2's adversarial review is that one reviewer. RFD 0007's world rules stand.
+*Supersedes, by name:* `registry/ratification.toml`'s `min_reviewers = 2`: every kind takes `reviewer_roles = ["dissenter"]` and `min_reviewers = 1`, so the lone reviewer is the adversarial one; `generalist` stays defined; RFD 0034 D1 to D3 (kept: the reviewer's "needs him: no", and for `gate` only the `[controller_acceptance]` record and its line; `engine`, `process` and `canon` carry no record, and the controller's merge is their acceptance); RFD 0033 Decision item 2 ("both reviewer roles approve", the fresh merging session); its DG2 items 3 and 8 read only "founding RFDs" and "anything a reviewer marks 'needs him'"; RFD 0008 G2's adversarial review is that one reviewer. RFD 0007's world rules stand.
 
 *Risk:* one reviewer misses what two would catch; mistakes outside Keep are reversible.
 
@@ -80,21 +80,21 @@ On `rfd`, `CODEOWNERS` keeps him on: `.github/`; `tools/`, `Cargo.toml` and `Car
 
 *Supersedes, by name:* RFD 0017 T5 and T6, as RFD 0034 section 4 reads them.
 
-*Risk:* a bad change to `AGENTS.md` or deployment files gets past him; it is reviewed once and reversible. Until RFD 0014's switch, all of this holds by honesty anyway.
+*Risk:* a bad change to `AGENTS.md` or deployment files gets past him; it is reviewed once and reversible.
 
 ### C5. Fewer rules from now on
 
-A new rule needs a real incident, cited. Deleting a rule needs none. A `founding` RFD he approves may change text of any kind by naming it, so a change never again needs a companion `gate` RFD (RFD 0008's "One rule for kinds", as RFD 0034 carries it, does not bind such an RFD). `AGENTS.md` is rewritten to under 2,000 words; where it and an RFD differ, the RFD wins.
+A new rule needs a real incident, cited. A `founding` RFD he approves may change text of any kind by naming it, so a change never again needs a companion `gate` RFD (RFD 0008's "One rule for kinds", as RFD 0034 carries it, does not bind such an RFD). `AGENTS.md` is rewritten to under 2,000 words; where it and an RFD differ, the RFD wins.
 
 *Risk:* a missing rule shows only after an incident. Keep does not wait for one.
 
 ### What happens next, if accepted
 
-One follow-up pull request on `rfd`, his one review: `CODEOWNERS`, `ratification.toml`, any `rfd-check` change, the short `AGENTS.md`; the same `CODEOWNERS` change on `server` and `world`. Then, on this Mac (default, O1): a `server` pull request turning on K7 and the front door in his world's deployment files, quoting his word, one reviewer; start the world with project accounts `a` and `b`; agents play the same day. Goldentooth follows on his word: image, namespace, the token of O2, one `server` and one gitops pull request, no RFD. Parked rfd #114 and #115 (RFDs 0038 and 0039) are withdrawn as `abandoned` once this merges.
+`CODEOWNERS`, `ratification.toml` and the short `AGENTS.md` ride in this pull request, in a commit before its acceptance commit, so his one review covers them; the same `CODEOWNERS` change follows on `server` and `world`, one review of his each. Then, on this Mac (default, O1): a `server` pull request turning on K7 and the front door in his world's deployment files, quoting his word, one reviewer; agents play the same day. Goldentooth follows on his word: the O2 token, one `server` and one gitops pull request, no RFD. Parked rfd #114 and #115 (RFDs 0038 and 0039, not on `main`) are closed.
 
 ## What this leaves open
 
-The switch (RFD 0014 N7); the founding period's end; any later RFD sending more back to him.
+The switch (RFD 0014 N7); the founding period's end.
 
 ## Alternatives
 
