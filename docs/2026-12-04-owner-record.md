@@ -1543,3 +1543,45 @@ Approved. Both updated.
 - "Approved." answers the one message that put both RFDs to him, and approves both: RFD 0033 as at 09ba186, with its narrow supersession of RFDs 0018 (as at c403c6f) and 0028 (as at fcb3a7f); and RFD 0034 as at baab0ad, with its narrow supersession of RFDs 0008 (as at 23c10f3) and 0021 (as at 1a74bca), and the defaults it replaces by name in RFDs 0014, 0017 and 0022. It is a bare approval. Neither RFD leaves a question open, and it answers nothing further.
 - "Both updated." is read as saying he has changed the two settings the message named (the Actions spending limit and the App's Actions permission, RFD 0034 A3 steps 1 to 3). It is recorded here as his words only. No session has checked those settings, and this record does not say they are done.
 - Pull request #103 merges both RFD branches and carries an acceptance commit for each (RFD 0033, "Together only"), under RFD 0021 L1, not R1. Its first acceptance commit carries this section and the lines for RFDs 33, 18 and 28, each naming 09ba186; its second, the lines for RFDs 34, 8 and 21, each naming baab0ad (RFD 0017, T2.4). It merges only with an approving review from the `ndouglas` account on its head, confirmed by him in a session.
+
+### RFD 0040: less process, and his answer to O1 (rfd #116) (2026-12-17)
+
+All times are UTC, in the controller's Claude Code session `81e4d9af-f97d-4b34-8f95-2053e65ad359`. His words below are quoted whole.
+
+**Put to him (1).** At 23:52:08 on 2026-12-16 the controller told him his world could be playable within about a day if it ran on this Mac, where agent play was already allowed: two reviews of his and one Finder mount, well under $100; it recommended turning play on there now and putting Goldentooth aside, and asked whether to go ahead on the Mac. This is the controller's account of that message; its text is not quoted here.
+
+**His words.** He wrote, whole, at 23:52:54 on 2026-12-16:
+
+---
+
+This is the dumbest project I've ever had, lol. We've managed to create some nightmarish bureaucratic dystopia.
+
+---
+
+**Put to him (2).** At 23:52:59 on 2026-12-16 the controller offered two ways out, which could go together: play on this Mac now, or cut the rules by one founding RFD of his to approve; it asked whether to start the Mac route, and whether to draft the cut-down. This is the controller's account of that message; its text is not quoted here.
+
+**His words.** He wrote, whole, at 23:57:04 on 2026-12-16:
+
+---
+
+No, let's cut the bureaucracy.
+
+---
+
+**Put to him (3).** At 00:16:22 on 2026-12-17 the controller put RFD 0040 (rfd #116) at head cfecf55 to him for his one review: what it does (his plain word enough, his world on any machine of his, one reviewer and the controller merging all but founding RFDs, CODEOWNERS cut to Keep's paths, AGENTS.md cut to 1,960 words), that its two questions take their defaults ("your world goes on this Mac first, and sessions may hold one cluster token you mint, for later"), and what follows his approval. This is the controller's account of that message; its text is not quoted here.
+
+**His words.** He wrote, whole, at 21:34:09 on 2026-12-17:
+
+---
+
+Nooooooo, put the game on Goldentooth
+
+---
+
+**The text he is asked to approve.** RFD 0040 as at commit b587f42 (P′), which writes in his answer to O1 at that commit; the text before it was cf74edc.
+
+**The controller's readings, not his words.**
+
+- The first two messages are why RFD 0040 exists. "No, let's cut the bureaucracy." declines the Mac route offered as the first way out and chooses the cut-down; it approves no text.
+- "Nooooooo, put the game on Goldentooth" answers RFD 0040's O1: his world goes on Goldentooth first, not this Mac. It answers nothing else; O2 stands at its default, and it is not his approval of RFD 0040.
+- His approval, if he gives it, is his one approving review on the head of pull request #116 (RFD 0034, R1). The acceptance commit of #116 carries this section, `[human_approval]` and the line for RFD 40 naming b587f42. Pull request #116 merges only with an approving review from the `ndouglas` account on its head.

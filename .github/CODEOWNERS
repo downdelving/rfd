@@ -1,37 +1,38 @@
-# Who must review what on `rfd`: RFD 0017 T5, which replaces RFD 0014 N5's list,
-# as RFD 0034 section 4 replaces T5's list.
-# GitHub reads this file from the base branch. The last matching line wins, and
-# a line with no owner leaves its paths without one. So everything is his by
-# default, a new path included, and only the paths below leave his review.
+# Who must review what on `rfd`: RFD 0040 C4, which replaces RFD 0017 T5 and T6
+# as RFD 0034 section 4 read them. His review is kept only on what guards his
+# reserve (RFD 0040, Keep): this directory, the check and its build (cargo
+# config and toolchain included), the approval
+# and identity registries, the grant and allowlist files, and licence and terms.
+# GitHub reads this file from the base branch; the last matching line wins.
+# There is no `*` line: every other path, a new one included, has no owner.
 # Enforced by the ruleset on `main`, which requires code-owner review with no
 # bypass. Until RFD 0014's switch (N7) his credentials stay readable on his
 # machine, so the review itself still holds by honesty (`approval-by-convention`).
 
-*                           @ndouglas
+# This directory, CODEOWNERS and the workflows included.
+/.github/                                @ndouglas
 
-# Text nothing executes. The check reads each RFD's README.md as data and holds
-# it by RFD 0017 T2; every other file under /rfd/ (terms-1.md, for one) stays his.
-/rfd/*/README.md
-/hearings/
+# The check that makes founding RFDs need him, and its build.
+/tools/                                  @ndouglas
+/Cargo.toml                              @ndouglas
+/Cargo.lock                              @ndouglas
+/.cargo/                                 @ndouglas
+/rust-toolchain                          @ndouglas
+/rust-toolchain.toml                     @ndouglas
 
-# The check requires T1's field whatever the template says.
-/template/
+# Approval, ratification and identity.
+/registry/approvals.toml                 @ndouglas
+/registry/ratification.toml              @ndouglas
+/registry/identity.toml                  @ndouglas
 
-# Released by his answer to RFD 0017 U1 (owner record, "Answer on RFD 0017's U1").
-/court/
-/registry/back-doors.toml
+# Grants and the allowlist: who may enter or hold a role (outsiders). RFD 0033
+# DG2 item 5 names these three; they stay his once they exist.
+/registry/roles.toml                     @ndouglas
+/registry/gates.toml                     @ndouglas
+/registry/allowlist.toml                 @ndouglas
 
-# Released by RFD 0034 section 4 (T5's list): the controller's lines for
-# delegated gate RFDs (D6), and the front-door registry, whose rows follow a
-# delegated RFD in their own pull request (D3.3).
-/registry/delegated.toml
-/registry/front-doors.toml
-
-# RFD 0034 section 4 withdraws T5's release of registry/roles.toml and
-# registry/gates.toml "once they exist": they, registry/allowlist.toml and any
-# future file that records a grant, a role, a gate's facts or an allowlist
-# entry stay his, as do approvals.toml, ratification.toml and identity.toml.
-
-# Released by RFD 0021 L2 (L7 step 3): entries of his words that he does not
-# review. The owner record and everything else under /docs/ stay his.
-/docs/owner-words-unreviewed.md
+# Licence and terms.
+/LICENSE-CC0                             @ndouglas
+/UNLICENSE                               @ndouglas
+/README.md                               @ndouglas
+/rfd/0008-identity-and-gates/terms-1.md  @ndouglas
