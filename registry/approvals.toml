@@ -136,3 +136,7 @@ commit = "b806243"
 [[approval]]
 rfd = 37
 commit = "d7b1a93"
+
+[[approval]]
+rfd = 40
+commit = "b587f42"

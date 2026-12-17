@@ -1,7 +1,7 @@
 +++
 number = 40
 title = "Less process: his word is enough, one reviewer, his world on his machines"
-state = "discussion"
+state = "accepted"
 kind = "founding"
 reserve = true
 authors = [
@@ -19,6 +19,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-17"
 reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-17-rfd0040-dissenter-r2-5c8e2a" }
+
+[human_approval]
+by = "ndouglas"
+where = "His approving review on the head of pull request #116, on the text as at commit b587f42 (RFD 0034, R1). Written in the acceptance commit before that review: the pull request merges only with it, because registry/approvals.toml is his under CODEOWNERS and the ruleset dismisses stale approvals. The merge commit gives the review's link and time."
+date = "2026-12-17"
 +++
 
 # Less process: his word is enough, one reviewer, his world on his machines
