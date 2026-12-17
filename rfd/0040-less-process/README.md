@@ -25,7 +25,7 @@ reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026
 
 ## Decision
 
-**In short, for the project owner.** You said, in the controller's session `81e4d9af-f97d-4b34-8f95-2053e65ad359`, at 2026-12-16T23:52:54.221Z: "This is the dumbest project I've ever had, lol. We've managed to create some nightmarish bureaucratic dystopia." Offered play now or simpler rules, you answered at 23:57:04.423Z: "No, let's cut the bureaucracy." Turning boards on had grown into two RFDs, about $700 to $900 and eight to ten acts of yours. This RFD keeps what protects you (Keep) and cuts the rest (C1 to C5). One "Approved." takes every default.
+**In short, for the project owner.** You said, in the controller's session `81e4d9af-f97d-4b34-8f95-2053e65ad359`, at 2026-12-16T23:52:54.221Z: "This is the dumbest project I've ever had, lol. We've managed to create some nightmarish bureaucratic dystopia." Offered play now or simpler rules, you answered at 23:57:04.423Z: "No, let's cut the bureaucracy." Turning boards on had grown into two RFDs, about $700 to $900 and eight to ten acts of yours. This RFD keeps what protects you (Keep) and cuts the rest (C1 to C5). O1 is answered (Goldentooth first); one "Approved." takes O2's default.
 
 **Kind.** `founding`, `reserve = true`: it changes founding text (RFDs 0033 and 0025, which carry 0018, 0028, 0026 and 0011), the approval and escalation rules, and his code-owner review (RFD 0017 V1.6, V5).
 
@@ -90,7 +90,7 @@ A new rule needs a real incident, cited. A `founding` RFD he approves may change
 
 ### What happens next, if accepted
 
-`CODEOWNERS`, `ratification.toml` and the short `AGENTS.md` ride in this pull request, in a commit before its acceptance commit, so his one review covers them; the same `CODEOWNERS` change follows on `server` and `world`, one review of his each. Then, on this Mac (default, O1): a `server` pull request turning on K7 and the front door in his world's deployment files, quoting his word, one reviewer; agents play the same day. Goldentooth follows on his word: the O2 token, one `server` and one gitops pull request, no RFD. Parked rfd #114 and #115 (RFDs 0038 and 0039, not on `main`) are closed.
+`CODEOWNERS`, `ratification.toml` and the short `AGENTS.md` ride in this pull request, in a commit before its acceptance commit, so his one review covers them; the same `CODEOWNERS` change follows on `server` and `world`, one review of his each. Then, on Goldentooth (his answer to O1, below), not this Mac first: he mints the O2 token; one `server` pull request (the arm64 image, his world's deployment files, K7 and the front door turned on, quoting his word), one reviewer; and one gitops pull request deploying it, one reviewer, checked that nothing is reachable from outside his machines. No RFD. Parked rfd #114 and #115 (RFDs 0038 and 0039, not on `main`) are closed.
 
 ## What this leaves open
 
@@ -102,7 +102,7 @@ The switch (RFD 0014 N7); the founding period's end.
 
 ## Open questions
 
-**For the project owner.** A bare "Approved." takes each default.
+**For the project owner.** O1 is answered; a bare "Approved." takes O2's default.
 
-- **O1. Where his world goes first.** Default: this Mac now, agents playing within a day; Goldentooth later on his word.
+- **O1. Where his world goes first.** Answered: Goldentooth. His words, whole (controller's session `81e4d9af-f97d-4b34-8f95-2053e65ad359`, 2026-12-17T21:34:09.815Z, replying to the message that put rfd #116 to him with O1 at its default, "your world goes on this Mac first"): "Nooooooo, put the game on Goldentooth". (The default was this Mac now, Goldentooth later on his word.)
 - **O2. A cluster token for Goldentooth.** Sessions would hold a namespaced `pods/exec` token he mints, revocable at once. Is that outside Keep 6 ("no keys for sessions")? Default: yes, that one token only; it is never his login or admin credential.
