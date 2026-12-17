@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-16-less-process-author" },
 ]
+
+[[reviews]]
+role = "generalist"
+verdict = "object"
+date = "2026-12-17"
+reviewer = { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-17-rfd0040-generalist-697e7b" }
 +++
 
 # Less process: his word is enough, one reviewer, his world on his machines
