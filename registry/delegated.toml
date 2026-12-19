@@ -20,3 +20,8 @@
 # rfd = 35               # the RFD's number
 # commit = "6690bdf"     # the commit P accepted, 7 to 40 lowercase hex
 # by = "controller"      # always this; no other keys
+
+[[acceptance]]
+rfd = 41
+commit = "297a824"
+by = "controller"
