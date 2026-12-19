@@ -1,7 +1,7 @@
 +++
 number = 41
 title = "A third project account, and account counts and characters as a community function"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -13,6 +13,12 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-19"
 reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-12-19-rfd0041-dissenter-uxjy" }
+
+[controller_acceptance]
+by = "controller"
+session = "2026-12-19-rfd0041-garden-author"
+where = "https://github.com/downdelving/rfd/pull/117#issuecomment-7873694043, on the text as at commit 297a824"
+date = "2026-12-19"
 +++
 
 # A third project account, and account counts and characters as a community function
