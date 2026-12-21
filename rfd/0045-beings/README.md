@@ -80,7 +80,7 @@ Wherever the front door shows a character its place (`look`, `go`, `attach`, a r
 
 When a `say` commits and its `speech` event is made, the beings in the speaker's place read the text, in identifier order. The text is lowercased and split into words at every character that is not an ASCII letter or digit. A phrase *appears* when its words occur consecutively, in order, in the text.
 
-- A being is *named* when one of its *naming phrases* appears: its name, lowercased and split the same way, if that gives at least one word and at most 40 characters; and each phrase of its `called`. A name that gives no word, or more than 40 characters, names nothing, and the being is named by `called` alone.
+- A being is *named* when one of its *naming phrases* appears: its name, lowercased and split the same way, if that gives at least one word and at most 40 characters; and each phrase of its `called`. A name that gives no word, or more than 40 characters, is not a naming phrase and never matches speech (an empty phrase matches nothing); the being is then named by `called` alone.
 - It is *asked about a topic* when a phrase of that topic's `words` appears. The first such topic, in the file's order, is the one answered.
 - The speaker is *alone* with it when no other character is present in the place. Present is what `look` lists: attached to a session that has not lapsed and whose lease has not run out (W9).
 - A being *would answer* when it is named, or when the speaker is alone with it and it is asked about a topic or B4 applies.
@@ -107,7 +107,7 @@ Errors (the tree does not load):
 - a topic with no `words`, or a blank `line`;
 - a `line` or `idle` longer than 500 characters, the longest `say` (S2);
 - a being with no naming phrase (B3): its name gives no word, or more than 40 characters, and it has no `called`;
-- a name whose words contain a phrase of B4's list as consecutive words (such a being, named, could only ever give B4's statement);
+- a `name` whose words contain a phrase of B4's list as consecutive words, so `The Machine` is refused (such a being, named, could only ever give B4's statement), as a phrase of `called` or `words` is;
 - more than three beings in one place;
 - an unknown field (as in every file).
 
