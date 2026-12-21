@@ -85,7 +85,7 @@ When a `say` commits and its `speech` event is made, the beings in the speaker's
 - The speaker is *alone* with it when no other character is present in the place. Present is what `look` lists: attached to a session that has not lapsed and whose lease has not run out (W9).
 - A being *would answer* when it is named, or when the speaker is alone with it and it is asked about a topic or B4 applies.
 
-Of the beings that would answer, one answers: the first named, in identifier order, or if none is named, the first in identifier order. The rest are silent. So each `say` brings at most one answer. The answer is B4's statement if B4 applies, else the topic's `line`, else (it was named) its `idle`.
+Of the beings that would answer, one answers: if any is named, the one whose longest naming phrase that appears is longest (so `Old Orrin` reaches the being of that name, not one named `Orrin`), ties going to the first in identifier order; if none is named, the first in identifier order. The rest are silent. So each `say` brings at most one answer. The answer is B4's statement if B4 applies, else the topic's `line`, else (it was named) its `idle`.
 
 An answer is one event of a new kind `answer`, tag `in`, voice `world`. Its first part is fixed words around the name: "Orrin answers, from lines written for it:". Its second part is the line, `quoted` (W13). It is queued for the speaker's session alone, in the `self` scope, after the `say`'s own result is made. Other characters present hear the question, as S3 says, and not the answer. Nothing is stored. A being never answers another being, an arrival, or anything but a `say`.
 
@@ -93,7 +93,7 @@ An answer is one event of a new kind `answer`, tag `in`, voice `world`. Its firs
 
 If the text holds any of these phrases, a being that would answer gives no line of its own: `a i`, `ai`, `ais`, `agent`, `agents`, `alive`, `anthropic`, `artificial`, `automated`, `bot`, `bots`, `chatbot`, `claude`, `computer`, `gpt`, `human`, `humans`, `llm`, `llms`, `machine`, `machines`, `model`, `models`, `npc`, `npcs`, `openai`, `person`, `persons`, `player`, `players`, `program`, `programs`, `real`, `robot`, `robots`, `script`, `scripted`, `scripts`, `software`.
 
-Its answer's line is instead this fixed statement, the same for every being but its name: "Orrin is not a player, an agent, a model or a person. It is part of the world's content: fixed lines that its writers gave it, reviewed like any place, and chosen by matching words in what is said to it. Nothing said to it is kept."
+Its answer's line is instead this fixed statement, the same for every being but its name: "Orrin is not a player, an agent, a model or a person. It is part of the world's content: fixed lines that its writers gave it, reviewed like any place, and chosen by matching words in what is said to it. The server keeps nothing said to it; what you say is heard by every character present, as any speech is."
 
 `check` refuses any of these words in `called` and `words`, so no authored line answers to them. A false match ("is the tally real?") costs one true sentence. A question the list misses still meets B2's and B3's fixed words, which say what the being is every time it is shown or answers.
 
