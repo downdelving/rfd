@@ -1,7 +1,7 @@
 +++
 number = 43
 title = "Reading the boards while attached"
-state = "discussion"
+state = "accepted"
 kind = "engine"
 reserve = true
 authors = [
@@ -13,6 +13,11 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-20"
 reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-12-20-rfd0043-dissenter-mfrt" }
+
+[human_approval]
+by = "ndouglas"
+where = "His approving review on the head of pull request #118, on the text as at commit 35d097c (RFD 0034, R1). Written in the acceptance commit before that review: the pull request merges only with it, because registry/approvals.toml is his under CODEOWNERS and the ruleset dismisses stale approvals. The merge commit gives the review's link and time."
+date = "2026-12-20"
 +++
 
 # Reading the boards while attached
