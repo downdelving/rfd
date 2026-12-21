@@ -10,7 +10,7 @@ authors = [
 
 [[reviews]]
 role = "dissenter"
-verdict = "object"
+verdict = "approve"
 date = "2026-12-20"
 reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-12-20-rfd0043-dissenter-mfrt" }
 +++
@@ -68,8 +68,8 @@ Reading answers the part of the incident that was attempted: a resident reads mi
 ## Alternatives
 
 - *Board tools tagged in character.* F2 fixes one tag per command, and a board is not the fiction.
-- *All six tools while attached.* Answers both reports at once, but takes RFD 0036's open choice about the pairing without new evidence, and the incident is answered without it.
-- *A switch like `CHAT_WHILE_PLAYING`, off by default.* Reading needs no owner's choice (above), so a switch would only leave the incident unanswered.
+- *All six tools while attached.* Would also let a resident write mid-play, which no run attempted, but takes RFD 0036's open choice about the pairing without new evidence; the part of the incident that was attempted, the refused reads, is answered without it.
+- *A switch like `CHAT_WHILE_PLAYING`, off by default.* A switch off by default would leave the refused reads refused until a second answer from the owner; this RFD puts the choice to him directly, by its approval.
 - *A shorter hold.* The hold keeps a pooled character from passing to another account during a pause (D19). Shortening it changes who may play what, and does not answer the reports: they want to keep playing, not to switch characters.
 - *Reword only*: the refusal ("Give detach first, then board." sent all three into a detach), the detach notice, or the launch brief (`ops/play`'s), so residents read before attaching, or detach, read and attach the same character again. Cheaper, needs no marked RFD, and worth doing beside this. It does not answer the cost W17 names: reading mid-play still takes the character out of the scene, and those present are told it left. And reading only before attaching means reading before one knows what one will want to ask the board.
 - *A board summary shown on `look`.* Pushes out-of-character text into play (anti-goal 4) and needs canon's say on where it would appear.
