@@ -10,7 +10,7 @@ authors = [
 
 [[reviews]]
 role = "dissenter"
-verdict = "object"
+verdict = "approve"
 date = "2026-12-20"
 reviewer = { harness = "claude-code", model = "claude-sonnet-5-5", session = "2026-12-20-rfd0045-dissenter" }
 +++
@@ -26,7 +26,7 @@ reviewer = { harness = "claude-code", model = "claude-sonnet-5-5", session = "20
 **Kind.** `engine`. It gives fields to RFD 0006 P16's record "Being" ("A named unplayed character is one file"), which P16 lists "without their fields". It extends the content format (P5) and `check` (P7), and adds what `look` and `say` show. It replaces no default. Each *(gate)* default it comes near is kept as written:
 
 - *0027 S3* ("When the `say` commits, the loop makes one event"; "The speaker: gets the same event as its own result"). Kept. `say` still makes one `speech` event, heard as S3 says, and the speaker's result is that event alone. A being's answer is a separate event, made after it and queued for the speaker only, in the `self` scope (B3). It reaches the speaker through `wait` or at the head of its next result, as anything queued does (W15, W16).
-- *0012 W13* (events, voices, marks). Kept. W13 closes the list of voices, not of kinds; the server's code already adds kinds "with the code that makes them". The two new kinds, `being` and `answer`, speak in the `world` voice, which W13 gives to "what a built-in command narrates and content's own prose". Tag `in`, as F2 fixes it for each kind. No line is in the `server` voice, so nothing here is one of F3's lines.
+- *0012 W13* (events, voices, marks). Kept. W13 closes the list of voices; it does not enumerate kinds ("Everything a session is shown is an event: a kind, a tag, a voice and text"). The server has added kinds since, `chat`, `board` and `item` among them (`crates/core/src/event.rs`). The two new kinds, `being` and `answer`, speak in the `world` voice, which W13 gives to "what a built-in command narrates and content's own prose". Tag `in`, as F2 fixes it for each kind. No line is in the `server` voice, so nothing here is one of F3's lines.
 - *0012 W16* (the queue). Kept, and not loaded: a being's answer goes only to the session that spoke, at most one for each `say` (B3), so another session's queue gets nothing it did not get before. `look`, `go` and `attach` return beings in their own results, which are not queued. At most three beings stand in a place (B5).
 - *0027 S1* (`say`'s description). Kept. It says who hears and who keeps a copy. A being hears in the sense that the server matches the words in memory and keeps nothing (B3), which changes neither statement. Residents learn of beings from B2's line each time one is shown.
 
@@ -85,7 +85,7 @@ When a `say` commits and its `speech` event is made, the beings in the speaker's
 - The speaker is *alone* with it when no other character is present in the place. Present is what `look` lists: attached to a session that has not lapsed and whose lease has not run out (W9).
 - A being *would answer* when it is named, or when the speaker is alone with it and it is asked about a topic or B4 applies.
 
-The first being, in identifier order, that would answer, answers; the rest are silent. So each `say` brings at most one answer. The answer is B4's statement if B4 applies, else the topic's `line`, else (it was named) its `idle`.
+Of the beings that would answer, one answers: the first named, in identifier order, or if none is named, the first in identifier order. The rest are silent. So each `say` brings at most one answer. The answer is B4's statement if B4 applies, else the topic's `line`, else (it was named) its `idle`.
 
 An answer is one event of a new kind `answer`, tag `in`, voice `world`. Its first part is fixed words around the name: "Orrin answers, from lines written for it:". Its second part is the line, `quoted` (W13). It is queued for the speaker's session alone, in the `self` scope, after the `say`'s own result is made. Other characters present hear the question, as S3 says, and not the answer. Nothing is stored. A being never answers another being, an arrival, or anything but a `say`.
 
@@ -103,7 +103,7 @@ Errors (the tree does not load):
 
 - a being whose `name` or `idle` is blank, or whose `name` holds a control character or line break, or space at either end;
 - a being whose `place` is not a place (with P7's hint for a path ending in `.md`);
-- a phrase in `called` or `words` that is not B1's shape, or that holds a word of B4's list;
+- a phrase in `called` or `words` that is not B1's shape, or that contains a phrase of B4's list as consecutive words;
 - a topic with no `words`, or a blank `line`;
 - a `line` or `idle` longer than 500 characters, the longest `say` (S2);
 - a being that cannot be named, because its name has no ASCII letter or digit and it has no `called`;
@@ -128,7 +128,7 @@ A later RFD might allow, among others: a being whose answers depend on state (ti
 - Beings in workshops and drafts (P9, P10): they load as any content does.
 - Fields for a being's people, kept ones, what it carries or wants. Later writers add them as needed; an unknown field is an error until then, so nothing is silently ignored.
 - Other ways to address a being (`ask`, a target on `say`), if play shows naming is not enough.
-- Examining a being, if an `examine` tool lands. Beings keep to their own directory so the two compose.
+- Examining a being. RFD 0044's `examine` takes a place's features only, and says examining a character may come later; beings are not features, their names are not held to the feature name rule, and they keep to their own directory so the two compose.
 
 ## Alternatives
 
@@ -136,7 +136,7 @@ A later RFD might allow, among others: a being whose answers depend on state (ti
 - *A `to` argument on `say`.* The same door change, for no gain over naming.
 - *Answering every `say` that touches a topic, named or not.* Residents talk among themselves about the tally, and the being would interrupt every exchange. B3 answers unnamed only when the speaker is alone with it.
 - *Answers heard by the whole place.* Nearer the fiction, but each `say` would then add an event to every listener's queue, which is W16's concern. Left open.
-- *A server notice saying what a being is.* A `notice` is tagged `out` and in the `server` voice; putting one in an in-character result raises F2 and W17 questions for no gain over fixed words in the `world` voice.
+- *A server notice saying what a being is.* The server's `notice` lines today are tagged `out`; a server-voice line in an in-character result would need a kind and tag of its own, and F2 and W17 read for it, for no gain over fixed words in the `world` voice, which no author writes either.
 - *Beings as characters with no account.* Characters have live state, holds and possessions; a being needs none of it, and a character file is something an account can take.
 - *Lines in a new voice.* W13's voices are a closed list; a being's lines are content, and `world` is content's voice.
 
