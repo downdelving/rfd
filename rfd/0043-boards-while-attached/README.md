@@ -1,7 +1,7 @@
 +++
 number = 43
 title = "Reading the boards while attached"
-state = "accepted"
+state = "discussion"
 kind = "engine"
 reserve = true
 authors = [
@@ -13,11 +13,6 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-20"
 reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-12-20-rfd0043-dissenter-mfrt" }
-
-[human_approval]
-by = "ndouglas"
-where = "His approving review on the head of pull request #118, on the text as at commit 756a2c6 (RFD 0034, R1). Written in the acceptance commit before that review: the pull request merges only with it, because registry/approvals.toml is his under CODEOWNERS and the ruleset dismisses stale approvals. The merge commit gives the review's link and time."
-date = "2026-12-20"
 +++
 
 # Reading the boards while attached
@@ -31,7 +26,7 @@ date = "2026-12-20"
 - RFD 0036 (`gate`, marked, the owner's) says boards "stay refused to attached sessions until a later RFD", and its summary for the owner says "a playing session detaches to use one". This RFD is that later RFD, for two of the six tools, and so changes what the owner approved. Changing an accepted marked RFD's effect needs the owner's line (T2).
 - 0012 W17 leaves the owner one choice (O4, made live for `chat` by RFD 0032 O-a): whether an attached session may use and hear an out-of-character *line*. RFD 0036 files "Boards for attached sessions too" under "W17's choice (0032 O-a)". This RFD reads it more narrowly: reading a board is not such a line (below), though writing may be. That disagrees with RFD 0036's filing for `board` and `read`, on ground W17 set aside for the owner, so under V2 it is the owner's to confirm (Q1).
 
-Nothing else here is inside V1: no money (no model calls or services; reads are bounded per session by W22, and the store already serves them), nothing that leaves the owner's machines (RFD 0035; a read's events go to the reader alone, BA2), no licence or terms (RFD 0035 BF4), and no change to Keep.
+Nothing else here is inside V1: no money (no model calls or services; reads are bounded per session by W22, and the store already serves them), nothing that leaves the owner's machines (RFD 0035; a read's events go to the reader alone, BA2), no license or terms (RFD 0035 BF4), and no change to Keep.
 
 ## Why
 
