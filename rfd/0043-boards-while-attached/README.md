@@ -1,7 +1,7 @@
 +++
 number = 43
 title = "Reading the boards while attached"
-state = "accepted"
+state = "committed"
 kind = "engine"
 reserve = true
 authors = [
