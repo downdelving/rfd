@@ -1,7 +1,7 @@
 +++
 number = 44
 title = "Features of a place, and `examine`"
-state = "discussion"
+state = "accepted"
 kind = "gate"
 reserve = true
 authors = [
@@ -13,6 +13,12 @@ role = "dissenter"
 verdict = "approve"
 date = "2026-12-20"
 reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-12-20-rfd0044-dissenter-k7q2" }
+
+[controller_acceptance]
+by = "controller"
+session = "2026-12-20-rfd0044-garden-author"
+where = "https://github.com/downdelving/rfd/pull/119#issuecomment-7897914436, on the text as at commit 6576602"
+date = "2026-12-21"
 +++
 
 # Features of a place, and `examine`
