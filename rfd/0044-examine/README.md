@@ -1,7 +1,7 @@
 +++
 number = 44
 title = "Features of a place, and `examine`"
-state = "accepted"
+state = "committed"
 kind = "gate"
 reserve = true
 authors = [

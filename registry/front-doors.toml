@@ -120,3 +120,12 @@ arguments = [{ name = "post", type = "integer" }]
 [[door.tool]]
 name = "withdraw"
 arguments = [{ name = "item", type = "integer" }]
+
+# RFD 0044, FE4 and FE5, added by its own pull request after the RFD's
+# acceptance (a pull request adding a registry/delegated.toml line may change
+# no other file under registry/). The entry's `rfd` stays 22, since the check
+# takes one `rfd` per door; the check requires an accepted or committed gate
+# RFD naming `examine` with `mcp-front-door` (0044).
+[[door.tool]]
+name = "examine"
+arguments = [{ name = "feature", type = "identifier" }]
