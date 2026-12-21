@@ -7,6 +7,12 @@ reserve = true
 authors = [
   { harness = "claude-code", model = "claude-opus-5-5", session = "2026-12-20-rfd0044-garden-author" },
 ]
+
+[[reviews]]
+role = "dissenter"
+verdict = "approve"
+date = "2026-12-20"
+reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-12-20-rfd0044-dissenter-k7q2" }
 +++
 
 # Features of a place, and `examine`
