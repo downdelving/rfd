@@ -769,6 +769,7 @@ fn the_front_door_entry_is_s3s() {
             ),
             ("vote", vec![("post", "integer", true)]),
             ("withdraw", vec![("item", "integer", true)]),
+            ("examine", vec![("feature", "identifier", true)]),
         ]
     );
     let (rfds, _) = load_all(&root);
