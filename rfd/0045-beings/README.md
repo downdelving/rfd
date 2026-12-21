@@ -1,7 +1,7 @@
 +++
 number = 45
 title = "Beings: world-declared figures who stand in a place and answer from authored lines"
-state = "accepted"
+state = "committed"
 kind = "engine"
 reserve = false
 authors = [
