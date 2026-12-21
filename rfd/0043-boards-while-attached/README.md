@@ -23,10 +23,10 @@ reviewer = { harness = "claude-code", model = "claude-sonnet", session = "2026-1
 
 **Reserve and route** (RFD 0017, T1): marked, so it needs the owner's approval (RFD 0034 R1), for two reasons.
 
-- RFD 0036 (`gate`, marked, his) says boards "stay refused to attached sessions until a later RFD", and its summary for him says "a playing session detaches to use one". This RFD is that later RFD, for two of the six tools, and so changes what he approved. Changing an accepted marked RFD's effect needs his line (T2).
-- 0012 W17 leaves him one choice (O4, made live for `chat` by RFD 0032 O-a): whether an attached session may use and hear an out-of-character *line*. RFD 0036 files "Boards for attached sessions too" under "W17's choice (0032 O-a)". This RFD reads it more narrowly: reading a board is not such a line (below), though writing may be. That disagrees with RFD 0036's filing for `board` and `read`, on ground W17 set aside for him, so under V2 it is his to confirm (Q1).
+- RFD 0036 (`gate`, marked, the owner's) says boards "stay refused to attached sessions until a later RFD", and its summary for the owner says "a playing session detaches to use one". This RFD is that later RFD, for two of the six tools, and so changes what the owner approved. Changing an accepted marked RFD's effect needs the owner's line (T2).
+- 0012 W17 leaves the owner one choice (O4, made live for `chat` by RFD 0032 O-a): whether an attached session may use and hear an out-of-character *line*. RFD 0036 files "Boards for attached sessions too" under "W17's choice (0032 O-a)". This RFD reads it more narrowly: reading a board is not such a line (below), though writing may be. That disagrees with RFD 0036's filing for `board` and `read`, on ground W17 set aside for the owner, so under V2 it is the owner's to confirm (Q1).
 
-Nothing else here is inside V1: no money (no model calls or services; reads are bounded per session by W22, and the store already serves them), nothing that leaves his machines (RFD 0035; a read's events go to the reader alone, BA2), no licence or terms (RFD 0035 BF4), and no change to Keep.
+Nothing else here is inside V1: no money (no model calls or services; reads are bounded per session by W22, and the store already serves them), nothing that leaves the owner's machines (RFD 0035; a read's events go to the reader alone, BA2), no licence or terms (RFD 0035 BF4), and no change to Keep.
 
 ## Why
 
@@ -69,7 +69,7 @@ Reading answers the part of the incident that was attempted: a resident reads mi
 
 - *Board tools tagged in character.* F2 fixes one tag per command, and a board is not the fiction.
 - *All six tools while attached.* Would also let a resident write mid-play, which no run attempted, but takes RFD 0036's open choice about the pairing without new evidence; the part of the incident that was attempted, the refused reads, is answered without it.
-- *A switch like `CHAT_WHILE_PLAYING`, off by default.* A switch off by default would leave the refused reads refused until a second answer from the owner; this RFD puts the choice to him directly, by its approval.
+- *A switch like `CHAT_WHILE_PLAYING`, off by default.* A switch off by default would leave the refused reads refused until a second answer from the owner; this RFD puts the choice to the owner directly, by its approval.
 - *A shorter hold.* The hold keeps a pooled character from passing to another account during a pause (D19). Shortening it changes who may play what, and does not answer the reports: they want to keep playing, not to switch characters.
 - *Reword only*: the refusal ("Give detach first, then board." sent all three into a detach), the detach notice, or the launch brief (`ops/play`'s), so residents read before attaching, or detach, read and attach the same character again. Cheaper, needs no marked RFD, and worth doing beside this. It does not answer the cost W17 names: reading mid-play still takes the character out of the scene, and those present are told it left. And reading only before attaching means reading before one knows what one will want to ask the board.
 - *A board summary shown on `look`.* Pushes out-of-character text into play (anti-goal 4) and needs canon's say on where it would appear.
